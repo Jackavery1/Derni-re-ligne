@@ -1,6 +1,7 @@
 ﻿import { store } from '../etat/store-jeu.js';
 import { etat } from '../etat/store-jeu.js';
 import { BOSS } from '../histoire/histoire-donnees-exports.js';
+import { adapterBoss } from './mode-difficulte.js';
 import { AudioMoteur } from '../audio/audio.js';
 import { logger } from '../io/logger.js';
 import { modeHistoireEnCours } from '../etat/mode-histoire.js';
@@ -39,11 +40,12 @@ export { DUREE_VICTOIRE_BOSS_MS } from './boss-jeu-constantes.js';
 
 /** @param {string} bossId */
 export function demarrerBoss(bossId) {
-    const boss = BOSS[bossId];
-    if (!boss) {
+    const modele = BOSS[bossId];
+    if (!modele) {
         logger.warn('[boss] bossId inconnu :', bossId);
         return;
     }
+    const boss = modeHistoireEnCours() ? adapterBoss(modele) : modele;
     reinitialiserDialoguesBoss();
     store.histoire.boss.actif = boss;
     store.histoire.boss.pv = boss.pvMax;

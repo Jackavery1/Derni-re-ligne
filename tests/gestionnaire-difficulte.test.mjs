@@ -1,5 +1,6 @@
 ﻿import { describe, it, expect, beforeEach } from 'vitest';
 import { reinitialiserBusJeu, emettre } from '../js/etat/bus-jeu.js';
+import { definirModeDifficulte } from '../js/logique/mode-difficulte.js';
 import { store } from '../js/etat/store-jeu.js';
 import { activerModeHistoire, desactiverModeHistoire } from '../js/etat/mode-histoire.js';
 import {
@@ -26,6 +27,8 @@ import { PALIERS_VITESSE_MS, DIFFICULTE_MONDES } from '../js/io/difficulte-monde
 
 describe('gestionnaire-difficulte', () => {
     beforeEach(() => {
+        // Le mode facile correspond aux réglages de base des données.
+        definirModeDifficulte('facile');
         reinitialiserBusJeu();
         desactiverModeHistoire();
         activerModeHistoire();

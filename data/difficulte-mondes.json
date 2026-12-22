@@ -13,7 +13,13 @@
         "11": 280,
         "12": 250,
         "13": 225,
-        "14": 200
+        "14": 200,
+        "15": 170,
+        "16": 145,
+        "17": 122,
+        "18": 103,
+        "19": 88,
+        "20": 75
     },
     "VITESSE_PLANCHER_MS": 120,
     "DIFFICULTE_MONDES": {
@@ -303,23 +309,23 @@
             "profilVitesse": [
                 {
                     "a": 0,
-                    "palier": 4
-                },
-                {
-                    "a": 0.3,
                     "palier": 6
                 },
                 {
+                    "a": 0.3,
+                    "palier": 8
+                },
+                {
                     "a": 0.5,
-                    "palier": 4
+                    "palier": 6
                 },
                 {
                     "a": 0.7,
-                    "palier": 7
+                    "palier": 9
                 },
                 {
                     "a": 0.9,
-                    "palier": 5
+                    "palier": 7
                 }
             ],
             "etoile2": {
@@ -336,19 +342,19 @@
             "profilVitesse": [
                 {
                     "a": 0,
-                    "palier": 4
+                    "palier": 7
                 },
                 {
                     "a": 0.4,
-                    "palier": 6
+                    "palier": 9
                 },
                 {
                     "a": 0.6,
-                    "palier": 4
+                    "palier": 7
                 },
                 {
                     "a": 0.8,
-                    "palier": 7
+                    "palier": 10
                 }
             ],
             "etoile2": {
@@ -365,15 +371,15 @@
             "profilVitesse": [
                 {
                     "a": 0,
-                    "palier": 5
-                },
-                {
-                    "a": 0.45,
                     "palier": 7
                 },
                 {
+                    "a": 0.45,
+                    "palier": 9
+                },
+                {
                     "a": 0.75,
-                    "palier": 5
+                    "palier": 7
                 }
             ],
             "etoile2": {
@@ -387,7 +393,7 @@
         "monde_boss_4": {
             "boss": true,
             "entrainement": true,
-            "phasePaliers": [5, 6, 7],
+            "phasePaliers": [8, 9, 10],
             "etoile2": {
                 "type": "sans_topout"
             },
@@ -397,7 +403,7 @@
         },
         "monde_finale": {
             "boss": true,
-            "phasePaliers": [6, 8, 6],
+            "phasePaliers": [9, 11, 10],
             "etoile2": {
                 "type": "sans_topout"
             },
@@ -411,15 +417,15 @@
             "profilVitesse": [
                 {
                     "a": 0,
-                    "palier": 9
-                },
-                {
-                    "a": 0.45,
                     "palier": 10
                 },
                 {
-                    "a": 0.8,
+                    "a": 0.45,
                     "palier": 11
+                },
+                {
+                    "a": 0.8,
+                    "palier": 12
                 }
             ],
             "etoile2": {

@@ -1,5 +1,6 @@
 /** Lecture fichier assets/musique/{biomeId}.{ogg,m4a} avec fallback procédural. */
 
+import { analyserMorceau } from './sections-musique-plan.js';
 import { PISTES_DISPONIBLES } from './pistes-disponibles.js';
 
 /** @type {Map<string, AudioBuffer | null>} */
@@ -71,6 +72,20 @@ export async function chargerBufferMusique(biomeId, ctx) {
     }
 }
 
+/** @type {WeakMap<AudioBuffer, ReturnType<typeof analyserMorceau>>} */
+const plansMorceaux = new WeakMap();
+
+/** @param {AudioBuffer} buffer */
+function obtenirPlanMorceau(buffer) {
+    if (typeof buffer?.getChannelData !== 'function') return null;
+    let plan = plansMorceaux.get(buffer);
+    if (!plan) {
+        plan = analyserMorceau(buffer);
+        plansMorceaux.set(buffer, plan);
+    }
+    return plan;
+}
+
 export function viderCacheBuffersMusique() {
     cacheBuffers.clear();
     chargementsEnCours.clear();
@@ -80,6 +95,9 @@ export function creerMethodesMusiqueFichier() {
     return {
         /** @type {AudioBufferSourceNode | null} */
         sourceFichierMusique: null,
+        /** @type {ReturnType<typeof analyserMorceau> | null} */
+        planMorceau: null,
+        debutMorceau: 0,
         /** @type {string | null} Monde de campagne en cours, pour les pistes qui lui sont propres. */
         mondeMusique: null,
 
@@ -91,6 +109,14 @@ export function creerMethodesMusiqueFichier() {
                 /* déjà arrêté */
             }
             this.sourceFichierMusique = null;
+            this.planMorceau = null;
+        },
+
+        /** Où en est le morceau joué, et comment il est découpé (null si synthé ou muet). */
+        obtenirPositionMorceau() {
+            if (!this.sourceFichierMusique || !this.planMorceau || !this.ctx) return null;
+            const ecoule = this.ctx.currentTime - this.debutMorceau;
+            return { plan: this.planMorceau, secondes: Math.max(0, ecoule) };
         },
 
         /**
@@ -105,6 +131,8 @@ export function creerMethodesMusiqueFichier() {
             source.connect(this.gainMusique);
             source.start(0);
             this.sourceFichierMusique = source;
+            this.debutMorceau = this.ctx.currentTime;
+            this.planMorceau = obtenirPlanMorceau(buffer);
         },
 
         /**

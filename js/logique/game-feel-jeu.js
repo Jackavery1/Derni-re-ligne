@@ -5,6 +5,7 @@ import {
     retirerPremierBufferInput,
 } from './buffer-input-jeu.js';
 import { CONFIG } from '../config/config-jeu.js';
+import { delaiVerrouillageMs } from './mode-difficulte.js';
 import { store, etat } from '../etat/store-jeu.js';
 import {
     obtenirPieceAuSol,
@@ -133,7 +134,7 @@ export function activerPieceAuSol() {
         return;
     }
     definirPieceAuSol(true);
-    definirLockDelayRestant(CONFIG.lockDelay);
+    definirLockDelayRestant(delaiVerrouillageMs());
     definirNbLockResets(0);
 }
 

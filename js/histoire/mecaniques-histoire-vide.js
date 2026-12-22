@@ -1,4 +1,5 @@
 import { BIOMES } from '../config/biomes.js';
+import { modeDifficulte } from '../logique/mode-difficulte.js';
 import { store } from '../etat/store-jeu.js';
 import { obtenirBiomeActif } from '../etat/store-jeu.js';
 import { modeHistoireEnCours } from '../etat/mode-histoire.js';
@@ -44,6 +45,7 @@ export function ghostEstDesactive() {
     if (!modeHistoireEnCours()) return false;
     const mec = biomeActuelMecanique();
     if (mec === 'paradoxe') return true;
+    if (!modeDifficulte().fantome) return true;
     return BIOMES[obtenirBiomeActif()]?.pieceFantomeActive === false;
 }
 

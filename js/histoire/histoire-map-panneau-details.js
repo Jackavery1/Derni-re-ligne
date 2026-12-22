@@ -1,6 +1,6 @@
 ﻿import { JOURNAUX_VERA } from '../histoire/histoire-donnees-exports.js';
 import { BIOMES } from '../config/biomes.js';
-import { obtenirEtatMonde, SEUILS_COMPLETION } from './histoire-mondes.js';
+import { obtenirEtatMonde, seuilCompletion } from './histoire-mondes.js';
 import { modeDevActif } from '../logique/mode-dev-etat.js';
 import { obtenirEtoilesPersistees } from '../logique/gestionnaire-difficulte.js';
 import { definirTexteUi } from '../logique/texte-jeu.js';
@@ -94,7 +94,7 @@ export function mettreAJourPanneauDetails(etatCarte, monde, etatHist, lancerMond
             if (estBoss) {
                 elStatut.textContent = 'OBJECTIF : VAINCRE LE BOSS';
             } else {
-                const seuil = SEUILS_COMPLETION[monde.biomeId] ?? 10;
+                const seuil = seuilCompletion(monde.biomeId);
                 elStatut.textContent = `OBJECTIF : ${seuil} LIGNES`;
             }
             elStatut.classList.remove('histoire-detail-statut-complete');

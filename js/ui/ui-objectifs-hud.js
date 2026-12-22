@@ -106,10 +106,10 @@ export function rafraichirHudObjectifsHistoire() {
         );
     }
 
-    texteObjectif('hud-palier-val', `PALIER ${suivi.palierCourant}/14`);
+    texteObjectif('hud-palier-val', `PALIER ${suivi.palierCourant}`);
     const elPalier = elObjectif('hud-palier-val');
     if (elPalier) {
-        elPalier.title = 'Vitesse de chute : palier 1 = lent, palier 14 = rapide';
+        elPalier.title = 'Vitesse de chute : palier 1 = lent, palier 20 = très rapide';
     }
 
     const modificateur = obtenirLibelleModificateurBiomeHud();

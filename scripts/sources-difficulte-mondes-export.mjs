@@ -14,6 +14,13 @@ export const PALIERS_VITESSE_MS = {
     12: 250,
     13: 225,
     14: 200,
+    // Paliers réservés aux modes moyen, dur et hardcore (js/logique/mode-difficulte.js)
+    15: 170,
+    16: 145,
+    17: 122,
+    18: 103,
+    19: 88,
+    20: 75,
 };
 
 /** Plancher de la vitesse EFFECTIVE après tous modificateurs (éclipse, Surtension). */
@@ -142,11 +149,11 @@ export const DIFFICULTE_MONDES = {
     monde_fuochi: {
         objectifLignes: 14,
         profilVitesse: [
-            { a: 0, palier: 4 },
-            { a: 0.3, palier: 6 },
-            { a: 0.5, palier: 4 },
-            { a: 0.7, palier: 7 },
-            { a: 0.9, palier: 5 },
+            { a: 0, palier: 6 },
+            { a: 0.3, palier: 8 },
+            { a: 0.5, palier: 6 },
+            { a: 0.7, palier: 9 },
+            { a: 0.9, palier: 7 },
         ],
         etoile2: { type: 'combo', valeur: 5 },
         etoile3: { type: 'tetris', valeur: 2 },
@@ -154,10 +161,10 @@ export const DIFFICULTE_MONDES = {
     monde_cosmos: {
         objectifLignes: 14,
         profilVitesse: [
-            { a: 0, palier: 4 },
-            { a: 0.4, palier: 6 },
-            { a: 0.6, palier: 4 },
-            { a: 0.8, palier: 7 },
+            { a: 0, palier: 7 },
+            { a: 0.4, palier: 9 },
+            { a: 0.6, palier: 7 },
+            { a: 0.8, palier: 10 },
         ],
         etoile2: { type: 'tetris', valeur: 1 },
         etoile3: { type: 'pieces_max', valeur: 58 },
@@ -165,9 +172,9 @@ export const DIFFICULTE_MONDES = {
     monde_vide: {
         objectifLignes: 11,
         profilVitesse: [
-            { a: 0, palier: 5 },
-            { a: 0.45, palier: 7 },
-            { a: 0.75, palier: 5 },
+            { a: 0, palier: 7 },
+            { a: 0.45, palier: 9 },
+            { a: 0.75, palier: 7 },
         ],
         etoile2: { type: 'sans_topout' },
         etoile3: { type: 'combo', valeur: 5 },
@@ -175,22 +182,22 @@ export const DIFFICULTE_MONDES = {
     monde_boss_4: {
         boss: true,
         entrainement: true,
-        phasePaliers: [5, 6, 7],
+        phasePaliers: [8, 9, 10],
         etoile2: { type: 'sans_topout' },
         etoile3: { type: 'sans_continue' },
     },
     monde_finale: {
         boss: true,
-        phasePaliers: [6, 8, 6],
+        phasePaliers: [9, 11, 10],
         etoile2: { type: 'sans_topout' },
         etoile3: { type: 'attente_sans_effacer', valeur: 30 },
     },
     monde_miroir: {
         objectifLignes: 14,
         profilVitesse: [
-            { a: 0, palier: 9 },
-            { a: 0.45, palier: 10 },
-            { a: 0.8, palier: 11 },
+            { a: 0, palier: 10 },
+            { a: 0.45, palier: 11 },
+            { a: 0.8, palier: 12 },
         ],
         etoile2: { type: 'tetris', valeur: 1 },
         etoile3: { type: 'sans_topout' },

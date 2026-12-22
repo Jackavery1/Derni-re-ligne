@@ -22,6 +22,7 @@ import { partieSpecialiseeActive } from '../etat/registre-modes.js';
 import { modeHistoireEnCours } from '../etat/mode-histoire.js';
 import { tickTimerNiveau } from './timer-niveau.js';
 import { verrouillerPiece, vitesseChute } from './logique-partie.js';
+import { tickSectionsMusique } from './sections-musique.js';
 import { mettreAJourVivant } from './vivant.js';
 import { mettreAJourBoss, bossEstActif, bossEstVaincu } from './boss-jeu.js';
 import { mettreAJourMecaniquesHistoire } from '../histoire/mecaniques-histoire.js';
@@ -63,6 +64,7 @@ export function mettreAJourTickPartieActive(deltaTemps, timestamp) {
     if (!modeHistoireEnCours()) {
         mettreAJourVivant(deltaTemps);
     }
+    if (modeHistoireEnCours()) tickSectionsMusique(deltaTemps);
     mettreAJourDas(deltaTemps);
     if (!partieSpecialiseeActive()) mettreAJourGamepad(obtenirActions);
     mettreAJourGameFeel(deltaTemps, recupererZenApresTopOut);

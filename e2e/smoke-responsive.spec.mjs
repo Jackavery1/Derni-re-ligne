@@ -14,6 +14,7 @@ import {
     appliquerSafeAreaIphone,
     ANNOTATION_C11,
     creerPageIphone14,
+    choisirDifficulte,
 } from './helpers.mjs';
 import { assertPasDeDebordementHorizontal } from './helpers-responsive-metriques.mjs';
 
@@ -36,6 +37,7 @@ test('nouvelle partie mobile ouvre la carte histoire', async ({ page }) => {
     await attendreNotificationsInitiales(page);
     await expect(page.locator('#btn-nouvelle-partie')).toBeVisible();
     await page.locator('#btn-nouvelle-partie').click();
+    await choisirDifficulte(page);
     await passerCutsceneHistoire(page);
     await expect(page.locator('#canvas-histoire-map')).toBeVisible();
 });
@@ -49,6 +51,7 @@ test('nouvelle partie tablette ouvre la carte histoire', async ({ page }) => {
     await attendreNotificationsInitiales(page);
     await expect(page.locator('#btn-nouvelle-partie')).toBeVisible();
     await page.locator('#btn-nouvelle-partie').click();
+    await choisirDifficulte(page);
     await passerCutsceneHistoire(page);
     await expect(page.locator('#canvas-histoire-map')).toBeVisible();
 });

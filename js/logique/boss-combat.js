@@ -59,11 +59,13 @@ function ctxAttaque() {
     };
 }
 
-/** @param {{ id?: string, attaqueIntervalleMs?: number }} boss */
+/** @param {{ id?: string, attaqueIntervalleMs?: number, phases?: { pvSeuil?: number }[] }} boss */
 export function obtenirIntervalleAttaqueBoss(boss) {
     const base = boss.attaqueIntervalleMs ?? 15000;
-    if (boss.id === 'distorsion' && store.histoire.boss.pv <= 12) {
-        return 9000;
+    // Dernière phase de la Distorsion : elle s'énerve.
+    const seuilRage = boss.phases?.at(-1)?.pvSeuil ?? 12;
+    if (boss.id === 'distorsion' && store.histoire.boss.pv <= seuilRage) {
+        return Math.round((base * 9) / 13);
     }
     return base;
 }

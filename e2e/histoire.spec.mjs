@@ -12,6 +12,7 @@ import {
     passerCutsceneHistoire,
     attendreRenduCarteHistoire,
     lancerMondeDepuisCarte,
+    choisirDifficulte,
 } from './helpers.mjs';
 import { ETAT_HISTOIRE_VIDE } from '../js/histoire/histoire-donnees-exports.js';
 
@@ -24,6 +25,7 @@ test('intro Jour 2 554 — première visite depuis Nouvelle partie', async ({ pa
 
     await expect(page.locator('#btn-nouvelle-partie')).toBeVisible();
     await page.locator('#btn-nouvelle-partie').click();
+    await choisirDifficulte(page);
 
     await expect(page.locator('#ecran-histoire-cutscene')).toHaveClass(/actif/, {
         timeout: 10000,
@@ -89,6 +91,7 @@ test('nouvelle partie après progression — reset et rejoue l intro', async ({ 
     await page.locator('#btn-nouvelle-partie').click();
     await expect(page.locator('#dialog-nouvelle-partie')).not.toHaveClass(/element-masque/);
     await page.locator('#btn-confirm-nouvelle-partie').click();
+    await choisirDifficulte(page);
 
     await expect(page.locator('#ecran-histoire-cutscene')).toHaveClass(/actif/, {
         timeout: 10000,

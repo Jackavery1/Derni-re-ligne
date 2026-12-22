@@ -243,6 +243,69 @@
     flex-wrap: wrap;
 }
 
+.dialog-difficulte-corps {
+    width: min(100%, 520px);
+    max-height: 100%;
+    overflow-y: auto;
+    border-color: var(--cyan);
+}
+
+.dialog-difficulte-corps .dialog-nouvelle-partie-titre {
+    color: var(--cyan);
+}
+
+.dialog-difficulte-choix {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.choix-difficulte {
+    --couleur-mode: var(--cyan);
+
+    display: grid;
+    gap: 4px;
+    min-height: 56px;
+    padding: 10px 14px;
+    text-align: left;
+    font-family: inherit;
+    color: var(--texte-inverse);
+    background: color-mix(in srgb, var(--couleur-mode) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--couleur-mode) 55%, transparent);
+    border-left-width: 5px;
+    cursor: pointer;
+}
+
+.choix-difficulte[data-mode='facile'] {
+    --couleur-mode: var(--vert);
+}
+.choix-difficulte[data-mode='dur'] {
+    --couleur-mode: var(--orange);
+}
+.choix-difficulte[data-mode='hardcore'] {
+    --couleur-mode: var(--rose);
+}
+
+.choix-difficulte:hover,
+.choix-difficulte:focus-visible,
+.choix-difficulte[aria-pressed='true'] {
+    background: color-mix(in srgb, var(--couleur-mode) 24%, transparent);
+    border-color: var(--couleur-mode);
+}
+
+.choix-difficulte-nom {
+    font-family: var(--font-ui);
+    font-size: var(--typo-ui-secondaire);
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--couleur-mode);
+}
+
+.choix-difficulte-texte {
+    font-size: var(--typo-ui-compact);
+    line-height: 1.45;
+}
+
 .bouton-danger {
     border-color: var(--rose) !important;
     color: var(--menu-danger-texte) !important;

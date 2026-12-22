@@ -2,6 +2,7 @@
 import { obtenirEtatHistoirePersiste } from './histoire-etat.js';
 import { chargerEtatHistoire, sauvegarderEtatHistoire } from '../io/progression.js';
 import { store } from '../etat/store-jeu.js';
+import { lignesSelonMode } from '../logique/mode-difficulte.js';
 
 export const SEUILS_COMPLETION = {
     classique: 10,
@@ -19,6 +20,12 @@ export const SEUILS_COMPLETION = {
     miroir: 14,
     trame: 16,
 };
+
+/** Lignes à effacer pour réussir un monde, dans le mode de difficulté choisi. @param {string} biomeId */
+export function seuilCompletion(biomeId) {
+    const base = SEUILS_COMPLETION[biomeId];
+    return base === undefined ? 10 : lignesSelonMode(base);
+}
 
 /** @returns {import('../histoire/histoire-donnees-exports.js').ETAT_HISTOIRE_VIDE} */
 export function obtenirEtatHistoire() {

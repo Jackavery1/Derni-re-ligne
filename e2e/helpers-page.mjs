@@ -157,3 +157,15 @@ export async function fermerInfobulleContexteSiVisible(page) {
         document.getElementById('overlay-infobulle-contexte')?.classList.add('element-masque');
     });
 }
+
+/** Valide le mode de difficulté proposé après « Nouvelle partie ». @param {import('@playwright/test').Page} page @param {string} [mode] */
+export async function choisirDifficulte(page, mode = 'moyen') {
+    await expect(page.locator('#dialog-difficulte')).not.toHaveClass(/element-masque/, {
+        timeout: 20000,
+    });
+    await page.evaluate((id) => {
+        /** @type {HTMLElement | null} */ (
+            document.querySelector(`.choix-difficulte[data-mode="${id}"]`)
+        )?.click();
+    }, mode);
+}

@@ -5,6 +5,7 @@ import { ecouter } from '../etat/bus-jeu.js';
 import { DIFFICULTE_MONDES } from '../io/difficulte-mondes-chargement.js';
 import { afficherNotificationNiveau } from './ui-notifications.js';
 import { demarrerSuiviMonde } from '../logique/gestionnaire-difficulte.js';
+import { initialiserUiSectionMusique } from './section-musique-ui.js';
 import { elObjectif as _el } from './ui-objectifs-dom.js';
 import {
     rafraichirHudObjectifsHistoire,
@@ -50,6 +51,7 @@ export function initialiserUiObjectifs() {
 
     if (!_listenersAttaches) {
         _listenersAttaches = true;
+        initialiserUiSectionMusique();
 
         ecouter('difficulte:vague', ({ montee, palierApres }) => {
             _flashVague(montee);

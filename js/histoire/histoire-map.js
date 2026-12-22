@@ -1,3 +1,4 @@
+import { SEQUENCE_HISTOIRE } from './histoire-donnees-exports.js';
 import { obtenirCanvas } from '../logique/dom-utils.js';
 import { dessinerCarteHistoire, invaliderDonneesEtoilesHistoire } from './histoire-map-rendu.js';
 import {
@@ -62,6 +63,18 @@ function lierBoutonJouerSuivant() {
     };
 }
 
+function lierBoutonDifficulte() {
+    const btn = document.getElementById('btn-histoire-difficulte');
+    if (!btn) return;
+    btn.onclick = async () => {
+        const { demanderChoixDifficulte } = await import('../ui/choix-difficulte.js');
+        if (!(await demanderChoixDifficulte())) return;
+        mettreAJourEnteteHistoire();
+        const monde = SEQUENCE_HISTOIRE.find((m) => m.id === etatCarte.noeudSelectionne);
+        if (monde) traiterSelectionCarte({ id: monde.id, monde }, false);
+    };
+}
+
 export function initialiserCarteMonde() {
     etatCarte.canvasCarte = obtenirCanvas('canvas-histoire-map');
     if (!etatCarte.canvasCarte) return false;
@@ -79,6 +92,7 @@ export function initialiserCarteMonde() {
         etatCarte.evenementsCarteAttaches = true;
     }
     lierBoutonJouerSuivant();
+    lierBoutonDifficulte();
     mettreAJourEnteteHistoire();
     initialiserModalTrameCarte();
     mettreAJourSelectMondesClavier(etatCarte, traiterSelectionCarte);

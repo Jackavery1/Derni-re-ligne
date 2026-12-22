@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { definirModeDifficulte } from '../js/logique/mode-difficulte.js';
 import { store } from '../js/etat/store-jeu.js';
 import { ETAT_HISTOIRE_VIDE } from '../js/histoire/histoire-donnees-exports.js';
 import { persisterEtatHistoire } from '../js/histoire/histoire-etat.js';
@@ -29,6 +30,9 @@ vi.mock('../js/histoire/histoire-narratif.js', () => ({
 }));
 
 describe('histoire-manager-completion', () => {
+    // Le mode facile correspond aux réglages de base des données.
+    beforeEach(() => definirModeDifficulte('facile'));
+
     beforeEach(async () => {
         localStorage.clear();
         const { chargerHistoireTextes } = await import('../js/io/charger-histoire-textes.js');

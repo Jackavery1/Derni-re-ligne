@@ -49,7 +49,7 @@ export function rafraichirStats() {
     const score = obtenirScoreAffiche();
     const suiviHistoire = modeHistoireEnCours() ? obtenirSuiviDifficulte() : null;
     const niveauAffiche = suiviHistoire?.actif
-        ? `P${suiviHistoire.palierCourant}/14`
+        ? `P${suiviHistoire.palierCourant}`
         : String(etat.niveau);
     const ids = {
         'affichage-score': score.toLocaleString('fr-FR'),

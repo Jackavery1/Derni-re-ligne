@@ -1,5 +1,5 @@
 ﻿import { JOURNAUX_VERA, SEQUENCE_HISTOIRE } from '../histoire/histoire-donnees-exports.js';
-import { SEUILS_COMPLETION } from './histoire-mondes.js';
+import { seuilCompletion } from './histoire-mondes.js';
 import { store } from '../etat/store-jeu.js';
 import { obtenirEtatHistoirePersiste } from './histoire-etat.js';
 import { sauvegarderEtatHistoire } from '../io/progression.js';
@@ -137,7 +137,7 @@ export function devCompleterMondeHistoire(mondeId) {
 
     const etatHist = obtenirEtatHistoire();
     const dejaComplete = etatHist.mondesCompletes.includes(mondeId);
-    const seuil = SEUILS_COMPLETION[monde.biomeId] ?? 10;
+    const seuil = seuilCompletion(monde.biomeId);
 
     if (monde.biomeId === 'cyber') {
         store.histoire.mecaniques.cyberTetrisConsecutifs = 3;
@@ -175,7 +175,7 @@ export function surFinDeMondeHistoire(lignes, score, options = {}) {
     if (!monde) return;
 
     const etatHist = obtenirEtatHistoire();
-    const seuil = SEUILS_COMPLETION[monde.biomeId] ?? 10;
+    const seuil = seuilCompletion(monde.biomeId);
     const estComplete = monde.estBoss
         ? store.histoire.boss.vaincu === true
         : victoireObjectifDeclenchee() ||

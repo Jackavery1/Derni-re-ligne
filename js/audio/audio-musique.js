@@ -29,6 +29,8 @@ export function creerMethodesMusique({ calculerTempoActuel, noteVersFreq, obteni
     const multMusique = () => (typeof obtenirMultMusique === 'function' ? obtenirMultMusique() : 1);
     return /** @type {any} */ ({
         ...methodesFichier,
+        /** @type {string | null} Section jouée en campagne (voir sections-musique.js). */
+        sectionMusique: null,
         jouerNoteMusique(freq, config, volume) {
             if (!this.ctx || !this.gainMusique || this.muet) return;
             if (this.ctx.state === 'suspended') this.ctx.resume();
@@ -128,6 +130,32 @@ export function creerMethodesMusique({ calculerTempoActuel, noteVersFreq, obteni
             osc.stop(t + duree + 0.01);
         },
 
+        /** Percussions de la section : la montée se resserre, le refrain cogne. */
+        jouerRythmeSection(section, step) {
+            if (!this.ctx || !this.gainMusique || this.muet) return;
+            if (section === 'montee') {
+                if (step % 4 === 0 || (step >= 8 && step % 2 === 0)) this.jouerPercussion(420, 0.1);
+            } else if (section === 'refrain') {
+                if (step % 4 === 0) this.jouerPercussion(130, 0.34);
+                else if (step % 4 === 2) this.jouerPercussion(2400, 0.05);
+            }
+        },
+
+        jouerPercussion(freq, volume) {
+            const t = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const env = this.ctx.createGain();
+            osc.type = freq > 1000 ? 'square' : 'sine';
+            osc.frequency.setValueAtTime(freq, t);
+            osc.frequency.exponentialRampToValueAtTime(Math.max(40, freq / 3), t + 0.1);
+            env.gain.setValueAtTime(volume, t);
+            env.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+            osc.connect(env);
+            env.connect(this.gainMusique);
+            osc.start(t);
+            osc.stop(t + 0.15);
+        },
+
         tickerMusique() {
             if (!this.musiqueActive || this.muet || !this.configMusique) return;
             const config = this.configMusique;
@@ -135,9 +163,16 @@ export function creerMethodesMusique({ calculerTempoActuel, noteVersFreq, obteni
             const freq = this.sequenceActuelle[step];
             const freqB = this.seqBasse?.[step];
 
+            const section = this.sectionMusique;
             if (freq !== null && freq !== undefined) {
-                this.jouerNoteMusique(freq, config, config.volumeMelodie * multMusique());
+                const attenuation = section === 'pont' ? 0.6 : 1;
+                const volume = config.volumeMelodie * multMusique() * attenuation;
+                this.jouerNoteMusique(freq, config, volume);
+                if (section === 'refrain') {
+                    this.jouerNoteSimple(freq * 2, config.timbre, volume * 0.35, 0.16);
+                }
             }
+            this.jouerRythmeSection(section, step);
             if (freqB !== null && freqB !== undefined) {
                 this.jouerBasse(freqB, config, config.volumeBasse ?? 0.3);
             }
@@ -281,6 +316,7 @@ export function creerMethodesMusique({ calculerTempoActuel, noteVersFreq, obteni
         },
 
         arreterMusique(fadeDuree = 0, options = {}) {
+            this.sectionMusique = null;
             this.musiqueActive = false;
             clearInterval(this.intervalMusique);
             this.intervalMusique = null;

@@ -2,6 +2,7 @@ import { CONFIG, TETROMINOS } from '../config/config-jeu.js';
 import { BIOMES } from '../config/biomes.js';
 import { RELIQUES } from '../config/contenu-jeu.js';
 import { remplirSac as genererSac } from './logique-pure.js';
+import { delaiVerrouillageMs } from './mode-difficulte.js';
 import { extraireForme, estPositionValideSurPlateau } from './moteur-piece.js';
 import { obtenirActions } from './actions-jeu.js';
 import {
@@ -126,7 +127,7 @@ export function mettreAJourIndicateurRelique() {
 
 export function reinitialiserLockDelay() {
     if (obtenirPieceAuSol() && obtenirNbLockResets() < CONFIG.maxLockResets) {
-        definirLockDelayRestant(CONFIG.lockDelay);
+        definirLockDelayRestant(delaiVerrouillageMs());
         definirNbLockResets(obtenirNbLockResets() + 1);
     }
 }

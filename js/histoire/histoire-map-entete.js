@@ -3,6 +3,7 @@ import {
     obtenirProchainMondeCarte,
     obtenirProgressionGlobale,
 } from './histoire-mondes.js';
+import { modeDifficulte } from '../logique/mode-difficulte.js';
 import { obtenirResumeConditionsTrame } from './conditions-secrets.js';
 
 function mettreAJourBoutonJouerSuivant() {
@@ -17,6 +18,8 @@ function mettreAJourBoutonJouerSuivant() {
 
 export function mettreAJourEnteteHistoire() {
     mettreAJourBoutonJouerSuivant();
+    const elMode = document.getElementById('histoire-prog-difficulte');
+    if (elMode) elMode.textContent = `MODE ${modeDifficulte().nom}`;
     const prog = obtenirProgressionGlobale();
     const elMondes = document.getElementById('histoire-prog-mondes');
     const elJournaux = document.getElementById('histoire-prog-journaux');

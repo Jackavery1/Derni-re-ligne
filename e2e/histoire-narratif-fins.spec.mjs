@@ -13,6 +13,7 @@ import {
     ETAT_FIN_VRAIE_PRET,
     avancerCutsceneJusquaPivot,
     attendreSceneCutsceneActive,
+    choisirDifficulte,
 } from './helpers.mjs';
 
 test('fin secrete — victoire finale detecte fin_secrete', async ({ page }) => {
@@ -199,6 +200,7 @@ test('intro — changement de scene entre lignes d une cutscene', async ({ page 
     await page.goto('/');
     await attendreApplicationPrete(page);
     await page.locator('#btn-nouvelle-partie').click();
+    await choisirDifficulte(page);
     await expect(page.locator('#ecran-histoire-cutscene')).toHaveClass(/actif/, {
         timeout: 10000,
     });

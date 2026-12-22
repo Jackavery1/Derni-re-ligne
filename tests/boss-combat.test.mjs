@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { definirModeDifficulte } from '../js/logique/mode-difficulte.js';
 import { store, etat } from '../js/etat/store-jeu.js';
 import { creerPlateau } from '../js/logique/piece-jeu.js';
 import { activerModeHistoire, desactiverModeHistoire } from '../js/etat/mode-histoire.js';
@@ -50,6 +51,8 @@ function reinitialiserEtatBoss() {
 
 describe('boss-combat', () => {
     beforeEach(() => {
+        // Le mode facile correspond aux réglages de base des données.
+        definirModeDifficulte('facile');
         vi.clearAllMocks();
         desactiverModeHistoire();
         activerModeHistoire();
