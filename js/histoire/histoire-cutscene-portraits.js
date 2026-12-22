@@ -21,6 +21,9 @@ import {
 } from '../rendu/expressions-cutscene.js';
 import { store } from '../etat/store-jeu.js';
 
+/** Interlocuteurs physiquement présents : visibles avant même leur première réplique. */
+const GARDIENS_EN_FACE = new Set(['brasier', 'sentinelle', 'archiviste', 'avantgarde']);
+
 let _personnageGauche = null;
 let _personnageDroite = null;
 let _personnageParlant = 'narrateur';
@@ -60,8 +63,9 @@ function _dernierLocuteurCote(cote, personnages, jusquAIndex) {
         const pos = POSITION_PERSONNAGE[perso] ?? 'droite';
         if (pos === cote) return perso;
     }
-    // ROBO est là dès le début ; son interlocuteur n'apparaît qu'en prenant la parole.
-    return cote === 'gauche' ? _personnageGauche : null;
+    // ROBO et les gardiens sont là dès le début ; un simple signal (VERA, voix) attend de parler.
+    if (cote === 'gauche') return _personnageGauche;
+    return _personnageDroite && GARDIENS_EN_FACE.has(_personnageDroite) ? _personnageDroite : null;
 }
 
 function _portraitsPourLigne(personnageActuel, personnages, indexLigne) {
@@ -156,6 +160,12 @@ function _etatVisuelPortraits(personnageActuel, personnages, indexLigne, sequenc
         parleGauche,
         enEcoute,
         ligneCourante,
+        ligneTerminal: personnageActuel === 'systeme' ? ligneCourante : null,
+        clsT: !personnages.slice(0, indexLigne + 1).includes('systeme')
+            ? 'absent'
+            : personnageActuel === 'systeme'
+              ? 'parle'
+              : 'ecoute',
         clsG: !gauche ? 'absent' : enEcoute || !parleGauche ? 'ecoute' : 'parle',
         clsD: !droite ? 'absent' : enEcoute || parleGauche ? 'ecoute' : 'parle',
         ligneGauche: parleGauche && !enEcoute ? ligneCourante : null,
@@ -171,7 +181,8 @@ export function mettreAJourPortraitsCutscene(
     indexLigne,
     ts
 ) {
-    const { canvasGauche, canvasDroite, ctxGauche, ctxDroite } = refsDomCutscene;
+    const { canvasGauche, canvasDroite, ctxGauche, ctxDroite, canvasTerminal, ctxTerminal } =
+        refsDomCutscene;
     if (!canvasGauche || !canvasDroite) return;
 
     if (!_personnageGauche && !_personnageDroite) {
@@ -195,6 +206,21 @@ export function mettreAJourPortraitsCutscene(
     else delete canvasGauche.dataset.personnage;
     if (visuel.droite) canvasDroite.dataset.personnage = visuel.droite;
     else delete canvasDroite.dataset.personnage;
+
+    // Le Terminal a sa propre place : il reste à l'écran sans jamais cacher un autre personnage.
+    if (canvasTerminal) {
+        canvasTerminal.className = visuel.clsT;
+        if (visuel.clsT !== 'absent') {
+            _dessinerPortrait(
+                canvasTerminal,
+                ctxTerminal,
+                'systeme',
+                visuel.clsT === 'parle',
+                ts,
+                visuel.ligneTerminal
+            );
+        }
+    }
 
     if (visuel.gauche) {
         _dessinerPortrait(

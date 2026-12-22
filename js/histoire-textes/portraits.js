@@ -28,8 +28,8 @@ export const PORTRAITS = {
     },
     systeme: {
         emoji: '⚙',
-        couleur: '#ffe600',
-        nom: 'SYSTÈME',
+        couleur: '#44ff88',
+        nom: 'TERMINAL',
         fondId: 'systeme',
         police: 'terminal',
         vitesseMs: 16,

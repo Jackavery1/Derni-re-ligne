@@ -95,6 +95,9 @@ export const PRESETS_BOSS = {
 export const PRESETS_SYSTEME = {
     neutre: { alerte: false, clignotement: 1 },
     alerte: { alerte: true, clignotement: 2.8 },
+    content: { alerte: false, clignotement: 1 },
+    triste: { alerte: false, clignotement: 0.6 },
+    gene: { alerte: false, clignotement: 1.6 },
 };
 
 export const PRESETS_FALLBACK = {

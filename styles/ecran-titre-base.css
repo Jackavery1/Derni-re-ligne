@@ -89,6 +89,32 @@
         0 0 30px color-mix(in srgb, var(--couleur-lettre) 40%, transparent);
     animation: flotterLettre 2s ease-in-out infinite;
 }
+/* Une couleur par lettre, comme les pièces du jeu */
+.lettre-titre:nth-child(1) {
+    --couleur-lettre: var(--rose);
+}
+.lettre-titre:nth-child(2) {
+    --couleur-lettre: var(--orange);
+}
+.lettre-titre:nth-child(3) {
+    --couleur-lettre: var(--jaune);
+}
+.lettre-titre:nth-child(4) {
+    --couleur-lettre: var(--vert);
+}
+.lettre-titre:nth-child(5) {
+    --couleur-lettre: var(--cyan-mascotte);
+}
+.lettre-titre:nth-child(6) {
+    --couleur-lettre: var(--orange);
+}
+.lettre-titre:nth-child(7) {
+    --couleur-lettre: var(--jaune);
+}
+.lettre-titre:nth-child(8) {
+    --couleur-lettre: var(--violet);
+}
+
 .menu-titre-1 .lettre-titre:nth-child(1) {
     animation-delay: 0s;
 }

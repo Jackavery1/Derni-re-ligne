@@ -20,12 +20,18 @@
         height: auto;
     }
 
+    #canvas-portrait-terminal {
+        width: min(24vw, 130px);
+    }
+
     #canvas-portrait-gauche.ecoute,
+    #canvas-portrait-terminal.ecoute,
     #canvas-portrait-droite.ecoute {
         transform: scale(0.94);
     }
 
     #canvas-portrait-gauche.absent,
+    #canvas-portrait-terminal.absent,
     #canvas-portrait-droite.absent {
         visibility: hidden;
     }
@@ -195,5 +201,17 @@
         font-size: 18px;
         line-height: 1.35;
         min-height: 48px;
+    }
+}
+
+/* Écran étroit et haut : le Terminal passe au-dessus, entre les deux personnages. */
+@media (max-width: 768px) and (orientation: portrait) {
+    #canvas-portrait-terminal {
+        position: absolute;
+        bottom: calc(min(42vw, 180px) * 1.2);
+        left: 50%;
+        width: min(30vw, 150px);
+        max-height: 48%;
+        translate: -50% 0;
     }
 }
