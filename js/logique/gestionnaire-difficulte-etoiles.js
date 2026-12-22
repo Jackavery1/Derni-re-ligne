@@ -77,9 +77,9 @@ export function libelleEtoile(def) {
         case 'sans_continue':
             return 'Vainquez sans échec';
         case 'tetris':
-            return `Réussissez ${def.valeur ?? 1} Tetris`;
+            return `Réussissez ${def.valeur ?? 1} quadruplé(s) (4 lignes d'un coup)`;
         case 'tetris_triple':
-            return `Réussissez ${def.valeur ?? 3} Tetris triples`;
+            return `Réussissez ${def.valeur ?? 3} quadruplés d'affilée`;
         case 'combo':
             return `Réussissez un combo ×${def.valeur ?? 2}`;
         case 'pieces_max':

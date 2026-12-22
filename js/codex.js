@@ -2,7 +2,6 @@
 import { lireStockageJson, ecrireStockageJson, estTableauIds } from './io/progression.js';
 import { creerFileNotifications } from './ui/notifications-file.js';
 import { logger } from './io/logger.js';
-import { sansAccentsE } from './logique/texte-jeu.js';
 import { rendreIconeSurCanvas } from './rendu/icones-pixel.js';
 import { obtenirIdIcone, obtenirAccentEntree } from './codex/codex-icones-map.js';
 import {
@@ -51,8 +50,8 @@ const fileCodexNotifs = creerFileNotifications({
         if (icone instanceof HTMLCanvasElement) {
             rendreIconeSurCanvas(icone, obtenirIdIcone(entree.id));
         }
-        if (titre) titre.textContent = sansAccentsE(entree.titre);
-        if (chapitre) chapitre.textContent = sansAccentsE(entree.chapitre.toUpperCase());
+        if (titre) titre.textContent = entree.titre;
+        if (chapitre) chapitre.textContent = entree.chapitre.toUpperCase();
         notif.classList.add('visible');
         setTimeout(() => {
             notif.classList.remove('visible');
@@ -202,11 +201,11 @@ export async function genererListeCodex(chapitre) {
 
         const titreEl = document.createElement('div');
         titreEl.className = 'codex-item-titre';
-        titreEl.textContent = sansAccentsE(debloque ? entree.titre : '???');
+        titreEl.textContent = debloque ? entree.titre : '???';
 
         const condEl = document.createElement('div');
         condEl.className = 'codex-item-cond';
-        condEl.textContent = sansAccentsE(debloque ? '' : entree.conditionTexte);
+        condEl.textContent = debloque ? '' : entree.conditionTexte;
 
         item.append(iconeEl, titreEl, condEl);
 
@@ -226,7 +225,7 @@ export async function genererListeCodex(chapitre) {
     const nbDebloques = entrees.filter((e) => codexDebloque.has(e.id)).length;
     const elProg = document.getElementById('codex-progression');
     if (elProg) {
-        elProg.textContent = `${nbDebloques} / ${nbTotal} ENTREES DEBLOQUEES`;
+        elProg.textContent = `${nbDebloques} / ${nbTotal} ENTRÉES DÉBLOQUÉES`;
     }
 }
 
@@ -235,7 +234,7 @@ export async function genererCodexComplet() {
     const total = Object.keys(CODEX).length;
     const debloques = codexDebloque.size;
     const elProg = document.getElementById('codex-progression');
-    if (elProg) elProg.textContent = `${debloques} / ${total} ENTREES`;
+    if (elProg) elProg.textContent = `${debloques} / ${total} ENTRÉES`;
     await genererListeCodex(chapitreCodexActif);
 }
 

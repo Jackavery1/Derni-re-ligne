@@ -184,24 +184,11 @@ body.partie-active[data-notif-layout='beside-right'] .zone-notifs-jeu {
     justify-content: flex-start;
 }
 
+/* En partie, l'infobulle est une notification du rail comme les autres */
 body.partie-active .overlay-infobulle-contexte {
-    position: fixed;
-    z-index: 9500;
-    left: var(--notif-rail-left, max(16px, var(--safe-left)));
-    top: var(--notif-rail-top, max(16px, var(--safe-top)));
-    width: var(--notif-rail-width, min(88vw, 300px));
-    max-height: var(--notif-rail-height, auto);
-    right: auto;
-    bottom: auto;
-    inset: auto;
+    z-index: auto;
     align-items: stretch;
-    justify-content: flex-end;
-    overflow-y: auto;
     transition: none;
-}
-
-body.partie-active .overlay-infobulle-contexte:not(.element-masque) {
-    bottom: auto;
 }
 
 body.partie-active .overlay-infobulle-contenu {

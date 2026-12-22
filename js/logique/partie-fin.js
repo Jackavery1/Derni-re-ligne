@@ -92,7 +92,7 @@ export function terminerPartie(victoire = false, options = {}) {
         ? 'Monde termine ! Victoire'
         : etat.modeJeu === 'sprint'
           ? 'Sprint termine ! Victoire'
-          : 'Partie terminee ! Victoire';
+          : 'Partie terminée ! Victoire';
 
     const textes = BIOMES[obtenirBiomeActif()]?.textes ?? BIOMES.classique.textes;
     const titreGo = victoire ? 'VICTOIRE !' : textes.gameOver;
@@ -111,7 +111,7 @@ export function terminerPartie(victoire = false, options = {}) {
         biomeId: obtenirBiomeActif(),
         victoire,
         annonceVictoire,
-        annonceDefaite: 'Partie terminee',
+        annonceDefaite: 'Partie terminée',
     });
 
     if (!victoire) {

@@ -82,7 +82,7 @@ export async function ouvrirModeHistoireDepuisMenu() {
                 );
                 cutsceneJouee = demarre;
                 if (!demarre && !termine) {
-                    reject(new Error('Cutscene intro : demarrage impossible'));
+                    reject(new Error('Cutscene intro : démarrage impossible'));
                 }
             } catch (err) {
                 reject(err);

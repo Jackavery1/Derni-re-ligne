@@ -13,13 +13,14 @@ describe('histoire-intro', () => {
         await chargerHistoireTextes();
     });
 
-    it('expose une séquence d’environ 15 lignes avec narrateur, systeme et vera', () => {
+    it('expose une séquence courte avec narrateur, systeme et vera', () => {
         const seq = obtenirSequenceIntro();
         expect(seq).toEqual(INTRO_HISTOIRE);
         expect(seq.scene).toBe('observatoire');
         const lignes = seq.lignes ?? seq;
-        expect(lignes).toHaveLength(15);
-        expect(lignes[0].texte).toMatch(/inventé un jeu/);
+        expect(lignes).toHaveLength(INTRO_HISTOIRE.lignes.length);
+        expect(lignes.length).toBeLessThanOrEqual(15);
+        expect(lignes[0].texte).toMatch(/juste un jeu/);
         expect(lignes[0].personnage).toBe('narrateur');
         expect(lignes.some((l) => l.personnage === 'systeme')).toBe(true);
         expect(lignes.some((l) => l.personnage === 'vera')).toBe(true);
@@ -39,7 +40,9 @@ describe('histoire-intro', () => {
         expect(() => mod.obtenirHistoireTextesSync()).toThrow(/chargerHistoireTextes/);
         await mod.chargerHistoireTextes();
         const textes = mod.obtenirHistoireTextesSync();
-        expect(textes.INTRO_HISTOIRE?.lignes?.length ?? textes.INTRO_HISTOIRE?.length).toBe(15);
+        expect(textes.INTRO_HISTOIRE?.lignes?.length ?? textes.INTRO_HISTOIRE?.length).toBe(
+            INTRO_HISTOIRE.lignes.length
+        );
         const gardiens = textes.INTERLUDES?.interlude_gardiens;
         const lignesGardiens = Array.isArray(gardiens) ? gardiens : (gardiens?.lignes ?? []);
         expect(lignesGardiens.length).toBeGreaterThan(3);

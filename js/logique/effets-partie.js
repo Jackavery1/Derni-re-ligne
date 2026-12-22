@@ -52,7 +52,7 @@ function _traiterLevelUpTemps({ niveau }) {
     reagirRoboLevelUp();
     AudioMoteur.son('niveau');
     AudioMoteur.relancerIntervalleMusique();
-    annoncer(`Niveau ${niveau} — temps ecoule`);
+    annoncer(`Niveau ${niveau} — temps écoulé`);
     rafraichirStats();
 }
 
@@ -133,9 +133,9 @@ export function initialiserEffetsPartie() {
         if (nbLignes > 0) {
             if (result.tetris) {
                 if (bossEstActif() && !bossEstVaincu()) notifierTetrisBoss();
-                annoncer('Tetris ! Quatre lignes effacees');
+                annoncer('Quadruplé ! Quatre lignes effacées');
                 if (result.backToBack) {
-                    annoncer('Back-to-back Tetris');
+                    annoncer('Deux quadruplés de suite');
                     AudioMoteur.son('b2b');
                 }
             }
@@ -147,7 +147,7 @@ export function initialiserEffetsPartie() {
 
             if (result.points > 0) {
                 annoncer(
-                    `${nbLignes} ligne${nbLignes > 1 ? 's' : ''} effacee${nbLignes > 1 ? 's' : ''}, plus ${result.points} points`
+                    `${nbLignes} ligne${nbLignes > 1 ? 's' : ''} effacée${nbLignes > 1 ? 's' : ''}, plus ${result.points} points`
                 );
             }
         }

@@ -26,7 +26,7 @@ async function traiterImportFichier(fichier) {
         chargerProfilDernier();
         afficherProfil();
         window.alert(
-            `Import reussi : ${resultat.importes} nouvelle(s) entree(s), ${resultat.fusionnes} fusion(s).`
+            `Import réussi : ${resultat.importes} nouvelle(s) entrée(s), ${resultat.fusionnes} fusion(s).`
         );
     } catch {
         window.alert('Fichier de sauvegarde invalide.');

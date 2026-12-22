@@ -95,7 +95,7 @@ function dessinerNoeudVerrouille(ctx, noeud, rayon) {
     ctx.globalAlpha = 0.55;
     dessinerIconeNoeud(ctx, noeud, rayon * 0.85);
     ctx.globalAlpha = 1;
-    ctx.font = '7px "Press Start 2P", monospace';
+    ctx.font = '600 12px Orbitron, sans-serif';
     ctx.fillStyle = 'rgba(80,70,100,0.55)';
     ctx.fillText(noeud.biome.nom, noeud.x, noeud.y + rayon + 13);
     ctx.restore();
@@ -220,7 +220,7 @@ export function dessinerNoeudBiome(ctx, noeud, timestamp, biomeHover, biomeChois
     ctx.textBaseline = 'middle';
     dessinerIconeNoeud(ctx, noeud, rayon);
 
-    ctx.font = '7px "Press Start 2P", monospace';
+    ctx.font = '600 12px Orbitron, sans-serif';
     ctx.fillStyle = couleur + '99';
     ctx.fillText(noeud.biome.nom, noeud.x, noeud.y + rayon + 14);
 

@@ -232,7 +232,7 @@ describe('histoire-manager-post-monde', () => {
 
         const textes = afficherCutsceneHistoire.mock.calls.at(-1)?.[0];
         const lignes = Array.isArray(textes) ? textes : (textes?.lignes ?? []);
-        expect(lignes.some((l) => String(l.texte ?? l).includes('GARDIEN'))).toBe(true);
+        expect(lignes.some((l) => /gardien/i.test(String(l.texte ?? l)))).toBe(true);
         expect(textes?.scene ?? lignes[0]?.scene).toBe('interlude_gardiens');
         expect(store.histoire.etat.interludesVusIds).toContain('interlude_gardiens');
     });

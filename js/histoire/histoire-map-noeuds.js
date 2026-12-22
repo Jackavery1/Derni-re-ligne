@@ -1,7 +1,6 @@
 ﻿import { SEQUENCE_HISTOIRE } from '../histoire/histoire-donnees-exports.js';
 import { BIOMES } from '../config/biomes.js';
 import { obtenirEtatHistoire, mondePeutEtreJoue, obtenirEtatMonde } from './histoire-mondes.js';
-import { sansAccentsE } from '../logique/texte-jeu.js';
 import { dessinerRoboMiniature } from '../rendu/rendu-robo-mini.js';
 import { dessinerIconePixel, iconesPixelChargees } from '../rendu/icones-pixel.js';
 import { obtenirIdIconeMondeHistoire } from '../rendu/biome-icones-map.js';
@@ -53,7 +52,7 @@ function _dessinerNoeudFantome(etatCarte, pos, timestamp) {
     ctxCarte.setLineDash([]);
     ctxCarte.globalAlpha = 0.08;
     ctxCarte.fillStyle = '#ffffff';
-    ctxCarte.font = '6px "Press Start 2P", monospace';
+    ctxCarte.font = '600 11px Orbitron, sans-serif';
     ctxCarte.textAlign = 'center';
     ctxCarte.textBaseline = 'middle';
     ctxCarte.fillText('?', x, y);
@@ -108,7 +107,7 @@ function _dessinerIconeNoeud(ctx, x, y, rayon, monde, biome, estComplete, estDis
     ctx.globalAlpha = alpha;
 
     if (!estDisponible && !estComplete) {
-        ctx.font = '8px "Press Start 2P", monospace';
+        ctx.font = '600 13px Orbitron, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillStyle = '#3a3a5a';
@@ -135,11 +134,11 @@ function _dessinerIconeNoeud(ctx, x, y, rayon, monde, biome, estComplete, estDis
 
     if (estComplete) {
         ctx.globalAlpha = 1;
-        ctx.font = '6px "Press Start 2P", monospace';
+        ctx.font = '600 11px Orbitron, sans-serif';
         ctx.fillStyle = '#ffffff';
         ctx.shadowColor = biome.lueurCoul;
         ctx.shadowBlur = 6;
-        ctx.fillText('OK', x + rayon * 0.52, y - rayon * 0.52);
+        ctx.fillText('✓', x + rayon * 0.52, y - rayon * 0.52);
         ctx.shadowBlur = 0;
     }
 
@@ -158,11 +157,11 @@ function _dessinerLabelNoeud(
 ) {
     const w = etatCarte.canvasCarte.width;
     const lbl = _positionLabel(pos, rayon, w);
-    ctx.font = '5px "Press Start 2P", monospace';
+    ctx.font = '600 11px Orbitron, sans-serif';
     ctx.textAlign = lbl.align;
     ctx.textBaseline = 'middle';
     ctx.fillStyle = estComplete || estDisponible ? couleur + 'cc' : '#2a2a4a';
-    ctx.fillText(sansAccentsE(monde.nomAffiche), lbl.x, lbl.y);
+    ctx.fillText(monde.nomAffiche, lbl.x, lbl.y);
 }
 
 function dessinerNoeud(etatCarte, monde, pos, etatHist, timestamp) {
@@ -247,9 +246,9 @@ function dessinerNoeudCache(etatCarte, monde, pos, etatHist, timestamp) {
     }
 
     if (noeudSelectionne === monde.id || noeudSurvole === monde.id) {
-        ctxCarte.font = '5px "Press Start 2P", monospace';
+        ctxCarte.font = '600 11px Orbitron, sans-serif';
         ctxCarte.fillStyle = '#ffe600';
-        ctxCarte.fillText(sansAccentsE(monde.nomAffiche), x, y + rayon + 11);
+        ctxCarte.fillText(monde.nomAffiche, x, y + rayon + 11);
     }
     ctxCarte.restore();
 }

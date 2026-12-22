@@ -14,11 +14,10 @@ import { obtenirTypeFin, SCENE_DEFAUT_POST_MONDE } from '../js/histoire/histoire
 import { CUTSCENES_POST_MONDE } from '../js/histoire-textes/cutscenes-post-monde.js';
 import { CUTSCENES_VICTOIRE_BOSS } from '../js/histoire-textes/cutscenes-boss-victoire.js';
 import { DIALOGUES_COMBAT_BOSS } from '../js/histoire-textes/dialogues-boss.js';
-import { EPILOGUES, TRANSITIONS_CHAPITRE } from '../js/histoire-textes/chapitres.js';
+import { TRANSITIONS_CHAPITRE } from '../js/histoire-textes/chapitres.js';
 import { OUTRO_FINS } from '../js/histoire-textes/intro-interludes.js';
 import { extraireLignesCutscene } from '../js/histoire/histoire-cutscene-moteur.js';
 import { CUTSCENES_ENTREE } from '../js/histoire-textes/cutscenes-entree.js';
-import { FRAGMENTS_VERA_SIGNAL } from '../js/histoire-textes/journaux.js';
 import {
     MARQUEURS_NARRATIFS_POST_MONDE,
     MARQUEURS_NARRATIFS_CAMPAGNE,
@@ -200,10 +199,10 @@ describe('corrections audit', () => {
             expect(CUTSCENES_POST_MONDE.monde_finale).toBeUndefined();
         });
 
-        it('monde_paradoxe ellipse volontaire et humeur VERA douce', () => {
+        it('monde_paradoxe ligne laissée ouverte et humeur VERA douce', () => {
             const lignes = extraireLignesCutscene(CUTSCENES_POST_MONDE.monde_paradoxe);
             const corpus = lignes.map((l) => l.texte ?? '').join('\n');
-            expect(corpus).toMatch(/ligne incomplète\. Volontairement/i);
+            expect(corpus).toMatch(/laissé une ligne ouverte/i);
             for (const re of MARQUEURS_NARRATIFS_POST_MONDE.monde_paradoxe) {
                 expect(corpus).toMatch(re);
             }
@@ -309,29 +308,22 @@ describe('corrections audit', () => {
     });
 
     describe('polish narratif éditorial', () => {
-        it('vers_chapitre_1 sans révélation prématurée', () => {
-            const textes = TRANSITIONS_CHAPITRE.vers_chapitre_1.map((l) => l.texte).join(' ');
-            expect(textes).toContain("Elle n'a jamais fini sa phrase");
-            expect(textes).not.toContain('comprendre que ce n');
+        it('fil rouge : la phrase coupée de VERA trouve sa fin dans les trois issues', () => {
+            const debut = TRANSITIONS_CHAPITRE.vers_chapitre_1.map((l) => l.texte).join(' ');
+            expect(debut).toMatch(/tu n'as qu'à/i);
+            for (const cle of ['distorsion_normal', 'distorsion_vrai']) {
+                const corpus = CUTSCENES_VICTOIRE_BOSS[cle].map((l) => l.texte).join(' ');
+                expect(corpus, cle).toMatch(/Lui parler/);
+            }
         });
 
-        it('fin_normale avec battement avant mille ans', () => {
-            const vera = extraireLignesCutscene(EPILOGUES.fin_normale).filter(
-                (l) => l.personnage === 'vera'
+        it('la Sentinelle vouvoie Robo au combat, puis le tutoie une fois désarmée', () => {
+            const d = DIALOGUES_COMBAT_BOSS.sentinelle;
+            expect([d.debut, ...d.phases, d.gameOver].join(' ')).toMatch(
+                /\b(vous|votre|vos)\b|ez\b/i
             );
-            expect(vera[0].texte).toContain('silence a changé');
-        });
-
-        it('fin_vraie accents complétion / incomplétude', () => {
-            const narrateur = extraireLignesCutscene(EPILOGUES.fin_vraie).find(
-                (l) => l.personnage === 'narrateur' && l.texte.includes('complétion')
-            );
-            expect(narrateur.texte).toContain('incomplétude');
-        });
-
-        it('Sentinelle vouvoie en phase 1 et game over', () => {
-            expect(DIALOGUES_COMBAT_BOSS.sentinelle.phases[0]).toContain('Vos pièces');
-            expect(DIALOGUES_COMBAT_BOSS.sentinelle.gameOver).toContain('vous a eu');
+            const fin = CUTSCENES_VICTOIRE_BOSS.sentinelle.map((l) => l.texte).join(' ');
+            expect(fin).toMatch(/Si tu retrouves/);
         });
 
         it('Avant-Garde — attaques combinaison diversifiees (audit B G2)', () => {
@@ -372,46 +364,14 @@ describe('corrections audit', () => {
             expect(corpus).not.toMatch(/première fois que Robo/i);
         });
 
-        it('apres_fuochi — feux sans formulation corrigée', () => {
-            const texte = FRAGMENTS_VERA_SIGNAL.apres_fuochi.map((l) => l.texte).join(' ');
-            expect(texte).toContain('regarde-les bien');
-            expect(texte).not.toContain('je les ai allumés');
-        });
-
-        it('humeurs boss entrée — Brasier, ROBO, Sentinelle', () => {
-            const brasier = CUTSCENES_ENTREE.monde_boss_1.find(
-                (l) => l.personnage === 'brasier' && l.texte.includes('QUI APPROCHE')
-            );
+        it('les gardiens entrent en scène agressifs, Robo répond poliment', () => {
+            const brasier = CUTSCENES_ENTREE.monde_boss_1.find((l) => l.personnage === 'brasier');
             expect(brasier.humeur).toBe('agressif');
-
-            const roboEteindre = CUTSCENES_ENTREE.monde_boss_1.find((l) =>
-                l.texte.includes("t'éteindre")
-            );
-            expect(roboEteindre.humeur).toBe('neutre');
-
-            const sentinelleEntree = CUTSCENES_ENTREE.monde_boss_2[0];
-            expect(sentinelleEntree.personnage).toBe('sentinelle');
-            expect(sentinelleEntree.humeur).toBe('agressif');
-        });
-
-        it('journaux — accents éditoriaux verrouillés', () => {
-            const corpus = Object.values(FRAGMENTS_VERA_SIGNAL)
-                .flat()
-                .map((l) => l.texte)
-                .join('\n');
-            expect(corpus).toContain('INTERFÉRENCE MÉTALLIQUE');
-            expect(corpus).toContain('FERMÉE');
-            expect(corpus).toContain('INVERSÉE');
-            expect(corpus).toContain('DÉPÔT');
-            expect(corpus).toContain('DEMANDÉ');
-        });
-
-        it('Brasier — battement Mais approche avant réplique ROBO', () => {
-            const lignes = CUTSCENES_ENTREE.monde_boss_1;
-            const idxApproche = lignes.findIndex((l) => l.texte.includes('Mais approche'));
-            const idxEteindre = lignes.findIndex((l) => l.texte.includes("t'éteindre"));
-            expect(idxApproche).toBeGreaterThan(-1);
-            expect(idxEteindre).toBeGreaterThan(idxApproche);
+            const robo = CUTSCENES_ENTREE.monde_boss_1.find((l) => l.personnage === 'robo');
+            expect(robo.texte).toMatch(/^Bonjour/);
+            const sentinelle = CUTSCENES_ENTREE.monde_boss_2[0];
+            expect(sentinelle.personnage).toBe('sentinelle');
+            expect(sentinelle.humeur).toBe('agressif');
         });
     });
 });

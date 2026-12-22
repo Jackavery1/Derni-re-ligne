@@ -22,7 +22,6 @@ import {
 } from '../etat/store-jeu.js';
 import { obtenirTouches } from './touches-config.js';
 import { modeHistoireEnCours } from '../etat/mode-histoire.js';
-import { sansAccentsE } from './texte-jeu.js';
 
 const INDEX_COULEUR_PIECE = { I: 0, O: 1, T: 2, S: 3, Z: 4, J: 5, L: 6 };
 
@@ -115,9 +114,7 @@ export function mettreAJourIndicateurRelique() {
             indic.style.color = 'var(--texte-dim)';
             if (iconeEl) iconeEl.textContent = '◇ ';
             if (nomEl) {
-                nomEl.textContent = sansAccentsE(
-                    `Relique dans ${restant} piece${restant > 1 ? 's' : ''}`
-                );
+                nomEl.textContent = `Relique dans ${restant} pièce${restant > 1 ? 's' : ''}`;
             }
             return;
         }

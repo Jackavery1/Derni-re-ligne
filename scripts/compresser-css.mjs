@@ -1,15 +1,12 @@
 import { readdirSync, readFileSync, writeFileSync, statSync } from 'fs';
 import { join } from 'path';
+import { transformSync } from 'esbuild';
 
 const dossier = process.argv[2] ?? 'dist/styles';
 
+/** esbuild connaît la syntaxe CSS : un simple remplacement cassait `calc(a + b)`. */
 function minifierCss(texte) {
-    return texte
-        .replace(/\/\*[\s\S]*?\*\//g, '')
-        .replace(/\s+/g, ' ')
-        .replace(/\s*([{}:;,>+~])\s*/g, '$1')
-        .replace(/;}/g, '}')
-        .trim();
+    return transformSync(texte, { loader: 'css', minify: true }).code.trim();
 }
 
 let totalAvant = 0;

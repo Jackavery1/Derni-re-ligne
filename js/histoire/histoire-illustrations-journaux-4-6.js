@@ -109,7 +109,7 @@ export function dessinerJournal6(ctx, w, h) {
     ctx.shadowBlur = 0;
     ctx.fillStyle = 'rgba(255,180,50,0.4)';
     ctx.font = '5px monospace';
-    ctx.fillText('...pas la detruire...', 6, h * 0.22);
+    ctx.fillText('...pas la détruire...', 6, h * 0.22);
     ctx.globalAlpha = 0.3;
     ctx.fillText('com—prendre ce qu—elle res—', 6, h * 0.32);
     ctx.restore();

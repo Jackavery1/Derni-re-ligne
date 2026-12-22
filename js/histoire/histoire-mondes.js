@@ -110,6 +110,20 @@ export function obtenirProchainMondeCampagne(mondeId, etatHist) {
     return null;
 }
 
+/**
+ * Premier monde de la campagne jouable et non complété, dans l'ordre de l'histoire.
+ * @returns {(typeof SEQUENCE_HISTOIRE)[number] | null} null quand la campagne est terminée
+ */
+export function obtenirProchainMondeCarte() {
+    const etat = obtenirEtatHistoire();
+    return (
+        SEQUENCE_HISTOIRE.filter((m) => !m.estCache)
+            .sort((a, b) => a.ordreGlobal - b.ordreGlobal)
+            .find((m) => !etat.mondesCompletes.includes(m.id) && mondePeutEtreJoue(m.id, etat)) ??
+        null
+    );
+}
+
 export function masquerPanneauDetails() {
     const panneau = document.getElementById('histoire-monde-details');
     panneau?.classList.add('histoire-panneau-masque');

@@ -1,5 +1,7 @@
 /** Lecture fichier assets/musique/{biomeId}.{ogg,m4a} avec fallback procédural. */
 
+import { PISTES_DISPONIBLES } from './pistes-disponibles.js';
+
 /** @type {Map<string, AudioBuffer | null>} */
 const cacheBuffers = new Map();
 
@@ -13,6 +15,26 @@ const chargementsEnCours = new Map();
 export function urlsMusiqueFichier(biomeId) {
     const base = `assets/musique/${biomeId}`;
     return [`${base}.ogg`, `${base}.m4a`];
+}
+
+/**
+ * @param {string | null | undefined} id
+ * @returns {boolean}
+ */
+export function pisteDisponible(id) {
+    return Boolean(id) && PISTES_DISPONIBLES.includes(/** @type {string} */ (id));
+}
+
+/**
+ * Choisit la piste à jouer : celle du monde (les gardiens ont la leur), sinon celle du biome.
+ * @param {string} biomeId
+ * @param {string | null} [mondeId]
+ * @param {(id: string) => boolean} [estDisponible]
+ * @returns {string | null}
+ */
+export function choisirPiste(biomeId, mondeId = null, estDisponible = pisteDisponible) {
+    if (biomeId !== 'narratif_cutscene' && mondeId && estDisponible(mondeId)) return mondeId;
+    return estDisponible(biomeId) ? biomeId : null;
 }
 
 /**
@@ -58,6 +80,8 @@ export function creerMethodesMusiqueFichier() {
     return {
         /** @type {AudioBufferSourceNode | null} */
         sourceFichierMusique: null,
+        /** @type {string | null} Monde de campagne en cours, pour les pistes qui lui sont propres. */
+        mondeMusique: null,
 
         arreterLectureFichier() {
             if (!this.sourceFichierMusique) return;
@@ -89,7 +113,9 @@ export function creerMethodesMusiqueFichier() {
          */
         async tenterMusiqueFichier(biomeId) {
             if (!this.ctx) return false;
-            const buffer = await chargerBufferMusique(biomeId, this.ctx);
+            const piste = choisirPiste(biomeId, this.mondeMusique);
+            if (!piste) return false;
+            const buffer = await chargerBufferMusique(piste, this.ctx);
             if (!buffer || this.biomeMusique !== biomeId || !this.musiqueActive) return false;
             clearInterval(this.intervalMusique);
             this.intervalMusique = null;

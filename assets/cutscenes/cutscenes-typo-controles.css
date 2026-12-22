@@ -124,17 +124,29 @@
     outline: var(--focus-ring-width) solid var(--focus-ring);
     outline-offset: var(--focus-ring-offset);
 }
+/* Raccourci clavier : inutile sur un écran tactile */
 .btn-cutscene-hint {
-    font-size: 0.75em;
-    opacity: 0.5;
-    margin-left: 6px;
+    display: inline-block;
+    font-size: 12px;
+    opacity: 0.75;
+    margin-left: 8px;
+    padding: 1px 6px;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    letter-spacing: 0;
+    white-space: nowrap;
+}
+@media (pointer: coarse) {
+    .btn-cutscene-hint {
+        display: none;
+    }
 }
 
 .btn-cutscene-passer {
     font-family: var(--font-ui);
     font-size: var(--typo-ui-mini);
     letter-spacing: 2px;
-    color: var(--rgba-255-255-255-0-55);
+    color: var(--rgba-255-255-255-0-7);
     background: none;
     border: none;
     cursor: pointer;

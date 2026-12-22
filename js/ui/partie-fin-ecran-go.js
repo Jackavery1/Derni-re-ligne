@@ -6,7 +6,6 @@ import { modeHistoireEnCours } from '../etat/mode-histoire.js';
 import { obtenirRecordBiome } from '../io/progression.js';
 import { obtenirEtatHistoire } from '../histoire/histoire-mondes.js';
 import { peutContinuerBossGratuit } from '../histoire/histoire-boss-continue.js';
-import { sansAccentsE } from '../logique/texte-jeu.js';
 import { arreterSuiviMonde } from '../logique/gestionnaire-difficulte.js';
 import { oracle } from '../logique/oracle-jeu.js';
 import { statsGlobales } from '../achievements.js';
@@ -65,9 +64,7 @@ function afficherContinuesCampagneGameOver() {
         return;
     }
 
-    el.textContent = sansAccentsE(
-        `Continues campagne utilises : ${nb} — peut affecter la fin Trame.`
-    );
+    el.textContent = `Continues campagne utilises : ${nb} — peut affecter la fin Trame.`;
     el.classList.remove('element-masque');
 }
 
@@ -76,18 +73,16 @@ function afficherAvertissementTrameGameOver(continueGratuit) {
     if (!el) return;
 
     if (continueGratuit) {
-        el.textContent = sansAccentsE(
-            'Continue gratuit disponible — sans impact sur la fin Trame (condition 3/4).'
-        );
+        el.textContent =
+            'Continue gratuit disponible — sans impact sur la fin Trame (condition 3/4).';
         el.classList.remove('element-masque');
         return;
     }
 
     const etatHist = obtenirEtatHistoire();
     if (etatHist.conditionsTrame?.tousBossSansContinue === false) {
-        el.textContent = sansAccentsE(
-            "Un Continue empeche la fin Trame. La condition « Tous les boss sans continue » n'est plus remplie."
-        );
+        el.textContent =
+            "Un Continue empêche la fin Trame. La condition « Tous les boss sans continue » n'est plus remplie.";
         el.classList.remove('element-masque');
         return;
     }

@@ -61,7 +61,7 @@ const ENTREES_SECRETS = [
     {
         mondeId: 'monde_miroir',
         etat: ETAT_ENTREE_MIROIR,
-        marqueur: /Ce lieu n'aurait pas dû exister/i,
+        marqueur: /De l'autre côté du Miroir/i,
     },
     {
         mondeId: 'monde_trame',

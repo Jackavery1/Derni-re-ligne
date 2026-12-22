@@ -5,7 +5,6 @@ import { store } from '../etat/store-jeu.js';
 import { obtenirEtatHistoire } from '../histoire/histoire-mondes.js';
 import { DIFFICULTE_MONDES } from '../io/difficulte-mondes-chargement.js';
 import { logger } from '../io/logger.js';
-import { sansAccentsE } from '../logique/texte-jeu.js';
 import {
     demarrerSuiviMonde,
     obtenirEtoilesPersistees,
@@ -94,7 +93,7 @@ function _majEtoileSlot(id, obtenue, cachee, libelle) {
     el.classList.toggle('objectif-etoile-obtenue', obtenue);
     el.classList.toggle('objectif-etoile-cachee', cachee && !obtenue);
     const lbl = el.querySelector('.objectif-etoile-libelle');
-    if (lbl) lbl.textContent = sansAccentsE(cachee && !obtenue ? '???' : libelle);
+    if (lbl) lbl.textContent = cachee && !obtenue ? '???' : libelle;
 }
 
 /** @param {MondeHistoire} monde */

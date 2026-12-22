@@ -4,7 +4,6 @@ import { obtenirBiomeActif } from '../etat/store-jeu.js';
 import { obtenirLibelleModificateurBiomeHud } from '../histoire/mecaniques-histoire.js';
 import { obtenirEtatHistoire } from '../histoire/histoire-mondes.js';
 import { obtenirResumeConditionsTrame } from '../histoire/conditions-secrets.js';
-import { sansAccentsE } from '../logique/texte-jeu.js';
 import { obtenirSuiviDifficulte, calculerEtoiles } from '../logique/gestionnaire-difficulte.js';
 import {
     elObjectif,
@@ -44,7 +43,7 @@ function rafraichirHudTrame() {
         ul.replaceChildren();
         for (const d of resume.details) {
             const li = document.createElement('li');
-            li.textContent = sansAccentsE(`${d.ok ? '✓' : '○'} ${d.libelle}`);
+            li.textContent = `${d.ok ? '✓' : '○'} ${d.libelle}`;
             ul.appendChild(li);
         }
     };

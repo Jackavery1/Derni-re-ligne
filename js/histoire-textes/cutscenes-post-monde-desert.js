@@ -4,22 +4,22 @@ export const CUTSCENES_POST_MONDE_DESERT = {
         lignes: [
             {
                 personnage: 'robo',
-                texte: "J'ai trouvé quelque chose dans le sable.",
+                texte: 'Il y avait une page de carnet dans le sable !',
                 humeur: 'content',
             },
             {
                 personnage: 'robo',
-                texte: "Un fragment de carnet. L'écriture est presque illisible.",
+                texte: "« Je sais où elle habite. J'y vais seule. Robo, si tu trouves ça, garde-le bien, je perds tout. V. »",
                 humeur: 'neutre',
             },
             {
-                personnage: 'robo',
-                texte: "« ...si tu lis ceci, c'est que tu as avancé. Continue. — V »",
-                humeur: 'excite',
+                personnage: 'narrateur',
+                texte: "Robo cherche où ranger la page. Un petit compartiment s'ouvre sur son torse.",
             },
             {
-                personnage: 'narrateur',
-                texte: "Robo range le fragment dans un compartiment qu'il ne savait pas avoir.",
+                personnage: 'robo',
+                texte: "J'ai une poche ! Depuis quand j'ai une poche ?",
+                humeur: 'excite',
             },
         ],
     },
@@ -29,19 +29,15 @@ export const CUTSCENES_POST_MONDE_DESERT = {
         lignes: [
             {
                 personnage: 'robo',
-                texte: "Ce monde m'a appris quelque chose d'utile.",
+                texte: "Au milieu, il y a un endroit où il ne fait ni jour ni nuit. Quelqu'un s'y est assis avant moi.",
                 humeur: 'neutre',
             },
             {
                 personnage: 'robo',
-                texte: "Quand tu ne sais pas si tu es dans la lumière ou dans l'ombre —",
-                humeur: 'neutre',
+                texte: 'Il y a deux traces par terre. Une petite, et une immense.',
+                humeur: 'alerte',
             },
-            {
-                personnage: 'robo',
-                texte: '— joue comme si les deux étaient vraies.',
-                humeur: 'triste',
-            },
+            { personnage: 'robo', texte: "VERA n'était pas toute seule.", humeur: 'neutre' },
         ],
     },
 
@@ -50,24 +46,20 @@ export const CUTSCENES_POST_MONDE_DESERT = {
         lignes: [
             {
                 personnage: 'robo',
-                texte: "J'ai trouvé son laboratoire.",
+                texte: 'La lumière est restée allumée. Il y a une tasse sur le bureau, et une chaise tirée de travers.',
                 humeur: 'neutre',
             },
             {
                 personnage: 'robo',
-                texte: 'Propre. Ordonné. Vide depuis longtemps.',
-                humeur: 'neutre',
-            },
-            {
-                personnage: 'robo',
-                texte: "Sauf un post-it sur l'écran principal : « ROBO — si tu lis ceci : bravo. Maintenant va plus loin. »",
+                texte: 'Et un post-it ! « ROBO, si tu lis ça, bravo. Ne touche pas à la tasse. »',
                 humeur: 'excite',
             },
             {
                 personnage: 'robo',
-                texte: 'Elle savait que je viendrais jusque-là. Comment elle savait ?',
-                humeur: 'neutre',
+                texte: "Je n'ai pas touché à la tasse. J'ai gardé le post-it.",
+                humeur: 'content',
             },
+            { personnage: 'robo', texte: 'Elle croyait revenir vite.', humeur: 'triste' },
         ],
     },
 };

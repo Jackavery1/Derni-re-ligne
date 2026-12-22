@@ -45,7 +45,7 @@ export function reinitPortraitsCutscene() {
 
 export function detecterParticipantsCutscene(sequenceLignes) {
     const participants = [...new Set(sequenceLignes.map((l) => l.personnage))].filter(
-        (p) => p !== 'narrateur' && POSITION_PERSONNAGE[p] !== 'centre'
+        (p) => p !== 'narrateur' && p !== 'systeme' && POSITION_PERSONNAGE[p] !== 'centre'
     );
     _personnageGauche = participants.find((p) => POSITION_PERSONNAGE[p] === 'gauche') ?? null;
     _personnageDroite =
@@ -56,20 +56,20 @@ export function detecterParticipantsCutscene(sequenceLignes) {
 function _dernierLocuteurCote(cote, personnages, jusquAIndex) {
     for (let i = jusquAIndex - 1; i >= 0; i--) {
         const perso = personnages[i] ?? 'narrateur';
+        if (perso === 'systeme') continue;
         const pos = POSITION_PERSONNAGE[perso] ?? 'droite';
         if (pos === cote) return perso;
     }
-    return cote === 'gauche' ? _personnageGauche : _personnageDroite;
+    // ROBO est là dès le début ; son interlocuteur n'apparaît qu'en prenant la parole.
+    return cote === 'gauche' ? _personnageGauche : null;
 }
 
 function _portraitsPourLigne(personnageActuel, personnages, indexLigne) {
     const posActuel = POSITION_PERSONNAGE[personnageActuel] ?? 'droite';
-    if (posActuel === 'centre') {
+    if (posActuel === 'centre' || personnageActuel === 'systeme') {
         return {
-            gauche:
-                _dernierLocuteurCote('gauche', personnages, indexLigne + 1) ?? _personnageGauche,
-            droite:
-                _dernierLocuteurCote('droite', personnages, indexLigne + 1) ?? _personnageDroite,
+            gauche: _dernierLocuteurCote('gauche', personnages, indexLigne + 1),
+            droite: _dernierLocuteurCote('droite', personnages, indexLigne + 1),
             parleGauche: false,
         };
     }
@@ -78,9 +78,9 @@ function _portraitsPourLigne(personnageActuel, personnages, indexLigne) {
     return {
         gauche: parleGauche
             ? personnageActuel
-            : (_dernierLocuteurCote('gauche', personnages, indexLigne + 1) ?? _personnageGauche),
+            : _dernierLocuteurCote('gauche', personnages, indexLigne + 1),
         droite: parleGauche
-            ? (_dernierLocuteurCote('droite', personnages, indexLigne + 1) ?? _personnageDroite)
+            ? _dernierLocuteurCote('droite', personnages, indexLigne + 1)
             : personnageActuel,
         parleGauche,
     };
@@ -147,7 +147,7 @@ function _etatVisuelPortraits(personnageActuel, personnages, indexLigne, sequenc
         indexLigne
     );
     const posActuel = POSITION_PERSONNAGE[personnageActuel] ?? 'droite';
-    const enEcoute = posActuel === 'centre';
+    const enEcoute = posActuel === 'centre' || personnageActuel === 'systeme';
     const ligneCourante = sequenceLignes[indexLigne] ?? null;
 
     return {

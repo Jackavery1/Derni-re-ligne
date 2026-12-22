@@ -22,7 +22,7 @@ export function mettreAJourAriaCarteHistoire(etatCarte) {
     if (!canvas) return;
 
     const base =
-        'Carte des mondes de la campagne. Utilisez la liste de selection pour choisir un monde au clavier.';
+        'Carte des mondes de la campagne. Utilisez la liste de sélection pour choisir un monde au clavier.';
     const noeudId = etatCarte.noeudSurvole ?? etatCarte.noeudSelectionne;
     if (!noeudId) {
         canvas.setAttribute('aria-label', base);
@@ -69,7 +69,7 @@ export function mettreAJourSelectMondesClavier(etatCarte, traiterSelectionNoeud)
         const opt = document.createElement('option');
         opt.value = monde.id;
         const labelAccents =
-            etatMonde === 'verrouille' ? `${monde.nomAffiche} (verrouille)` : monde.nomAffiche;
+            etatMonde === 'verrouille' ? `${monde.nomAffiche} (verrouillé)` : monde.nomAffiche;
         definirTexteUi(opt, labelAccents);
         opt.disabled = !modeDevActif() && etatMonde === 'verrouille';
         if (etatCarte.noeudSelectionne === monde.id) opt.selected = true;

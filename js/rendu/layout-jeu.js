@@ -85,6 +85,8 @@ export function obtenirHauteurInterface() {
     return Math.max(hGauche, hDroite, LAYOUT.plateauHauteur) + LAYOUT.paddingVertical;
 }
 
+const LARGEUR_CONTROLES_PAYSAGE = 66;
+
 const VARS_NOTIF = [
     '--notif-rail-left',
     '--notif-rail-top',
@@ -128,12 +130,17 @@ export function adapterNotifsJeu() {
         height = Math.max(48, cr.top - top - 6);
         layout = 'above';
     } else {
-        const sl = br.left - ins.left;
-        const sr = window.innerWidth - br.right - ins.right;
+        // Les boutons tactiles occupent les deux bords en paysage : le rail les évite.
+        const bord =
+            body.classList.contains('controles-tactiles-actifs') && estPaysageCompact()
+                ? LARGEUR_CONTROLES_PAYSAGE
+                : 0;
+        const sl = br.left - ins.left - bord;
+        const sr = window.innerWidth - br.right - ins.right - bord;
         top = br.top;
         height = br.height;
         if (sl >= 128 && sl >= sr) {
-            left = ins.left + 4;
+            left = ins.left + bord + 4;
             width = sl - 10;
             layout = 'beside-left';
         } else if (sr >= 128) {

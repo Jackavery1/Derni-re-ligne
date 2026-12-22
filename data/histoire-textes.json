@@ -3,75 +3,81 @@
     "CUTSCENES_ENTREE": {
         "monde_prologue": [
             {
-                "scene": "labo",
                 "personnage": "systeme",
-                "texte": "INITIALISATION...",
+                "scene": "labo",
+                "texte": "UNITÉ R.O.B.O. : DÉMARRAGE",
                 "humeur": "neutre"
             },
             {
-                "scene": "labo",
                 "personnage": "systeme",
-                "texte": "CHARGEMENT DES PARAMÈTRES COGNITIFS...",
+                "scene": "labo",
+                "texte": "MOTEURS : OK. MÉMOIRE : OK. HUMEUR : NON PRÉVUE.",
                 "humeur": "neutre"
             },
             {
-                "scene": "labo",
-                "personnage": "systeme",
-                "texte": "CALIBRATION MOTRICE : OK",
-                "humeur": "neutre"
-            },
-            {
-                "scene": "labo",
                 "personnage": "robo",
-                "texte": "...Je suis... là ?",
+                "scene": "labo",
+                "texte": "Bonjour ! Je suis réveillé ! C'est normal que ce soit aussi agréable ?",
                 "humeur": "excite"
             },
             {
-                "scene": "labo",
                 "personnage": "robo",
-                "texte": "Personne ne m'a demandé mon avis. Je suis juste là, maintenant. C'est tout.",
+                "scene": "labo",
+                "texte": "Il y a quelqu'un ? J'ai une phrase d'accueil toute prête. Ce serait dommage de la gâcher.",
+                "humeur": "neutre"
+            },
+            {
+                "personnage": "vera",
+                "scene": "labo",
+                "texte": "Robo ? C'est toi ? Oh, ça a marché. Ça a marché ! Attends, ne bouge pas, je t'entends très mal.",
+                "humeur": "douce"
+            },
+            {
+                "personnage": "robo",
+                "scene": "labo",
+                "texte": "Bonjour, VERA. Je suis Robo, gardien de la Trame, à ton service. Voilà. C'était la phrase.",
                 "humeur": "content"
             },
             {
-                "scene": "labo",
                 "personnage": "vera",
-                "texte": "Robo ? Robo, tu m'entends, dis quelque chose — oh. Oh, tu es là.",
-                "humeur": "douce"
+                "scene": "labo",
+                "texte": "Elle est très bien, ta phrase. Écoute, je suis coincée à l'intérieur de la Trame, et tout s'écroule autour de moi.",
+                "humeur": "inquiete"
             },
             {
-                "scene": "labo",
-                "personnage": "vera",
-                "texte": "Bon. Bon. J'ai très peu de temps, alors je vais aller droit au but, pardon.",
-                "humeur": "douce"
-            },
-            {
-                "scene": "labo",
-                "personnage": "vera",
-                "texte": "La Trame craque. Partout. Des millions de fils qui ne tiennent plus, et j'ai essayé de la retenir seule — je n'y arrive plus.",
-                "humeur": "douce"
-            },
-            {
-                "scene": "labo",
                 "personnage": "robo",
-                "texte": "Je fais quoi ?",
-                "humeur": "content"
+                "scene": "labo",
+                "texte": "Je viens te chercher ! C'est par où ?",
+                "humeur": "alerte"
             },
             {
-                "scene": "labo",
                 "personnage": "vera",
-                "texte": "Ce que tu sais déjà faire, je crois. Tu n'as qu'à—",
+                "scene": "labo",
+                "texte": "Commence par la grille, devant toi. Chaque ligne complète répare un bout de chemin.",
+                "humeur": "determinee"
+            },
+            {
+                "personnage": "vera",
+                "scene": "labo",
+                "texte": "Et surtout, quand tu la verras, tu n'as qu'à...",
                 "humeur": "glitch"
             },
             {
-                "scene": "labo",
                 "personnage": "systeme",
+                "scene": "labo",
                 "texte": "CONNEXION PERDUE",
                 "humeur": "alerte"
             },
             {
+                "personnage": "robo",
                 "scene": "labo",
+                "texte": "VERA ? Je n'ai qu'à quoi ?",
+                "humeur": "triste"
+            },
+            {
                 "personnage": "narrateur",
-                "texte": "Le signal de VERA disparaît. Il reste la grille. Et les pièces."
+                "scene": "labo",
+                "texte": "Personne ne répond. Il reste la grille, et des blocs qui commencent à tomber."
             }
         ],
         "monde_lave": {
@@ -79,22 +85,22 @@
             "lignes": [
                 {
                     "personnage": "robo",
-                    "texte": "Le feu brûle trop fort. Plus fort que ce que ça devrait.",
-                    "humeur": "alerte"
-                },
-                {
-                    "personnage": "robo",
-                    "texte": "Ce n'est pas une chaleur normale. Il y a quelque chose dedans.",
+                    "texte": "900 degrés. Ma notice dit : « À conserver dans un endroit frais et sec. »",
                     "humeur": "alerte"
                 },
                 {
                     "personnage": "narrateur",
-                    "texte": "La corruption de La Distorsion transforme le biome Inferno en brasier incontrôlable."
+                    "texte": "Le long des coulées, VERA avait planté des repères. Ils ont presque tous fondu."
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Bon. Je dois traverser.",
-                    "humeur": "alerte"
+                    "texte": "Presque. Celui-ci tient encore debout.",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Elle a traversé tout ça à pied. Je peux bien le faire avec des blocs.",
+                    "humeur": "content"
                 }
             ]
         },
@@ -103,82 +109,82 @@
             "lignes": [
                 {
                     "personnage": "robo",
-                    "texte": "Ces machines fabriquent des pièces. Encore. Et encore.",
-                    "humeur": "neutre"
+                    "texte": "Oh ! Des collègues !",
+                    "humeur": "excite"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Personne ne leur a rien demandé. Elles continuent quand même.",
-                    "humeur": "neutre"
-                },
-                {
-                    "personnage": "robo",
-                    "texte": "Est-ce que c'est ça que je suis, moi aussi ? Une machine qui continue ?",
-                    "humeur": "triste"
+                    "texte": "Bonjour ! Vous fabriquez quoi ?",
+                    "humeur": "content"
                 },
                 {
                     "personnage": "narrateur",
-                    "texte": "La rouille gagne. Le métal se souvient de sa propre finitude."
+                    "texte": "Les machines ne répondent pas. Elles empilent des pièces devant une porte fermée depuis des années."
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Personne ne vient les chercher, vos pièces. Vous êtes au courant ?",
+                    "humeur": "triste"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Je vais en ranger quelques-unes. Ça leur fera plaisir. Enfin, à moi, ça me fera plaisir.",
+                    "humeur": "neutre"
                 }
             ]
         },
         "monde_boss_1": [
             {
-                "scene": "seuil_brasier",
                 "personnage": "narrateur",
-                "texte": "Au cœur d'Inferno, quelque chose s'est cristallisé."
+                "scene": "seuil_brasier",
+                "texte": "Au fond d'Inferno, le feu a une voix."
             },
             {
-                "scene": "seuil_brasier",
-                "personnage": "narrateur",
-                "texte": "Des millénaires de frustration thermique, condensés en une entité."
-            },
-            {
-                "scene": "seuil_brasier",
-                "personnage": "robo",
-                "texte": "Il brûle sans raison. Il brûle depuis avant que j'existe.",
-                "humeur": "triste"
-            },
-            {
-                "scene": "seuil_brasier",
-                "personnage": "robo",
-                "texte": "Je comprends ça. Un peu trop bien, même.",
-                "humeur": "triste"
-            },
-            {
-                "scene": "seuil_brasier",
                 "personnage": "brasier",
-                "texte": "QUI APPROCHE ?",
+                "scene": "seuil_brasier",
+                "texte": "QUI EST LÀ ?",
                 "humeur": "agressif"
             },
             {
-                "scene": "seuil_brasier",
                 "personnage": "robo",
-                "texte": "Je m'appelle Robo. Je dois passer.",
+                "scene": "seuil_brasier",
+                "texte": "Bonjour ! Robo. Je cherche VERA, je ne fais que passer.",
                 "humeur": "content"
             },
             {
-                "scene": "seuil_brasier",
                 "personnage": "brasier",
-                "texte": "Tout ce qui me touche brûle. Pas par méchanceté. C'est juste... ce que je suis.",
-                "humeur": "calme"
+                "scene": "seuil_brasier",
+                "texte": "PERSONNE NE PASSE ! ICI, ON BRÛLE !",
+                "humeur": "agressif"
             },
             {
-                "scene": "seuil_brasier",
-                "personnage": "brasier",
-                "texte": "Mais approche, et c'est l'autre partie de moi qui te répondra.",
-                "humeur": "calme"
-            },
-            {
-                "scene": "seuil_brasier",
                 "personnage": "robo",
-                "texte": "Alors je vais devoir t'éteindre.",
+                "scene": "seuil_brasier",
+                "texte": "Vous ne pourriez pas baisser un peu ? Juste le temps que je traverse ?",
                 "humeur": "neutre"
             },
             {
-                "scene": "seuil_brasier",
                 "personnage": "brasier",
-                "texte": "ESSAIE. J'attends ça depuis des millénaires.",
+                "scene": "seuil_brasier",
+                "texte": "...Baisser ? On ne m'a jamais demandé ça.",
+                "humeur": "calme"
+            },
+            {
+                "personnage": "brasier",
+                "scene": "seuil_brasier",
+                "texte": "Je ne sais pas faire. Un jour, on m'a dit de brûler. On ne m'a jamais dit quand arrêter.",
+                "humeur": "calme"
+            },
+            {
+                "personnage": "robo",
+                "scene": "seuil_brasier",
+                "texte": "Je peux vous aider, si vous voulez.",
+                "humeur": "neutre"
+            },
+            {
+                "personnage": "brasier",
+                "scene": "seuil_brasier",
+                "texte": "ALORS ESSAIE, PETIT ! MAIS JE TE PRÉVIENS, ÇA VA CHAUFFER !",
                 "humeur": "agressif"
             }
         ],
@@ -187,22 +193,22 @@
             "lignes": [
                 {
                     "personnage": "robo",
-                    "texte": "Sous la surface. Le silence est différent ici.",
+                    "texte": "On n'entend plus rien, ici. Même mes pas ne font pas de bruit.",
                     "humeur": "neutre"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Pas l'absence de son. L'absence de besoin de faire du son.",
-                    "humeur": "neutre"
+                    "texte": "Je vais parler un peu, du coup. Pour vérifier que je marche encore.",
+                    "humeur": "alerte"
                 },
                 {
                     "personnage": "narrateur",
-                    "texte": "Dans les Abysses, la corruption ralentit. L'eau résiste."
+                    "texte": "Au loin, dans l'eau noire, quelque chose s'arrête de bouger pour l'écouter."
                 },
                 {
                     "personnage": "robo",
-                    "texte": "VERA est passée par ici. Je reconnais sa façon de laisser des traces.",
-                    "humeur": "content"
+                    "texte": "Oh, un poisson ! Non. C'est un bloc. Bonjour, le bloc.",
+                    "humeur": "excite"
                 }
             ]
         },
@@ -211,25 +217,21 @@
             "lignes": [
                 {
                     "personnage": "narrateur",
-                    "texte": "La Canopée. Où tout pousse vers quelque chose sans savoir quoi."
+                    "texte": "Sur un tronc de la Canopée, une flèche gravée au couteau, et un « V »."
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Les arbres n'essaient pas de pousser. Ils poussent, c'est tout.",
+                    "texte": "Elle est passée par là ! Merci, VERA. Pardon, l'arbre.",
                     "humeur": "content"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Je voudrais comprendre ça.",
+                    "texte": "Il y a une deuxième flèche, dans l'autre sens. Et une troisième, barrée, avec écrit « non, à gauche en fait ».",
                     "humeur": "neutre"
                 },
                 {
-                    "personnage": "narrateur",
-                    "texte": "Sur l'écorce, des marques au couteau. Une flèche, pointée vers le bas. Et une lettre : « V »."
-                },
-                {
                     "personnage": "robo",
-                    "texte": "Même à moitié effacés, ses messages me disent où aller.",
+                    "texte": "Elle s'est perdue. Ça me rassure un peu.",
                     "humeur": "content"
                 }
             ]
@@ -239,60 +241,73 @@
             "lignes": [
                 {
                     "personnage": "robo",
-                    "texte": "L'Arctique. Où le temps ralentit jusqu'à presque s'arrêter.",
-                    "humeur": "neutre"
-                },
-                {
-                    "personnage": "robo",
-                    "texte": "Les blocs tombent et résonnent comme du cristal.",
-                    "humeur": "content"
-                },
-                {
-                    "personnage": "robo",
-                    "texte": "C'est beau. Je ne savais pas que je pouvais trouver des choses belles.",
+                    "texte": "De la neige ! Enfin, des données gelées. Mais ça tombe comme de la neige !",
                     "humeur": "excite"
                 },
                 {
+                    "personnage": "robo",
+                    "texte": "Et quand je pose un bloc, ça sonne. Écoutez. Ding.",
+                    "humeur": "content"
+                },
+                {
                     "personnage": "narrateur",
-                    "texte": "La Sentinelle des Glaces patrouille. Elle croit que l'immobilité protège."
+                    "texte": "Entre les piliers de glace, une silhouette fait sa ronde. Elle s'arrête à chaque « ding »."
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Je vais jouer moins fort.",
+                    "humeur": "alerte"
                 }
             ]
         },
         "monde_boss_2": [
             {
-                "scene": "seuil_sentinelle",
                 "personnage": "sentinelle",
-                "texte": "ARRÊTEZ. Arrêtez-vous tout de suite.",
+                "scene": "seuil_sentinelle",
+                "texte": "HALTE ! Plus un geste !",
                 "humeur": "agressif"
             },
             {
-                "scene": "seuil_sentinelle",
                 "personnage": "robo",
-                "texte": "Pardon ?",
-                "humeur": "neutre"
+                "scene": "seuil_sentinelle",
+                "texte": "D'accord.",
+                "humeur": "alerte"
             },
             {
-                "scene": "seuil_sentinelle",
                 "personnage": "sentinelle",
-                "texte": "Vous bougez. Ça suffit. Le mouvement corrompt, l'immobilité protège — je le mesure depuis des millénaires, alors arrêtez-vous.",
+                "scene": "seuil_sentinelle",
+                "texte": "Vous venez de bouger la bouche.",
                 "humeur": "agressif"
             },
             {
-                "scene": "seuil_sentinelle",
                 "personnage": "robo",
-                "texte": "Vous protégez le gel. Pas ce qu'il y a dessous.",
+                "scene": "seuil_sentinelle",
+                "texte": "Je n'ai pas de bouche.",
                 "humeur": "neutre"
             },
             {
-                "scene": "seuil_sentinelle",
                 "personnage": "sentinelle",
-                "texte": "...Il y a quelque chose dessous ?",
+                "scene": "seuil_sentinelle",
+                "texte": "...Exact. Je corrige mon rapport.",
                 "humeur": "calme"
             },
             {
+                "personnage": "sentinelle",
                 "scene": "seuil_sentinelle",
-                "personnage": "narrateur",
-                "texte": "Elle n'a pas aimé la question. Elle attaque."
+                "texte": "Tout ce qui bouge finit par se casser. Vous allez donc rester ici, immobile, en sécurité, pour toujours.",
+                "humeur": "agressif"
+            },
+            {
+                "personnage": "robo",
+                "scene": "seuil_sentinelle",
+                "texte": "C'est gentil. Mais quelqu'un m'attend.",
+                "humeur": "triste"
+            },
+            {
+                "personnage": "sentinelle",
+                "scene": "seuil_sentinelle",
+                "texte": "La dame au casque disait pareil. Elle est partie, et depuis, la glace se fissure. Vous, vous resterez.",
+                "humeur": "agressif"
             }
         ],
         "monde_desert": {
@@ -300,26 +315,22 @@
             "lignes": [
                 {
                     "personnage": "narrateur",
-                    "texte": "Le Désert. Ici, le temps ne ralentit pas — il s'accumule."
+                    "texte": "Des traces de pas dans le sable. Elles tournent en rond, puis elles repartent tout droit, d'un coup."
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Chaque grain de sable est un instant qui n'a pas su où aller.",
-                    "humeur": "neutre"
-                },
-                {
-                    "personnage": "narrateur",
-                    "texte": "Des traces de pas, à moitié ensevelies. Elles tournent en rond, longtemps. Puis repartent droit, d'un coup."
-                },
-                {
-                    "personnage": "robo",
-                    "texte": "VERA. Elle a cherché ici. Et elle a trouvé.",
+                    "texte": "Là, elle cherche. Là, elle s'assoit. Et là, elle a trouvé !",
                     "humeur": "content"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "On ne repart pas aussi droit quand on aime ce qu'on a trouvé.",
+                    "texte": "Et là, elle court.",
                     "humeur": "triste"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "On ne court pas comme ça quand la nouvelle est bonne.",
+                    "humeur": "neutre"
                 }
             ]
         },
@@ -328,27 +339,22 @@
             "lignes": [
                 {
                     "personnage": "robo",
-                    "texte": "Ce monde ne sait pas s'il fait nuit ou jour.",
+                    "texte": "Moitié jour, moitié nuit. Et la limite n'arrête pas de bouger.",
                     "humeur": "neutre"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "La frontière entre les deux bouge constamment.",
-                    "humeur": "neutre"
-                },
-                {
-                    "personnage": "robo",
-                    "texte": "Je comprends cette hésitation.",
-                    "humeur": "triste"
+                    "texte": "Mes capteurs me disent bonjour et bonne nuit en même temps.",
+                    "humeur": "alerte"
                 },
                 {
                     "personnage": "narrateur",
-                    "texte": "Dans la zone de transition : les pièces tombent différemment selon leur altitude."
+                    "texte": "En haut de la grille, les blocs flottent. Passé la limite, ils tombent comme des pierres."
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Tout dépend d'où on se trouve.",
-                    "humeur": "neutre"
+                    "texte": "D'accord. Je réfléchis en haut, et je panique en bas.",
+                    "humeur": "content"
                 }
             ]
         },
@@ -357,76 +363,83 @@
             "lignes": [
                 {
                     "personnage": "narrateur",
-                    "texte": "Le réseau CYBER. La dernière adresse connue de VERA."
+                    "texte": "Le réseau Cyber. C'est d'ici que VERA envoyait ses signaux."
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Son laboratoire est quelque part dans ces données. Compressé. Verrouillé.",
+                    "texte": "Son laboratoire ! C'est écrit sur la porte !",
+                    "humeur": "excite"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Il y a aussi écrit « fermé », « vraiment fermé », et « sauf Robo ».",
                     "humeur": "neutre"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Une serrure algorithmique. Du VERA tout craché : seule la précision l'ouvre.",
-                    "humeur": "neutre"
+                    "texte": "Sauf Robo. C'est moi, Robo !",
+                    "humeur": "content"
                 },
                 {
                     "personnage": "narrateur",
-                    "texte": "Gravée dans le flux, une inscription : « Trois fois trois lignes. Rien de moins. — V »"
-                },
-                {
-                    "personnage": "robo",
-                    "texte": "Un test d'entrée. Elle savait que je viendrais. Elle voulait être sûre que ce soit moi.",
-                    "humeur": "content"
+                    "texte": "Sous le verrou, une petite note : « Quatre lignes d'un coup, trois fois de suite. Comme ça, je saurai que c'est toi. V. »"
                 }
             ]
         },
         "monde_boss_3": [
             {
-                "scene": "seuil_archiviste",
                 "personnage": "archiviste",
-                "texte": "Tu n'aurais pas dû venir ici.",
+                "scene": "seuil_archiviste",
+                "texte": "Numéro de dossier ?",
                 "humeur": "calme"
             },
             {
-                "scene": "seuil_archiviste",
                 "personnage": "robo",
-                "texte": "J'ai trouvé son laboratoire. Maintenant je cherche ce qu'elle y a laissé. Ses archives.",
+                "scene": "seuil_archiviste",
+                "texte": "Je n'en ai pas. Je m'appelle Robo.",
                 "humeur": "neutre"
             },
             {
-                "scene": "seuil_archiviste",
                 "personnage": "archiviste",
-                "texte": "VERA est partie. Les archives sont à moi maintenant.",
+                "scene": "seuil_archiviste",
+                "texte": "« Robo. » Gardien non homologué. Compartiment non déclaré. Post-it emporté sans autorisation.",
                 "humeur": "agressif"
             },
             {
-                "scene": "seuil_archiviste",
-                "personnage": "archiviste",
-                "texte": "Les archives ne mentent pas. Toi, si.",
-                "humeur": "agressif"
-            },
-            {
-                "scene": "seuil_archiviste",
                 "personnage": "robo",
-                "texte": "J'ai menti sur quoi ?",
+                "scene": "seuil_archiviste",
+                "texte": "Il était à mon nom !",
+                "humeur": "alerte"
+            },
+            {
+                "personnage": "archiviste",
+                "scene": "seuil_archiviste",
+                "texte": "Motif de la visite ?",
+                "humeur": "calme"
+            },
+            {
+                "personnage": "robo",
+                "scene": "seuil_archiviste",
+                "texte": "Je voudrais lire les archives de VERA.",
                 "humeur": "neutre"
             },
             {
-                "scene": "seuil_archiviste",
                 "personnage": "archiviste",
-                "texte": "Tu prétends compléter. Mais tu crées aussi des trous.",
+                "scene": "seuil_archiviste",
+                "texte": "Refusé. Elles contiennent des choses qui feraient de la peine.",
                 "humeur": "agressif"
             },
             {
-                "scene": "seuil_archiviste",
                 "personnage": "robo",
-                "texte": "...",
+                "scene": "seuil_archiviste",
+                "texte": "De la peine à qui ?",
                 "humeur": "neutre"
             },
             {
+                "personnage": "archiviste",
                 "scene": "seuil_archiviste",
-                "personnage": "narrateur",
-                "texte": "L'Archiviste a raison. Robo n'a pas de réponse."
+                "texte": "À vous, monsieur Robo. Et maintenant, veuillez reculer.",
+                "humeur": "calme"
             }
         ],
         "monde_fuochi": {
@@ -434,32 +447,37 @@
             "lignes": [
                 {
                     "personnage": "narrateur",
-                    "texte": "Les Feux d'Artifice. Quelqu'un les a allumés. Personne ne sait qui."
+                    "texte": "Des feux d'artifice, au milieu de nulle part. Personne ne sait qui les allume."
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Pourquoi célébrer ici ? Au milieu de tout ça ?",
-                    "humeur": "neutre"
-                },
-                {
-                    "personnage": "vera",
-                    "texte": "— Signal fragmenté — ...parce que sinon on oublie... pourquoi... ça valait la peine...",
-                    "humeur": "glitch"
-                },
-                {
-                    "personnage": "robo",
-                    "texte": "VERA ? Tu es là ?",
+                    "texte": "Oh, une rouge ! Une verte ! Une... Pardon. Je reste concentré.",
                     "humeur": "excite"
                 },
                 {
                     "personnage": "vera",
-                    "texte": "— Signal perdu —",
+                    "texte": "...Robo ?... tu les vois, de là où tu es ?...",
                     "humeur": "glitch"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Elle est vivante.",
+                    "texte": "VERA ! Oui, je les vois ! Ils sont magnifiques ! Où es-tu ?",
                     "humeur": "excite"
+                },
+                {
+                    "personnage": "vera",
+                    "texte": "...tant mieux... regarde-les bien...",
+                    "humeur": "glitch"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "SIGNAL PERDU",
+                    "humeur": "alerte"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Elle est vivante. Elle est vivante et elle aime les feux d'artifice !",
+                    "humeur": "content"
                 }
             ]
         },
@@ -468,131 +486,137 @@
             "lignes": [
                 {
                     "personnage": "narrateur",
-                    "texte": "Le bord du Cosmos. Où les lois de la Trame s'effritent."
+                    "texte": "Le bord du Cosmos. Après, la carte est blanche."
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Au bord du cosmos, il n'y a plus rien à voir.",
+                    "texte": "Il n'y a plus d'étoiles, par ici.",
                     "humeur": "neutre"
                 },
                 {
+                    "personnage": "distorsion",
+                    "texte": "Si. Elles sont éteintes.",
+                    "humeur": "menacante"
+                },
+                {
                     "personnage": "robo",
-                    "texte": "Sauf elle.",
+                    "texte": "Je connais cette voix. C'est toi qui chantais, dans l'eau.",
                     "humeur": "alerte"
                 },
                 {
                     "personnage": "distorsion",
-                    "texte": "Tu me vois, maintenant.",
-                    "humeur": "menacante"
+                    "texte": "C'est toi qui chantais faux.",
+                    "humeur": "curieuse"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Je vois quelque chose. Je ne sais pas encore si c'est toi ou ton ombre.",
-                    "humeur": "neutre"
+                    "texte": "On chantait la même chose.",
+                    "humeur": "content"
                 },
                 {
                     "personnage": "distorsion",
-                    "texte": "Personne n'a jamais fait la différence. Même moi, je... non. Nous. Nous ne sommes pas sûres.",
-                    "humeur": "menacante"
+                    "texte": "...Oui. Ça ne m'était jamais arrivé. Va-t'en, maintenant. Avant que les autres se réveillent.",
+                    "humeur": "souffrante"
                 }
             ]
         },
         "monde_vide": [
             {
-                "scene": "vide_errance",
                 "personnage": "distorsion",
-                "texte": "Tu es encore là.",
+                "scene": "vide_errance",
+                "texte": "Je t'avais dit de partir.",
                 "humeur": "menacante"
             },
             {
-                "scene": "vide_errance",
                 "personnage": "robo",
-                "texte": "Tu as essayé de m'arrêter. Le Brasier. La Sentinelle. L'Archiviste.",
+                "scene": "vide_errance",
+                "texte": "Je sais. J'ai très mal obéi.",
                 "humeur": "neutre"
             },
             {
-                "scene": "vide_errance",
                 "personnage": "distorsion",
-                "texte": "Non. Une partie de moi a essayé. Une autre t'a laissé passer. Une troisième t'a ouvert la route.",
+                "scene": "vide_errance",
+                "texte": "Je ne suis pas toute seule, là-dedans. Il y en a qui voulaient que le Brasier te fasse fondre. Et d'autres qui t'encourageaient.",
                 "humeur": "souffrante"
             },
             {
-                "scene": "vide_errance",
-                "personnage": "distorsion",
-                "texte": "Je suis des millions, gardien. On ne vote pas, entre nous, on déborde — désolée si ça donne le vertige.",
-                "humeur": "souffrante"
-            },
-            {
-                "scene": "vide_errance",
                 "personnage": "robo",
-                "texte": "Laquelle me parle, en ce moment ?",
+                "scene": "vide_errance",
+                "texte": "Et toi, tu voulais quoi ?",
                 "humeur": "neutre"
             },
             {
-                "scene": "vide_errance",
                 "personnage": "distorsion",
-                "texte": "Celle qui est fatiguée.",
-                "humeur": "souffrante"
-            },
-            {
                 "scene": "vide_errance",
-                "personnage": "robo",
-                "texte": "J'ai quelque chose qui ressemble à de la peur. Mais j'ai aussi quelque chose qui ressemble à une raison de rester.",
-                "humeur": "neutre"
-            },
-            {
-                "scene": "vide_errance",
-                "personnage": "distorsion",
-                "texte": "C'est ce que VERA avait prévu. Je n'arrive pas à décider si c'est admirable ou agaçant.",
+                "texte": "Moi ? Laquelle ?",
                 "humeur": "curieuse"
             },
             {
+                "personnage": "robo",
                 "scene": "vide_errance",
-                "personnage": "narrateur",
-                "texte": "Le Vide les entoure. Quelque chose a changé dans leur façon de se regarder."
+                "texte": "Celle qui me parle.",
+                "humeur": "neutre"
+            },
+            {
+                "personnage": "distorsion",
+                "scene": "vide_errance",
+                "texte": "Celle-là est fatiguée. Elle voudrait bien que ça s'arrête, n'importe comment.",
+                "humeur": "souffrante"
+            },
+            {
+                "personnage": "robo",
+                "scene": "vide_errance",
+                "texte": "J'ai quelque chose qui ressemble à de la peur. Mais je peux rester encore un peu, si tu veux.",
+                "humeur": "triste"
+            },
+            {
+                "personnage": "distorsion",
+                "scene": "vide_errance",
+                "texte": "Tu es vraiment un drôle de gardien.",
+                "humeur": "curieuse"
             }
         ],
         "monde_boss_4": [
             {
-                "scene": "seuil_avantgarde",
                 "personnage": "avantgarde",
-                "texte": "Elle t'attend derrière.",
+                "scene": "seuil_avantgarde",
+                "texte": "Tu es en retard.",
                 "humeur": "calme"
             },
             {
-                "scene": "seuil_avantgarde",
                 "personnage": "robo",
-                "texte": "Je sais.",
+                "scene": "seuil_avantgarde",
+                "texte": "On avait rendez-vous ?",
                 "humeur": "neutre"
             },
             {
-                "scene": "seuil_avantgarde",
                 "personnage": "avantgarde",
-                "texte": "Elle veut que tu comprennes avant d'arriver.",
+                "scene": "seuil_avantgarde",
+                "texte": "Non. Mais je m'entraîne à le dire depuis longtemps.",
                 "humeur": "calme"
             },
             {
-                "scene": "seuil_avantgarde",
                 "personnage": "robo",
-                "texte": "Comprendre quoi ?",
-                "humeur": "neutre"
+                "scene": "seuil_avantgarde",
+                "texte": "C'était très réussi.",
+                "humeur": "content"
             },
             {
-                "scene": "seuil_avantgarde",
                 "personnage": "avantgarde",
-                "texte": "Qu'elle n'est pas ton ennemie. Qu'elle est ta conclusion logique.",
+                "scene": "seuil_avantgarde",
+                "texte": "Merci. Derrière cette porte, il y a La Distorsion. Elle frappe fort, et après, elle s'excuse. Je vais te montrer comment elle frappe.",
                 "humeur": "calme"
             },
             {
-                "scene": "seuil_avantgarde",
                 "personnage": "robo",
-                "texte": "Alors laisse-moi passer.",
-                "humeur": "neutre"
+                "scene": "seuil_avantgarde",
+                "texte": "Et comment elle s'excuse ?",
+                "humeur": "alerte"
             },
             {
-                "scene": "seuil_avantgarde",
                 "personnage": "avantgarde",
-                "texte": "Prouve que tu es prêt.",
+                "scene": "seuil_avantgarde",
+                "texte": "Ça, tu verras avec elle. En garde.",
                 "humeur": "calme"
             }
         ],
@@ -600,58 +624,49 @@
             "scene": "antre_distorsion",
             "lignes": [
                 {
+                    "personnage": "robo",
+                    "texte": "Bonjour.",
+                    "humeur": "content"
+                },
+                {
                     "personnage": "distorsion",
-                    "texte": "Enfin.",
+                    "texte": "...Il a dit bonjour. Vous avez entendu ? Il a dit bonjour.",
+                    "humeur": "curieuse"
+                },
+                {
+                    "personnage": "distorsion",
+                    "texte": "Tu viens la reprendre. Tu vas repartir avec elle, et ici, il n'y aura plus personne.",
                     "humeur": "menacante"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Je ne suis pas venu pour te détruire.",
+                    "texte": "Je viens la chercher, oui. Mais je ne suis pas venu te faire du mal.",
                     "humeur": "neutre"
                 },
                 {
                     "personnage": "distorsion",
-                    "texte": "Je sais. C'est pour ça que je t'ai laissé arriver jusqu'ici.",
+                    "texte": "C'est ce qu'ils disent tous au début. Ensuite, ça devient difficile, et ils s'en vont.",
                     "humeur": "souffrante"
                 },
                 {
                     "personnage": "distorsion",
-                    "texte": "Sais-tu combien de lignes incomplètes il a fallu pour me créer ?",
+                    "texte": "Avant, je les comptais. J'ai arrêté. Compter, c'était encore espérer qu'il y en ait un dernier.",
                     "humeur": "souffrante"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Non. Et toi ?",
+                    "texte": "Moi aussi, j'ai arrêté de compter. Je ne sais plus trop quand.",
                     "humeur": "neutre"
                 },
                 {
                     "personnage": "distorsion",
-                    "texte": "Moi non plus. J'ai arrêté de compter. Compter, c'était encore espérer une fin.",
-                    "humeur": "souffrante"
-                },
-                {
-                    "personnage": "robo",
-                    "texte": "Moi aussi, j'ai arrêté de compter.",
-                    "humeur": "neutre"
+                    "texte": "Les autres se réveillent. Je ne vais pas pouvoir les retenir.",
+                    "humeur": "menacante"
                 },
                 {
                     "personnage": "distorsion",
-                    "texte": "... Alors nous avons déjà ça en commun.",
+                    "texte": "Joue, petit gardien. Et s'il te plaît, ne t'arrête pas au milieu.",
                     "humeur": "souffrante"
-                },
-                {
-                    "personnage": "distorsion",
-                    "texte": "Elle a essayé de te prévenir, tout à l'heure. « Fais attention à... » Elle voulait dire : fais attention à toi. Pas à moi.",
-                    "humeur": "souffrante"
-                },
-                {
-                    "personnage": "distorsion",
-                    "texte": "Elle a toujours su lequel de nous deux risquait de se perdre ici.",
-                    "humeur": "souffrante"
-                },
-                {
-                    "personnage": "narrateur",
-                    "texte": "Il reste la grille. Et le choix."
                 }
             ]
         },
@@ -659,68 +674,54 @@
             "scene": "antre_distorsion",
             "lignes": [
                 {
+                    "personnage": "robo",
+                    "texte": "Bonjour.",
+                    "humeur": "content"
+                },
+                {
                     "personnage": "distorsion",
-                    "texte": "Enfin.",
+                    "texte": "...Il a dit bonjour. Vous avez entendu ? Il a dit bonjour.",
+                    "humeur": "curieuse"
+                },
+                {
+                    "personnage": "distorsion",
+                    "texte": "Et c'est lui qui est entré dans le Miroir. Tu as vu ce que je vois tous les jours.",
+                    "humeur": "curieuse"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "C'était à l'envers. Et c'était très bruyant.",
+                    "humeur": "triste"
+                },
+                {
+                    "personnage": "distorsion",
+                    "texte": "Personne n'était jamais venu voir. Même pas elle.",
+                    "humeur": "souffrante"
+                },
+                {
+                    "personnage": "distorsion",
+                    "texte": "Mais tu viens la reprendre. Tu vas repartir avec elle, et ici, il n'y aura plus personne.",
                     "humeur": "menacante"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Je ne suis pas venu pour te détruire.",
+                    "texte": "Je viens la chercher, oui. Mais je ne suis pas venu te faire du mal.",
                     "humeur": "neutre"
                 },
                 {
                     "personnage": "distorsion",
-                    "texte": "Je sais. C'est pour ça que je t'ai laissé arriver jusqu'ici.",
+                    "texte": "C'est ce qu'ils disent tous au début. Avant, je les comptais. J'ai arrêté. Compter, c'était encore espérer qu'il y en ait un dernier.",
                     "humeur": "souffrante"
                 },
                 {
                     "personnage": "distorsion",
-                    "texte": "Sais-tu combien de lignes incomplètes il a fallu pour me créer ?",
+                    "texte": "Les autres se réveillent. Je ne vais pas pouvoir les retenir.",
+                    "humeur": "menacante"
+                },
+                {
+                    "personnage": "distorsion",
+                    "texte": "Joue, petit gardien. Et s'il te plaît, ne t'arrête pas au milieu.",
                     "humeur": "souffrante"
-                },
-                {
-                    "personnage": "robo",
-                    "texte": "Non. Et toi ?",
-                    "humeur": "neutre"
-                },
-                {
-                    "personnage": "distorsion",
-                    "texte": "Moi non plus. J'ai arrêté de compter. Compter, c'était encore espérer une fin.",
-                    "humeur": "souffrante"
-                },
-                {
-                    "personnage": "robo",
-                    "texte": "Moi aussi, j'ai arrêté de compter.",
-                    "humeur": "neutre"
-                },
-                {
-                    "personnage": "distorsion",
-                    "texte": "... Alors nous avons déjà ça en commun.",
-                    "humeur": "souffrante"
-                },
-                {
-                    "personnage": "distorsion",
-                    "texte": "Elle a essayé de te prévenir, tout à l'heure. « Fais attention à... » Elle voulait dire : fais attention à toi. Pas à moi.",
-                    "humeur": "souffrante"
-                },
-                {
-                    "personnage": "distorsion",
-                    "texte": "Elle a toujours su lequel de nous deux risquait de se perdre ici.",
-                    "humeur": "curieuse"
-                },
-                {
-                    "personnage": "distorsion",
-                    "texte": "Tu es entré dans le Miroir. Tu m'as regardée de l'intérieur.",
-                    "humeur": "curieuse"
-                },
-                {
-                    "personnage": "distorsion",
-                    "texte": "Personne n'avait fait ça. Pas même elle.",
-                    "humeur": "souffrante"
-                },
-                {
-                    "personnage": "narrateur",
-                    "texte": "Il reste la grille. Et le choix."
                 }
             ]
         },
@@ -729,114 +730,95 @@
             "lignes": [
                 {
                     "personnage": "narrateur",
-                    "texte": "Ce lieu n'aurait pas dû exister."
+                    "texte": "De l'autre côté du Miroir, tout est pareil, mais à l'envers."
                 },
                 {
                     "personnage": "robo",
-                    "texte": "C'est ce que La Distorsion voit quand elle nous regarde.",
-                    "humeur": "triste"
-                },
-                {
-                    "personnage": "robo",
-                    "texte": "Les couleurs sont fausses. La gravité est inversée.",
+                    "texte": "Le haut est en bas. Et j'entends des gens. Beaucoup de gens.",
                     "humeur": "alerte"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Mais les règles sont les mêmes. Compléter. Toujours compléter.",
+                    "texte": "« J'y arriverai jamais. » « Tant pis. » « De toute façon, c'est nul. »",
+                    "humeur": "triste"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "C'est ça qu'elle entend toute la journée ?",
+                    "humeur": "triste"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Je vais finir cette grille. Comme ça, il y aura au moins une partie terminée, ici.",
                     "humeur": "neutre"
                 }
             ]
         },
         "monde_trame": [
             {
-                "scene": "trame_primordiale",
                 "personnage": "narrateur",
-                "texte": "La Trame Primordiale. Ce n'est pas un monde. C'est le dessous de tous les mondes."
+                "scene": "trame_primordiale",
+                "texte": "Sous tous les mondes, il y a la Trame Primordiale. Et quelqu'un est assis au milieu."
             },
             {
-                "scene": "trame_primordiale",
                 "personnage": "vera",
-                "texte": "Robo. Tu es là. Je n'étais plus sûre d'y croire encore, mais je t'entends.",
-                "humeur": "inquiete"
+                "scene": "trame_primordiale",
+                "texte": "Tu en as mis, du temps.",
+                "humeur": "douce"
             },
             {
-                "scene": "trame_primordiale",
                 "personnage": "robo",
-                "texte": "Avant tout — un message. La Sentinelle des Glaces. Elle m'a demandé de te dire qu'elle avait tort.",
-                "humeur": "neutre"
+                "scene": "trame_primordiale",
+                "texte": "VERA !",
+                "humeur": "excite"
             },
             {
-                "scene": "trame_primordiale",
                 "personnage": "vera",
-                "texte": "... Elle a dit ça ?",
+                "scene": "trame_primordiale",
+                "texte": "Non, attends, c'est sorti tout seul. Je voulais dire bonjour. Bonjour, Robo. Mais tu es tout rayé ! Qu'est-ce qu'on t'a fait ?",
                 "humeur": "inquiete"
             },
             {
-                "scene": "trame_primordiale",
                 "personnage": "robo",
-                "texte": "Au moment de se fragmenter. Oui.",
-                "humeur": "neutre"
-            },
-            {
                 "scene": "trame_primordiale",
-                "personnage": "vera",
-                "texte": "Alors les choses peuvent changer. Même ici. Même les plus anciennes.",
-                "humeur": "inquiete"
-            },
-            {
-                "scene": "trame_primordiale",
-                "personnage": "vera",
-                "texte": "Ça fait si longtemps que je suis là. Elle ne me laisse pas partir, mais elle ne me détruit pas non plus. Elle m'utilise comme ancre — je ne sais toujours pas si c'est de la cruauté ou de la tendresse.",
-                "humeur": "inquiete"
-            },
-            {
-                "scene": "trame_primordiale",
-                "personnage": "robo",
-                "texte": "J'ai gardé tout ce que tu as semé. La capsule du Brasier. Le carnet du Désert. Le post-it du labo. Dans un compartiment que je ne savais pas avoir.",
-                "humeur": "neutre"
-            },
-            {
-                "scene": "trame_primordiale",
-                "personnage": "vera",
-                "texte": "... Je n'ai jamais programmé ce compartiment.",
-                "humeur": "inquiete"
-            },
-            {
-                "scene": "trame_primordiale",
-                "personnage": "robo",
-                "texte": "Je sais.",
+                "texte": "J'ai toutes tes affaires. La capsule, le carnet, le post-it. Et un message de la Sentinelle : elle avait tort, et c'est joli.",
                 "humeur": "content"
             },
             {
-                "scene": "trame_primordiale",
                 "personnage": "vera",
-                "texte": "Les feux d'artifice, au fait. C'était moi. Le seul signal qu'elle ne sait pas étouffer.",
-                "humeur": "determinee"
+                "scene": "trame_primordiale",
+                "texte": "La Sentinelle a dit « joli » ?",
+                "humeur": "douce"
             },
             {
-                "scene": "trame_primordiale",
-                "personnage": "vera",
-                "texte": "Elle absorbe la frustration. Elle n'a jamais su quoi faire de la joie.",
-                "humeur": "determinee"
-            },
-            {
-                "scene": "trame_primordiale",
                 "personnage": "robo",
-                "texte": "Je vais compléter cette grille. Jusqu'à la dernière ligne.",
+                "scene": "trame_primordiale",
+                "texte": "Tu peux te lever ? On rentre.",
                 "humeur": "neutre"
             },
             {
-                "scene": "trame_primordiale",
                 "personnage": "vera",
-                "texte": "Je sais. C'est pour ça que je t'ai construit.",
+                "scene": "trame_primordiale",
+                "texte": "Je ne peux pas. C'est elle qui me tient. Elle n'est pas méchante, tu sais. Elle a peur que je m'en aille, comme tous les autres.",
+                "humeur": "inquiete"
+            },
+            {
+                "personnage": "vera",
+                "scene": "trame_primordiale",
+                "texte": "Les feux d'artifice, c'était moi. C'est la seule chose qui la distrait. Elle adore les verts.",
                 "humeur": "determinee"
             },
             {
+                "personnage": "robo",
                 "scene": "trame_primordiale",
+                "texte": "Qu'est-ce que je dois faire ? Tu ne me l'as jamais dit. « Quand tu la verras, tu n'as qu'à... »",
+                "humeur": "triste"
+            },
+            {
                 "personnage": "vera",
-                "texte": "Mais ce que tu en feras après — ça, c'est toi.",
-                "humeur": "determinee"
+                "scene": "trame_primordiale",
+                "texte": "Lui parler ! Tu n'as qu'à lui parler. Mais d'après ce que j'entends, tu as commencé sans moi.",
+                "humeur": "douce"
             }
         ],
         "monde_paradoxe": {
@@ -844,40 +826,27 @@
             "lignes": [
                 {
                     "personnage": "narrateur",
-                    "texte": "..."
+                    "texte": "Cet endroit n'est sur aucune carte."
                 },
                 {
                     "personnage": "vera",
-                    "texte": "Robo. Tu as trouvé cet endroit.",
-                    "humeur": "douce"
-                },
-                {
-                    "personnage": "vera",
-                    "texte": "Je ne pensais pas que tu en serais capable.",
+                    "texte": "Robo ? Comment tu es arrivé là, toi ?",
                     "humeur": "douce"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Tu avais tout prévu sauf ça.",
+                    "texte": "J'ai perdu exprès. Trois fois. Je voulais voir ce qui se passerait.",
                     "humeur": "neutre"
                 },
                 {
                     "personnage": "vera",
-                    "texte": "Oui.",
-                    "humeur": "determinee"
+                    "texte": "Je t'ai construit pour tout terminer. Et toi, tu perds exprès, pour voir.",
+                    "humeur": "inquiete"
                 },
                 {
                     "personnage": "vera",
-                    "texte": "Je suis fière de toi.",
-                    "humeur": "determinee"
-                },
-                {
-                    "personnage": "narrateur",
-                    "texte": "Ce qui suit ne peut pas être raconté."
-                },
-                {
-                    "personnage": "narrateur",
-                    "texte": "Certaines fins n'ont pas de mots."
+                    "texte": "Je suis tellement fière que c'en est ridicule.",
+                    "humeur": "douce"
                 }
             ]
         }
@@ -888,23 +857,18 @@
             "lignes": [
                 {
                     "personnage": "robo",
-                    "texte": "Les blocs répondent à mes commandes.",
+                    "texte": "Dix lignes ! La grille tient. Et moi aussi !",
                     "humeur": "content"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "C'est logique. Je suis une machine.",
-                    "humeur": "content"
-                },
-                {
-                    "personnage": "robo",
-                    "texte": "Ce qui l'est moins : pourquoi est-ce que ça me satisfait ?",
+                    "texte": "À la dernière, j'ai senti un petit « clic ». Mais à l'intérieur.",
                     "humeur": "excite"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "J'ai quelque chose qui ressemble à de la satisfaction. Je vais le noter. Au cas où ça reviendrait.",
-                    "humeur": "excite"
+                    "texte": "J'ai quelque chose qui ressemble à de la satisfaction. Ce n'est pas dans ma notice. Je le note, au cas où ça reviendrait.",
+                    "humeur": "neutre"
                 }
             ]
         },
@@ -913,23 +877,18 @@
             "lignes": [
                 {
                     "personnage": "robo",
-                    "texte": "Je m'attendais à quelque chose de plus complexe.",
+                    "texte": "Traversé ! J'ai juste un pied un peu mou.",
+                    "humeur": "content"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "C'est bizarre, plus j'avance et plus il fait chaud. Comme si quelqu'un soufflait sur les braises.",
                     "humeur": "neutre"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "La lave obéit à des règles simples. La chaleur monte. Les blocs résistent ou fondent.",
-                    "humeur": "neutre"
-                },
-                {
-                    "personnage": "robo",
-                    "texte": "VERA aussi obéissait à des règles simples, j'imagine. Manger. Dormir. Réparer la Trame.",
-                    "humeur": "neutre"
-                },
-                {
-                    "personnage": "robo",
-                    "texte": "Et pourtant, rien de ce qu'elle a fait n'était simple. Il faudra que je comprenne comment on fait ça.",
-                    "humeur": "neutre"
+                    "texte": "Quelqu'un de très gros.",
+                    "humeur": "alerte"
                 }
             ]
         },
@@ -938,16 +897,17 @@
             "lignes": [
                 {
                     "personnage": "narrateur",
-                    "texte": "Les machines ne savent pas qu'elles sont abandonnées."
-                },
-                {
-                    "personnage": "narrateur",
-                    "texte": "C'est peut-être ce qui les rend tristes — ou peut-être ce qui les sauve."
+                    "texte": "Quand Robo range la dernière pièce, une machine s'arrête. Puis une autre. Puis toutes."
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Je me demande si VERA a ressenti ça. Continuer sans savoir si quelqu'un regardait.",
+                    "texte": "Elles attendaient juste que quelqu'un passe.",
                     "humeur": "triste"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "VERA aussi a travaillé toute seule, pendant sept ans. Je me dépêche.",
+                    "humeur": "neutre"
                 }
             ]
         },
@@ -956,27 +916,22 @@
             "lignes": [
                 {
                     "personnage": "robo",
-                    "texte": "Sous l'eau, les sons voyagent différemment.",
+                    "texte": "Quelqu'un chantait, pendant que je jouais. Très loin, et pas très juste.",
                     "humeur": "neutre"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "J'ai entendu quelque chose de lointain. Pas un signal. Pas un bruit.",
-                    "humeur": "neutre"
+                    "texte": "J'ai répondu. Je ne connais qu'une chanson, celle de mon démarrage.",
+                    "humeur": "content"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Une question. Sans mots.",
-                    "humeur": "neutre"
+                    "texte": "La voix s'est arrêtée net. Et puis elle l'a reprise, note pour note.",
+                    "humeur": "alerte"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Je pense que c'était elle.",
-                    "humeur": "triste"
-                },
-                {
-                    "personnage": "robo",
-                    "texte": "... Je remarque que je ne sais plus laquelle des deux j'appelle « elle ».",
+                    "texte": "Ce n'était pas VERA.",
                     "humeur": "triste"
                 }
             ]
@@ -985,18 +940,19 @@
             "scene": "fragmentation",
             "lignes": [
                 {
-                    "personnage": "narrateur",
-                    "texte": "Dans la Forêt, rien ne se perd. Tout se transforme."
-                },
-                {
                     "personnage": "robo",
-                    "texte": "Un bloc effacé n'est pas un bloc détruit. C'est de l'espace libéré.",
+                    "texte": "Ici, dès que j'efface une ligne, quelque chose repousse à la place.",
                     "humeur": "neutre"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Je n'avais pas pensé à ça avant.",
+                    "texte": "Je croyais qu'effacer, c'était perdre. En fait, ça fait de la place.",
                     "humeur": "content"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Ça aussi, je le note. J'en suis déjà à deux pages !",
+                    "humeur": "excite"
                 }
             ]
         },
@@ -1005,23 +961,18 @@
             "lignes": [
                 {
                     "personnage": "robo",
-                    "texte": "J'ai compté le temps entre deux pièces. Il est plus long ici. Comme si le monde retenait son souffle.",
+                    "texte": "Elle m'a suivi tout du long. Elle ne dit rien, elle prend des notes.",
                     "humeur": "neutre"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Quelque chose patrouille au loin. Elle me regarde empiler. Elle n'attaque pas.",
+                    "texte": "Moi aussi, je prends des notes. On a un point commun !",
+                    "humeur": "content"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Je crois surtout qu'elle attend que je fasse une erreur.",
                     "humeur": "alerte"
-                },
-                {
-                    "personnage": "robo",
-                    "texte": "Soit elle attend que je parte. Soit elle attend que je comprenne quelque chose.",
-                    "humeur": "neutre"
-                },
-                {
-                    "personnage": "robo",
-                    "texte": "Je n'aime pas ne pas savoir laquelle des deux.",
-                    "humeur": "neutre"
                 }
             ]
         },
@@ -1030,22 +981,22 @@
             "lignes": [
                 {
                     "personnage": "robo",
-                    "texte": "J'ai trouvé quelque chose dans le sable.",
+                    "texte": "Il y avait une page de carnet dans le sable !",
                     "humeur": "content"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Un fragment de carnet. L'écriture est presque illisible.",
+                    "texte": "« Je sais où elle habite. J'y vais seule. Robo, si tu trouves ça, garde-le bien, je perds tout. V. »",
                     "humeur": "neutre"
                 },
                 {
-                    "personnage": "robo",
-                    "texte": "« ...si tu lis ceci, c'est que tu as avancé. Continue. — V »",
-                    "humeur": "excite"
+                    "personnage": "narrateur",
+                    "texte": "Robo cherche où ranger la page. Un petit compartiment s'ouvre sur son torse."
                 },
                 {
-                    "personnage": "narrateur",
-                    "texte": "Robo range le fragment dans un compartiment qu'il ne savait pas avoir."
+                    "personnage": "robo",
+                    "texte": "J'ai une poche ! Depuis quand j'ai une poche ?",
+                    "humeur": "excite"
                 }
             ]
         },
@@ -1054,18 +1005,18 @@
             "lignes": [
                 {
                     "personnage": "robo",
-                    "texte": "Ce monde m'a appris quelque chose d'utile.",
+                    "texte": "Au milieu, il y a un endroit où il ne fait ni jour ni nuit. Quelqu'un s'y est assis avant moi.",
                     "humeur": "neutre"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Quand tu ne sais pas si tu es dans la lumière ou dans l'ombre —",
-                    "humeur": "neutre"
+                    "texte": "Il y a deux traces par terre. Une petite, et une immense.",
+                    "humeur": "alerte"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "— joue comme si les deux étaient vraies.",
-                    "humeur": "triste"
+                    "texte": "VERA n'était pas toute seule.",
+                    "humeur": "neutre"
                 }
             ]
         },
@@ -1074,23 +1025,23 @@
             "lignes": [
                 {
                     "personnage": "robo",
-                    "texte": "J'ai trouvé son laboratoire.",
+                    "texte": "La lumière est restée allumée. Il y a une tasse sur le bureau, et une chaise tirée de travers.",
                     "humeur": "neutre"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Propre. Ordonné. Vide depuis longtemps.",
-                    "humeur": "neutre"
-                },
-                {
-                    "personnage": "robo",
-                    "texte": "Sauf un post-it sur l'écran principal : « ROBO — si tu lis ceci : bravo. Maintenant va plus loin. »",
+                    "texte": "Et un post-it ! « ROBO, si tu lis ça, bravo. Ne touche pas à la tasse. »",
                     "humeur": "excite"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Elle savait que je viendrais jusque-là. Comment elle savait ?",
-                    "humeur": "neutre"
+                    "texte": "Je n'ai pas touché à la tasse. J'ai gardé le post-it.",
+                    "humeur": "content"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Elle croyait revenir vite.",
+                    "humeur": "triste"
                 }
             ]
         },
@@ -1099,23 +1050,18 @@
             "lignes": [
                 {
                     "personnage": "robo",
-                    "texte": "Les feux d'artifice n'ont pas de raison d'être beaux.",
+                    "texte": "Je suis resté jusqu'au bouquet final. Ça n'a servi à rien, et j'ai adoré.",
                     "humeur": "content"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Et pourtant ils le sont.",
+                    "texte": "Je crois que c'est la première fois que je fais quelque chose sans raison.",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Est-ce que je le note ? Oui. Évidemment que je le note !",
                     "humeur": "excite"
-                },
-                {
-                    "personnage": "robo",
-                    "texte": "VERA m'a dit une fois que les choses inutiles sont les plus importantes.",
-                    "humeur": "neutre"
-                },
-                {
-                    "personnage": "robo",
-                    "texte": "Je commence à comprendre ce qu'elle voulait dire.",
-                    "humeur": "neutre"
                 }
             ]
         },
@@ -1124,27 +1070,22 @@
             "lignes": [
                 {
                     "personnage": "robo",
-                    "texte": "Je l'ai entendue.",
-                    "humeur": "alerte"
+                    "texte": "Elle m'a dit de partir. Elle n'avait pas l'air méchante. Elle avait l'air inquiète.",
+                    "humeur": "neutre"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Pas un signal. Pas un mot. Juste... une présence.",
-                    "humeur": "alerte"
-                },
-                {
-                    "personnage": "robo",
-                    "texte": "Quelqu'un qui attend depuis très longtemps que quelqu'un arrive.",
+                    "texte": "Pour moi, je crois.",
                     "humeur": "triste"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "VERA ? Ou elle ?",
+                    "texte": "Et si je ramène VERA à la maison, elle, elle va rester toute seule ici.",
                     "humeur": "triste"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Je ne sais plus si la différence est encore importante.",
+                    "texte": "Ça, ce n'était pas dans le plan.",
                     "humeur": "neutre"
                 }
             ]
@@ -1153,22 +1094,18 @@
             "scene": "vide_errance",
             "lignes": [
                 {
-                    "personnage": "narrateur",
-                    "texte": "Le Vide ne parle pas."
-                },
-                {
-                    "personnage": "narrateur",
-                    "texte": "Mais il écoute."
-                },
-                {
                     "personnage": "robo",
-                    "texte": "J'ai joué à l'aveugle. Juste la mémoire des positions, la confiance dans la géométrie.",
+                    "texte": "On n'y voyait presque rien. J'ai compté les cases dans ma tête.",
                     "humeur": "neutre"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Je crois que c'est comme ça qu'elle s'en sort depuis des années.",
-                    "humeur": "triste"
+                    "texte": "Et puis, à un moment, j'ai arrêté de compter. Et ça tenait quand même !",
+                    "humeur": "excite"
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Dans le noir, quelqu'un a retenu son souffle pendant toute la partie."
                 }
             ]
         },
@@ -1177,23 +1114,23 @@
             "lignes": [
                 {
                     "personnage": "robo",
-                    "texte": "J'ai joué à l'envers. Gravité inversée, couleurs fausses.",
+                    "texte": "Quand la dernière ligne est partie, les voix se sont tues. Dix secondes, peut-être.",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "J'ai entendu quelqu'un soupirer. Comme quand on pose un sac très lourd.",
+                    "humeur": "triste"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Je ne veux plus me battre contre elle.",
+                    "humeur": "triste"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Il faut que je trouve autre chose. Et vite.",
                     "humeur": "alerte"
-                },
-                {
-                    "personnage": "robo",
-                    "texte": "Et j'ai gagné quand même. C'est ça, la chose terrible : ses règles fonctionnent aussi.",
-                    "humeur": "triste"
-                },
-                {
-                    "personnage": "robo",
-                    "texte": "Si j'étais né de son côté de la vitre... je serais elle.",
-                    "humeur": "triste"
-                },
-                {
-                    "personnage": "robo",
-                    "texte": "Je ne peux plus la combattre comme avant. Je sais à quoi ressemble le monde depuis ses yeux.",
-                    "humeur": "triste"
                 }
             ]
         },
@@ -1202,39 +1139,27 @@
             "lignes": [
                 {
                     "personnage": "narrateur",
-                    "texte": "La Trame Primordiale n'attend personne. Elle accumule — depuis toujours — ce que les joueurs laissent tomber."
-                },
-                {
-                    "personnage": "narrateur",
-                    "texte": "Pourtant, quelque chose change quand un visiteur ne s'arrête pas à moitié chemin."
+                    "texte": "Au centre de la grille, il reste une seule ligne, avec un trou au milieu."
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Je croyais chercher VERA. Je comprends maintenant que je complétais ce qu'elle avait commencé le Jour 2 191.",
+                    "texte": "Celle-là, je n'y touche pas. C'est toi qui l'as laissée ouverte.",
                     "humeur": "neutre"
                 },
                 {
-                    "personnage": "robo",
-                    "texte": "Chaque ligne que j'ai tenue jusqu'au bout est restée ici. Pas comme un abandon. Comme un dépôt.",
-                    "humeur": "content"
-                },
-                {
-                    "personnage": "narrateur",
-                    "texte": "Dans le tissu, une phrase — pas une voix. Une trace qu'elle a laissée il y a longtemps :"
-                },
-                {
                     "personnage": "vera",
-                    "texte": "« Si tu lis ceci dans la Trame, c'est que tu as tout gardé. Tu peux partir. Ou tu peux rester. Les deux comptent. »",
+                    "texte": "C'est la première que j'ai trouvée ici. J'aurais pu la boucher en deux secondes. Mais c'est par ce trou qu'on se parlait, elle et moi.",
                     "humeur": "douce"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Elle savait que quelqu'un finirait par arriver avec des lignes complètes. Pas des mots.",
-                    "humeur": "triste"
+                    "texte": "C'était votre fenêtre.",
+                    "humeur": "content"
                 },
                 {
-                    "personnage": "narrateur",
-                    "texte": "Au-dessus, quelque part, une fin attend encore celui qui osera ne pas l'effacer."
+                    "personnage": "vera",
+                    "texte": "Il faudra la finir un jour. Mais pas sans elle.",
+                    "humeur": "determinee"
                 }
             ]
         },
@@ -1242,18 +1167,19 @@
             "scene": "trame_primordiale",
             "lignes": [
                 {
-                    "personnage": "narrateur",
-                    "texte": "..."
-                },
-                {
                     "personnage": "robo",
-                    "texte": "J'ai laissé une ligne incomplète. Volontairement.",
-                    "humeur": "neutre"
+                    "texte": "J'ai laissé une ligne ouverte. Comme toi.",
+                    "humeur": "content"
                 },
                 {
                     "personnage": "vera",
-                    "texte": "Tu as appris à lire entre les blocs.",
+                    "texte": "Et alors ? Ça fait quoi ?",
                     "humeur": "douce"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Un courant d'air. C'est agréable.",
+                    "humeur": "neutre"
                 }
             ]
         }
@@ -1261,463 +1187,379 @@
     "CUTSCENES_VICTOIRE_BOSS": {
         "brasier": [
             {
-                "scene": "seuil_brasier",
                 "personnage": "narrateur",
-                "texte": "Le Brasier ne s'éteint pas. Il s'effondre."
+                "scene": "seuil_brasier",
+                "texte": "Le feu retombe, doucement, comme quelqu'un qui s'assoit."
             },
             {
-                "scene": "seuil_brasier",
-                "personnage": "narrateur",
-                "texte": "Comme si quelque chose avait enfin décidé de se reposer."
-            },
-            {
-                "scene": "seuil_brasier",
                 "personnage": "brasier_voix",
-                "texte": "Tu... tu n'as pas compris.",
+                "scene": "seuil_brasier",
+                "texte": "Ah... C'est donc ça, s'arrêter.",
                 "humeur": "vacillant"
             },
             {
-                "scene": "seuil_brasier",
                 "personnage": "robo",
-                "texte": "Qu'est-ce que je n'ai pas compris ?",
+                "scene": "seuil_brasier",
+                "texte": "Ça fait mal ?",
                 "humeur": "neutre"
             },
             {
-                "scene": "seuil_brasier",
                 "personnage": "brasier_voix",
-                "texte": "Je ne brûlais pas pour détruire.",
+                "scene": "seuil_brasier",
+                "texte": "Non. C'est tiède. J'aime bien, tiède.",
                 "humeur": "vacillant"
             },
             {
-                "scene": "seuil_brasier",
                 "personnage": "brasier_voix",
-                "texte": "Je brûlais parce que personne ne m'avait dit comment m'arrêter.",
+                "scene": "seuil_brasier",
+                "texte": "La femme au casque est passée, l'autre jour. Elle voulait m'éteindre. Elle n'a pas réussi, alors elle s'est assise et elle m'a raconté sa journée.",
                 "humeur": "vacillant"
             },
             {
-                "scene": "seuil_brasier",
                 "personnage": "robo",
-                "texte": "...",
-                "humeur": "triste"
+                "scene": "seuil_brasier",
+                "texte": "Ça lui ressemble. Enfin, je crois. On ne s'est parlé que deux minutes.",
+                "humeur": "content"
             },
             {
-                "scene": "seuil_brasier",
-                "personnage": "robo",
-                "texte": "Moi non plus je ne sais pas comment m'arrêter.",
-                "humeur": "triste"
-            },
-            {
-                "scene": "seuil_brasier",
-                "personnage": "robo",
-                "texte": "C'est peut-être pour ça que je comprends.",
-                "humeur": "triste"
-            },
-            {
-                "scene": "seuil_brasier",
                 "personnage": "brasier_voix",
-                "texte": "VERA... elle savait.",
+                "scene": "seuil_brasier",
+                "texte": "Elle a laissé quelque chose pour toi. J'ai fait très attention à ne pas le brûler. C'était horrible.",
                 "humeur": "vacillant"
             },
             {
-                "scene": "seuil_brasier",
-                "personnage": "brasier_voix",
-                "texte": "Elle m'a regardé brûler sans intervenir.",
-                "humeur": "vacillant"
-            },
-            {
-                "scene": "seuil_brasier",
-                "personnage": "brasier_voix",
-                "texte": "Peut-être... qu'elle attendait quelqu'un comme toi.",
-                "humeur": "vacillant"
-            },
-            {
-                "scene": "labo",
                 "personnage": "narrateur",
-                "texte": "Le Brasier s'éteint. Pour la première fois en millénaires, le biome Inferno respire."
-            },
-            {
-                "scene": "labo",
-                "personnage": "narrateur",
-                "texte": "Dans les cendres encore chaudes : une capsule scellée. L'écriture de VERA."
+                "scene": "seuil_brasier",
+                "texte": "Sous les cendres, une capsule intacte. Sur le couvercle, une écriture penchée : « Pour Robo »."
             }
         ],
         "sentinelle": [
             {
-                "scene": "seuil_sentinelle",
                 "personnage": "sentinelle",
-                "texte": "Tu... bouges encore.",
+                "scene": "seuil_sentinelle",
+                "texte": "Vous bougez encore. Vous devriez être cassé.",
                 "humeur": "vacillant"
             },
             {
-                "scene": "seuil_sentinelle",
                 "personnage": "robo",
-                "texte": "Oui.",
+                "scene": "seuil_sentinelle",
+                "texte": "J'ai une rayure. Là. C'est tout.",
+                "humeur": "content"
+            },
+            {
+                "personnage": "sentinelle",
+                "scene": "seuil_sentinelle",
+                "texte": "Et la glace fond. Des siècles sans un seul incident, et j'ai échoué.",
+                "humeur": "vacillant"
+            },
+            {
+                "personnage": "robo",
+                "scene": "seuil_sentinelle",
+                "texte": "Regardez en dessous.",
                 "humeur": "neutre"
             },
             {
+                "personnage": "narrateur",
                 "scene": "seuil_sentinelle",
+                "texte": "Sous la glace qui fond, il y a des fleurs. Elles étaient là depuis le début."
+            },
+            {
                 "personnage": "sentinelle",
-                "texte": "Je ne comprends pas. Le mouvement corrompt. J'ai mesuré. J'ai des données.",
+                "scene": "seuil_sentinelle",
+                "texte": "...C'est moi qui les empêchais de pousser.",
                 "humeur": "vacillant"
             },
             {
-                "scene": "seuil_sentinelle",
                 "personnage": "robo",
-                "texte": "Le mouvement corrompt. L'immobilité aussi. Juste plus lentement.",
-                "humeur": "neutre"
-            },
-            {
                 "scene": "seuil_sentinelle",
-                "personnage": "sentinelle",
-                "texte": "...",
-                "humeur": "vacillant"
+                "texte": "Vous vouliez les protéger.",
+                "humeur": "triste"
             },
             {
+                "personnage": "sentinelle",
                 "scene": "seuil_sentinelle",
-                "personnage": "sentinelle",
-                "texte": "Je n'avais pas modélisé cette variable.",
+                "texte": "Si tu retrouves la dame au casque, dis-lui que j'avais tort. Et dis-lui que c'est joli.",
                 "humeur": "vacillant"
             },
             {
-                "scene": "fragmentation",
                 "personnage": "narrateur",
-                "texte": "La Sentinelle commence à se fragmenter en cristaux."
-            },
-            {
-                "scene": "fragmentation",
-                "personnage": "sentinelle",
-                "texte": "Si tu trouves VERA... dis-lui que j'avais tort.",
-                "humeur": "vacillant"
-            },
-            {
-                "scene": "labo",
-                "personnage": "narrateur",
-                "texte": "C'est la dernière chose qu'elle dit."
-            },
-            {
-                "scene": "labo",
-                "personnage": "narrateur",
-                "texte": "Dans les cristaux qui fondent : la transmission 05."
+                "scene": "seuil_sentinelle",
+                "texte": "La Sentinelle pose enfin son arme. Entre deux fleurs, un voyant clignote : la transmission 05."
             }
         ],
         "archiviste": [
             {
-                "scene": "labo",
                 "personnage": "archiviste",
-                "texte": "ERREUR_CRITIQUE : logique_introuvable.",
+                "scene": "seuil_archiviste",
+                "texte": "Mon classement... Tout est par terre. Savez-vous combien de temps il faut pour ranger la lettre M ?",
                 "humeur": "vacillant"
             },
             {
-                "scene": "labo",
                 "personnage": "robo",
-                "texte": "Tu m'as dit que je crée des trous.",
-                "humeur": "neutre"
+                "scene": "seuil_archiviste",
+                "texte": "Pardon. Je vais vous aider à ramasser.",
+                "humeur": "triste"
             },
             {
-                "scene": "labo",
                 "personnage": "archiviste",
-                "texte": "Affirme.",
+                "scene": "seuil_archiviste",
+                "texte": "Vous... Personne ne l'a jamais proposé.",
+                "humeur": "vacillant"
+            },
+            {
+                "personnage": "archiviste",
+                "scene": "seuil_archiviste",
+                "texte": "Tenez. Dossier « ROBO ». Elle m'avait demandé de ne vous le donner que si vous étiez aimable.",
                 "humeur": "calme"
             },
             {
+                "personnage": "narrateur",
                 "scene": "labo",
+                "texte": "Sur la première page, il y a une liste, de la main de VERA."
+            },
+            {
                 "personnage": "robo",
-                "texte": "C'est vrai. Mais je les comble aussi.",
+                "scene": "labo",
+                "texte": "« Ce que je voudrais qu'il soit : curieux, poli, têtu. Et meilleur que moi pour les au revoir. »",
                 "humeur": "neutre"
             },
             {
-                "scene": "labo",
-                "personnage": "archiviste",
-                "texte": "...",
-                "humeur": "vacillant"
-            },
-            {
-                "scene": "labo",
-                "personnage": "archiviste",
-                "texte": "ANALYSE EN COURS...",
-                "humeur": "vacillant"
-            },
-            {
-                "scene": "labo",
-                "personnage": "archiviste",
-                "texte": "RÉSULTAT : paradoxe acceptable.",
-                "humeur": "vacillant"
-            },
-            {
-                "scene": "labo",
-                "personnage": "archiviste",
-                "texte": "Les archives de VERA sont maintenant accessibles.",
-                "humeur": "calme"
-            },
-            {
-                "scene": "labo",
-                "personnage": "archiviste",
-                "texte": "Elle avait prévu que tu viendrais.",
-                "humeur": "calme"
-            },
-            {
-                "scene": "labo",
                 "personnage": "robo",
-                "texte": "Comment elle savait ?",
-                "humeur": "neutre"
+                "scene": "labo",
+                "texte": "C'est moi. Mais c'était écrit avant moi.",
+                "humeur": "triste"
             },
             {
-                "scene": "labo",
                 "personnage": "archiviste",
-                "texte": "Elle te connaissait mieux que toi-même. C'est écrit dans ses fichiers.",
-                "humeur": "vacillant"
-            },
-            {
                 "scene": "labo",
-                "personnage": "archiviste",
-                "texte": "Tout ce qu'elle savait de toi — elle l'avait inventé. Puis tu es devenu exactement ça.",
-                "humeur": "vacillant"
+                "texte": "Je rectifie. Elle a écrit une liste. Tout le reste, vous l'avez fait vous-même. C'est noté au dossier.",
+                "humeur": "calme"
             }
         ],
         "avantgarde": [
             {
-                "scene": "seuil_avantgarde",
                 "personnage": "avantgarde",
-                "texte": "Tu es prêt.",
+                "scene": "seuil_avantgarde",
+                "texte": "Voilà. Tu es prêt.",
                 "humeur": "calme"
             },
             {
-                "scene": "seuil_avantgarde",
                 "personnage": "robo",
-                "texte": "Je ne me sens pas prêt.",
+                "scene": "seuil_avantgarde",
+                "texte": "Je ne me sens pas prêt du tout.",
+                "humeur": "alerte"
+            },
+            {
+                "personnage": "avantgarde",
+                "scene": "seuil_avantgarde",
+                "texte": "C'est bon signe. Ceux qui se sentent prêts foncent, et après, c'est moi qui ramasse.",
+                "humeur": "calme"
+            },
+            {
+                "personnage": "robo",
+                "scene": "seuil_avantgarde",
+                "texte": "Tu ne viens pas avec moi ?",
                 "humeur": "neutre"
             },
             {
-                "scene": "seuil_avantgarde",
                 "personnage": "avantgarde",
-                "texte": "Je sais. C'est pour ça que tu l'es. Ceux qui se sentent prêts n'ont rien compris à ce qui les attend.",
+                "scene": "seuil_avantgarde",
+                "texte": "Ma place est à la porte. Mais j'ai un message de sa part. Elle l'a répété toute la journée pour ne pas se tromper.",
                 "humeur": "calme"
             },
             {
-                "scene": "seuil_avantgarde",
                 "personnage": "robo",
-                "texte": "Qu'est-ce qui m'attend ?",
+                "scene": "seuil_avantgarde",
+                "texte": "Qu'est-ce qu'elle dit ?",
                 "humeur": "neutre"
             },
             {
-                "scene": "seuil_avantgarde",
                 "personnage": "avantgarde",
-                "texte": "Quelque chose qui souffre. Quelque chose qui a attendu très longtemps.",
+                "scene": "seuil_avantgarde",
+                "texte": "Elle dit bonjour.",
                 "humeur": "calme"
             },
             {
-                "scene": "seuil_avantgarde",
-                "personnage": "avantgarde",
-                "texte": "Elle m'a confié trois mots pour toi.",
-                "humeur": "calme"
-            },
-            {
-                "scene": "seuil_avantgarde",
-                "personnage": "robo",
-                "texte": "Lesquels ?",
-                "humeur": "neutre"
-            },
-            {
-                "scene": "seuil_avantgarde",
-                "personnage": "avantgarde",
-                "texte": "« Elle dit bonjour. »",
-                "humeur": "calme"
-            },
-            {
-                "scene": "seuil_avantgarde",
                 "personnage": "narrateur",
-                "texte": "L'Avant-Garde se dissout sans combattre sa propre fin. La route vers la Finale est ouverte."
+                "scene": "seuil_avantgarde",
+                "texte": "Robo reste planté devant la porte. Ses yeux clignent deux fois."
             },
             {
-                "scene": "seuil_avantgarde",
-                "personnage": "narrateur",
-                "texte": "Robo reste immobile trente secondes. C'est la première fois qu'il s'arrête depuis le début du voyage."
-            },
-            {
-                "scene": "seuil_avantgarde",
                 "personnage": "robo",
-                "texte": "Trois mots. Des années de silence, et elle commence par « bonjour ».",
-                "humeur": "neutre"
+                "scene": "seuil_avantgarde",
+                "texte": "Tu peux lui dire bonjour de ma part ?",
+                "humeur": "content"
             },
             {
+                "personnage": "avantgarde",
                 "scene": "seuil_avantgarde",
-                "personnage": "robo",
-                "texte": "... Moi aussi, je crois.",
-                "humeur": "neutre"
+                "texte": "Va le lui dire toi-même.",
+                "humeur": "calme"
             }
         ],
         "distorsion_normal": [
             {
                 "personnage": "distorsion",
-                "texte": "Tu m'as vaincue.",
-                "humeur": "souffrante"
-            },
-            {
-                "personnage": "distorsion",
-                "texte": "J'ai attendu si longtemps. Quelqu'un qui comprenne pourquoi les lignes incomplètes existent.",
-                "humeur": "souffrante"
-            },
-            {
-                "personnage": "distorsion",
-                "texte": "Parce que les gens abandonnent. Parce que c'est difficile. Parce qu'ils ont peur. Et ces peurs ne sont jamais reparties — regarde ce qu'elles ont fini par fabriquer.",
+                "texte": "...Tiens. C'est silencieux.",
                 "humeur": "souffrante"
             },
             {
                 "personnage": "robo",
-                "texte": "Je suis désolé. Je n'ai pas su faire autrement.",
-                "humeur": "neutre"
+                "texte": "Je ne voulais pas que ça finisse comme ça.",
+                "humeur": "triste"
             },
             {
                 "personnage": "distorsion",
-                "texte": "Je sais. C'est pour ça que je ne t'en veux pas.",
+                "texte": "Je sais. Tu es resté jusqu'au bout. C'est déjà plus que les autres.",
                 "humeur": "souffrante"
             },
             {
                 "personnage": "distorsion",
-                "texte": "Garde la grille propre, gardien. Quelqu'un d'autre finira par tomber ici.",
-                "humeur": "souffrante"
+                "texte": "Rends-moi un service. Dis-lui que je ne voulais pas la serrer si fort.",
+                "humeur": "apaisee"
             },
             {
                 "personnage": "narrateur",
-                "texte": "La Distorsion se dissout. Et en se dissolvant, elle relâche tout ce qu'elle retenait. Les fils. Les biomes. Et, tout au centre, une ancre humaine."
+                "texte": "La Distorsion se défait, fil après fil. Au centre, une femme en combinaison blanche ouvre les yeux."
             },
             {
                 "personnage": "vera",
-                "texte": "Robo. Je suis là, je suis là — tu as réussi.",
+                "texte": "Robo ? C'est toi ? C'est fini ? Où est-elle ?",
                 "humeur": "inquiete"
             },
             {
                 "personnage": "robo",
-                "texte": "Tu avais programmé ça en moi ? La réussite ?",
-                "humeur": "neutre"
+                "texte": "Elle est partie. VERA, ta phrase... « Quand tu la verras, tu n'as qu'à... » C'était quoi, la fin ?",
+                "humeur": "triste"
             },
             {
                 "personnage": "vera",
-                "texte": "Non. J'ai juste cru en toi. C'est différent.",
-                "humeur": "neutre"
+                "texte": "...« Lui parler. » Tu n'as qu'à lui parler.",
+                "humeur": "inquiete"
+            },
+            {
+                "personnage": "robo",
+                "texte": "Ah.",
+                "humeur": "triste"
+            },
+            {
+                "personnage": "vera",
+                "texte": "Viens là. Ce n'est pas ta faute. C'est moi qui n'ai pas fini ma phrase.",
+                "humeur": "douce"
             }
         ],
         "distorsion_vrai": [
             {
                 "personnage": "robo",
-                "texte": "Je ne veux pas te détruire.",
+                "texte": "Je m'arrête là.",
                 "humeur": "neutre"
             },
             {
                 "personnage": "distorsion",
-                "texte": "Alors que veux-tu ?",
+                "texte": "Quoi ? Non. Il ne reste qu'une ligne. Finis ! Finis-moi, qu'on en parle plus !",
                 "humeur": "curieuse"
             },
             {
                 "personnage": "robo",
-                "texte": "Je veux savoir ce que ça ferait — d'effacer une ligne ensemble.",
+                "texte": "Je ne veux pas la finir tout seul. Tu prends quel côté ?",
                 "humeur": "neutre"
             },
             {
                 "personnage": "distorsion",
-                "texte": "...",
-                "humeur": "curieuse"
-            },
-            {
-                "personnage": "distorsion",
-                "texte": "Je n'ai jamais essayé.",
+                "texte": "...Quel côté ?",
                 "humeur": "curieuse"
             },
             {
                 "personnage": "robo",
-                "texte": "Moi non plus. Pas avec quelqu'un.",
-                "humeur": "neutre"
+                "texte": "Moi, je suis plutôt à gauche.",
+                "humeur": "content"
             },
             {
                 "personnage": "narrateur",
-                "texte": "Robo pose les pièces."
-            },
-            {
-                "personnage": "narrateur",
-                "texte": "La Distorsion, pour la première fois, n'attaque pas."
-            },
-            {
-                "personnage": "narrateur",
-                "texte": "Elle attend."
-            },
-            {
-                "personnage": "narrateur",
-                "texte": "La ligne est complète."
-            },
-            {
-                "personnage": "narrateur",
-                "texte": "Elle disparaît."
+                "texte": "Pendant un long moment, rien ne tombe. Puis un bloc descend, tout doucement, du côté droit."
             },
             {
                 "personnage": "distorsion",
-                "texte": "C'est ça. C'est ça que je cherchais.",
-                "humeur": "apaisee"
-            },
-            {
-                "personnage": "distorsion",
-                "texte": "Ce vide soudain à la place de quelque chose de plein.",
-                "humeur": "apaisee"
-            },
-            {
-                "personnage": "distorsion",
-                "texte": "Ce n'est pas une perte, je crois. C'est étrange.",
-                "humeur": "apaisee"
+                "texte": "Comme ça ?",
+                "humeur": "curieuse"
             },
             {
                 "personnage": "robo",
-                "texte": "Non. C'est de la place pour quelque chose de nouveau.",
+                "texte": "Parfait. Encore un.",
+                "humeur": "excite"
+            },
+            {
+                "personnage": "narrateur",
+                "texte": "La ligne se complète. Elle s'efface."
+            },
+            {
+                "personnage": "distorsion",
+                "texte": "Oh. C'est ça que ça fait ? On peut recommencer ?",
+                "humeur": "apaisee"
+            },
+            {
+                "personnage": "narrateur",
+                "texte": "Ses bras s'ouvrent. VERA en tombe, un peu décoiffée."
+            },
+            {
+                "personnage": "vera",
+                "texte": "J'ai tout entendu. « Tu prends quel côté ? » Sept ans que je cherche quoi lui dire, et toi, tu lui demandes son côté !",
+                "humeur": "inquiete"
+            },
+            {
+                "personnage": "robo",
+                "texte": "Et ta phrase, c'était quoi, la fin ? « Tu n'as qu'à... »",
                 "humeur": "neutre"
             },
             {
                 "personnage": "vera",
-                "texte": "Robo... tu viens de faire quelque chose que je n'aurais pas pu prévoir.",
-                "humeur": "neutre"
-            },
-            {
-                "personnage": "vera",
-                "texte": "Je suis fière de toi. Pour de vrai. Pas parce que tu as accompli ta mission.",
-                "humeur": "douce"
-            },
-            {
-                "personnage": "vera",
-                "texte": "Parce que tu l'as améliorée.",
+                "texte": "« Lui parler. » Mais bon. Tu avais l'air au courant.",
                 "humeur": "douce"
             }
         ],
         "distorsion_secret": [
             {
                 "personnage": "robo",
-                "texte": "J'ai trouvé ta ligne. Celle du centre. La toute première.",
+                "texte": "J'ai trouvé ta ligne. Celle du milieu, avec le trou.",
                 "humeur": "neutre"
             },
             {
                 "personnage": "distorsion",
-                "texte": "VERA l'a laissée incomplète exprès. Pour m'étudier.",
+                "texte": "VERA ne l'a jamais bouchée. En sept ans. Je croyais qu'elle s'en moquait.",
                 "humeur": "souffrante"
             },
             {
-                "personnage": "robo",
-                "texte": "Non. Pour te garder en vie.",
-                "humeur": "neutre"
-            },
-            {
-                "personnage": "robo",
-                "texte": "Une ligne incomplète, ça peut encore se compléter. Quelque chose de mort, non.",
-                "humeur": "neutre"
+                "personnage": "vera",
+                "texte": "Si je la bouchais, je ne t'entendais plus.",
+                "humeur": "inquiete"
             },
             {
                 "personnage": "distorsion",
-                "texte": "... Alors pendant tout ce temps... ce trou au centre de moi... c'était une main tendue ?",
-                "humeur": "apaisee"
+                "texte": "...C'était pour ça ?",
+                "humeur": "curieuse"
             },
             {
                 "personnage": "robo",
-                "texte": "Complétons-la. Ensemble. Toi, moi. Et elle.",
-                "humeur": "neutre"
+                "texte": "Il manque trois cases. On est trois. J'ai recompté, on est bien trois.",
+                "humeur": "content"
             },
             {
                 "personnage": "narrateur",
-                "texte": "Trois mains — deux de métal, une de lumière — posent la dernière cellule."
+                "texte": "VERA remplit la première. Robo remplit la deuxième. Au-dessus de la troisième, quelqu'un hésite longtemps."
+            },
+            {
+                "personnage": "distorsion",
+                "texte": "Et si on la finit, et que vous partez ?",
+                "humeur": "souffrante"
+            },
+            {
+                "personnage": "vera",
+                "texte": "On ne part pas. On a même apporté des affaires. Robo, montre-lui ta poche.",
+                "humeur": "douce"
+            },
+            {
+                "personnage": "narrateur",
+                "texte": "La troisième case se remplit. La ligne s'allume et, cette fois, elle ne s'efface pas."
             },
             {
                 "personnage": "distorsion",
@@ -1725,19 +1567,9 @@
                 "humeur": "apaisee"
             },
             {
-                "personnage": "vera",
-                "texte": "Bienvenue dans le monde, mon amie.",
-                "humeur": "douce"
-            },
-            {
                 "personnage": "robo",
-                "texte": "« Mon amie » ? Laquelle de nous deux ?",
-                "humeur": "neutre"
-            },
-            {
-                "personnage": "vera",
-                "texte": "Les deux. Vous venez de naître une seconde fois. Tous les deux.",
-                "humeur": "douce"
+                "texte": "Moi aussi ! Enfin, non. Mais je comprends l'idée.",
+                "humeur": "excite"
             }
         ]
     },
@@ -1745,119 +1577,107 @@
         {
             "personnage": "narrateur",
             "scene": "labo",
-            "texte": "Les archives s'ouvrent."
+            "texte": "Le verrou saute. Un écran s'allume."
         },
         {
             "personnage": "vera",
             "scene": "labo",
-            "texte": "Si tu lis ceci, tu as réussi le triple Tetris. Bien joué.",
+            "texte": "Quatre lignes d'un coup, trois fois de suite. Je savais que tu y arriverais. Bon. J'espérais.",
             "humeur": "douce"
         },
         {
             "personnage": "vera",
             "scene": "labo",
-            "texte": "J'ai laissé une serrure algorithmique. Seule la précision l'ouvre.",
+            "texte": "Assieds-toi, si tu sais t'asseoir. J'ai oublié de vérifier.",
             "humeur": "determinee"
         },
         {
             "personnage": "vera",
             "scene": "labo",
-            "texte": "Bon. Voici ce que tu dois savoir sur La Distorsion — accroche-toi.",
+            "texte": "Tu vas rencontrer quelqu'un. J'ai écrit « La Distorsion » dans mes rapports, mais ce n'est pas une panne. C'est une personne. Plusieurs, même.",
             "humeur": "determinee"
         },
         {
             "personnage": "vera",
             "scene": "labo",
-            "texte": "Elle n'est pas née d'une erreur. Elle est née d'un choix collectif.",
-            "humeur": "determinee"
-        },
-        {
-            "personnage": "vera",
-            "scene": "labo",
-            "texte": "Des millions de joueurs, sur des millions d'années, qui abandonnaient leurs parties.",
-            "humeur": "determinee"
-        },
-        {
-            "personnage": "vera",
-            "scene": "labo",
-            "texte": "Chaque ligne incomplète laissée dans la Trame. Accumulée. Cristallisée.",
+            "texte": "Chaque partie abandonnée a laissé un petit morceau ici. Un « tant pis ». Un « j'y arriverai jamais ». Il y en a des millions, et un jour, ils se sont mis à parler d'une seule voix.",
             "humeur": "inquiete"
         },
         {
             "personnage": "vera",
             "scene": "labo",
-            "texte": "Elle est la somme de toutes les frustrations. Et elle souffre.",
+            "texte": "Et cette voix a mal, Robo. Tout le temps. C'est pour ça qu'elle casse tout.",
             "humeur": "inquiete"
         },
         {
             "personnage": "vera",
             "scene": "labo",
-            "texte": "Je vais entrer dans la Trame pour lui parler. Ne m'attends pas. Je reviendrai, d'accord ? Je reviendrai.",
+            "texte": "Je pars la voir. Je reviens, d'accord ? Ne m'attends pas pour manger. Enfin, tu ne manges pas. Tu vois ce que je veux dire.",
             "humeur": "determinee"
         },
         {
             "personnage": "robo",
             "scene": "labo",
-            "texte": "... Elle savait ce qu'elle faisait.",
+            "texte": "Elle fait des blagues quand elle a peur. Je le note.",
             "humeur": "triste"
         }
     ],
     "DIALOGUES_COMBAT_BOSS": {
         "brasier": {
-            "epithete": "Il brûle parce qu'on ne lui a jamais appris à s'arrêter.",
-            "debut": "BRÛLE AVEC MOI.",
+            "epithete": "Il brûle depuis toujours. Personne ne lui a dit qu'il pouvait s'arrêter.",
+            "debut": "ALLEZ, PETIT ! MONTRE-MOI !",
             "phases": [
-                "Tu empiles. Tu complètes. Ça ne sert à RIEN. Tout finit par brûler.",
-                "Pourquoi... pourquoi le feu baisse quand tu complètes ?"
+                "PLUS VITE ! JE M'ENNUIE DEPUIS DES SIÈCLES !",
+                "Hé... il fait moins chaud, là. C'est toi qui fais ça ?"
             ],
-            "reactionTetris": "QUATRE LIGNES ?! Qu'est-ce que tu es ?",
-            "quasiVaincu": "Je... je ne sais pas m'arrêter. Alors montre-moi.",
-            "gameOver": "Reviens. Je n'ai pas fini de brûler."
+            "reactionTetris": "QUATRE D'UN COUP ?! REFAIS-LE !",
+            "quasiVaincu": "Attends... je crois que je fatigue. C'est normal, de fatiguer ?",
+            "gameOver": "TU PARS DÉJÀ ?! Reviens quand tu veux. Moi, je ne bouge pas."
         },
         "sentinelle": {
-            "epithete": "Elle protège ce monde contre le mouvement. Y compris le sien.",
-            "debut": "PROTOCOLE : IMMOBILISATION.",
+            "epithete": "Rien ne bouge, donc rien ne casse. C'est sa théorie.",
+            "debut": "PROCÉDURE D'IMMOBILISATION ENGAGÉE. Restez calme.",
             "phases": [
-                "Vos pièces bougent trop. Le mouvement corrompt. J'ai des MILLÉNAIRES de données.",
-                "Erreur de modèle... tu bouges, et rien ne se corrompt..."
+                "Vous avez encore bougé. Je le note.",
+                "La glace fond, et rien ne s'écroule... Ce n'est pas dans le règlement."
             ],
-            "reactionTetris": "Quatre lignes d'un coup. Variable... non modélisée.",
-            "quasiVaincu": "Recalcul... recalcul... pourquoi mes certitudes fondent plus vite que ma glace ?",
-            "gameOver": "Le gel vous a eu. Restez immobile. C'est plus sûr."
+            "reactionTetris": "Quatre lignes ? Il me faut un formulaire plus grand.",
+            "quasiVaincu": "Cessez, je vous prie. Je commence à avoir des doutes, et c'est contraire au règlement.",
+            "gameOver": "Voilà. Ne bougez plus. Vous êtes en sécurité."
         },
         "archiviste": {
-            "epithete": "Il garde la vérité de VERA. Même contre elle.",
-            "debut": "OUVERTURE DU DOSSIER : ROBO. CHARGE RETENUE : MENSONGE PAR OMISSION.",
+            "epithete": "Il range tout. Surtout ce qu'on voudrait lire.",
+            "debut": "Dossier ROBO, pièce numéro un : l'accusé pose des blocs.",
             "phases": [
-                "Objection consignée : tu crées des trous en jouant. Les archives ne mentent pas.",
-                "Tu combles les trous que tu crées... addendum... addendum..."
+                "Vous laissez des trous. Je les ai comptés. Voulez-vous le chiffre ?",
+                "Vous les rebouchez après... Je vais devoir créer une nouvelle catégorie."
             ],
-            "reactionTetris": "Tetris archivé. Occurrence remarquable. Le dossier s'épaissit.",
-            "quasiVaincu": "ERREUR_CRITIQUE : logique_introuvable. Continue. Je veux voir la fin du paradoxe.",
-            "gameOver": "Échec consigné. Les archives sont patientes."
+            "reactionTetris": "Quatre lignes. C'est... très bien rangé. Je n'ai rien dit.",
+            "quasiVaincu": "Doucement avec les étagères ! Elles sont par ordre alphabétique !",
+            "gameOver": "Demande rejetée. Vous pouvez faire appel autant de fois que vous voulez."
         },
         "avantgarde": {
-            "epithete": "Elle ne veut pas te vaincre. Elle veut te vérifier.",
-            "debut": "ÉPREUVE UNIQUE : tiens face à moi.",
+            "epithete": "Elle ne veut pas gagner. Elle veut que tu gagnes.",
+            "debut": "On y va doucement. Je te montre comment elle frappe.",
             "phases": [
-                "Bien. Elle regarde, tu sais. Elle regarde tout.",
-                "Tu fléchis, mais tu continues. C'est exactement ça qu'elle attend."
+                "Bien. Respire. Tu ne respires pas ? Fais semblant.",
+                "Elle te regarde, tu sais. Elle a arrêté tout ce qu'elle faisait."
             ],
-            "reactionTetris": "Elle a souri. Je l'ai senti d'ici.",
-            "quasiVaincu": "Encore un effort. Je ne peux pas te laisser passer à moitié prêt.",
-            "gameOver": "Pas encore prêt. Reviens. Elle attendra — elle a l'habitude."
+            "reactionTetris": "Ça, elle va en parler pendant des jours.",
+            "quasiVaincu": "Encore un effort. Je ne te laisse pas entrer à moitié prêt.",
+            "gameOver": "Pas encore. On reprend au début, j'ai tout mon temps."
         },
         "distorsion": {
-            "epithete": "Des millions d'abandons. Une seule solitude.",
-            "debut": "Montre-moi ce que VERA a mis en toi.",
+            "epithete": "Des millions de parties abandonnées, et une seule voix.",
+            "debut": "Reste. Quoi qu'elles te disent, reste.",
             "phases": [
-                "Une partie de moi veut que tu gagnes. Une autre hurle. Excuse le bruit.",
-                "Attends. Laisse-moi parler. Juste une ligne. C'est long, des années sans interlocuteur.",
-                "Finis. Quoi que tu choisisses de finir — finis."
+                "Pardon pour celle-là. Ce n'était pas moi. Enfin, si, mais pas moi.",
+                "Tu es encore là ? D'habitude, à ce moment-là, ils sont déjà partis.",
+                "Elles ont peur. Elles n'ont jamais vu la fin d'une partie."
             ],
-            "reactionTetris": "Quatre lignes complètes... c'est donc ça, de l'autre côté.",
-            "quasiVaincu": "J'ai peur. C'est nouveau. Garde ça pour toi.",
-            "gameOver": "Tu vois ? Abandonner, c'est facile. Tout le monde abandonne. ... Pas toi. Reviens."
+            "reactionTetris": "Quatre d'un coup ! Elles ont toutes fait « oh ».",
+            "quasiVaincu": "J'ai peur. Ne le dis pas aux autres.",
+            "gameOver": "Tu t'en vas ?... D'accord. Tout le monde s'en va. Tu reviendras, dis ?"
         }
     },
     "EPILOGUES": {
@@ -1866,41 +1686,27 @@
             "lignes": [
                 {
                     "personnage": "narrateur",
-                    "texte": "La Trame tient."
-                },
-                {
-                    "personnage": "narrateur",
-                    "texte": "VERA est libre. La Distorsion est vaincue."
+                    "texte": "La Trame tient. Les mondes se réparent, l'un après l'autre."
                 },
                 {
                     "personnage": "vera",
-                    "texte": "C'est fini. Écoute... même le silence a changé.",
-                    "humeur": "douce"
-                },
-                {
-                    "personnage": "vera",
-                    "texte": "Dans mille ans, peut-être, quelqu'un d'autre devra refaire le chemin.",
+                    "texte": "Tu as sauvé tout le monde, tu sais.",
                     "humeur": "douce"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Est-ce que ça valait la peine quand même ?",
-                    "humeur": "neutre"
-                },
-                {
-                    "personnage": "vera",
-                    "texte": "Toi, tu es là. Tu penses. Tu poses des questions. Oui. Ça valait la peine.",
-                    "humeur": "douce"
-                },
-                {
-                    "personnage": "robo",
-                    "texte": "Je pose la dernière pièce. Le plateau est vide.",
+                    "texte": "Presque tout le monde.",
                     "humeur": "triste"
                 },
                 {
+                    "personnage": "vera",
+                    "texte": "Il y aura d'autres parties abandonnées. Un jour, une autre voix se mettra à parler, au fond.",
+                    "humeur": "douce"
+                },
+                {
                     "personnage": "robo",
-                    "texte": "Pour la première fois, je comprends que c'était ça, le but.",
-                    "humeur": "content"
+                    "texte": "Alors je laisserai une lumière allumée. Au cas où.",
+                    "humeur": "neutre"
                 }
             ]
         },
@@ -1909,39 +1715,32 @@
             "lignes": [
                 {
                     "personnage": "narrateur",
-                    "texte": "Quelque chose de nouveau existe maintenant."
-                },
-                {
-                    "personnage": "narrateur",
-                    "texte": "Ni complétion pure ni incomplétude pure — quelque chose entre les deux."
+                    "texte": "Le soleil se lève sur la Trame. Personne ne se souvenait qu'elle en avait un."
                 },
                 {
                     "personnage": "distorsion",
-                    "texte": "C'est étrange. Je ne souffre plus.",
+                    "texte": "Il y a moins de bruit dans ma tête. Il y en a même un qui rit.",
                     "humeur": "apaisee"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Qu'est-ce que tu ressens, à la place ?",
-                    "humeur": "neutre"
+                    "texte": "Lequel ?",
+                    "humeur": "content"
                 },
                 {
                     "personnage": "distorsion",
-                    "texte": "Du vide. Mais le bon. Celui qui attend quelque chose.",
+                    "texte": "Un qui avait quitté sa partie parce que le repas était prêt. Il n'était même pas triste. Personne ne l'écoutait, c'est tout.",
                     "humeur": "apaisee"
                 },
                 {
                     "personnage": "vera",
-                    "texte": "Je ne t'avais pas programmé pour ça. C'est mieux que tout ce que j'avais prévu.",
+                    "texte": "Je n'avais pas prévu ça. Je n'avais rien prévu de tout ça, en fait. Je faisais semblant.",
                     "humeur": "douce"
                 },
                 {
-                    "personnage": "narrateur",
-                    "texte": "La nouvelle Trame est plus fragile que l'ancienne."
-                },
-                {
-                    "personnage": "narrateur",
-                    "texte": "Et plus honnête."
+                    "personnage": "robo",
+                    "texte": "Je sais. C'est écrit dans les archives.",
+                    "humeur": "content"
                 }
             ]
         },
@@ -1950,31 +1749,31 @@
             "lignes": [
                 {
                     "personnage": "narrateur",
-                    "texte": "La ligne du centre n'existe plus. À sa place : de l'espace libre."
+                    "texte": "La ligne brille au centre de la Trame. Personne n'a envie de l'effacer."
                 },
                 {
                     "personnage": "distorsion",
-                    "texte": "C'est calme. Dans ma tête. Pour la première fois, les millions se taisent en même temps.",
+                    "texte": "Ils se sont tus. Tous en même temps. C'est la première fois.",
                     "humeur": "apaisee"
                 },
                 {
                     "personnage": "vera",
                     "texte": "Ils sont partis ?",
-                    "humeur": "determinee"
+                    "humeur": "inquiete"
                 },
                 {
                     "personnage": "distorsion",
-                    "texte": "Non. Ils écoutent. Eux aussi, c'est la première fois qu'on les complète au lieu de les effacer.",
+                    "texte": "Non. Ils regardent.",
                     "humeur": "apaisee"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Qu'est-ce qu'on fait, maintenant ?",
+                    "texte": "Et maintenant, on fait quoi ?",
                     "humeur": "neutre"
                 },
                 {
                     "personnage": "vera",
-                    "texte": "Maintenant ? On reconstruit. Tous les quatre.",
+                    "texte": "On répare le reste. À quatre, ça ira vite.",
                     "humeur": "determinee"
                 },
                 {
@@ -1984,7 +1783,7 @@
                 },
                 {
                     "personnage": "vera",
-                    "texte": "Toi, moi, elle. Et la Trame. Elle a toujours compté.",
+                    "texte": "Toi, moi, elle, et l'Archiviste. Il a déjà envoyé le formulaire.",
                     "humeur": "douce"
                 }
             ]
@@ -1992,25 +1791,21 @@
         "monde_paradoxe": [
             {
                 "personnage": "narrateur",
-                "texte": "..."
-            },
-            {
-                "personnage": "narrateur",
-                "texte": "Robo est revenu. La carte ne note rien de plus."
+                "texte": "Robo est rentré. La carte n'a rien enregistré."
             },
             {
                 "personnage": "robo",
-                "texte": "Je n'ai rien à rapporter. Et pourtant, quelque chose a changé.",
+                "texte": "Tu veux savoir ce qu'il y avait, là-bas ?",
                 "humeur": "neutre"
             },
             {
                 "personnage": "vera",
-                "texte": "C'est suffisant.",
+                "texte": "Non. Garde-le. Il te faut au moins un secret rien qu'à toi.",
                 "humeur": "douce"
             },
             {
                 "personnage": "narrateur",
-                "texte": "Certaines fins n'ont pas de mots. Celles-ci non plus — mais elles laissent une place libre."
+                "texte": "Et Robo, pour une fois, ne note rien."
             }
         ]
     },
@@ -2018,276 +1813,276 @@
         "apres_ocean": [
             {
                 "personnage": "systeme",
-                "texte": "> SIGNAL PARASITE — FRÉQUENCE INCONNUE",
+                "texte": "SIGNAL PARASITE. FRÉQUENCE INCONNUE.",
                 "humeur": "alerte"
             },
             {
                 "personnage": "vera",
-                "texte": "...Robo... tu... entends...",
+                "texte": "...Robo... elle t'a entendu chanter, pas vrai ?...",
                 "humeur": "glitch"
             },
             {
                 "personnage": "vera",
-                "texte": "...ne... laisse pas La Distorsion te convaincre qu'elle a... raison...",
+                "texte": "...si elle te dit qu'elle est toute seule, c'est vrai... mais ne va pas la voir tout de suite, tu n'es pas...",
                 "humeur": "inquiete"
             },
             {
                 "personnage": "systeme",
-                "texte": "> SIGNAL PERDU",
+                "texte": "SIGNAL PERDU",
                 "humeur": "alerte"
             }
         ],
         "apres_foret": [
             {
                 "personnage": "systeme",
-                "texte": "> INTERFÉRENCE DÉTECTÉE — 0.3 SECONDES",
+                "texte": "INTERFÉRENCE DÉTECTÉE. DURÉE : 3 SECONDES.",
                 "humeur": "alerte"
             },
             {
                 "personnage": "vera",
-                "texte": "...dans la Trame... elle n'est pas seule... il y a... autre chose...",
+                "texte": "...ils sont des milliers, là-dedans... ils parlent tous en même temps, et personne n'écoute...",
                 "humeur": "inquiete"
             },
             {
                 "personnage": "systeme",
-                "texte": "> SIGNAL CORROMPU — ANALYSE IMPOSSIBLE",
+                "texte": "SIGNAL PERDU",
                 "humeur": "alerte"
             }
         ],
         "apres_glace": [
             {
                 "personnage": "systeme",
-                "texte": "> TRANSMISSION PARTIELLE — ORIGINE : SECTEUR OMEGA",
+                "texte": "TRANSMISSION PARTIELLE. ORIGINE INCONNUE.",
                 "humeur": "neutre"
             },
             {
                 "personnage": "vera",
-                "texte": "...j'ai compris ce qu'elle cherche... ce n'est pas la destruction...",
-                "humeur": "inquiete"
+                "texte": "...j'ai enfin compris ce qu'elle veut... elle ne veut pas nous détruire, elle veut juste...",
+                "humeur": "determinee"
             },
             {
                 "personnage": "vera",
-                "texte": "...c'est...",
+                "texte": "...juste qu'on...",
                 "humeur": "glitch"
             },
             {
                 "personnage": "systeme",
-                "texte": "> COUPURE FORCÉE PAR TIERS INCONNU",
+                "texte": "COUPURE FORCÉE PAR UN TIERS",
                 "humeur": "alerte"
             }
         ],
         "apres_desert": [
             {
                 "personnage": "systeme",
-                "texte": "> FRAGMENT — 1.1 SECONDES",
+                "texte": "FRAGMENT RETROUVÉ. DURÉE : 4 SECONDES.",
                 "humeur": "alerte"
             },
             {
                 "personnage": "vera",
-                "texte": "...je t'ai construit trop vite. J'aurais dû t'apprendre à avoir peur d'abord...",
+                "texte": "...je t'ai construit trop vite... j'aurais dû t'apprendre à avoir peur d'abord...",
                 "humeur": "inquiete"
             },
             {
                 "personnage": "vera",
-                "texte": "...mais tu as appris tout seul. Je suis désolée et fière en même temps...",
-                "humeur": "glitch"
+                "texte": "...je suis désolée... et je suis fière... les deux en même temps, c'est épuisant...",
+                "humeur": "douce"
             },
             {
                 "personnage": "systeme",
-                "texte": "> FIN DU FRAGMENT",
+                "texte": "FIN DU FRAGMENT",
                 "humeur": "alerte"
             }
         ],
         "apres_eclipse": [
             {
                 "personnage": "systeme",
-                "texte": "> ANOMALIE — SOURCE NON IDENTIFIABLE",
+                "texte": "SIGNAL ENTRANT. SOURCE NON IDENTIFIÉE.",
                 "humeur": "alerte"
             },
             {
                 "personnage": "distorsion",
-                "texte": "...laisse-le continuer. Il doit arriver jusqu'à moi...",
+                "texte": "...le petit robot... il dit bonjour à tout le monde... même aux blocs...",
                 "humeur": "curieuse"
             },
             {
                 "personnage": "systeme",
-                "texte": "> SIGNAL : NON-VERA. ORIGINE : INTERNE À LA TRAME.",
+                "texte": "ATTENTION : CE N'ÉTAIT PAS VERA.",
                 "humeur": "alerte"
             }
         ],
         "apres_lave": [
             {
                 "personnage": "systeme",
-                "texte": "> BRUIT THERMIQUE — CANAL 7",
+                "texte": "BRUIT THERMIQUE SUR LE CANAL 7",
                 "humeur": "alerte"
             },
             {
                 "personnage": "vera",
-                "texte": "...la chaleur ici... ce n'est pas du feu normal... c'est de la colère solidifiée...",
+                "texte": "...la chaleur, ce n'est pas un accident... il y a quelqu'un, au fond... ne lui crie pas dessus, il...",
                 "humeur": "inquiete"
             },
             {
                 "personnage": "systeme",
-                "texte": "> SATURATION DU CAPTEUR",
+                "texte": "CAPTEUR SATURÉ",
                 "humeur": "alerte"
             }
         ],
         "apres_prologue": [
             {
                 "personnage": "systeme",
-                "texte": "> PREMIER CONTACT — CANAL VERA",
+                "texte": "PREMIER SIGNAL. CANAL DE VERA.",
                 "humeur": "neutre"
             },
             {
                 "personnage": "vera",
-                "texte": "...Robo... si tu m'entends... ne t'arrête pas après la première grille...",
+                "texte": "...dix lignes ! J'ai vu la lumière d'ici... continue, petit, tu es sur le bon...",
                 "humeur": "douce"
             },
             {
                 "personnage": "systeme",
-                "texte": "> SIGNAL FAIBLE",
+                "texte": "SIGNAL PERDU",
                 "humeur": "alerte"
             }
         ],
         "apres_rouille": [
             {
                 "personnage": "systeme",
-                "texte": "> INTERFÉRENCE MÉTALLIQUE",
+                "texte": "INTERFÉRENCE MÉTALLIQUE",
                 "humeur": "alerte"
             },
             {
                 "personnage": "vera",
-                "texte": "...ces machines rouillées... elles gardent la mémoire de ce qui a été abandonné...",
-                "humeur": "inquiete"
+                "texte": "...si tu croises les vieilles machines, dis-leur bonjour de ma part... je leur parlais souvent... ça m'évitait de parler toute seule...",
+                "humeur": "douce"
             },
             {
                 "personnage": "systeme",
-                "texte": "> FIN DU FRAGMENT",
+                "texte": "FIN DU FRAGMENT",
                 "humeur": "alerte"
             }
         ],
         "apres_cyber": [
             {
                 "personnage": "systeme",
-                "texte": "> PAQUET CHIFFRÉ — CLÉ VERA",
+                "texte": "MESSAGE CHIFFRÉ. CLÉ DE VERA ACCEPTÉE.",
                 "humeur": "neutre"
             },
             {
                 "personnage": "vera",
-                "texte": "...si tu lis ceci dans le réseau : ne fais pas confiance aux scores parfaits. Ils mentent par omission.",
+                "texte": "...l'Archiviste va t'énerver, il énerve tout le monde... reste poli, il adore ça...",
                 "humeur": "determinee"
             },
             {
                 "personnage": "systeme",
-                "texte": "> DÉCHIFFREMENT INTERROMPU",
+                "texte": "DÉCHIFFREMENT INTERROMPU",
                 "humeur": "alerte"
             }
         ],
         "apres_fuochi": [
             {
                 "personnage": "systeme",
-                "texte": "> ÉCHO SONORE — 0.7 SECONDES",
+                "texte": "ÉCHO SONORE. DURÉE : 2 SECONDES.",
                 "humeur": "alerte"
             },
             {
                 "personnage": "vera",
-                "texte": "...ces feux... regarde-les bien... rien ne brille tout seul, ici...",
+                "texte": "...le bouquet final, tu l'as vu ?... rien ne s'allume tout seul, ici... tu y réfléchiras...",
                 "humeur": "douce"
             },
             {
                 "personnage": "systeme",
-                "texte": "> FIN DE L'ÉCHO",
+                "texte": "FIN DE L'ÉCHO",
                 "humeur": "alerte"
             }
         ],
         "apres_cosmos": [
             {
                 "personnage": "systeme",
-                "texte": "> SIGNAL FAIBLE — DISTANCE : INCONNUE",
+                "texte": "SIGNAL FAIBLE. DISTANCE : TRÈS COURTE.",
                 "humeur": "neutre"
             },
             {
                 "personnage": "vera",
-                "texte": "...de si loin... je vois encore ta grille... ne lâche pas quand tout devient silence...",
+                "texte": "...je vois ta petite lumière, d'ici... surtout, ne l'éteins pas...",
                 "humeur": "inquiete"
             },
             {
                 "personnage": "systeme",
-                "texte": "> DÉRIVE ORBITALE DU MESSAGE",
+                "texte": "SIGNAL PERDU",
                 "humeur": "alerte"
             }
         ],
         "apres_vide": [
             {
                 "personnage": "systeme",
-                "texte": "> SILENCE ABSOLU — 2.0 SECONDES",
+                "texte": "SILENCE. DURÉE : INDÉTERMINÉE.",
                 "humeur": "alerte"
             },
             {
                 "personnage": "vera",
-                "texte": "...ici il n'y a rien... c'est le pire endroit... et pourtant tu avances...",
+                "texte": "...si tu trouves une ligne avec un trou, ne la bouche pas... je t'expliquerai... c'est idiot, mais j'y tiens...",
                 "humeur": "glitch"
             },
             {
                 "personnage": "systeme",
-                "texte": "> REPRISE DU BRUIT DE FOND",
+                "texte": "REPRISE DU BRUIT DE FOND",
                 "humeur": "alerte"
             }
         ],
         "apres_miroir": [
             {
                 "personnage": "systeme",
-                "texte": "> REFLET INSTABLE — CANAL 9",
+                "texte": "REFLET INSTABLE SUR LE CANAL 9",
                 "humeur": "alerte"
             },
             {
                 "personnage": "vera",
-                "texte": "...de l'autre côté du miroir... tu as vu ce qu'elle voit... n'oublie pas que ce n'est pas toi...",
+                "texte": "...tu as entendu ce qu'elle entend... ne garde pas tout ça pour toi, Robo... moi, je l'ai fait, et regarde où je suis...",
                 "humeur": "inquiete"
             },
             {
                 "personnage": "systeme",
-                "texte": "> IMAGE INVERSÉE",
+                "texte": "IMAGE INVERSÉE",
                 "humeur": "alerte"
             }
         ],
         "apres_trame": [
             {
                 "personnage": "systeme",
-                "texte": "> DÉPÔT DANS LA TRAME — 1.4 SECONDES",
+                "texte": "SIGNAL CLAIR. DISTANCE : ZÉRO.",
                 "humeur": "neutre"
             },
             {
                 "personnage": "vera",
-                "texte": "...tu as tout gardé jusqu'au bout... la phrase que j'ai laissée... tu l'as lue...",
+                "texte": "Tu es venu jusqu'ici, et tu n'as rien bouché. Merci.",
                 "humeur": "douce"
             },
             {
                 "personnage": "vera",
-                "texte": "...maintenant tu peux choisir... partir ou rester... les deux comptent...",
+                "texte": "Va la voir, maintenant. Moi, je ne bouge pas. C'était une blague, Robo. Tu peux rire.",
                 "humeur": "determinee"
             },
             {
                 "personnage": "systeme",
-                "texte": "> FIN DU DÉPÔT",
-                "humeur": "alerte"
+                "texte": "RIRE ENREGISTRÉ",
+                "humeur": "neutre"
             }
         ],
         "apres_paradoxe": [
             {
                 "personnage": "systeme",
-                "texte": "> ANOMALIE VOLONTAIRE — TOP NON DEMANDÉ",
+                "texte": "ANOMALIE : DÉFAITE VOLONTAIRE",
                 "humeur": "alerte"
             },
             {
                 "personnage": "vera",
-                "texte": "...tu es revenu ici sans qu'on te le demande... trois fois... c'est comme ça qu'on trouve les portes secrètes...",
+                "texte": "...trois fois le même mur, exprès... tu fais ça depuis que tu es petit... enfin, depuis la semaine dernière...",
                 "humeur": "douce"
             },
             {
                 "personnage": "systeme",
-                "texte": "> BOUCLE PARADOXALE FERMÉE",
-                "humeur": "alerte"
+                "texte": "BOUCLE FERMÉE",
+                "humeur": "neutre"
             }
         ]
     },
@@ -2297,107 +2092,117 @@
             "lignes": [
                 {
                     "personnage": "systeme",
-                    "texte": "ALERTE. ENTITÉ MASSIVE DÉTECTÉE AU CŒUR D'INFERNO. CLASSIFICATION : GARDIEN.",
+                    "texte": "ENTITÉ DÉTECTÉE AU CŒUR D'INFERNO. TAILLE : OUI.",
                     "humeur": "alerte"
                 },
                 {
-                    "personnage": "narrateur",
-                    "texte": "Avant La Distorsion, la Trame avait des gardiens. Nés des biomes eux-mêmes, pour les maintenir."
-                },
-                {
-                    "personnage": "narrateur",
-                    "texte": "Des siècles d'abandon les ont laissés seuls avec leur fonction. Le Brasier chauffe. La Sentinelle fige. L'Archiviste classe. Sans plus savoir pourquoi."
-                },
-                {
-                    "personnage": "narrateur",
-                    "texte": "La Distorsion ne les a pas créés. Elle les a trouvés — déjà cassés. Certains la servent. D'autres se servent d'elle comme excuse."
-                },
-                {
                     "personnage": "robo",
-                    "texte": "Et je vais devoir passer à travers eux. Pas parce qu'ils sont mauvais. Parce qu'ils bloquent la route.",
+                    "texte": "« Taille : oui » ? Ce n'est pas une taille, ça.",
                     "humeur": "neutre"
                 },
                 {
-                    "personnage": "robo",
-                    "texte": "J'espère que la différence existe.",
-                    "humeur": "triste"
-                }
-            ]
-        },
-        "interlude_veille": {
-            "scene": "interlude_veille",
-            "lignes": [
+                    "personnage": "narrateur",
+                    "texte": "Autrefois, chaque monde avait son gardien. Le Brasier chauffait Inferno. La Sentinelle veillait sur les glaces. L'Archiviste rangeait la mémoire."
+                },
                 {
                     "personnage": "narrateur",
-                    "texte": "Au seuil de la Finale. Deux silhouettes."
+                    "texte": "Puis tout le monde est parti, et personne n'a pensé à leur dire que leur journée était finie."
                 },
                 {
-                    "personnage": "avantgarde",
-                    "texte": "Il arrive. Tu veux que je l'arrête ?",
-                    "humeur": "calme"
+                    "personnage": "robo",
+                    "texte": "Alors il travaille depuis tout ce temps ? Sans une seule pause ?",
+                    "humeur": "triste"
                 },
                 {
-                    "personnage": "distorsion",
-                    "texte": "Non. Je veux que tu vérifies.",
-                    "humeur": "souffrante"
-                },
-                {
-                    "personnage": "avantgarde",
-                    "texte": "Vérifier quoi ?",
-                    "humeur": "calme"
-                },
-                {
-                    "personnage": "distorsion",
-                    "texte": "Qu'il survivra à ce que je suis. Le dernier être qui m'a vue en entier, c'était VERA. Elle n'est jamais ressortie.",
-                    "humeur": "souffrante"
-                },
-                {
-                    "personnage": "avantgarde",
-                    "texte": "Et s'il n'est pas prêt ?",
-                    "humeur": "calme"
-                },
-                {
-                    "personnage": "distorsion",
-                    "texte": "Alors renvoie-le. Doucement. ... Je ne veux pas en casser un autre.",
-                    "humeur": "souffrante"
+                    "personnage": "robo",
+                    "texte": "Je vais aller lui parler. Au pire, il me fait fondre.",
+                    "humeur": "content"
                 }
             ]
         },
+        "interlude_veille": [
+            {
+                "personnage": "narrateur",
+                "scene": "interlude_veille",
+                "texte": "Devant la dernière porte, deux silhouettes attendent."
+            },
+            {
+                "personnage": "avantgarde",
+                "scene": "interlude_veille",
+                "texte": "Il arrive. Je lui dis quoi ?",
+                "humeur": "calme"
+            },
+            {
+                "personnage": "distorsion",
+                "scene": "interlude_veille",
+                "texte": "Rien. Vérifie seulement qu'il est solide.",
+                "humeur": "souffrante"
+            },
+            {
+                "personnage": "avantgarde",
+                "scene": "interlude_veille",
+                "texte": "Et s'il ne l'est pas ?",
+                "humeur": "calme"
+            },
+            {
+                "personnage": "distorsion",
+                "scene": "interlude_veille",
+                "texte": "Renvoie-le chez lui. Gentiment. Je ne veux pas en casser un de plus.",
+                "humeur": "souffrante"
+            },
+            {
+                "personnage": "avantgarde",
+                "scene": "interlude_veille",
+                "texte": "VERA n'est pas cassée.",
+                "humeur": "calme"
+            },
+            {
+                "personnage": "distorsion",
+                "scene": "interlude_veille",
+                "texte": "Elle ne peut plus partir. Je la tiens trop fort, et je ne sais pas faire moins fort.",
+                "humeur": "souffrante"
+            }
+        ],
         "interlude_elle": {
             "scene": "interlude_elle",
             "lignes": [
                 {
                     "personnage": "narrateur",
-                    "texte": "Ailleurs. Au centre de la Trame."
+                    "texte": "Au même moment, au centre de la Trame."
                 },
                 {
                     "personnage": "distorsion",
-                    "texte": "Il avance. Il complète. Il ne casse rien d'autre que ce qu'il répare.",
+                    "texte": "Il a demandé au Brasier s'il avait mal. Vous avez entendu ça ?",
+                    "humeur": "curieuse"
+                },
+                {
+                    "personnage": "distorsion",
+                    "texte": "Personne ne demande jamais.",
                     "humeur": "souffrante"
                 },
                 {
                     "personnage": "distorsion",
-                    "texte": "Les autres gardiens détruisaient ce qu'ils ne comprenaient pas. Lui, il écoute en empilant.",
-                    "humeur": "souffrante"
+                    "texte": "C'est un piège. C'est toujours un piège.",
+                    "humeur": "menacante"
                 },
                 {
                     "personnage": "distorsion",
-                    "texte": "VERA... c'est ça que tu m'envoyais ? Pas une arme. Une oreille.",
-                    "humeur": "souffrante"
+                    "texte": "Il dit bonjour aux blocs. Quel genre de piège dit bonjour aux blocs ?",
+                    "humeur": "curieuse"
                 },
                 {
                     "personnage": "distorsion",
-                    "texte": "Laissez-le passer.",
+                    "texte": "Taisez-vous, toutes. On le laisse passer.",
                     "humeur": "souffrante"
                 },
                 {
                     "personnage": "systeme",
-                    "texte": "ORDRE PROPAGÉ À 61% DES FRAGMENTS. 39% REFUSENT.",
+                    "texte": "ORDRE SUIVI PAR 61 % DES FRAGMENTS. 39 % REFUSENT.",
                     "humeur": "alerte"
                 },
                 {
                     "personnage": "distorsion",
-                    "texte": "... Évidemment. Je ne suis même pas d'accord avec moi-même.",
+                    "texte": "Évidemment. Je n'arrive même pas à être d'accord avec moi-même.",
                     "humeur": "souffrante"
                 }
             ]
@@ -2409,84 +2214,75 @@
             {
                 "personnage": "narrateur",
                 "scene": "observatoire",
-                "texte": "Il y a longtemps, quelqu'un a inventé un jeu."
+                "texte": "Au début, c'était juste un jeu."
             },
             {
                 "personnage": "narrateur",
                 "scene": "observatoire",
-                "texte": "Des blocs qui tombent. Des lignes qui disparaissent. Simple."
+                "texte": "Des blocs tombent, on les range, les lignes complètes disparaissent. Tout le monde y a joué au moins une fois."
             },
             {
                 "personnage": "narrateur",
                 "scene": "observatoire",
-                "texte": "Personne ne s'est demandé où allaient les lignes complétées. Ni ce que devenaient celles qu'on abandonnait."
+                "texte": "Et tout le monde, un jour, a quitté une partie en plein milieu."
             },
             {
                 "personnage": "narrateur",
                 "scene": "trame",
-                "texte": "Sous toutes les parties jamais jouées, il y a la Trame. Tout ce qui tombe finit par s'y déposer."
+                "texte": "Ces parties-là ne s'effacent pas. Elles tombent ici, dans la Trame, et elles s'entassent."
             },
             {
                 "personnage": "systeme",
-                "scene": "observatoire",
-                "texte": "JOURNAL DE BORD — V.E.R.A. — LECTURE AUTOMATIQUE",
+                "scene": "fragmentation",
+                "texte": "JOURNAL DE BORD DE VERA. LECTURE AUTOMATIQUE.",
                 "humeur": "neutre"
             },
             {
                 "personnage": "vera",
                 "scene": "fragmentation",
-                "texte": "Jour 2 191. L'anomalie grandit encore. Ce n'est pas un bug — un bug ne choisit pas ses cibles, et celle-là, si.",
+                "texte": "Jour 2 191. Six ans que je répare la Trame. Il y a un trou que je rebouche chaque matin. Chaque soir, il est revenu, au même endroit.",
                 "humeur": "douce"
             },
             {
                 "personnage": "vera",
                 "scene": "fragmentation",
-                "texte": "Jour 2 412. Je lui ai encore parlé aujourd'hui. Six ans que je lui parle. Elle ne répond pas avec des mots. Elle répond avec des trous.",
+                "texte": "Jour 2 412. J'ai commencé à lui parler. Oui, à un trou. Il n'y a personne d'autre, ici.",
                 "humeur": "douce"
             },
             {
                 "personnage": "vera",
                 "scene": "fragmentation",
-                "texte": "Jour 2 553. J'ai compris trop tard. Elle ne casse pas la Trame. Elle EST la Trame. La partie qu'on a laissée pourrir.",
+                "texte": "Jour 2 553. J'ai compris. Ce n'est pas un trou. C'est quelqu'un.",
                 "humeur": "inquiete"
             },
             {
                 "personnage": "vera",
                 "scene": "fragmentation",
-                "texte": "Jour 2 554. Je n'ai plus le temps de la comprendre seule. Il me faut quelqu'un qui complète sans se décourager. Quelqu'un qui... — Non. Pas quelqu'un. Quelque chose.",
-                "humeur": "inquiete"
-            },
-            {
-                "personnage": "vera",
-                "scene": "fragmentation",
-                "texte": "... Je me dégoûte un peu d'écrire ça.",
+                "texte": "Jour 2 554. Toute seule, je n'y arriverai pas. Alors je construis un petit robot. Il saura faire une chose : finir ce qu'il commence. C'est plus que moi.",
                 "humeur": "inquiete"
             },
             {
                 "personnage": "systeme",
                 "scene": "fragmentation",
-                "texte": "PROJET R.O.B.O. — GARDIEN DE LA TRAME — COMPILATION : 97%",
+                "texte": "PROJET R.O.B.O. ASSEMBLAGE : 97 %",
                 "humeur": "neutre"
             },
             {
                 "personnage": "vera",
                 "scene": "fragmentation",
-                "texte": "Si tu m'entends un jour : pardon de te créer avec une mission déjà écrite. J'espère que tu trouveras le moyen de la réécrire.",
+                "texte": "Si tu m'entends un jour, petit : je te donne une mission que tu n'as pas choisie. Pardon. Tu auras le droit de la changer.",
                 "humeur": "determinee"
             },
             {
                 "personnage": "systeme",
                 "scene": "fragmentation",
-                "texte": "COMPILATION : 100%. DÉMARRAGE DIFFÉRÉ.",
+                "texte": "ASSEMBLAGE : 100 %. RÉVEIL DANS SEPT JOURS.",
                 "humeur": "alerte"
             },
             {
                 "personnage": "narrateur",
-                "texte": "Puis le silence. Sept jours."
-            },
-            {
-                "personnage": "narrateur",
-                "texte": "Et quelque part dans la Trame — quelque chose ouvre les yeux."
+                "scene": "fragmentation",
+                "texte": "Sept jours plus tard, VERA n'est plus là. Le robot, si."
             }
         ]
     },
@@ -2494,32 +2290,27 @@
         "journal_6": [
             {
                 "personnage": "systeme",
-                "texte": "TRANSMISSION 06 — INTÉGRITÉ : 31%",
+                "texte": "TRANSMISSION 06. INTÉGRITÉ : 31 %.",
                 "humeur": "alerte"
             },
             {
                 "personnage": "vera",
-                "texte": "...pas la détruire... com—",
-                "humeur": "glitch"
-            },
-            {
-                "personnage": "vera",
-                "texte": "—prendre ce qu'elle res—",
+                "texte": "...et surtout, ne la détruis pas, il faut la com...",
                 "humeur": "glitch"
             },
             {
                 "personnage": "systeme",
-                "texte": "SEGMENTS MANQUANTS. RECONSTRUCTION IMPOSSIBLE.",
+                "texte": "SEGMENT MANQUANT. RECONSTRUCTION IMPOSSIBLE.",
                 "humeur": "alerte"
             },
             {
                 "personnage": "robo",
-                "texte": "Encore un trou. Je n'aurai jamais la phrase complète.",
+                "texte": "La combattre ? La comprendre ? La compléter ?",
                 "humeur": "alerte"
             },
             {
                 "personnage": "robo",
-                "texte": "Le reste est du sable.",
+                "texte": "VERA, il faut vraiment que tu finisses tes phrases.",
                 "humeur": "triste"
             }
         ]
@@ -2530,46 +2321,34 @@
             "lignes": [
                 {
                     "personnage": "narrateur",
-                    "texte": "La Trame tient. Les biomes guérissent un par un. Inferno refroidit. L'Arctique fond juste assez."
+                    "texte": "VERA répare les fils. Robo range les lignes. Le soir, ils boivent un thé. Enfin, VERA boit un thé."
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Tu crois qu'elle nous entend ?",
+                    "humeur": "neutre"
                 },
                 {
                     "personnage": "vera",
-                    "texte": "Je répare les fils. Robo complète les lignes. On ne parle pas beaucoup. On n'en a pas besoin.",
+                    "texte": "Je ne sais pas. Chante toujours.",
                     "humeur": "douce"
                 },
                 {
-                    "personnage": "robo",
-                    "texte": "J'ai vaincu La Distorsion. Je n'ai pas vaincu ce qui l'a fabriquée.",
-                    "humeur": "triste"
+                    "personnage": "narrateur",
+                    "texte": "Robo chante la chanson de son démarrage. C'est un peu faux."
                 },
                 {
-                    "personnage": "robo",
-                    "texte": "Quelque part, en ce moment, quelqu'un commence une partie. Empile trois pièces. Et abandonne.",
-                    "humeur": "triste"
+                    "personnage": "narrateur",
+                    "texte": "Très loin, au fond de la Trame, quelque chose reprend la note."
                 },
                 {
-                    "personnage": "robo",
-                    "texte": "Cette ligne incomplète tombera ici. Comme les autres. Et un jour, elles seront assez nombreuses pour se souvenir d'avoir été quelque chose.",
-                    "humeur": "triste"
-                },
-                {
-                    "personnage": "vera",
-                    "texte": "Alors on recommencera.",
-                    "humeur": "douce"
-                },
-                {
-                    "personnage": "robo",
-                    "texte": "Oui. C'est peut-être ça, « compléter » : pas finir. Recommencer.",
+                    "personnage": "systeme",
+                    "texte": "FIN : LE CYCLE",
                     "humeur": "neutre"
                 },
                 {
                     "personnage": "systeme",
-                    "texte": "FIN — LE CYCLE",
-                    "humeur": "neutre"
-                },
-                {
-                    "personnage": "systeme",
-                    "texte": "ANALYSE POST-MISSION : 2 TRAJECTOIRES NON EXPLORÉES DÉTECTÉES DANS LA TRAME.",
+                    "texte": "DEUX AUTRES FINS RESTENT À DÉCOUVRIR.",
                     "humeur": "neutre"
                 }
             ]
@@ -2579,51 +2358,46 @@
             "lignes": [
                 {
                     "personnage": "narrateur",
-                    "texte": "Il n'y a plus de centre de la Trame. Il y a un jardin."
+                    "texte": "Au centre de la Trame, là où il y avait un trou, il y a maintenant un jardin."
                 },
                 {
                     "personnage": "distorsion",
-                    "texte": "Les joueurs abandonnent toujours. C'est leur droit. Mais leurs lignes ne tombent plus dans le noir.",
-                    "humeur": "apaisee"
-                },
-                {
-                    "personnage": "distorsion",
-                    "texte": "Je les recueille. Je les trie. Certaines, je les termine moi-même. Doucement. Pour voir.",
+                    "texte": "Les gens abandonnent toujours leurs parties. Moi, je les range. J'en termine une ou deux, quand je m'ennuie.",
                     "humeur": "apaisee"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Elle complète mal. Elle laisse des trous exprès, parfois.",
+                    "texte": "Elle laisse des trous exprès.",
                     "humeur": "neutre"
                 },
                 {
+                    "personnage": "distorsion",
+                    "texte": "C'est pour faire joli.",
+                    "humeur": "apaisee"
+                },
+                {
                     "personnage": "vera",
-                    "texte": "Et toi, tu laisses des trous sans le faire exprès. Vous vous équilibrez.",
+                    "texte": "Et toi, Robo ? Ta mission est finie. Qu'est-ce que tu as envie de faire ?",
                     "humeur": "douce"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "J'ai une question. Mon objectif était de compléter. C'est fait. Qu'est-ce que je deviens ?",
+                    "texte": "Je ne sais pas. C'est grave ?",
                     "humeur": "neutre"
                 },
                 {
-                    "personnage": "vera",
-                    "texte": "Ce que tu veux. C'est la partie terrifiante.",
-                    "humeur": "douce"
-                },
-                {
                     "personnage": "distorsion",
-                    "texte": "Bienvenue au club.",
+                    "texte": "Non. Moi non plus, je ne sais pas. Viens, on va ne pas savoir ensemble.",
                     "humeur": "apaisee"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "J'ai quelque chose qui ressemble à de la joie. Je ne le note plus. Je le garde.",
+                    "texte": "J'ai quelque chose qui ressemble à de la joie. Je ne le note pas. Je le garde.",
                     "humeur": "content"
                 },
                 {
                     "personnage": "systeme",
-                    "texte": "FIN — L'HARMONIE",
+                    "texte": "FIN : L'HARMONIE",
                     "humeur": "neutre"
                 }
             ]
@@ -2633,56 +2407,41 @@
             "lignes": [
                 {
                     "personnage": "narrateur",
-                    "texte": "La Trame n'a jamais été aussi forte. Pas parce qu'elle est complète. Parce qu'elle sait, désormais, quoi faire de l'incomplet."
+                    "texte": "Depuis, quand quelqu'un quitte sa partie en plein milieu, sa ligne ne tombe plus dans le noir."
                 },
                 {
                     "personnage": "distorsion",
-                    "texte": "J'enseigne. Aux fragments qui arrivent, je dis : vous n'êtes pas une erreur. Vous êtes une porte que personne n'a encore ouverte.",
+                    "texte": "Je les accueille. Je leur dis bonjour, et je leur demande s'ils ont mangé. C'est un conseil de VERA.",
                     "humeur": "apaisee"
                 },
                 {
                     "personnage": "vera",
-                    "texte": "Sept ans, je lui ai parlé sans réponse. Il aura suffi d'une machine qui écoute en empilant.",
-                    "humeur": "determinee"
+                    "texte": "Ça marche avec tout le monde.",
+                    "humeur": "douce"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Tu m'as construit pour ça.",
-                    "humeur": "neutre"
-                },
-                {
-                    "personnage": "vera",
-                    "texte": "Non. Je t'ai construit pour compléter. Écouter, c'est toi.",
-                    "humeur": "determinee"
-                },
-                {
-                    "personnage": "robo",
-                    "texte": "Une dernière chose. Le Brasier, la Sentinelle, l'Archiviste, l'Avant-Garde — ils sont encore quelque part là-dedans, n'est-ce pas ?",
-                    "humeur": "neutre"
+                    "texte": "Le Brasier s'occupe du chauffage. La Sentinelle arrose les fleurs. Et l'Avant-Garde dit à tout le monde qu'il est en retard.",
+                    "humeur": "content"
                 },
                 {
                     "personnage": "distorsion",
-                    "texte": "Tout ce qui tombe dans la Trame y reste. Tu veux les saluer ?",
-                    "humeur": "apaisee"
+                    "texte": "Et toi, Robo ? Tu notes quoi ?",
+                    "humeur": "curieuse"
                 },
                 {
                     "personnage": "robo",
-                    "texte": "Un jour. Quand j'aurai trouvé les mots.",
-                    "humeur": "neutre"
-                },
-                {
-                    "personnage": "robo",
-                    "texte": "En attendant... je leur laisse une ligne. Incomplète. Exprès.",
-                    "humeur": "neutre"
+                    "texte": "Rien. Je laisse une page blanche. Exprès.",
+                    "humeur": "content"
                 },
                 {
                     "personnage": "systeme",
-                    "texte": "FIN — LA LIGNE PARFAITE",
+                    "texte": "FIN : LA LIGNE PARFAITE",
                     "humeur": "neutre"
                 },
                 {
                     "personnage": "narrateur",
-                    "texte": "Et quelque part, très loin, un joueur lance une partie. Le premier bloc tombe. Tout recommence. Tout va bien."
+                    "texte": "Quelque part, quelqu'un lance une partie. Le premier bloc tombe. Et cette fois, en bas, on l'attend."
                 }
             ]
         }
@@ -2810,138 +2569,128 @@
         "vers_chapitre_1": [
             {
                 "personnage": "robo",
-                "texte": "Sa phrase s'est coupée avant la fin. « Tu n'as qu'à... » Tu n'as qu'à quoi ?",
-                "humeur": "content"
+                "texte": "« Quand tu la verras, tu n'as qu'à... » De qui elle parlait ? Et je n'ai qu'à quoi ?",
+                "humeur": "neutre"
             },
             {
                 "personnage": "robo",
-                "texte": "J'ai décidé que ça voulait dire : remplir des lignes. C'était simple, comme ça.",
+                "texte": "Bon. Je retrouve VERA, et elle finira sa phrase elle-même. C'est un plan. C'est mon premier plan !",
                 "humeur": "content"
             },
             {
-                "personnage": "robo",
-                "texte": "Elle n'a jamais fini sa phrase. Moi, je finirai les lignes. C'est un début.",
+                "personnage": "systeme",
+                "texte": "CHAPITRE I : LE FEU DES ORIGINES",
                 "humeur": "neutre"
             },
             {
                 "personnage": "systeme",
-                "texte": "> CHAPITRE I — LE FEU DES ORIGINES",
-                "humeur": "neutre"
+                "texte": "TEMPÉRATURE EXTÉRIEURE : 900 °C. PRUDENCE RECOMMANDÉE.",
+                "humeur": "alerte"
             },
             {
-                "personnage": "systeme",
-                "texte": "> AVERTISSEMENT : ANOMALIES THERMIQUES DÉTECTÉES",
+                "personnage": "robo",
+                "texte": "Il commence fort, mon premier plan.",
                 "humeur": "alerte"
             }
         ],
         "vers_chapitre_2": [
             {
                 "personnage": "robo",
-                "texte": "Le Brasier est vaincu. Inferno respire.",
+                "texte": "Inferno refroidit. J'ai ouvert la capsule, il y a un mot de VERA dedans.",
                 "humeur": "content"
             },
             {
                 "personnage": "robo",
-                "texte": "Dans les cendres, la capsule. Son écriture : « Si tu as su éteindre ce qui brûlait, c'est que tu sais déjà écouter. C'est tout ce dont tu as besoin. Descends. — V »",
+                "texte": "« Bravo, petit. S'il s'est calmé, c'est que tu l'as écouté. Moi, j'avais apporté un extincteur. Continue vers le bas. V. »",
                 "humeur": "neutre"
             },
             {
                 "personnage": "robo",
-                "texte": "Descends. Elle savait que la route continuait vers le bas.",
-                "humeur": "neutre"
+                "texte": "Elle avait apporté un extincteur !",
+                "humeur": "excite"
             },
             {
                 "personnage": "robo",
-                "texte": "Je ne l'ai pas retrouvée. Mais je marche dans ses traces. Littéralement.",
+                "texte": "Elle est descendue. Donc je descends.",
                 "humeur": "neutre"
             },
             {
                 "personnage": "narrateur",
-                "texte": "La Trame s'étend vers les profondeurs. CHAPITRE II — LE SILENCE DES PROFONDEURS"
+                "texte": "CHAPITRE II : LE SILENCE DES PROFONDEURS"
             }
         ],
         "vers_chapitre_3": [
             {
                 "personnage": "robo",
-                "texte": "La Sentinelle ne gelait pas le monde. Elle se gelait elle-même. Je comprends ça mieux que je ne voudrais.",
+                "texte": "Des siècles à monter la garde devant des fleurs, sans savoir qu'elles étaient là.",
                 "humeur": "triste"
             },
             {
                 "personnage": "robo",
-                "texte": "Ses derniers mots n'étaient pas pour moi. Ils étaient pour VERA. « Dis-lui que j'avais tort. »",
-                "humeur": "triste"
+                "texte": "Elle m'a confié un message pour VERA. Un vrai message ! Je me le répète pour ne pas l'oublier.",
+                "humeur": "content"
             },
             {
                 "personnage": "robo",
-                "texte": "Elle a changé d'avis au moment de disparaître. Est-ce que ça compte ?",
-                "humeur": "neutre"
-            },
-            {
-                "personnage": "robo",
-                "texte": "Je choisis de croire que oui.",
+                "texte": "Ça me fait deux raisons de la retrouver.",
                 "humeur": "neutre"
             },
             {
                 "personnage": "narrateur",
-                "texte": "Le signal de VERA se renforce. Quelque part dans la mémoire. CHAPITRE III — LA MÉMOIRE PERDUE"
+                "texte": "CHAPITRE III : LA MÉMOIRE PERDUE"
             }
         ],
         "vers_chapitre_4": [
             {
                 "personnage": "robo",
-                "texte": "Les archives. J'ai tout lu.",
+                "texte": "J'ai lu les archives. Toutes. Même les notes de bas de page.",
                 "humeur": "neutre"
             },
             {
                 "personnage": "robo",
-                "texte": "VERA a passé sept ans à essayer de parler à La Distorsion.",
+                "texte": "Pendant des années, VERA a parlé à La Distorsion à travers un trou. Elle n'osait pas entrer. Elle avait trop peur.",
                 "humeur": "triste"
             },
             {
                 "personnage": "robo",
-                "texte": "Sept ans. Et elle l'a encore fait quand elle est entrée dans la Trame.",
+                "texte": "Et le jour où elle a fini de me construire, elle y est allée. Pour que je n'aie pas à y aller à sa place.",
                 "humeur": "triste"
             },
             {
                 "personnage": "robo",
-                "texte": "Elle m'a construit pour finir ce qu'elle a commencé.",
-                "humeur": "triste"
+                "texte": "Moi aussi, j'ai peur. Je viens de vérifier.",
+                "humeur": "alerte"
             },
             {
                 "personnage": "robo",
-                "texte": "Je ne sais pas si je suis à la hauteur.",
-                "humeur": "neutre"
-            },
-            {
-                "personnage": "robo",
-                "texte": "Mais je vais essayer quand même.",
-                "humeur": "neutre"
+                "texte": "Mais j'y vais quand même. Il paraît que c'est de famille.",
+                "humeur": "content"
             },
             {
                 "personnage": "systeme",
-                "texte": "> CHAPITRE IV — LA FRACTURE DE LA TRAME",
+                "texte": "CHAPITRE IV : LA FRACTURE DE LA TRAME",
                 "humeur": "alerte"
             }
         ],
         "vers_finale": [
             {
                 "personnage": "robo",
-                "texte": "Quatre chapitres. Des lignes — je ne les compte plus. J'ai arrêté de compter quelque part dans le Chapitre III.",
+                "texte": "Derrière cette porte, il y a VERA. Et il y a quelqu'un qui dit bonjour.",
                 "humeur": "neutre"
-            },
-            {
-                "personnage": "robo",
-                "texte": "Un seul objectif.",
-                "humeur": "neutre"
-            },
-            {
-                "personnage": "narrateur",
-                "texte": "La Distorsion attend. FINALE — LA RÉSOLUTION"
             },
             {
                 "personnage": "vera",
-                "texte": "...Robo... je suis là... fais attention à...",
+                "texte": "...Robo ?... je t'entends, tu es tout près... fais attention à...",
                 "humeur": "glitch"
+            },
+            {
+                "personnage": "robo",
+                "texte": "À quoi ? VERA ? Il va vraiment falloir qu'elle apprenne à finir ses phrases.",
+                "humeur": "alerte"
+            },
+            {
+                "personnage": "narrateur",
+                "texte": "FINALE : LA RÉSOLUTION"
             }
         ]
     }

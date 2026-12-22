@@ -13,8 +13,8 @@
 
 #texte-dialogue-cutscene {
     font-family: var(--font-narratif, 'Crimson Pro', Georgia, serif);
-    font-size: var(--taille-ui-lg);
-    line-height: 1.65;
+    font-size: clamp(19px, 1.7vw, 25px);
+    line-height: 1.5;
     color: var(--rgba-255-255-255-0-92);
     min-height: 58px;
 }
@@ -62,11 +62,6 @@
 
 #ecran-histoire-cutscene.cutscene-mode-dialogue #boite-dialogue-cutscene {
     visibility: visible;
-}
-
-#ecran-histoire-cutscene.cutscene-mode-narration #canvas-portrait-gauche,
-#ecran-histoire-cutscene.cutscene-mode-narration #canvas-portrait-droite {
-    opacity: 0.35;
 }
 
 .letterbox-haut,

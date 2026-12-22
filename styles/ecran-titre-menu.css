@@ -1,17 +1,11 @@
 @media (max-width: 520px) {
     #ecran-titre .menu-titre-dl .dl-mot-1 {
-        font-size: clamp(0.95rem, 5.8vw, 1.45rem);
-        letter-spacing: 2px;
-        white-space: nowrap;
+        font-size: clamp(1.1rem, 8.4vw, 2.1rem);
     }
 
     #ecran-titre .menu-titre-dl .dl-mot-2 {
-        font-size: clamp(1.35rem, 8.5vw, 2rem);
-        letter-spacing: 2px;
-    }
-
-    #ecran-titre .menu-etoiles {
-        letter-spacing: 6px;
+        font-size: clamp(1.7rem, 13.4vw, 3.4rem);
+        letter-spacing: 0;
     }
 }
 
@@ -68,7 +62,7 @@
 }
 
 #ecran-titre .menu-bloc-collection {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
 }
 
 #ecran-titre .menu-actions-secondaires {
@@ -78,4 +72,19 @@
 #ecran-titre .btn-menu:focus-visible {
     outline: 2px solid var(--btn-accent, var(--cyan));
     outline-offset: 3px;
+}
+
+/* Écran large ou téléphone en paysage : la campagne sur une ligne, tout le menu visible */
+@media (min-width: 760px), (max-height: 560px) and (min-width: 600px) {
+    #ecran-titre .menu-bloc-principal,
+    #ecran-titre .menu-separateur,
+    #ecran-titre .menu-bloc-libre,
+    #ecran-titre .menu-bloc-collection {
+        width: min(92vw, 600px);
+    }
+
+    #ecran-titre .menu-bloc-campagne {
+        flex-direction: row;
+        margin-bottom: 0;
+    }
 }

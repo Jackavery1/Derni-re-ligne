@@ -16,6 +16,7 @@
     #histoire-map-footer {
         bottom: calc(16px + var(--safe-bottom));
         left: max(18px, var(--safe-left));
+        right: max(18px, var(--safe-right));
     }
 
     #btn-histoire-retour {

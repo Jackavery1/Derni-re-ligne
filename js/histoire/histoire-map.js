@@ -10,7 +10,7 @@ import {
     initialiserModalTrameCarte,
 } from './histoire-map-ui.js';
 import { configurerActionsHistoire } from './histoire-actions.js';
-import { rafraichirEtatHistoire } from './histoire-mondes.js';
+import { obtenirProchainMondeCarte, rafraichirEtatHistoire } from './histoire-mondes.js';
 import {
     annulerPrechargementMedias,
     demarrerPrechargementCarte,
@@ -53,6 +53,15 @@ function traiterSelectionCarte(noeud, doubleTap) {
     traiterSelectionNoeud(etatCarte, noeud, doubleTap, lancerMondeDepuisCarte);
 }
 
+function lierBoutonJouerSuivant() {
+    const btn = document.getElementById('btn-histoire-jouer-suivant');
+    if (!btn) return;
+    btn.onclick = () => {
+        const monde = obtenirProchainMondeCarte();
+        if (monde) lancerMondeDepuisCarte(monde);
+    };
+}
+
 export function initialiserCarteMonde() {
     etatCarte.canvasCarte = obtenirCanvas('canvas-histoire-map');
     if (!etatCarte.canvasCarte) return false;
@@ -69,6 +78,7 @@ export function initialiserCarteMonde() {
         );
         etatCarte.evenementsCarteAttaches = true;
     }
+    lierBoutonJouerSuivant();
     mettreAJourEnteteHistoire();
     initialiserModalTrameCarte();
     mettreAJourSelectMondesClavier(etatCarte, traiterSelectionCarte);
@@ -139,7 +149,6 @@ export function redimensionnerCarteHistoire() {
     redimensionnerCanvas();
     calculerPositionsNoeuds(etatCarte);
     etatCarte.camera.initialise = false;
-    etatCarte.scrollOk = false;
     invaliderDonneesEtoilesHistoire();
 }
 

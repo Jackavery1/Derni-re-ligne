@@ -45,6 +45,7 @@
     border-bottom: 1px solid var(--rgba-255-0-110-0-2);
 }
 .histoire-titre-principale {
+    font-family: var(--font-logo);
     display: flex;
     align-items: baseline;
     gap: 10px;
@@ -243,8 +244,34 @@
 
 #histoire-map-footer {
     position: absolute;
-    bottom: 16px;
+    bottom: calc(16px + var(--safe-bottom));
     left: 18px;
+    right: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    pointer-events: none;
+}
+#histoire-map-footer > * {
+    pointer-events: auto;
+}
+/* Le panneau d'un monde a déjà son propre bouton JOUER */
+#histoire-monde-details:not(.histoire-panneau-masque) ~ #histoire-map-footer .bouton-jouer-suivant {
+    visibility: hidden;
+}
+.bouton-jouer-suivant {
+    min-height: 48px;
+    border-color: var(--cyan);
+    background: var(--cyan);
+    color: var(--fond);
+    font-weight: 700;
+    text-shadow: none;
+}
+.bouton-jouer-suivant:hover,
+.bouton-jouer-suivant:focus-visible {
+    background: color-mix(in srgb, var(--cyan) 82%, white);
+    color: var(--fond);
 }
 
 .bouton-histoire-carte {

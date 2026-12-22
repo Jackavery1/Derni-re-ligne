@@ -70,6 +70,43 @@
     width: 100%;
 }
 
+.options-avancees {
+    width: 100%;
+    border-top: 1px solid var(--bordure);
+}
+.options-avancees > summary {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    list-style: none;
+    color: var(--texte-dim);
+    font-size: var(--typo-ui-mini);
+    letter-spacing: 2px;
+}
+.options-avancees > summary::-webkit-details-marker {
+    display: none;
+}
+.options-avancees > summary::after {
+    content: '+';
+    color: var(--cyan);
+    font-size: 1.4em;
+}
+.options-avancees[open] > summary::after {
+    content: '−';
+}
+.options-avancees > summary:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+}
+.options-avancees-contenu {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding-top: var(--space-2);
+}
+
 .options-confidentialite {
     font-size: var(--typo-ui-compact);
     color: var(--texte-dim);

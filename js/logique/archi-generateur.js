@@ -5,7 +5,7 @@
 const MODELES_PROCEDURAUX = [
     {
         id: 'ligne',
-        nom: 'LIGNE PROC.',
+        nom: 'LA TRAVERSE',
         biome: 'classique',
         difficulte: 1,
         parPieces: 2,
@@ -18,7 +18,7 @@ const MODELES_PROCEDURAUX = [
     },
     {
         id: 'escalier',
-        nom: 'ESCALIER PROC.',
+        nom: "L'ESCALIER",
         biome: 'lave',
         difficulte: 1,
         parPieces: 3,
@@ -31,7 +31,7 @@ const MODELES_PROCEDURAUX = [
     },
     {
         id: 't_proc',
-        nom: 'T PROC.',
+        nom: 'LA BALISE',
         biome: 'ocean',
         difficulte: 1,
         parPieces: 2,
@@ -41,7 +41,7 @@ const MODELES_PROCEDURAUX = [
     },
     {
         id: 'zigzag',
-        nom: 'ZIGZAG PROC.',
+        nom: "L'ÉCLAIR",
         biome: 'foret',
         difficulte: 2,
         parPieces: 4,
@@ -54,7 +54,7 @@ const MODELES_PROCEDURAUX = [
     },
     {
         id: 'colonne',
-        nom: 'COLONNE PROC.',
+        nom: 'LA COLONNE',
         biome: 'glace',
         difficulte: 2,
         parPieces: 3,
@@ -67,7 +67,7 @@ const MODELES_PROCEDURAUX = [
     },
     {
         id: 'pont',
-        nom: 'PONT PROC.',
+        nom: 'LE PONT',
         biome: 'desert',
         difficulte: 2,
         parPieces: 4,
@@ -80,7 +80,7 @@ const MODELES_PROCEDURAUX = [
     },
     {
         id: 'spirale',
-        nom: 'SPIRALE PROC.',
+        nom: 'LA SPIRALE',
         biome: 'cyber',
         difficulte: 3,
         parPieces: 5,
@@ -102,7 +102,7 @@ const MODELES_PROCEDURAUX = [
     },
     {
         id: 'etoile',
-        nom: 'ETOILE PROC.',
+        nom: "L'ÉTOILE",
         biome: 'lave',
         difficulte: 3,
         parPieces: 5,
@@ -122,7 +122,7 @@ const MODELES_PROCEDURAUX = [
     },
     {
         id: 'mur',
-        nom: 'MUR PROC.',
+        nom: 'LE REMPART',
         biome: 'ocean',
         difficulte: 3,
         parPieces: 6,
@@ -135,7 +135,7 @@ const MODELES_PROCEDURAUX = [
     },
     {
         id: 'couronne',
-        nom: 'COURONNE PROC.',
+        nom: 'LA COURONNE',
         biome: 'classique',
         difficulte: 3,
         parPieces: 6,

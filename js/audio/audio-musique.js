@@ -1,6 +1,9 @@
 import { GAMMES } from './audio-donnees.js';
 import { obtenirConfigMusiqueBiome } from './audio-fallback-biomes.js';
-import { creerMethodesMusiqueFichier } from './audio-fichiers-musique.js';
+import { choisirPiste, creerMethodesMusiqueFichier } from './audio-fichiers-musique.js';
+
+/** Piste du titre et de la carte (assets/musique/menu_titre). */
+export const PISTE_MENU = 'menu_titre';
 
 function genererSequence(config, biomeId, noteVersFreq) {
     const gamme = GAMMES[config.gamme] ?? GAMMES.dorien;
@@ -152,6 +155,11 @@ export function creerMethodesMusique({ calculerTempoActuel, noteVersFreq, obteni
         },
 
         demarrerMusique(biomeId, conserverPosition = false) {
+            if (biomeId === PISTE_MENU) {
+                this.musiqueActive = false;
+                this.demarrerMusiqueMenu();
+                return;
+            }
             const config = obtenirConfigMusiqueBiome(biomeId);
             if (!config) return;
 
@@ -180,17 +188,63 @@ export function creerMethodesMusique({ calculerTempoActuel, noteVersFreq, obteni
                     : this.gainMusiqueNormal * this.volumeMusique;
             }
 
-            const msParStep = 60000 / calculerTempoActuel(config.tempo) / 4;
-            if (!this.intervalMusique) {
+            const lancerSynthese = () => {
+                if (this.intervalMusique) return;
+                const msParStep = 60000 / calculerTempoActuel(config.tempo) / 4;
                 this.tickerMusique();
                 this.intervalMusique = setInterval(() => this.tickerMusique(), msParStep);
-            }
+            };
 
-            void this.tenterMusiqueFichier(biomeId);
+            // La synthèse ne joue que si aucun fichier n'existe (ou s'il est illisible).
+            if (conserverPosition || !choisirPiste(biomeId, this.mondeMusique)) {
+                lancerSynthese();
+                return;
+            }
+            void this.tenterMusiqueFichier(biomeId).then((/** @type {boolean} */ joue) => {
+                if (!joue && this.musiqueActive && this.biomeMusique === biomeId) lancerSynthese();
+            });
+        },
+
+        /**
+         * Musique du titre et de la carte : jouée seulement si le fichier existe.
+         * @returns {boolean} true si la piste est lancée ou déjà en cours
+         */
+        demarrerMusiqueMenu() {
+            if (!choisirPiste(PISTE_MENU)) return false;
+            if (!this.initialise || !this.ctx) {
+                this.attendreGestePourMenu();
+                return false;
+            }
+            if (this.biomeMusique === PISTE_MENU && this.musiqueActive) return true;
+            this.mondeMusique = null;
+            this.arreterMusique(0);
+            this.biomeMusique = PISTE_MENU;
+            this.musiqueActive = true;
+            if (this.ctx.state === 'suspended') this.ctx.resume();
+            void this.tenterMusiqueFichier(PISTE_MENU);
+            return true;
+        },
+
+        /** Les navigateurs n'autorisent le son qu'après un premier geste. */
+        attendreGestePourMenu() {
+            if (this._gesteMenuAttendu || typeof document === 'undefined') return;
+            this._gesteMenuAttendu = true;
+            const surGeste = () => {
+                document.removeEventListener('pointerdown', surGeste);
+                document.removeEventListener('keydown', surGeste);
+                this.init();
+                const surMenu = document.querySelector(
+                    '#ecran-titre.actif, #ecran-histoire-map.actif'
+                );
+                if (surMenu) this.demarrerMusiqueMenu();
+            };
+            document.addEventListener('pointerdown', surGeste);
+            document.addEventListener('keydown', surGeste);
         },
 
         relancerIntervalleMusique() {
             if (!this.musiqueActive || !this.biomeMusique || !this.configMusique) return;
+            if (!this.intervalMusique) return;
             clearInterval(this.intervalMusique);
             const msParStep = 60000 / calculerTempoActuel(this.configMusique.tempo) / 4;
             this.intervalMusique = setInterval(() => this.tickerMusique(), msParStep);

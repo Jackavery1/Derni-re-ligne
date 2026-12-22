@@ -1,7 +1,7 @@
 {
     "name": "Dernière Ligne",
     "short_name": "DLigne",
-    "description": "Tetris narratif — La Fragmentation",
+    "description": "Jeu de blocs narratif — La Fragmentation",
     "id": "./index.html",
     "start_url": "./index.html",
     "scope": "./",
@@ -33,11 +33,18 @@
     ],
     "screenshots": [
         {
-            "src": "assets/splash-chargement.png",
-            "sizes": "512x512",
+            "src": "assets/captures/titre-large.png",
+            "sizes": "1280x720",
             "type": "image/png",
             "form_factor": "wide",
-            "label": "Écran de chargement — Dernière Ligne"
+            "label": "Écran titre"
+        },
+        {
+            "src": "assets/captures/titre-etroit.png",
+            "sizes": "720x1280",
+            "type": "image/png",
+            "form_factor": "narrow",
+            "label": "Écran titre sur téléphone"
         }
     ],
     "related_applications": [],

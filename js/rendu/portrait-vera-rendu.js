@@ -70,6 +70,12 @@ export function dessinerPortraitVeraCanon(ctx, w, h, t, params) {
 
     ctx.clearRect(0, 0, w, h);
 
+    // Le halo passe derrière la tête : il ne doit jamais traverser le visage.
+    const img = obtenirImagePortraitVera();
+    const cadre = img ? calculerCadrePortraitVera(w, h, img.naturalWidth, img.naturalHeight) : null;
+    const yTete = cadre ? cadre.dy + cadre.dh * 0.34 : cy * 0.95;
+    dessinerHaloVera(ctx, cx, yTete, s * (cadre ? 1.45 : 1), tAnim, p);
+
     const spriteUtilise = dessinerBusteVera(ctx, w, h, s, p, glitch, effetsReduits);
 
     if (glitch && !effetsReduits) {
@@ -89,8 +95,7 @@ export function dessinerPortraitVeraCanon(ctx, w, h, t, params) {
         ctx.translate(-cx, -cy);
     }
 
-    dessinerHaloVera(ctx, cx, cy * 0.95, s, tAnim, p);
-    dessinerParticulesVera(ctx, cx, cy, s, tAnim, p);
+    dessinerParticulesVera(ctx, cx, yTete, s * (cadre ? 1.7 : 1), tAnim, p);
 
     if (!spriteUtilise && tAnim && !effetsReduits) {
         const y = h * 0.345 + Math.sin(tAnim * 2.8) * s;

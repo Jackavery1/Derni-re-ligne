@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { store } from '../js/etat/store-jeu.js';
+import { PISTES_DISPONIBLES } from '../js/audio/pistes-disponibles.js';
 import { ECRANS } from '../js/ui/ecrans-config.js';
 import { SCENE_DEFAUT_POST_MONDE } from '../js/histoire/histoire-narratif.js';
 import { SCENES_CUTSCENE } from '../js/rendu/scenes-cutscene.js';
@@ -32,7 +33,9 @@ describe('prechargement-medias', () => {
         annulerPrechargementMedias();
 
         const urls = fetchSpy.mock.calls.map(([url]) => String(url));
-        expect(urls.some((u) => u.includes('assets/musique/'))).toBe(true);
+        expect(urls.some((u) => u.includes('assets/cutscenes/'))).toBe(true);
+        // Aucune piste livrée : aucune requête vouée à l'échec.
+        expect(urls.some((u) => u.includes('assets/musique/'))).toBe(PISTES_DISPONIBLES.length > 0);
     });
 
     it('inclut vide_errance pour monde_vide dans le registre post-monde', () => {

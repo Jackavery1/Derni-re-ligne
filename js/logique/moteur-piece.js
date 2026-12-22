@@ -2,7 +2,7 @@ import { CONFIG, TETROMINOS } from '../config/config-jeu.js';
 import { estPositionValidePlateau } from './logique-pure.js';
 
 /**
- * Extrait la matrice de forme d'une piece (tetromino ou relique).
+ * Extrait la matrice de forme d'une piece (bloc ou relique).
  * @param {{ type: string, rotation: number, reliqueForme?: number[][] }} piece
  * @param {number | null} [rotation]
  * @returns {number[][]}

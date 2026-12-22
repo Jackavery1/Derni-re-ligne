@@ -1,8 +1,22 @@
-import { obtenirEtatHistoire, obtenirProgressionGlobale } from './histoire-mondes.js';
-import { sansAccentsE } from '../logique/texte-jeu.js';
+import {
+    obtenirEtatHistoire,
+    obtenirProchainMondeCarte,
+    obtenirProgressionGlobale,
+} from './histoire-mondes.js';
 import { obtenirResumeConditionsTrame } from './conditions-secrets.js';
 
+function mettreAJourBoutonJouerSuivant() {
+    const btn = document.getElementById('btn-histoire-jouer-suivant');
+    if (!btn) return;
+    const monde = obtenirProchainMondeCarte();
+    btn.classList.toggle('element-masque', !monde);
+    if (!monde) return;
+    btn.textContent = `▶ JOUER : ${monde.nomAffiche}`;
+    btn.setAttribute('aria-label', `Jouer le prochain monde : ${monde.nomAffiche}`);
+}
+
 export function mettreAJourEnteteHistoire() {
+    mettreAJourBoutonJouerSuivant();
     const prog = obtenirProgressionGlobale();
     const elMondes = document.getElementById('histoire-prog-mondes');
     const elJournaux = document.getElementById('histoire-prog-journaux');
@@ -37,7 +51,7 @@ export function mettreAJourEnteteHistoire() {
                 for (const d of resumeTrame.details) {
                     const li = document.createElement('li');
                     li.classList.toggle('histoire-trame-condition-ok', d.ok);
-                    li.textContent = sansAccentsE(`${d.ok ? '✓' : '○'} ${d.libelle}`);
+                    li.textContent = `${d.ok ? '✓' : '○'} ${d.libelle}`;
                     elListe.appendChild(li);
                 }
             }

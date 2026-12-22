@@ -3,7 +3,6 @@ import { etat } from '../etat/store-jeu.js';
 import { obtenirCanvas } from '../logique/dom-utils.js';
 import { obtenirResumeRecordsLocaux } from '../io/progression.js';
 import { formaterTemps } from '../rendu/hud-jeu.js';
-import { sansAccentsE } from '../logique/texte-jeu.js';
 import { statsGlobales } from '../achievements.js';
 import { oracle } from '../logique/oracle-jeu.js';
 import { dessinerHeatmap, dessinerGrapheRythme, dessinerRadar } from '../rendu/profil-rendu.js';
@@ -43,7 +42,7 @@ function afficherTableauRecordsLocaux() {
         const cell = document.createElement('span');
         cell.className = 'profil-records-cell';
         cell.setAttribute('role', 'columnheader');
-        cell.textContent = sansAccentsE(label);
+        cell.textContent = label;
         entetes.appendChild(cell);
     }
     conteneur.appendChild(entetes);
@@ -57,7 +56,7 @@ function afficherTableauRecordsLocaux() {
         const nom = document.createElement('span');
         nom.className = 'profil-records-cell profil-records-nom';
         nom.setAttribute('role', 'cell');
-        nom.textContent = sansAccentsE(ligne.nom);
+        nom.textContent = ligne.nom;
 
         const marathon = document.createElement('span');
         marathon.className = 'profil-records-cell';

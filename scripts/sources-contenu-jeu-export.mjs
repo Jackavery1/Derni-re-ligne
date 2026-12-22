@@ -1,6 +1,6 @@
 export const RELIQUES = {
     classique: {
-        nom: 'OMEGA',
+        nom: 'OMÉGA',
         icone: '⊗',
         description: 'Bloc 2×2 qui compte double pour chaque ligne',
         couleur: '#ffffff',
@@ -13,7 +13,7 @@ export const RELIQUES = {
     lave: {
         nom: 'MAGMA',
         icone: '💥',
-        description: "Detruit un rayon de 2 cases autour du point d'impact",
+        description: "Détruit un rayon de 2 cases autour du point d'impact",
         couleur: '#ff4500',
         forme: [
             [0, 1, 0],
@@ -25,7 +25,7 @@ export const RELIQUES = {
     ocean: {
         nom: 'BULLE',
         icone: '🫧',
-        description: "Remonte de 2 rangees apres s'être posee",
+        description: "Remonte de 2 rangées après s'être posée",
         couleur: '#00cfff',
         forme: [
             [0, 1, 0],
@@ -68,7 +68,7 @@ export const RELIQUES = {
     cyber: {
         nom: 'VIRUS',
         icone: '⚠',
-        description: "Efface une demi-ligne aleatoire (libere de l'espace)",
+        description: "Efface une demi-ligne aléatoire (libère de l'espace)",
         couleur: '#ff00ff',
         forme: [
             [1, 0, 1],
@@ -80,7 +80,7 @@ export const RELIQUES = {
     fuochi: {
         nom: 'FUSÉE',
         icone: '🚀',
-        description: "Detruit entierement la colonne d'atterrissage",
+        description: "Détruit entièrement la colonne d'atterrissage",
         couleur: '#ffe600',
         forme: [
             [0, 1, 0],
@@ -190,27 +190,27 @@ export const METEO_BIOMES = {
 export const INFOBULLES_MODES = {
     sansFin: {
         titre: 'SANS FIN',
-        texte: 'Partie ouverte sans quota de lignes. En solo, un timer par niveau vous pousse a viser le meilleur score.',
+        texte: 'Partie ouverte sans quota de lignes. En solo, un timer par niveau vous pousse à viser le meilleur score.',
         desc: 'Partie ouverte : progressez sans limite. Timer par niveau en solo.',
     },
     sprint: {
         titre: 'SPRINT',
-        texte: 'Effacez 40 lignes le plus vite possible. Le chrono demarre tout de suite ; record par biome.',
+        texte: 'Effacez 40 lignes le plus vite possible. Le chrono démarre tout de suite ; record par biome.',
         desc: '40 lignes au chrono — meilleur temps par biome.',
     },
     oracle: {
         titre: 'ORACLE',
-        texte: 'Fantome cyan : suivez-le pour un bonus ou defiez-le pour le multiplicateur. Incompatible Coop.',
-        desc: 'Suggestion cyan : bonus ou defi multiplicateur. Solo uniquement.',
+        texte: 'Fantôme cyan : suivez-le pour un bonus ou défiez-le pour le multiplicateur. Incompatible Coop.',
+        desc: 'Suggestion cyan : bonus ou défi multiplicateur. Solo uniquement.',
     },
     coop: {
         titre: 'COOP',
-        texte: 'Deux joueurs, plateau partage (J1 cols 1-5, J2 cols 6-10). Ligne valide si les deux moities sont pleines.',
+        texte: 'Deux joueurs, plateau partage (J1 cols 1-5, J2 cols 6-10). Ligne valide si les deux moitiés sont pleines.',
         desc: 'Plateau partage a deux — lignes sur toute la largeur.',
     },
     defiJour: {
-        titre: 'DEFI DU JOUR',
-        texte: 'Un biome et un quota de lignes imposes pour la journee. Battez votre record du jour avant minuit — mode Sans fin desactive.',
+        titre: 'DÉFI DU JOUR',
+        texte: 'Un biome et un quota de lignes imposes pour la journée. Battez votre record du jour avant minuit — mode Sans fin désactivé.',
         desc: 'Biome et quota imposes — record a battre chaque jour.',
     },
 };

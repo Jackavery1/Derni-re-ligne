@@ -27,7 +27,7 @@ export function dessinerLigneEclipse() {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    ctx.font = '5px "Press Start 2P", monospace';
+    ctx.font = '600 11px Orbitron, sans-serif';
     ctx.textAlign = 'right';
     ctx.fillStyle = 'rgba(255,220,50,0.45)';
     ctx.fillText('JOUR', w - 4, y - 6);

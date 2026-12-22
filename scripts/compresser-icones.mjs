@@ -3,7 +3,7 @@ import sharp from 'sharp';
 import { readFileSync, statSync } from 'fs';
 
 const SOURCE = 'assets/splash-chargement.png';
-const FOND = { r: 18, g: 8, b: 24, alpha: 1 };
+const FOND = { r: 8, g: 8, b: 26, alpha: 1 };
 
 const CIBLES = [
     { chemin: 'img/icon-192.png', taille: 192 },

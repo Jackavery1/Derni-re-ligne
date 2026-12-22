@@ -6,6 +6,8 @@ import {
     assertHumeurPortraitCutscene,
 } from './helpers.mjs';
 import { ETAT_HISTOIRE_VIDE } from '../js/histoire/histoire-donnees-exports.js';
+import { pivotReplique } from './helpers-narratif-donnees.mjs';
+import { CUTSCENES_ENTREE } from '../js/histoire-textes/cutscenes-entree.js';
 
 test(
     'cutscene paysage mobile — boutons dans la zone visible',
@@ -85,7 +87,10 @@ test(
         await expect(page.locator('#ecran-histoire-cutscene')).toHaveClass(/actif/, {
             timeout: 10000,
         });
-        await avancerCutsceneJusquaPivot(page, /Robo, tu m'entends/i);
+        await avancerCutsceneJusquaPivot(
+            page,
+            pivotReplique(CUTSCENES_ENTREE.monde_prologue, 'vera', 'douce')
+        );
         await assertHumeurPortraitCutscene(page, 'vera', 'douce');
 
         const metriques = await page.evaluate(() => {

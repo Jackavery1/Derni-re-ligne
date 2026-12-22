@@ -1,5 +1,4 @@
 import { creerFileNotifications } from '../ui/notifications-file.js';
-import { sansAccentsE } from '../logique/texte-jeu.js';
 import { rendreIconeSurCanvas } from '../rendu/icones-pixel.js';
 import { obtenirIdIconeAchievement } from './achievements-icones-map.js';
 
@@ -60,8 +59,8 @@ export const fileAchievements = creerFileNotifications({
         if (icone instanceof HTMLCanvasElement) {
             rendreIconeSurCanvas(icone, obtenirIdIconeAchievement(ach.id, ach.categorie));
         }
-        if (nom) nom.textContent = sansAccentsE(ach.nom);
-        if (desc) desc.textContent = sansAccentsE(ach.description);
+        if (nom) nom.textContent = ach.nom;
+        if (desc) desc.textContent = ach.description;
         notif.classList.add('visible');
         setTimeout(() => {
             notif.classList.remove('visible');

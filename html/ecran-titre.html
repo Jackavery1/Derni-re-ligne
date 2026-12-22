@@ -1,25 +1,31 @@
 <div id="ecran-titre" class="ecran actif">
-    <!-- Canvas d'animation : tetrominos qui tombent -->
+    <!-- Canvas d'animation : fragments de lignes incomplètes -->
     <canvas id="canvas-menu-fond"></canvas>
 
     <!-- Contenu centre -->
     <div class="menu-contenu">
         <!-- Logo anime -->
         <div class="menu-logo">
-            <div class="menu-etoiles">✦ ✦ ✦</div>
-            <div id="menu-titre-dl" class="menu-titre-dl" aria-label="Derniere Ligne">
+            <div id="menu-titre-dl" class="menu-titre-dl" aria-label="Dernière Ligne">
                 <div class="dl-mot-1 menu-titre-1">
-                    <span class="lettre-titre lettre-t">D</span>
-                    <span class="lettre-titre lettre-e">E</span>
-                    <span class="lettre-titre lettre-t2">R</span>
-                    <span class="lettre-titre lettre-r">N</span>
-                    <span class="lettre-titre lettre-i">I</span>
-                    <span class="lettre-titre lettre-e">E</span>
-                    <span class="lettre-titre lettre-t2">R</span>
-                    <span class="lettre-titre lettre-s">E</span>
+                    <span class="lettre-titre">D</span>
+                    <span class="lettre-titre">E</span>
+                    <span class="lettre-titre">R</span>
+                    <span class="lettre-titre">N</span>
+                    <span class="lettre-titre">I</span>
+                    <span class="lettre-titre">E</span>
+                    <span class="lettre-titre">R</span>
+                    <span class="lettre-titre">E</span>
                 </div>
                 <span class="dl-mot-2">LIGNE</span>
             </div>
+            <canvas
+                id="canvas-titre-robo"
+                class="menu-robo"
+                width="680"
+                height="248"
+                aria-hidden="true"
+            ></canvas>
         </div>
 
         <!-- ========== CAMPAGNE ========== -->
@@ -40,7 +46,7 @@
                 id="btn-nouvelle-partie"
                 class="btn-menu btn-nouvelle-partie btn-nouvelle-partie--seul"
                 type="button"
-                aria-label="Demarrer une nouvelle campagne"
+                aria-label="Démarrer une nouvelle campagne"
             >
                 <span class="btn-icone" aria-hidden="true">✦</span>
                 <span class="btn-texte">NOUVELLE PARTIE</span>
@@ -58,7 +64,7 @@
                 id="btn-jouer"
                 class="btn-menu btn-jouer element-masque"
                 type="button"
-                data-condition="Completez le Chapitre I"
+                data-condition="Complétez le Chapitre I"
                 aria-label="Ouvrir le Monde Libre"
                 aria-hidden="true"
                 hidden
@@ -99,7 +105,7 @@
                 id="btn-codex"
                 class="btn-menu btn-codex element-masque"
                 type="button"
-                data-condition="Completez le Prologue"
+                data-condition="Complétez le Prologue"
                 aria-label="Ouvrir le Codex"
                 aria-hidden="true"
                 hidden
@@ -112,7 +118,7 @@
                 id="btn-profil"
                 class="btn-menu btn-profil element-masque"
                 type="button"
-                data-condition="Completez le Chapitre II"
+                data-condition="Complétez le Chapitre II"
                 aria-label="Voir le profil de jeu"
                 aria-hidden="true"
                 hidden
@@ -125,13 +131,13 @@
                 id="btn-achievements"
                 class="btn-menu btn-achievements element-masque"
                 type="button"
-                data-condition="Completez le Chapitre III"
-                aria-label="Voir les achievements"
+                data-condition="Complétez le Chapitre III"
+                aria-label="Voir les succès"
                 aria-hidden="true"
                 hidden
             >
                 <span class="btn-icone" aria-hidden="true">◆</span>
-                <span class="btn-texte">ACHIEVEMENTS</span>
+                <span class="btn-texte">SUCCÈS</span>
             </button>
         </div>
 

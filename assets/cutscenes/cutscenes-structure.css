@@ -51,7 +51,12 @@
 }
 
 #ecran-histoire-cutscene.ecran.actif {
+    --largeur-portrait: clamp(170px, min(18vw, 30vh), 300px);
     display: grid;
+    /* Largeur fixe : sans elle, la bulle et les personnages bougent à chaque réplique. */
+    grid-template-columns: minmax(0, min(1120px, 100%));
+    justify-content: center;
+    justify-items: stretch;
     grid-template-rows:
         clamp(96px, 18vh, 180px)
         minmax(0, 1fr)
@@ -108,7 +113,10 @@
 #zone-dialogue-cutscene {
     grid-area: dialogue;
     display: grid;
-    grid-template-columns: minmax(0, 180px) minmax(0, 1fr) minmax(0, 180px);
+    grid-template-columns:
+        minmax(0, var(--largeur-portrait))
+        minmax(0, 1fr)
+        minmax(0, var(--largeur-portrait));
     gap: 0 16px;
     align-items: start;
     align-self: stretch;
@@ -163,11 +171,17 @@
 
 #canvas-portrait-gauche,
 #canvas-portrait-droite {
-    width: 180px;
-    height: 260px;
+    width: var(--largeur-portrait);
+    height: auto;
+    aspect-ratio: 180 / 260;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: 50% 100%;
     flex-shrink: 0;
+    transform-origin: 50% 100%;
     transition:
         opacity 0.25s ease,
+        filter 0.25s ease,
         transform 0.25s ease;
 }
 
@@ -179,13 +193,10 @@
 
 #canvas-portrait-gauche.ecoute,
 #canvas-portrait-droite.ecoute {
-    opacity: 0.4;
-    transform: translateY(14px);
-}
-
-#canvas-portrait-gauche[data-personnage='distorsion'].ecoute,
-#canvas-portrait-droite[data-personnage='distorsion'].ecoute {
-    opacity: 0.72;
+    /* Assombri, jamais transparent : le personnage reste présent dans la scène. */
+    opacity: 1;
+    filter: brightness(0.62) saturate(0.8);
+    transform: scale(0.94);
 }
 
 #canvas-portrait-gauche.absent,

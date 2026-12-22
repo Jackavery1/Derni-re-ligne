@@ -4,22 +4,22 @@ export const CUTSCENES_ENTREE_OCEAN = {
         lignes: [
             {
                 personnage: 'robo',
-                texte: 'Sous la surface. Le silence est différent ici.',
+                texte: "On n'entend plus rien, ici. Même mes pas ne font pas de bruit.",
                 humeur: 'neutre',
             },
             {
                 personnage: 'robo',
-                texte: "Pas l'absence de son. L'absence de besoin de faire du son.",
-                humeur: 'neutre',
+                texte: 'Je vais parler un peu, du coup. Pour vérifier que je marche encore.',
+                humeur: 'alerte',
             },
             {
                 personnage: 'narrateur',
-                texte: "Dans les Abysses, la corruption ralentit. L'eau résiste.",
+                texte: "Au loin, dans l'eau noire, quelque chose s'arrête de bouger pour l'écouter.",
             },
             {
                 personnage: 'robo',
-                texte: 'VERA est passée par ici. Je reconnais sa façon de laisser des traces.',
-                humeur: 'content',
+                texte: "Oh, un poisson ! Non. C'est un bloc. Bonjour, le bloc.",
+                humeur: 'excite',
             },
         ],
     },
@@ -29,21 +29,21 @@ export const CUTSCENES_ENTREE_OCEAN = {
         lignes: [
             {
                 personnage: 'narrateur',
-                texte: 'La Canopée. Où tout pousse vers quelque chose sans savoir quoi.',
+                texte: 'Sur un tronc de la Canopée, une flèche gravée au couteau, et un « V ».',
             },
             {
                 personnage: 'robo',
-                texte: "Les arbres n'essaient pas de pousser. Ils poussent, c'est tout.",
+                texte: "Elle est passée par là ! Merci, VERA. Pardon, l'arbre.",
                 humeur: 'content',
             },
-            { personnage: 'robo', texte: 'Je voudrais comprendre ça.', humeur: 'neutre' },
             {
-                personnage: 'narrateur',
-                texte: "Sur l'écorce, des marques au couteau. Une flèche, pointée vers le bas. Et une lettre : « V ».",
+                personnage: 'robo',
+                texte: "Il y a une deuxième flèche, dans l'autre sens. Et une troisième, barrée, avec écrit « non, à gauche en fait ».",
+                humeur: 'neutre',
             },
             {
                 personnage: 'robo',
-                texte: 'Même à moitié effacés, ses messages me disent où aller.',
+                texte: "Elle s'est perdue. Ça me rassure un peu.",
                 humeur: 'content',
             },
         ],
@@ -54,56 +54,65 @@ export const CUTSCENES_ENTREE_OCEAN = {
         lignes: [
             {
                 personnage: 'robo',
-                texte: "L'Arctique. Où le temps ralentit jusqu'à presque s'arrêter.",
-                humeur: 'neutre',
-            },
-            {
-                personnage: 'robo',
-                texte: 'Les blocs tombent et résonnent comme du cristal.',
-                humeur: 'content',
-            },
-            {
-                personnage: 'robo',
-                texte: "C'est beau. Je ne savais pas que je pouvais trouver des choses belles.",
+                texte: 'De la neige ! Enfin, des données gelées. Mais ça tombe comme de la neige !',
                 humeur: 'excite',
             },
             {
-                personnage: 'narrateur',
-                texte: "La Sentinelle des Glaces patrouille. Elle croit que l'immobilité protège.",
+                personnage: 'robo',
+                texte: 'Et quand je pose un bloc, ça sonne. Écoutez. Ding.',
+                humeur: 'content',
             },
+            {
+                personnage: 'narrateur',
+                texte: "Entre les piliers de glace, une silhouette fait sa ronde. Elle s'arrête à chaque « ding ».",
+            },
+            { personnage: 'robo', texte: 'Je vais jouer moins fort.', humeur: 'alerte' },
         ],
     },
 
     monde_boss_2: [
         {
-            scene: 'seuil_sentinelle',
             personnage: 'sentinelle',
-            texte: 'ARRÊTEZ. Arrêtez-vous tout de suite.',
+            scene: 'seuil_sentinelle',
+            texte: 'HALTE ! Plus un geste !',
             humeur: 'agressif',
         },
-        { scene: 'seuil_sentinelle', personnage: 'robo', texte: 'Pardon ?', humeur: 'neutre' },
+        { personnage: 'robo', scene: 'seuil_sentinelle', texte: "D'accord.", humeur: 'alerte' },
         {
-            scene: 'seuil_sentinelle',
             personnage: 'sentinelle',
-            texte: "Vous bougez. Ça suffit. Le mouvement corrompt, l'immobilité protège — je le mesure depuis des millénaires, alors arrêtez-vous.",
+            scene: 'seuil_sentinelle',
+            texte: 'Vous venez de bouger la bouche.',
             humeur: 'agressif',
         },
         {
-            scene: 'seuil_sentinelle',
             personnage: 'robo',
-            texte: "Vous protégez le gel. Pas ce qu'il y a dessous.",
+            scene: 'seuil_sentinelle',
+            texte: "Je n'ai pas de bouche.",
             humeur: 'neutre',
         },
         {
-            scene: 'seuil_sentinelle',
             personnage: 'sentinelle',
-            texte: '...Il y a quelque chose dessous ?',
+            scene: 'seuil_sentinelle',
+            texte: '...Exact. Je corrige mon rapport.',
             humeur: 'calme',
         },
         {
+            personnage: 'sentinelle',
             scene: 'seuil_sentinelle',
-            personnage: 'narrateur',
-            texte: "Elle n'a pas aimé la question. Elle attaque.",
+            texte: 'Tout ce qui bouge finit par se casser. Vous allez donc rester ici, immobile, en sécurité, pour toujours.',
+            humeur: 'agressif',
+        },
+        {
+            personnage: 'robo',
+            scene: 'seuil_sentinelle',
+            texte: "C'est gentil. Mais quelqu'un m'attend.",
+            humeur: 'triste',
+        },
+        {
+            personnage: 'sentinelle',
+            scene: 'seuil_sentinelle',
+            texte: 'La dame au casque disait pareil. Elle est partie, et depuis, la glace se fissure. Vous, vous resterez.',
+            humeur: 'agressif',
         },
     ],
 };

@@ -1,164 +1,161 @@
+/** L'AVANT-GARDE — une entraîneuse masquée, écharpe au vent. */
+import { etatBossDepuisParams, seedFraction } from './portrait-rendu-utils.js';
 import {
-    etatBossDepuisParams,
-    obtenirCoucheStatique,
-    seedFraction,
-} from './portrait-rendu-utils.js';
+    cadrerPortrait,
+    clignement,
+    dessinerYeux,
+    lireParamsGardien,
+    regardDepuisEtat,
+    tracerPolygone,
+} from './portrait-visage-utils.js';
 
 export const PALETTE_AVANTGARDE = {
-    MAGENTA: '#e02ad6',
-    MAGENTA_DEG: '#9a4ae0',
-    CYAN: '#2ab8e8',
-    CYAN_DEG: '#4a7ae8',
-    ENTRELAC: '#b87ae8',
-    ORANGE: '#ff8a4a',
-    OR: '#ffc63a',
-    RAYON: '#ffd86a',
-    BLANC: '#ffffff',
+    COMBINAISON: '#23265e',
+    COMBINAISON_CLAIRE: '#363b8c',
+    MASQUE: '#4a52c8',
+    MASQUE_CLAIR: '#7f8bff',
+    VISIERE: '#0c0d2b',
+    MAGENTA: '#ff3dc8',
+    CYAN: '#3fd8ff',
+    AMBRE: '#ffc94a',
 };
 
-const _cache = new Map();
-
-/**
- * @param {CanvasRenderingContext2D} ctx
- * @param {number} cx
- * @param {number} cy
- * @param {number} r
- * @param {number} rotation
- * @param {string} couleur
- * @param {string} couleurDeg
- * @param {number} epaisseur
- */
-function _dessinerTriangle(ctx, cx, cy, r, rotation, couleur, couleurDeg, epaisseur) {
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(rotation);
-    const grad = ctx.createLinearGradient(0, -r, 0, r);
-    grad.addColorStop(0, couleur);
-    grad.addColorStop(1, couleurDeg);
-    ctx.fillStyle = grad;
-    ctx.globalAlpha = 0.25;
-    ctx.beginPath();
-    ctx.moveTo(0, -r);
-    ctx.lineTo(-r * 0.866, r * 0.5);
-    ctx.lineTo(r * 0.866, r * 0.5);
-    ctx.closePath();
-    ctx.fill();
-    ctx.globalAlpha = 1;
-    ctx.strokeStyle = couleur;
-    ctx.lineWidth = epaisseur;
-    ctx.stroke();
-    ctx.restore();
-}
-
-/**
- * @param {CanvasRenderingContext2D} ctx
- * @param {number} cx
- * @param {number} cy
- * @param {number} s
- */
-function _dessinerEntrelacementStatique(ctx, cx, cy, s) {
+function _dessinerEcharpe(ctx, t, etat) {
     const P = PALETTE_AVANTGARDE;
-    const r = 42 * s;
-    const ep = 3 * s;
-
-    _dessinerTriangle(ctx, cx, cy, r, -Math.PI / 2, P.MAGENTA, P.MAGENTA_DEG, ep);
-
-    ctx.save();
-    ctx.beginPath();
-    ctx.moveTo(cx, cy - r);
-    ctx.lineTo(cx - r * 0.866, cy + r * 0.5);
-    ctx.lineTo(cx + r * 0.866, cy + r * 0.5);
-    ctx.closePath();
-    ctx.clip();
-    _dessinerTriangle(ctx, cx, cy, r, Math.PI / 6, P.CYAN, P.CYAN_DEG, ep);
-    ctx.restore();
-
-    ctx.save();
-    ctx.beginPath();
-    ctx.moveTo(cx, cy + r * 0.55);
-    ctx.lineTo(cx - r, cy - r * 0.35);
-    ctx.lineTo(cx + r, cy - r * 0.35);
-    ctx.closePath();
-    ctx.clip();
-    _dessinerTriangle(ctx, cx, cy, r, Math.PI / 6, P.CYAN, P.CYAN_DEG, ep);
-    ctx.restore();
-
-    ctx.fillStyle = P.ENTRELAC;
-    ctx.globalAlpha = 0.35;
-    ctx.beginPath();
-    ctx.arc(cx, cy, 10 * s, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.globalAlpha = 1;
-
-    ctx.fillStyle = P.OR;
-    ctx.beginPath();
-    ctx.moveTo(cx - 8 * s, cy - 4 * s);
-    ctx.lineTo(cx + 8 * s, cy - 4 * s);
-    ctx.lineTo(cx + 5 * s, cy + 5 * s);
-    ctx.lineTo(cx - 5 * s, cy + 5 * s);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.strokeStyle = P.RAYON;
-    ctx.lineWidth = 1 * s;
-    for (let i = 0; i < 4; i++) {
-        const angle = (i / 4) * Math.PI * 2;
+    const force = etat === 'agressif' ? 14 : 7;
+    ctx.fillStyle = P.MAGENTA;
+    for (const decal of [0, 14]) {
+        const v = (k) => Math.sin(t * 2.4 + k + decal) * force;
+        ctx.globalAlpha = decal ? 0.75 : 1;
         ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.lineTo(cx + Math.cos(angle) * 28 * s, cy + Math.sin(angle) * 28 * s);
-        ctx.stroke();
+        ctx.moveTo(104, 118 + decal * 0.4);
+        ctx.bezierCurveTo(130, 116 + v(0), 144, 134 + decal + v(1), 174, 122 + decal + v(2));
+        ctx.lineTo(170, 138 + decal + v(2));
+        ctx.bezierCurveTo(142, 150 + decal + v(1), 126, 134 + v(0), 100, 134);
+        ctx.closePath();
+        ctx.fill();
     }
+    ctx.globalAlpha = 1;
+    // Tour de cou
+    tracerPolygone(ctx, [
+        [68, 116],
+        [112, 116],
+        [116, 132],
+        [90, 142],
+        [64, 132],
+    ]);
+    ctx.fill();
 }
 
-/**
- * @param {CanvasRenderingContext2D} ctx
- * @param {number} w
- * @param {number} h
- */
-function _dessinerCoucheStatique(ctx, w, h) {
-    const cx = w * 0.5;
-    const cy = h * 0.46;
-    const s = w / 180;
-    ctx.clearRect(0, 0, w, h);
-    _dessinerEntrelacementStatique(ctx, cx, cy, s);
+function _dessinerCorps(ctx) {
+    const P = PALETTE_AVANTGARDE;
+    ctx.fillStyle = P.COMBINAISON;
+    tracerPolygone(ctx, [
+        [52, 130],
+        [128, 130],
+        [114, 190],
+        [124, 248],
+        [98, 248],
+        [90, 206],
+        [82, 248],
+        [56, 248],
+        [66, 190],
+    ]);
+    ctx.fill();
+    ctx.fillStyle = P.COMBINAISON;
+    ctx.fillRect(80, 112, 20, 22);
+    ctx.fillStyle = P.COMBINAISON_CLAIRE;
+    tracerPolygone(ctx, [
+        [52, 130],
+        [90, 130],
+        [90, 196],
+        [68, 190],
+    ]);
+    ctx.fill();
 }
 
-/**
- * @param {CanvasRenderingContext2D} ctx
- * @param {number} cx
- * @param {number} cy
- * @param {number} s
- * @param {number} tAnim
- * @param {'calme'|'agressif'|'vacillant'} etat
- * @param {boolean} effetsReduits
- */
-function _dessinerEtincelles(ctx, cx, cy, s, tAnim, etat, effetsReduits) {
-    const couleurs = [
-        PALETTE_AVANTGARDE.MAGENTA,
-        PALETTE_AVANTGARDE.CYAN,
-        PALETTE_AVANTGARDE.OR,
-        PALETTE_AVANTGARDE.BLANC,
-    ];
-    const count = etat === 'agressif' ? 10 : 6;
+function _dessinerBras(ctx, t, etat) {
+    const P = PALETTE_AVANTGARDE;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 14;
+    ctx.strokeStyle = P.COMBINAISON_CLAIRE;
+    ctx.beginPath();
+    if (etat === 'agressif') {
+        const jab = Math.sin(t * 6) * 5;
+        ctx.moveTo(56, 138);
+        ctx.lineTo(34, 164);
+        ctx.lineTo(42 - jab, 134);
+        ctx.moveTo(124, 138);
+        ctx.lineTo(142, 166);
+        ctx.lineTo(120 + jab, 146);
+        ctx.stroke();
+        ctx.fillStyle = P.CYAN;
+        ctx.beginPath();
+        ctx.arc(42 - jab, 130, 11, 0, Math.PI * 2);
+        ctx.arc(120 + jab, 144, 11, 0, Math.PI * 2);
+        ctx.fill();
+        return;
+    }
+    // Bras croisés
+    ctx.moveTo(56, 138);
+    ctx.lineTo(48, 170);
+    ctx.lineTo(108, 166);
+    ctx.moveTo(124, 138);
+    ctx.lineTo(132, 168);
+    ctx.lineTo(74, 178);
+    ctx.stroke();
+    ctx.fillStyle = P.CYAN;
+    ctx.beginPath();
+    ctx.arc(110, 165, 8, 0, Math.PI * 2);
+    ctx.arc(72, 178, 8, 0, Math.PI * 2);
+    ctx.fill();
+}
 
-    for (let i = 0; i < count; i++) {
-        const seed = seedFraction(i + 50);
-        let angle = seed * Math.PI * 2 + (effetsReduits ? 0 : tAnim * 1.5);
-        let dist = 34 * s + seed * 18 * s;
-        if (etat === 'vacillant') {
-            dist += (effetsReduits ? 0 : tAnim * 12 * s) % (24 * s);
-        }
-        if (etat === 'agressif' && !effetsReduits && Math.floor(tAnim * (Math.PI * 2)) % 2 === 0) {
-            dist += 10 * s;
-        }
-        ctx.fillStyle = couleurs[i % couleurs.length];
-        ctx.globalAlpha = 0.55;
-        ctx.fillRect(
-            cx + Math.cos(angle) * dist - 1.5 * s,
-            cy + Math.sin(angle) * dist - 1.5 * s,
-            3 * s,
-            3 * s
-        );
+function _dessinerMasque(ctx) {
+    const P = PALETTE_AVANTGARDE;
+    ctx.fillStyle = P.MASQUE;
+    tracerPolygone(ctx, [
+        [90, 20],
+        [132, 56],
+        [126, 98],
+        [90, 128],
+        [54, 98],
+        [48, 56],
+    ]);
+    ctx.fill();
+    ctx.fillStyle = P.MASQUE_CLAIR;
+    tracerPolygone(ctx, [
+        [90, 20],
+        [90, 58],
+        [48, 56],
+    ]);
+    ctx.fill();
+    ctx.fillStyle = P.VISIERE;
+    tracerPolygone(ctx, [
+        [54, 64],
+        [90, 58],
+        [126, 64],
+        [121, 92],
+        [90, 100],
+        [59, 92],
+    ]);
+    ctx.fill();
+    ctx.strokeStyle = P.MAGENTA;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(90, 20);
+    ctx.lineTo(90, 50);
+    ctx.stroke();
+}
+
+function _dessinerEclats(ctx, t, effetsReduits) {
+    for (let i = 0; i < 6; i++) {
+        const a = (effetsReduits ? 0 : t * 0.5) + i * 1.05;
+        ctx.globalAlpha = 0.35 + 0.35 * Math.abs(Math.sin(a * 2));
+        ctx.fillStyle = i % 2 ? PALETTE_AVANTGARDE.CYAN : PALETTE_AVANTGARDE.AMBRE;
+        const r = 66 + seedFraction(i + 9) * 18;
+        ctx.fillRect(90 + Math.cos(a) * r, 82 + Math.sin(a) * r * 0.8, 4, 4);
     }
     ctx.globalAlpha = 1;
 }
@@ -171,95 +168,31 @@ function _dessinerEtincelles(ctx, cx, cy, s, tAnim, etat, effetsReduits) {
  * @param {Record<string, number | boolean | number[]> | null | undefined} params
  */
 export function dessinerPortraitAvantgardeCanon(ctx, w, h, t, params) {
-    const p = params ?? {};
-    const effetsReduits = p.effetsReduits === true;
-    const tAnim = effetsReduits ? 0 : t * /** @type {number} */ (p.vitesseAnim ?? 1);
+    const { tAnim, effetsReduits, echelle, params: p } = lireParamsGardien(params, t);
     const etat = etatBossDepuisParams(p);
-    const cx = w * 0.5;
-    const cy = h * 0.46;
-    const s = w / 180;
+    const P = PALETTE_AVANTGARDE;
 
     ctx.clearRect(0, 0, w, h);
-
-    let sep = 0;
-    if (etat === 'agressif' && !effetsReduits) {
-        const cycle = (tAnim % 1.2) / 1.2;
-        sep = cycle < 0.45 ? cycle * 14 * s : (1 - cycle) * 14 * s;
-    }
-
-    let scaleG = 1;
-    let scaleD = 1;
-    if (etat === 'calme' && !effetsReduits) {
-        const resp = 1 + Math.sin(tAnim * 2) * 0.02;
-        scaleG = resp;
-        scaleD = resp;
-    } else if (etat === 'vacillant' && !effetsReduits) {
-        scaleG = 1 + Math.sin(tAnim * 2) * 0.02;
-        scaleD = 1 + Math.sin(tAnim * 2 + Math.PI * 0.35) * 0.02;
-    }
-
     ctx.save();
-    ctx.translate(cx - sep, cy);
-    ctx.scale(scaleG, scaleG);
-    ctx.translate(-cx, -cy);
-    const statique = obtenirCoucheStatique(_cache, `${w}x${h}`, w, h, _dessinerCoucheStatique);
-    if (statique) {
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(0, 0, cx, h);
-        ctx.clip();
-        ctx.drawImage(statique, 0, 0);
-        ctx.restore();
-    }
+    cadrerPortrait(ctx, w, h, 78, echelle);
+    _dessinerCorps(ctx);
+    _dessinerEcharpe(ctx, tAnim, etat);
+    _dessinerBras(ctx, tAnim, etat);
+    _dessinerMasque(ctx);
+    dessinerYeux(ctx, 90, 78, {
+        ecart: 16,
+        rx: 8,
+        ry: 8,
+        couleur: P.AMBRE,
+        fond: P.VISIERE,
+        regard: regardDepuisEtat(etat),
+        ouverture: effetsReduits ? 1 : clignement(tAnim, 0.7),
+        lueur: 10,
+    });
+    _dessinerEclats(ctx, tAnim, effetsReduits);
     ctx.restore();
-
-    ctx.save();
-    ctx.translate(cx + sep, cy);
-    ctx.scale(scaleD, scaleD);
-    ctx.translate(-cx, -cy);
-    if (statique) {
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(cx, 0, cx, h);
-        ctx.clip();
-        ctx.globalAlpha =
-            etat === 'vacillant' && !effetsReduits ? 0.55 + 0.25 * Math.sin(tAnim) : 1;
-        ctx.drawImage(statique, 0, 0);
-        ctx.restore();
-    } else {
-        _dessinerCoucheStatique(ctx, w, h);
-    }
-    ctx.restore();
-
-    if (!statique) _dessinerCoucheStatique(ctx, w, h);
-
-    if (etat === 'agressif' && !effetsReduits) {
-        const flash = (tAnim % 1.2) / 1.2;
-        if (flash > 0.88) {
-            ctx.strokeStyle = PALETTE_AVANTGARDE.RAYON;
-            ctx.lineWidth = 2 * s;
-            ctx.globalAlpha = 0.85;
-            for (let i = 0; i < 4; i++) {
-                const angle = (i / 4) * Math.PI * 2 + tAnim * 0.05;
-                ctx.beginPath();
-                ctx.moveTo(cx, cy);
-                ctx.lineTo(cx + Math.cos(angle) * 32 * s, cy + Math.sin(angle) * 32 * s);
-                ctx.stroke();
-            }
-            ctx.globalAlpha = 1;
-        }
-    }
-
-    if (etat === 'vacillant' && !effetsReduits) {
-        ctx.globalAlpha = 0.5 + 0.35 * Math.sin(tAnim * 4);
-        ctx.fillStyle = PALETTE_AVANTGARDE.OR;
-        ctx.fillRect(cx - 8 * s, cy - 4 * s, 16 * s, 9 * s);
-        ctx.globalAlpha = 1;
-    }
-
-    _dessinerEtincelles(ctx, cx, cy, s, tAnim, etat, effetsReduits);
 }
 
 export function viderCachePortraitAvantgarde() {
-    _cache.clear();
+    /* rendu entièrement procédural : aucun cache */
 }

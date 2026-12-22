@@ -196,29 +196,53 @@
         max-width: 100%;
         word-break: break-word;
     }
+}
 
+/*
+ * Portrait : la réplique du gardien passe sous le plateau, jamais dessus.
+ * « fixed » se cale ici sur #interface-jeu, qui est réduit par transform : les tailles sont
+ * donc données avant réduction.
+ */
+@media (max-width: 768px) and (orientation: portrait) {
     body.histoire-active.partie-active #section-boss:not(.element-masque) .boss-attaque-label {
         position: fixed;
         left: 50%;
-        bottom: calc(128px + var(--safe-bottom));
+        bottom: -72px;
         transform: translateX(-50%);
-        width: min(92vw, 300px);
+        width: 500px;
         z-index: 55;
         margin: 0;
-        padding: 6px 8px;
+        padding: 6px 10px;
         box-sizing: border-box;
+        font-size: 20px;
         background: var(--rgba-8-8-26-0-94);
         border: 1px solid var(--rgba-255-0-110-0-35);
         border-radius: 4px;
-        max-height: calc(var(--boss-dialogue-lh, 1.25em) * 2 + 12px);
+        max-height: calc(var(--boss-dialogue-lh, 1.25em) * 2 + 14px);
+    }
+}
+
+/* Paysage : la réplique occupe l'espace libre à gauche du plateau. */
+@media (max-height: 480px) and (orientation: landscape) {
+    /* Le panneau est trop bas pour un visage entier : nom et vie restent lisibles. */
+    #canvas-boss-portrait {
+        display: none;
     }
 
-    body.histoire-active.partie-active
-        #section-boss:not(.element-masque)
-        .boss-attaque-label.boss-attaque-defile {
-        animation:
-            clignoteBoss 0.8s ease-in-out infinite,
-            bossDialogueDefile 7s ease-in-out infinite alternate;
+    body.histoire-active.partie-active #section-boss:not(.element-masque) .boss-attaque-label {
+        position: fixed;
+        left: -370px;
+        bottom: 24px;
+        width: 350px;
+        z-index: 55;
+        padding: 8px 12px;
+        box-sizing: border-box;
+        font-size: 22px;
+        text-align: left;
+        background: var(--rgba-8-8-26-0-94);
+        border: 1px solid var(--rgba-255-0-110-0-35);
+        border-radius: 4px;
+        max-height: none;
     }
 }
 

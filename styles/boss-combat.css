@@ -52,22 +52,20 @@
 .boss-attaque-label {
     --boss-dialogue-lh: 1.25em;
     font-size: var(--typo-boss-attaque);
-    color: var(--rose);
+    font-weight: 600;
+    color: var(--texte);
     text-align: center;
-    letter-spacing: 1px;
+    letter-spacing: 0;
     line-height: var(--boss-dialogue-lh);
     max-height: calc(var(--boss-dialogue-lh) * 2);
     overflow: hidden;
     word-break: break-word;
     min-height: 1em;
     text-shadow: 0 0 6px var(--rose);
-    animation: clignoteBoss 0.8s ease-in-out infinite;
 }
 
 .boss-attaque-label.boss-attaque-defile {
-    animation:
-        clignoteBoss 0.8s ease-in-out infinite,
-        bossDialogueDefile 7s ease-in-out infinite alternate;
+    animation: bossDialogueDefile 7s ease-in-out infinite alternate;
 }
 
 .boss-timer-label {

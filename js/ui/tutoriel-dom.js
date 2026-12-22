@@ -1,5 +1,4 @@
 import { lireStockage, ecrireStockage } from '../io/progression.js';
-import { sansAccentsE } from '../logique/texte-jeu.js';
 import { activerFocusTrap } from './focus-trap.js';
 import {
     CLES,
@@ -38,13 +37,13 @@ function remplirContenu(contenu, avecControles = false) {
     const corps = document.getElementById('tutoriel-corps');
     const blocControles = document.getElementById('tutoriel-controles');
 
-    if (titre) titre.textContent = sansAccentsE(contenu.titre);
+    if (titre) titre.textContent = contenu.titre;
     if (corps) {
         corps.replaceChildren();
         for (const ligne of contenu.lignes) {
             const p = document.createElement('p');
             p.className = 'tutoriel-texte';
-            p.textContent = sansAccentsE(ligne);
+            p.textContent = ligne;
             corps.appendChild(p);
         }
     }
@@ -55,16 +54,16 @@ function remplirContenu(contenu, avecControles = false) {
             blocControles.classList.remove('element-masque');
             const intro = document.createElement('p');
             intro.className = 'tutoriel-controles-intro';
-            intro.textContent = 'CONTROLES';
+            intro.textContent = 'CONTRÔLES';
             blocControles.appendChild(intro);
 
             const dl = document.createElement('dl');
             dl.className = 'guide guide-options tutoriel-guide';
             for (const { touche, action } of CONTROLES_CLAVIER) {
                 const dt = document.createElement('dt');
-                dt.textContent = sansAccentsE(touche);
+                dt.textContent = touche;
                 const dd = document.createElement('dd');
-                dd.textContent = sansAccentsE(action);
+                dd.textContent = action;
                 dl.appendChild(dt);
                 dl.appendChild(dd);
             }
@@ -72,9 +71,8 @@ function remplirContenu(contenu, avecControles = false) {
 
             const mobile = document.createElement('p');
             mobile.className = 'tutoriel-controles-mobile';
-            mobile.textContent = sansAccentsE(
-                'Sur mobile : boutons tactiles en bas de l’ecran et swipe sur le plateau.'
-            );
+            mobile.textContent =
+                'Sur mobile : boutons tactiles en bas de l’écran et swipe sur le plateau.';
             blocControles.appendChild(mobile);
         } else {
             blocControles.classList.add('element-masque');
@@ -138,7 +136,7 @@ function afficherSlide(slides, index) {
 
     const indicateur = document.getElementById('tutoriel-indicateur');
     if (indicateur) {
-        indicateur.textContent = sansAccentsE(`${index + 1} / ${slides.length}`);
+        indicateur.textContent = `${index + 1} / ${slides.length}`;
     }
 
     const btnFermer = document.getElementById('btn-tutoriel-fermer');

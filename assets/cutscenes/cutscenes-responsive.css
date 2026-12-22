@@ -9,20 +9,20 @@
     }
 
     #rangee-portraits-cutscene {
-        justify-content: center;
+        justify-content: space-between;
         gap: clamp(8px, 3vw, 16px);
         padding: clamp(8px, 1.5vh, 16px) 12px clamp(6px, 1vh, 12px);
     }
 
     #canvas-portrait-gauche,
     #canvas-portrait-droite {
-        width: min(42vw, 148px);
-        height: min(58vw, 204px);
+        width: min(42vw, 180px);
+        height: auto;
     }
 
     #canvas-portrait-gauche.ecoute,
     #canvas-portrait-droite.ecoute {
-        transform: translateY(6px);
+        transform: scale(0.94);
     }
 
     #canvas-portrait-gauche.absent,
@@ -107,7 +107,7 @@
     #canvas-portrait-gauche,
     #canvas-portrait-droite {
         width: min(38vw, 112px);
-        height: min(52vw, 156px);
+        height: auto;
     }
 
     #texte-narration-cutscene {
@@ -144,5 +144,56 @@
         padding: 8px 6px;
         font-size: var(--typo-ui-mini);
         letter-spacing: 1px;
+    }
+}
+
+/* Téléphone en paysage : la bulle se place entre les deux personnages, pas par-dessus les boutons */
+@media (max-height: 480px) and (orientation: landscape) {
+    #ecran-histoire-cutscene.ecran.actif {
+        --largeur-portrait: min(19vw, 160px);
+
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: stretch;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        grid-template-areas:
+            'narrateur'
+            'scene'
+            'barre';
+    }
+
+    #ecran-histoire-cutscene.cutscene-mode-dialogue #zone-narration-cutscene {
+        display: none;
+    }
+
+    #zone-narration-cutscene {
+        padding-top: 16px;
+    }
+
+    #rangee-portraits-cutscene,
+    #zone-dialogue-cutscene {
+        grid-area: scene;
+    }
+
+    #canvas-portrait-gauche,
+    #canvas-portrait-droite {
+        width: var(--largeur-portrait);
+    }
+
+    #zone-dialogue-cutscene {
+        align-self: end;
+        grid-template-columns: var(--largeur-portrait) minmax(0, 1fr) var(--largeur-portrait);
+        gap: 0 12px;
+        padding-bottom: 10px;
+    }
+
+    #ecran-histoire-cutscene[data-personnage] #boite-dialogue-cutscene {
+        grid-column: 2;
+        max-width: none;
+    }
+
+    #texte-dialogue-cutscene {
+        font-size: 18px;
+        line-height: 1.35;
+        min-height: 48px;
     }
 }

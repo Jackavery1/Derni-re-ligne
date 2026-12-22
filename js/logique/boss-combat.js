@@ -157,7 +157,7 @@ function afficherEffetAttaqueBoss(type, dureeMs, resultat) {
             jouerSonAttaqueBoss(type);
             break;
         case 'faux_fantome':
-            enqueueDialogueBoss('⚠ FANTOME ROSE = PIÈGE');
+            enqueueDialogueBoss('⚠ FANTÔME ROSE = PIÈGE');
             jouerSonAttaqueBoss(type);
             break;
         case 'distorsion_plateau':

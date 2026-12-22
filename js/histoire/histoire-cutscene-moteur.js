@@ -28,6 +28,14 @@ export function extraireLignesCutscene(entree) {
     return /** @type {{ lignes?: unknown[] }} */ (entree).lignes ?? [];
 }
 
+/**
+ * Espaces insécables devant la ponctuation double : un « ? » ne part jamais seul à la ligne.
+ * @param {string} texte
+ */
+export function typographierTexte(texte) {
+    return texte.replace(/ (?=[?!:;»])/g, '\u00a0').replace(/« /g, '«\u00a0');
+}
+
 /** @param {unknown} textes @param {string[] | null | undefined} personnages */
 export function normaliserEntreeCutscene(textes, personnages) {
     let sceneDefaut = null;
@@ -53,7 +61,9 @@ export function normaliserEntreeCutscene(textes, personnages) {
     ) {
         return {
             sceneDefaut,
-            lignes: lignesRaw.map((l) => /** @type {{ texte: string }} */ (l).texte ?? ''),
+            lignes: lignesRaw.map((l) =>
+                typographierTexte(/** @type {{ texte: string }} */ (l).texte ?? '')
+            ),
             personnages: lignesRaw.map(
                 (l, i) =>
                     /** @type {{ personnage?: string }} */ (l).personnage ??

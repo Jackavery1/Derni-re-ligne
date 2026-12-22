@@ -1,3 +1,4 @@
+import { ecrireListePistes } from './lister-musique.mjs';
 import { mkdirSync, readdirSync, statSync, existsSync } from 'fs';
 import { join, basename, extname } from 'path';
 import {
@@ -19,7 +20,8 @@ const NOM_PISTE_VALIDE = /^[a-z0-9]+(?:_[a-z0-9]+)*$/;
 
 const FILTRE_AUDIO = '-af';
 const LOUDNORM = 'loudnorm=I=-14:TP=-1.5';
-const SAMPLE_RATE = '44100';
+/** 48 kHz : l'encodeur Opus refuse 44,1 kHz. */
+const SAMPLE_RATE = '48000';
 const CANAUX = '2';
 
 /** @type {{ ext: string, args: string[] }[]} */
@@ -117,6 +119,7 @@ if (sources.length === 0) {
     console.log(
         `Deposez vos exports Suno/Udio ({mondeId}.wav) puis relancez npm run media:musique`
     );
+    ecrireListePistes();
     process.exit(0);
 }
 
@@ -132,5 +135,4 @@ for (const fichier of sources) {
 }
 
 console.log(`\nTermine : ${converties} convertie(s), ${skip} skip, ${refusees} refusee(s)`);
-console.log("\nNote Surtension : le futur gestionnaire-musique choisira l'extension via");
-console.log("  audio.canPlayType('audio/ogg; codecs=opus') avec fallback .m4a");
+ecrireListePistes();

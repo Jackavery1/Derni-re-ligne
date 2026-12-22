@@ -40,13 +40,12 @@
     height: auto;
     aspect-ratio: 1;
     object-fit: contain;
-    image-rendering: pixelated;
-    image-rendering: crisp-edges;
+    border-radius: 14%;
     filter: drop-shadow(0 0 28px var(--glow-rose-chargement));
 }
 
 .ecran-chargement-titre {
-    font-family: var(--font-titre, 'Press Start 2P', monospace);
+    font-family: var(--font-logo);
     font-size: clamp(11px, 2.4vw, 0.75rem);
     letter-spacing: 4px;
     color: var(--rose);

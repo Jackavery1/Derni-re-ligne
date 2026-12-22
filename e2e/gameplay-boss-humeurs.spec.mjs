@@ -17,6 +17,8 @@ import {
     ETAT_AVANT_FIN_NORMALE,
 } from './etats-histoire.mjs';
 import { passerFluxLancementMonde } from './helpers-partie.mjs';
+import { pivotReplique } from './helpers-narratif-donnees.mjs';
+import { CUTSCENES_VICTOIRE_BOSS } from '../js/histoire-textes/cutscenes-boss-victoire.js';
 
 test('boss Brasier gameplay reel — expression calme au combat (audit B/D)', async ({ page }) => {
     test.setTimeout(60000);
@@ -74,7 +76,10 @@ test('boss Brasier gameplay reel — victoire puis humeur cutscene (audit B/D)',
 
     await page.evaluate(() => window.__NEO_TEST__?.endommagerBossTest?.(14));
     await attendreCutsceneVictoireBoss(page);
-    await avancerCutsceneJusquaPivot(page, /Tu\.\.\. tu n'as pas compris/i);
+    await avancerCutsceneJusquaPivot(
+        page,
+        pivotReplique(CUTSCENES_VICTOIRE_BOSS.brasier, 'brasier_voix', 'vacillant')
+    );
     await assertHumeurPortraitCutscene(page, 'brasier_voix', 'vacillant');
 });
 
@@ -117,7 +122,10 @@ test('boss Sentinelle gameplay reel — victoire puis humeur cutscene (audit B/D
 
     await page.evaluate(() => window.__NEO_TEST__?.endommagerBossTest?.(12));
     await attendreCutsceneVictoireBoss(page);
-    await avancerCutsceneJusquaPivot(page, /Je n'avais pas modélisé cette variable/i);
+    await avancerCutsceneJusquaPivot(
+        page,
+        pivotReplique(CUTSCENES_VICTOIRE_BOSS.sentinelle, 'sentinelle', 'vacillant')
+    );
     await assertHumeurPortraitCutscene(page, 'sentinelle', 'vacillant');
 });
 
@@ -160,7 +168,10 @@ test('boss Archiviste gameplay reel — victoire puis humeur cutscene (audit B/D
 
     await page.evaluate(() => window.__NEO_TEST__?.endommagerBossTest?.(14));
     await attendreCutsceneVictoireBoss(page);
-    await avancerCutsceneJusquaPivot(page, /ERREUR_CRITIQUE/i);
+    await avancerCutsceneJusquaPivot(
+        page,
+        pivotReplique(CUTSCENES_VICTOIRE_BOSS.archiviste, 'archiviste', 'vacillant')
+    );
     await assertHumeurPortraitCutscene(page, 'archiviste', 'vacillant');
 });
 
@@ -205,7 +216,10 @@ test('boss Avant-Garde gameplay reel — victoire puis humeur cutscene (audit B/
 
     await page.evaluate(() => window.__NEO_TEST__?.endommagerBossTest?.(10));
     await attendreCutsceneVictoireBoss(page);
-    await avancerCutsceneJusquaPivot(page, /Elle dit bonjour/i);
+    await avancerCutsceneJusquaPivot(
+        page,
+        pivotReplique(CUTSCENES_VICTOIRE_BOSS.avantgarde, 'avantgarde', 'calme')
+    );
     await assertHumeurPortraitCutscene(page, 'avantgarde', 'calme');
 });
 
@@ -248,6 +262,9 @@ test('boss Distorsion gameplay reel — victoire puis humeur cutscene (audit B/D
 
     await page.evaluate(() => window.__NEO_TEST__?.endommagerBossTest?.(32));
     await attendreCutsceneVictoireBoss(page);
-    await avancerCutsceneJusquaPivot(page, /Tu m'as vaincue/i);
+    await avancerCutsceneJusquaPivot(
+        page,
+        pivotReplique(CUTSCENES_VICTOIRE_BOSS.distorsion_normal, 'distorsion', 'souffrante')
+    );
     await assertHumeurPortraitCutscene(page, 'distorsion', 'souffrante');
 });

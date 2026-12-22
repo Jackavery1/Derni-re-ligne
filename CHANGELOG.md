@@ -6,6 +6,7 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 
 | Version    | Date       | En bref                                                                                                 |
 | ---------- | ---------- | ------------------------------------------------------------------------------------------------------- |
+| **2.6.0**  | 2026-12-22 | Dialogues réécrits, vrais visages pour les gardiens, écran titre ROBO, lisibilité, options allégées     |
 | **2.5.34** | 2026-06-27 | Audits B/C/D E2E, portrait VERA sprite, presets cutscene, mute UI, pipeline esbuild/CSS prod            |
 | **2.5.33** | 2026-06-23 | Audit A/D : bundle test hors budget, E2E post-monde texte+scène, campagne secrets narratif, docs 560 Ko |
 | **2.5.32** | 2026-06-18 | Compléments audit : yeux VERA, haptique leaderboard, E2E entrées/fin vraie, ESLint 0 warn               |
@@ -49,6 +50,42 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 | **2.0.0**  | 2026-06-04 | Jeu complet : 7-bag, SRS, hold, FX, Web Audio                                                           |
 
 ---
+
+## [2.6.0] — 2026-12-22
+
+### Histoire
+
+- Tous les dialogues réécrits (432 répliques, voix distinctes, un fil rouge : la phrase coupée de VERA). Voir `docs/guide-narration-boss.md`.
+- Transmissions de VERA, entrées de mondes, répliques de combat et fins réécrites. Chronologie corrigée.
+- Accents rétablis partout ; le mot « Tetris » n'apparaît plus à l'écran.
+
+### Personnages et cutscenes
+
+- Le Brasier, La Sentinelle, L'Archiviste, L'Avant-Garde et La Distorsion ont un visage et de vraies humeurs.
+- Un personnage n'apparaît que lorsqu'il parle ; celui qui écoute est assombri au lieu d’être à moitié transparent.
+- La bulle et les personnages ne changent plus de place d'une réplique à l'autre.
+- Téléphone en paysage : portraits non écrasés, bulle entre les personnages, boutons dégagés.
+- Silhouettes humaines retirées de six décors.
+
+### Interface
+
+- Écran titre : ROBO devant sa ligne incomplète, titre en deux couleurs, fond de lignes à trous.
+- Carte : bouton « JOUER » vers le prochain monde, caméra centrée dessus (elle visait toujours le prologue).
+- Textes d'au moins 12 px, police pixel réservée au logo.
+- Infobulles dans le rail de notifications, sans capture du clavier ; plus d'infobulle au premier bloc.
+- Réplique du gardien sous le plateau sur téléphone, au lieu de le recouvrir.
+- Options : réglages avancés repliés, sauvegarde en ligne masquée tant qu'elle est éteinte.
+- Icônes et image de chargement refaites avec ROBO.
+
+### Corrections
+
+- Version publiée : la compression CSS cassait tous les `calc(a + b)` (marges d'encoche, bas d'écran). Elle passe par esbuild.
+- `npm run media:musique` échouait toujours : l'encodeur Opus refuse 44,1 kHz, la sortie est en 48 kHz.
+- Une infobulle ouverte sur la sélection de monde restait affichée en partie.
+- Un volume réglé à 0 revenait à 100 % au redémarrage.
+- Le défilement de la carte s'accélérait après chaque redimensionnement.
+- Plus de requêtes 404 vers des musiques absentes ; la synthèse ne se superpose plus à un fichier.
+- Musique propre à chaque gardien et au menu prise en charge (`menu_titre`, `monde_boss_1`…).
 
 ## [2.5.34] — 2026-06-27
 

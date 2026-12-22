@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { DIALOGUES_COMBAT_BOSS } from '../js/histoire-textes/dialogues-boss.js';
 import { store } from '../js/etat/store-jeu.js';
 import {
     enqueueDialogueBoss,
@@ -30,7 +31,7 @@ describe('boss-dialogues', () => {
     });
 
     it('expose les répliques game over par boss', () => {
-        expect(obtenirRepliqueGameOverBoss('brasier')).toContain('brûler');
+        expect(obtenirRepliqueGameOverBoss('brasier')).toBe(DIALOGUES_COMBAT_BOSS.brasier.gameOver);
         expect(obtenirRepliqueGameOverBoss('inconnu')).toBe('');
     });
 

@@ -2,16 +2,16 @@ export const CODEX_RELIQUES = {
     relique_omega: {
         id: 'relique_omega',
         chapitre: 'reliques',
-        titre: "L'OMEGA",
+        titre: "L'OMÉGA",
         sousTitre: 'Le Bloc sans Fin',
         icone: '⊗',
         condition: (s) => (s.typesReliquesUtilises || new Set()).has('doublon'),
-        conditionTexte: 'Utiliser la relique Omega',
+        conditionTexte: 'Utiliser la relique Oméga',
         illustration: 'dessinerIllustReliqueCarre',
         texte: [
-            "L'Omega est le seul tetromino qui existe en deux etats simultanement. En le posant, vous ne placez pas un bloc — vous affirmez une verite.",
-            'Sa forme carree cache un paradoxe : il est à la fois la piece la plus simple et la plus complexe. Sans rotation, sans ambiguïte. Juste quatre cases, deux fois.',
-            "« L'Omega m'a appris que doubler un effort ne signifie pas faire deux fois plus d'erreurs, » note Robo. « Ça signifie faire la même erreur avec deux fois plus de conviction. »",
+            "L'Oméga est le seul bloc qui existe en deux états simultanément. En le posant, vous ne placez pas un bloc — vous affirmez une vérité.",
+            'Sa forme carrée cache un paradoxe : il est à la fois la pièce la plus simple et la plus complexe. Sans rotation, sans ambiguïté. Juste quatre cases, deux fois.',
+            "« L'Oméga m'a appris que doubler un effort ne signifie pas faire deux fois plus d'erreurs, » note Robo. « Ça signifie faire la même erreur avec deux fois plus de conviction. »",
         ],
     },
 
@@ -25,9 +25,9 @@ export const CODEX_RELIQUES = {
         conditionTexte: 'Utiliser la relique Magma',
         illustration: 'dessinerIllustReliqueExplosion',
         texte: [
-            "On dit que la premiere Relique Magma a ete forgee dans le cœur d'un volcan par un joueur qui avait perdu 47 parties de suite et avait decide que si le plateau ne voulait pas cooperer, il exploserait.",
-            "La croix n'est pas une piece offensive. C'est un acte de desespoir creatif. Un aveu que parfois, la seule solution est de tout detruire et de recommencer.",
-            "« J'aime le Magma, » confie Robo. « Il me rappelle que la precision est surestimee. Parfois une bonne explosion vaut mieux que dix poses parfaites. »",
+            "On dit que la première Relique Magma a été forgée dans le cœur d'un volcan par un joueur qui avait perdu 47 parties de suite et avait décidé que si le plateau ne voulait pas coopérer, il exploserait.",
+            "La croix n'est pas une pièce offensive. C'est un acte de désespoir créatif. Un aveu que parfois, la seule solution est de tout détruire et de recommencer.",
+            "« J'aime le Magma, » confie Robo. « Il me rappelle que la précision est surestimée. Parfois une bonne explosion vaut mieux que dix poses parfaites. »",
         ],
     },
 
@@ -35,15 +35,15 @@ export const CODEX_RELIQUES = {
         id: 'relique_bulle',
         chapitre: 'reliques',
         titre: 'LA BULLE',
-        sousTitre: 'La Piece qui Remonte',
+        sousTitre: 'La Pièce qui Remonte',
         icone: '🫧',
         condition: (s) => (s.typesReliquesUtilises || new Set()).has('flottaison'),
         conditionTexte: 'Utiliser la relique Bulle',
         illustration: 'dessinerIllustReliqueBulle',
         texte: [
-            'La Bulle defie la regle fondamentale du jeu : les blocs tombent, toujours, inevitablement. Sauf quand ils ne tombent pas.',
-            'Recuperee dans les abysses par un plongeur qui cherchait autre chose, la Bulle introduit la notion de regret contrôle. Une façon de dire : "j\'aurais dû jouer ça plus haut."',
-            "« La Bulle m'a pris trois semaines à comprendre, » admet Robo. « Puis j'ai realise que c'etait simplement du bon sens aquatique. Les choses legeres remontent. Même les erreurs. »",
+            'La Bulle défie la règle fondamentale du jeu : les blocs tombent, toujours, inévitablement. Sauf quand ils ne tombent pas.',
+            'Récupérée dans les abysses par un plongeur qui cherchait autre chose, la Bulle introduit la notion de regret contrôlé. Une façon de dire : "j\'aurais dû jouer ça plus haut."',
+            "« La Bulle m'a pris trois semaines à comprendre, » admet Robo. « Puis j'ai réalisé que c'était simplement du bon sens aquatique. Les choses légères remontent. Même les erreurs. »",
         ],
     },
 
@@ -57,9 +57,9 @@ export const CODEX_RELIQUES = {
         conditionTexte: 'Utiliser la relique Spore',
         illustration: 'dessinerIllustReliqueSpore',
         texte: [
-            "La Spore ne pose pas des blocs. Elle les seme. La difference est importante : ce qu'on seme, on ne contrôle pas entierement où ça pousse.",
+            "La Spore ne pose pas des blocs. Elle les sème. La différence est importante : ce qu'on sème, on ne contrôle pas entièrement où ça pousse.",
             'Issue de la Forêt profonde, cette relique est la plus organique du Codex. Elle favorise les joueurs intuitifs, ceux qui sentent les espaces vides plutôt que de les calculer.',
-            "« J'ai eu une longue conversation avec la Spore, » ecrit Robo dans son journal. « Elle m'a dit que le contrôle est une illusion. J'ai repondu que je suis un robot. Elle n'a pas semble impressionnee. »",
+            "« J'ai eu une longue conversation avec la Spore, » écrit Robo dans son journal. « Elle m'a dit que le contrôle est une illusion. J'ai répondu que je suis un robot. Elle n'a pas semblé impressionnée. »",
         ],
     },
 
@@ -73,9 +73,9 @@ export const CODEX_RELIQUES = {
         conditionTexte: 'Utiliser la relique Blizzard',
         illustration: 'dessinerIllustReliqueGlace',
         texte: [
-            'Le Blizzard est la seule relique qui donne. Les autres prennent, deplacent, detruisent. Le Blizzard offre une ligne — une respiration, un sursis.',
-            "Nee dans les tempêtes arctiques, elle materialise l'idee que le vide peut être un cadeau. Que parfois, un espace supplementaire change tout.",
-            "« Le Blizzard m'a aide à comprendre la generosite, » dit Robo. « Donner de l'espace aux autres. Donner de l'espace à soi-même. Ne pas tout remplir immediatement. » Il marque une pause. « Je travaille encore là-dessus. »",
+            'Le Blizzard est la seule relique qui donne. Les autres prennent, déplacent, détruisent. Le Blizzard offre une ligne — une respiration, un sursis.',
+            "Née dans les tempêtes arctiques, elle matérialise l'idée que le vide peut être un cadeau. Que parfois, un espace supplémentaire change tout.",
+            "« Le Blizzard m'a aidé à comprendre la générosité, » dit Robo. « Donner de l'espace aux autres. Donner de l'espace à soi-même. Ne pas tout remplir immédiatement. » Il marque une pause. « Je travaille encore là-dessus. »",
         ],
     },
 
@@ -89,9 +89,9 @@ export const CODEX_RELIQUES = {
         conditionTexte: 'Utiliser la relique Sable',
         illustration: 'dessinerIllustReliqueSable',
         texte: [
-            "Le Sable ne resout pas les problemes. Il les bouche. Nuance importante : un trou colmate n'est pas un trou repare. Mais parfois, ça suffit.",
-            "Ramassee dans les dunes du Desert par quelqu'un qui cherchait une oasis et a trouve quelque chose d'infiniment plus utile, cette relique est le symbole du pragmatisme.",
-            "« Le Sable, c'est l'art de ne pas se plaindre et de faire avec ce qu'on a, » resume Robo. « Je l'admire profondement. Je m'y reconnais presque. »",
+            "Le Sable ne résout pas les problèmes. Il les bouche. Nuance importante : un trou colmaté n'est pas un trou réparé. Mais parfois, ça suffit.",
+            "Ramassée dans les dunes du Désert par quelqu'un qui cherchait une oasis et a trouvé quelque chose d'infiniment plus utile, cette relique est le symbole du pragmatisme.",
+            "« Le Sable, c'est l'art de ne pas se plaindre et de faire avec ce qu'on a, » résume Robo. « Je l'admire profondément. Je m'y reconnais presque. »",
         ],
     },
 
@@ -105,9 +105,9 @@ export const CODEX_RELIQUES = {
         conditionTexte: 'Utiliser la relique Virus',
         illustration: 'dessinerIllustReliqueCircuit',
         texte: [
-            'Le Virus est une relique qui fait peur aux debutants et sourire aux experts. Il ne detruit pas au hasard — il cible. Il cherche les cellules qui coûtent cher et les efface.',
-            "Ne dans les profondeurs du reseau Cyber, il est l'arme favorite des joueurs qui ont compris que parfois, moins c'est plus, et qu'un espace vide au bon endroit vaut mieux que dix blocs.",
-            "« Je comprends le Virus mieux que les autres reliques, » avoue Robo. « Nous partageons une philosophie : identifier ce qui dysfonctionne et l'eliminer. C'est de la maintenance. Pas de la destruction. »",
+            'Le Virus est une relique qui fait peur aux débutants et sourire aux experts. Il ne détruit pas au hasard — il cible. Il cherche les cellules qui coûtent cher et les efface.',
+            "Né dans les profondeurs du réseau Cyber, il est l'arme favorite des joueurs qui ont compris que parfois, moins c'est plus, et qu'un espace vide au bon endroit vaut mieux que dix blocs.",
+            "« Je comprends le Virus mieux que les autres reliques, » avoue Robo. « Nous partageons une philosophie : identifier ce qui dysfonctionne et l'éliminer. C'est de la maintenance. Pas de la destruction. »",
         ],
     },
 
@@ -118,12 +118,12 @@ export const CODEX_RELIQUES = {
         sousTitre: 'La Purge Verticale',
         icone: '🚀',
         condition: (s) => (s.typesReliquesUtilises || new Set()).has('colonne'),
-        conditionTexte: 'Utiliser la relique Fusee',
+        conditionTexte: 'Utiliser la relique Fusée',
         illustration: 'dessinerIllustReliqueFusee',
         texte: [
-            'La Fusee ne raisonne pas horizontalement. Elle voit le plateau comme une collection de colonnes, et elle en choisit une pour la purger completement, de haut en bas.',
-            "Forgee dans l'enthousiasme pyrotechnique du biome Feux d'Artifice, elle est à la fois spectaculaire et efficace — ce qui est rare.",
-            "« La premiere fois que j'ai utilise la Fusee, j'ai ferme les yeux par reflexe, » raconte Robo. « Puis j'ai realise que je n'avais pas de paupieres. C'etait une reaction purement emotionnelle. Je la considere comme un progres. »",
+            'La Fusée ne raisonne pas horizontalement. Elle voit le plateau comme une collection de colonnes, et elle en choisit une pour la purger complètement, de haut en bas.',
+            "Forgée dans l'enthousiasme pyrotechnique du biome Feux d'Artifice, elle est à la fois spectaculaire et efficace — ce qui est rare.",
+            "« La première fois que j'ai utilisé la Fusée, j'ai fermé les yeux par réflexe, » raconte Robo. « Puis j'ai réalisé que je n'avais pas de paupières. C'était une réaction purement émotionnelle. Je la considère comme un progrès. »",
         ],
     },
 
@@ -131,15 +131,15 @@ export const CODEX_RELIQUES = {
         id: 'relique_nexus',
         chapitre: 'reliques',
         titre: 'LE NEXUS',
-        sousTitre: 'La Gravite Recalibree',
+        sousTitre: 'La Gravité Recalibrée',
         icone: '✦',
         condition: (s) => (s.typesReliquesUtilises || new Set()).has('gravite'),
         conditionTexte: 'Utiliser la relique Nexus',
         illustration: 'dessinerIllustReliqueNexus',
         texte: [
-            "Le Nexus vient du Cosmos, et ça se voit. Il ne detruit pas, ne cree pas — il reorganise. Il rappelle à chaque cellule qu'elle a une responsabilite : descendre.",
-            "Dans un plateau chaotique, le Nexus cree un instant de clarte. Tout s'affaisse d'un cran, comme si le monde retenait son souffle et le relâchait en même temps.",
-            "« Le Nexus est ma relique preferee, » confie Robo. « Il impose l'ordre sans violence. Il rappelle à chaque element sa place naturelle. Je lui trouve une sagesse que j'aspire à developper. » Une pause. « Je travaille encore là-dessus aussi. »",
+            "Le Nexus vient du Cosmos, et ça se voit. Il ne détruit pas, ne crée pas — il réorganise. Il rappelle à chaque cellule qu'elle a une responsabilité : descendre.",
+            "Dans un plateau chaotique, le Nexus crée un instant de clarté. Tout s'affaisse d'un cran, comme si le monde retenait son souffle et le relâchait en même temps.",
+            "« Le Nexus est ma relique préférée, » confie Robo. « Il impose l'ordre sans violence. Il rappelle à chaque élément sa place naturelle. Je lui trouve une sagesse que j'aspire à développer. » Une pause. « Je travaille encore là-dessus aussi. »",
         ],
     },
 };

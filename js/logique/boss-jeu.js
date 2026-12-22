@@ -66,7 +66,7 @@ export function demarrerBoss(bossId) {
         demarrerPresentationBoss(bossId);
         afficherTexteBoss(
             boss.entrainement
-                ? 'ENTRAINEMENT — attaques ralenties, apprenez le rythme avant la Distorsion.'
+                ? 'ENTRAÎNEMENT — attaques ralenties, apprenez le rythme avant la Distorsion.'
                 : ''
         );
     } else {

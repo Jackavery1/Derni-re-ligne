@@ -116,6 +116,16 @@ describe('infobulles-contexte', () => {
         expect(overlay.addEventListener).toHaveBeenCalledWith('keydown', expect.any(Function));
     });
 
+    it('ne prend pas le focus pendant une partie', () => {
+        const classesAvant = document.body.classList;
+        document.body.classList = /** @type {any} */ ({ contains: (c) => c === 'partie-active' });
+        const { btn, titre } = installerOverlayInfobulle();
+        proposerInfobulleModeJeu('sprint');
+        expect(titre.textContent.length).toBeGreaterThan(0);
+        expect(btn.focus).not.toHaveBeenCalled();
+        document.body.classList = classesAvant;
+    });
+
     it('ferme sur Escape et remet aria-hidden', () => {
         const { overlay } = installerOverlayInfobulle();
         proposerInfobulleModeJeu('oracle');

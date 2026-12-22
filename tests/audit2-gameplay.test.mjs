@@ -218,7 +218,7 @@ describe('audit 2 — gameplay UX', () => {
             expect(INFOBULLES_MODES_JEU.sprint?.desc).toContain('chrono');
             expect(INFOBULLES_MODES_JEU.oracle?.texte).toContain('Coop');
             expect(INFOBULLES_MODES_JEU.coop?.titre).toBe('COOP');
-            expect(INFOBULLES_MODES_JEU.defiJour?.titre).toBe('DEFI DU JOUR');
+            expect(INFOBULLES_MODES_JEU.defiJour?.titre).toBe('DÉFI DU JOUR');
         });
 
         it('ne consomme pas une infobulle mode si overlay absent', async () => {
@@ -233,35 +233,9 @@ describe('audit 2 — gameplay UX', () => {
             expect(JSON.parse(raw).sprint).toBeUndefined();
         });
 
-        it('propose une infobulle grace spawn une seule fois', async () => {
-            _reinitialiserInfobullesContexte();
-            const classes = new Set(['element-masque']);
-            const overlay = {
-                classList: {
-                    contains: (c) => classes.has(c),
-                    add: (c) => classes.add(c),
-                    remove: (c) => classes.delete(c),
-                },
-                setAttribute: vi.fn(),
-                addEventListener: vi.fn(),
-                removeEventListener: vi.fn(),
-            };
-            const btn = { onclick: null, focus: vi.fn(), offsetParent: {} };
-            vi.spyOn(document, 'getElementById').mockImplementation((id) => {
-                if (id === 'overlay-infobulle-contexte') return overlay;
-                if (id === 'infobulle-contexte-titre') return { textContent: '' };
-                if (id === 'infobulle-contexte-texte') return { textContent: '' };
-                if (id === 'btn-infobulle-contexte-fermer') return btn;
-                return null;
-            });
-            const { proposerInfobulleGraceSpawn } = await import('../js/ui/infobulles-contexte.js');
-            proposerInfobulleGraceSpawn();
-            expect(overlay.classList.contains('element-masque')).toBe(false);
-            expect(localStorage.getItem('derniereLigne_infobulleGraceSpawn')).toBe('1');
-            overlay.classList.add('element-masque');
-            proposerInfobulleGraceSpawn();
-            expect(overlay.classList.contains('element-masque')).toBe(true);
-            vi.restoreAllMocks();
+        it('le début de partie ne déclenche aucune infobulle', () => {
+            const source = readFileSync('js/logique/game-feel-jeu.js', 'utf8');
+            expect(source).not.toContain('infobulles-contexte');
         });
 
         it('ne consomme pas une infobulle attaque boss si overlay absent', async () => {
@@ -274,12 +248,6 @@ describe('audit 2 — gameplay UX', () => {
             proposerInfobulleAttaqueBoss('faux_fantome');
             const raw = localStorage.getItem('derniereLigne_infobullesBoss') ?? '{}';
             expect(JSON.parse(raw).faux_fantome).toBeUndefined();
-        });
-
-        it('sansAccentsE retire les accents des libelles UI', async () => {
-            const { sansAccentsE } = await import('../js/logique/texte-jeu.js');
-            expect(sansAccentsE('RÉSERVE')).toBe('RESERVE');
-            expect(sansAccentsE('Prêt')).toBe('Pret');
         });
 
         it('persiste les records sprint par biome', async () => {

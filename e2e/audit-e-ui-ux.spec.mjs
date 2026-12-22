@@ -116,7 +116,7 @@ test.describe('audit E — UI/UX', () => {
         await page.locator('#btn-jouer').click();
         await expect(page.locator('#ecran-selection')).toHaveClass(/actif/);
         await selectionnerBiomeClavier(page);
-        await page.locator('#btn-panneau-detail-jouer').click({ force: true });
+        await page.locator('#btn-panneau-detail-jouer').click();
 
         const overlay = page.locator('#overlay-tutoriel');
         await expect(overlay).not.toHaveClass(/element-masque/);

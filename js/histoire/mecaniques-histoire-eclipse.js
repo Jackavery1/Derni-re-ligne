@@ -53,7 +53,7 @@ export function obtenirLibelleModificateurBiomeHud() {
     }
     if (store.histoire.mondeActuel === 'monde_cyber') {
         const n = store.histoire.mecaniques.cyberTetrisConsecutifs ?? 0;
-        parties.push(`TETRIS CYBER ${n}/3`);
+        parties.push(`QUADRUPLÉS ${n}/3`);
     }
     return parties.join(' · ');
 }

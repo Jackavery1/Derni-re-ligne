@@ -31,7 +31,7 @@ describe('menu-titre-campagne', () => {
         ecrireStockage('derniereLigne_introHistoireVue', '1');
         expect(campagnePeutEtreContinuee()).toBe(true);
         expect(nouvellePartieNecessiteConfirmation()).toBe(true);
-        expect(obtenirResumeCampagne()).toMatch(/prologue|carte/i);
+        expect(obtenirResumeCampagne()).toMatch(/^Monde 1 sur 17.*ÉVEIL/);
     });
 
     it('progression mondes : continuation active', () => {

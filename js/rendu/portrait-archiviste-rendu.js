@@ -1,224 +1,119 @@
+/** L'ARCHIVISTE — un meuble à tiroirs, un monocle, et beaucoup de formulaires. */
+import { etatBossDepuisParams, seedFraction } from './portrait-rendu-utils.js';
+import { rectArrondiPortrait } from './portraits-cutscene-utils.js';
 import {
-    etatBossDepuisParams,
-    obtenirCoucheStatique,
-    seedFraction,
-} from './portrait-rendu-utils.js';
+    cadrerPortrait,
+    clignement,
+    dessinerBouche,
+    dessinerYeux,
+    lireParamsGardien,
+    regardDepuisEtat,
+    tracerPolygone,
+} from './portrait-visage-utils.js';
 
 export const PALETTE_ARCHIVISTE = {
-    FACE_CLAIRE: '#8d7bc0',
-    FACE_MED: '#6a5a9a',
-    FACE_OMBRE: '#4a3d70',
-    LOSANGE_EXT: '#cfc4ee',
-    LOSANGE_MID: '#9a86d8',
-    OEIL: '#f2eeff',
-    CORDE_A: '#cfc4ee',
-    CORDE_B: '#9a86d8',
-    ANNEAU: '#2e2450',
-    FRAGMENT: '#7a68a8',
-    FENTE: '#f2eeff',
-    CHEVRON: '#564a82',
+    MEUBLE: '#6a55a5',
+    MEUBLE_CLAIR: '#8f79cf',
+    MEUBLE_OMBRE: '#483a78',
+    ECRAN: '#170f2e',
+    YEUX: '#f1e6ff',
+    ETIQUETTE: '#efe6d0',
+    LAITON: '#e8b85a',
+    PAPIER: '#f6f1e4',
+    ENCRE: '#7a68a8',
 };
 
-const _cache = new Map();
-
-/**
- * @param {CanvasRenderingContext2D} ctx
- * @param {number} cx
- * @param {number} cy
- * @param {number} s
- */
-function _dessinerMonolitheStatique(ctx, cx, cy, s) {
+function _dessinerCorps(ctx, etat, t) {
     const P = PALETTE_ARCHIVISTE;
-    const top = cy - 52 * s;
-    const hFace = 88 * s;
-    const wFace = 44 * s;
-
-    ctx.fillStyle = P.FACE_OMBRE;
-    ctx.beginPath();
-    ctx.moveTo(cx, top);
-    ctx.lineTo(cx + wFace * 0.55, top + 18 * s);
-    ctx.lineTo(cx + wFace * 0.55, top + hFace);
-    ctx.lineTo(cx, top + hFace - 12 * s);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.fillStyle = P.FACE_MED;
-    ctx.beginPath();
-    ctx.moveTo(cx, top);
-    ctx.lineTo(cx - wFace * 0.55, top + 18 * s);
-    ctx.lineTo(cx - wFace * 0.55, top + hFace);
-    ctx.lineTo(cx, top + hFace - 12 * s);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.fillStyle = P.FACE_CLAIRE;
-    ctx.beginPath();
-    ctx.moveTo(cx, top - 8 * s);
-    ctx.lineTo(cx + wFace * 0.5, top + 10 * s);
-    ctx.lineTo(cx, top + 22 * s);
-    ctx.lineTo(cx - wFace * 0.5, top + 10 * s);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.fillStyle = P.FENTE;
-    ctx.fillRect(cx - 2 * s, top + 28 * s, 3 * s, 36 * s);
-
-    for (let i = 0; i < 4; i++) {
-        ctx.fillStyle = P.CHEVRON;
-        ctx.beginPath();
-        const y = top + 34 * s + i * 10 * s;
-        ctx.moveTo(cx - 14 * s, y);
-        ctx.lineTo(cx - 8 * s, y + 5 * s);
-        ctx.lineTo(cx - 14 * s, y + 10 * s);
-        ctx.fill();
+    ctx.fillStyle = P.MEUBLE_OMBRE;
+    ctx.fillRect(42, 122, 96, 122);
+    ctx.fillStyle = P.MEUBLE;
+    ctx.fillRect(42, 122, 88, 122);
+    for (let i = 0; i < 3; i++) {
+        const y = 132 + i * 37;
+        const secousse = Math.sin(t * 12 + i * 2) * 1.5;
+        const sort = etat === 'vacillant' ? [10, 3, 14][i] : etat === 'agressif' ? 3 + secousse : 0;
+        ctx.fillStyle = P.MEUBLE_CLAIR;
+        ctx.fillRect(48 - sort, y, 76, 30);
+        ctx.fillStyle = P.ETIQUETTE;
+        ctx.fillRect(66 - sort, y + 6, 40, 9);
+        ctx.fillStyle = P.LAITON;
+        ctx.fillRect(78 - sort, y + 20, 16, 4);
     }
+    ctx.fillStyle = P.LAITON;
+    tracerPolygone(ctx, [
+        [90, 122],
+        [74, 113],
+        [74, 131],
+    ]);
+    ctx.fill();
+    tracerPolygone(ctx, [
+        [90, 122],
+        [106, 113],
+        [106, 131],
+    ]);
+    ctx.fill();
+}
 
-    ctx.strokeStyle = P.LOSANGE_MID;
-    ctx.lineWidth = 1.2 * s;
+function _dessinerTete(ctx) {
+    const P = PALETTE_ARCHIVISTE;
+    ctx.fillStyle = P.MEUBLE_OMBRE;
+    rectArrondiPortrait(ctx, 46, 34, 90, 80, 16);
+    ctx.fill();
+    ctx.fillStyle = P.MEUBLE_CLAIR;
+    rectArrondiPortrait(ctx, 44, 32, 88, 80, 16);
+    ctx.fill();
+    ctx.fillStyle = P.ECRAN;
+    rectArrondiPortrait(ctx, 53, 44, 70, 56, 10);
+    ctx.fill();
+    // Petite lampe de bureau sur la tête
+    ctx.strokeStyle = P.LAITON;
+    ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.moveTo(cx, top - 4 * s);
-    ctx.lineTo(cx + 14 * s, top + 8 * s);
-    ctx.lineTo(cx, top + 20 * s);
-    ctx.lineTo(cx - 14 * s, top + 8 * s);
-    ctx.closePath();
+    ctx.moveTo(90, 32);
+    ctx.quadraticCurveTo(92, 14, 108, 16);
     ctx.stroke();
-    ctx.strokeStyle = P.LOSANGE_EXT;
-    ctx.beginPath();
-    ctx.moveTo(cx, top + 2 * s);
-    ctx.lineTo(cx + 9 * s, top + 10 * s);
-    ctx.lineTo(cx, top + 18 * s);
-    ctx.lineTo(cx - 9 * s, top + 10 * s);
-    ctx.closePath();
-    ctx.stroke();
-}
-
-/**
- * @param {CanvasRenderingContext2D} ctx
- * @param {number} w
- * @param {number} h
- */
-function _dessinerCoucheStatique(ctx, w, h) {
-    const cx = w * 0.5;
-    const cy = h * 0.44;
-    const s = w / 180;
-    ctx.clearRect(0, 0, w, h);
-    _dessinerMonolitheStatique(ctx, cx, cy, s);
-}
-
-/**
- * @param {CanvasRenderingContext2D} ctx
- * @param {number} cx
- * @param {number} baseY
- * @param {number} s
- * @param {number} tAnim
- * @param {'calme'|'agressif'|'vacillant'} etat
- * @param {boolean} effetsReduits
- */
-function _dessinerCordes(ctx, cx, baseY, s, tAnim, etat, effetsReduits) {
-    const P = PALETTE_ARCHIVISTE;
-    const vitesse = etat === 'agressif' ? 48 : etat === 'vacillant' ? 8 : 18;
-    const cols = etat === 'agressif' ? 7 : 5;
-
-    for (let c = 0; c < cols; c++) {
-        const x = cx - 18 * s + c * 7 * s;
-        const offset = effetsReduits ? c * 5 : (tAnim * vitesse + c * 11) % 40;
-        const interrompu = etat === 'vacillant' && c % 2 === 1;
-        ctx.strokeStyle = c % 2 === 0 ? P.CORDE_A : P.CORDE_B;
-        ctx.lineWidth = 1 * s;
-        ctx.beginPath();
-        ctx.moveTo(x, baseY);
-        if (interrompu) {
-            ctx.lineTo(x, baseY + 18 * s);
-            ctx.moveTo(x, baseY + 28 * s);
-            ctx.lineTo(x, baseY + 52 * s);
-        } else {
-            ctx.lineTo(x, baseY + 52 * s - offset * 0.4 * s);
-        }
-        ctx.stroke();
-    }
-}
-
-/**
- * @param {CanvasRenderingContext2D} ctx
- * @param {number} cx
- * @param {number} cy
- * @param {number} s
- * @param {'calme'|'agressif'|'vacillant'} etat
- * @param {'arriere'|'avant'} couche
- */
-function _dessinerAnneau(ctx, cx, cy, s, etat, couche) {
-    const incl = etat === 'agressif' ? 0.58 : 0.35;
-    const rx = 46 * s;
-    const ry = 14 * s;
-
-    ctx.save();
-    ctx.translate(cx, cy + 10 * s);
-    ctx.scale(1, incl);
-    ctx.strokeStyle = PALETTE_ARCHIVISTE.ANNEAU;
-    ctx.lineWidth = 2 * s;
-    ctx.beginPath();
-    if (couche === 'arriere') {
-        ctx.ellipse(0, 0, rx, ry, 0, Math.PI * 1.05, Math.PI * 1.95);
-    } else {
-        ctx.ellipse(0, 0, rx, ry, 0, Math.PI * 0.05, Math.PI * 0.95);
-    }
-    ctx.stroke();
-    ctx.restore();
-}
-
-/**
- * @param {CanvasRenderingContext2D} ctx
- * @param {number} cx
- * @param {number} cy
- * @param {number} s
- * @param {number} tAnim
- * @param {'calme'|'agressif'|'vacillant'} etat
- * @param {boolean} effetsReduits
- */
-function _dessinerOeil(ctx, cx, cy, s, tAnim, etat, effetsReduits) {
-    const P = PALETTE_ARCHIVISTE;
-    const top = cy - 52 * s;
-    const scan = effetsReduits || etat === 'calme' ? 0 : Math.sin(tAnim * 0.8) * 6 * s;
-    const visible = etat !== 'vacillant' || effetsReduits || Math.sin(tAnim * 11 + 1.3) > -0.2;
-
-    if (!visible) return;
-
-    ctx.fillStyle = P.OEIL;
-    ctx.beginPath();
-    ctx.arc(cx + scan, top + 10 * s, etat === 'agressif' ? 2 * s : 2.8 * s, 0, Math.PI * 2);
+    ctx.fillStyle = P.LAITON;
+    tracerPolygone(ctx, [
+        [102, 12],
+        [118, 14],
+        [122, 26],
+        [102, 24],
+    ]);
     ctx.fill();
 }
 
-/**
- * @param {CanvasRenderingContext2D} ctx
- * @param {number} cx
- * @param {number} cy
- * @param {number} s
- * @param {number} tAnim
- * @param {'calme'|'agressif'|'vacillant'} etat
- * @param {boolean} effetsReduits
- */
-function _dessinerFragments(ctx, cx, cy, s, tAnim, etat, effetsReduits) {
+function _dessinerMonocle(ctx) {
+    ctx.strokeStyle = PALETTE_ARCHIVISTE.LAITON;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(106, 68, 15, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(119, 76);
+    ctx.quadraticCurveTo(134, 104, 124, 126);
+    ctx.stroke();
+}
+
+function _dessinerPapiers(ctx, t, etat, effetsReduits) {
     const P = PALETTE_ARCHIVISTE;
-    for (let i = 0; i < 5; i++) {
-        const seed = seedFraction(i + 40);
-        const angle = seed * Math.PI * 2 + (effetsReduits ? 0 : tAnim * 0.15);
-        const dist =
-            etat === 'agressif'
-                ? 34 * s - (effetsReduits ? 0 : Math.sin(tAnim * 2 + i) * 6 * s)
-                : etat === 'vacillant'
-                  ? 48 * s + (effetsReduits ? 0 : Math.sin(tAnim + i) * 4 * s)
-                  : 40 * s;
-        ctx.fillStyle = P.FRAGMENT;
-        ctx.globalAlpha = 0.55;
-        ctx.fillRect(
-            cx + Math.cos(angle) * dist - 2 * s,
-            cy + Math.sin(angle) * dist * 0.5 - 2 * s,
-            4 * s,
-            3 * s
-        );
+    const nb = etat === 'calme' ? 3 : 7;
+    const vitesse = etat === 'agressif' ? 1.1 : 0.45;
+    for (let i = 0; i < nb; i++) {
+        const a = (effetsReduits ? 0 : t * vitesse) + (i / nb) * Math.PI * 2;
+        const x = 90 + Math.cos(a) * 72;
+        const y = 150 + Math.sin(a * 1.3) * 78;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(Math.sin(a * 2 + seedFraction(i)) * 0.6);
+        ctx.globalAlpha = 0.92;
+        ctx.fillStyle = P.PAPIER;
+        ctx.fillRect(-9, -12, 18, 24);
+        ctx.fillStyle = P.ENCRE;
+        for (let l = 0; l < 3; l++) ctx.fillRect(-6, -8 + l * 6, l === 2 ? 7 : 12, 2);
+        ctx.restore();
     }
-    ctx.globalAlpha = 1;
 }
 
 /**
@@ -229,39 +124,32 @@ function _dessinerFragments(ctx, cx, cy, s, tAnim, etat, effetsReduits) {
  * @param {Record<string, number | boolean | number[]> | null | undefined} params
  */
 export function dessinerPortraitArchivisteCanon(ctx, w, h, t, params) {
-    const p = params ?? {};
-    const effetsReduits = p.effetsReduits === true;
-    const tAnim = effetsReduits ? 0 : t * /** @type {number} */ (p.vitesseAnim ?? 1);
+    const { tAnim, effetsReduits, echelle, params: p } = lireParamsGardien(params, t);
     const etat = etatBossDepuisParams(p);
-    const cx = w * 0.5;
-    const cy = h * 0.44;
-    const s = w / 180;
+    const P = PALETTE_ARCHIVISTE;
 
     ctx.clearRect(0, 0, w, h);
-
-    _dessinerAnneau(ctx, cx, cy, s, etat, 'arriere');
-
-    const statique = obtenirCoucheStatique(_cache, `${w}x${h}`, w, h, _dessinerCoucheStatique);
-    if (statique) ctx.drawImage(statique, 0, 0);
-    else _dessinerCoucheStatique(ctx, w, h);
-
-    _dessinerAnneau(ctx, cx, cy, s, etat, 'avant');
-    _dessinerCordes(ctx, cx, cy + 36 * s, s, tAnim, etat, effetsReduits);
-    _dessinerOeil(ctx, cx, cy, s, tAnim, etat, effetsReduits);
-    _dessinerFragments(ctx, cx, cy, s, tAnim, etat, effetsReduits);
-
-    if (etat === 'vacillant') {
-        ctx.globalAlpha = 0.35;
-        ctx.fillStyle = PALETTE_ARCHIVISTE.FACE_OMBRE;
-        for (let i = 0; i < 4; i++) {
-            if (Math.floor(tAnim * 2 + i) % 3 === 0) {
-                ctx.fillRect(cx - 14 * s, cy - 10 * s + i * 10 * s, 8 * s, 4 * s);
-            }
-        }
-        ctx.globalAlpha = 1;
-    }
+    ctx.save();
+    cadrerPortrait(ctx, w, h, 72, echelle);
+    _dessinerCorps(ctx, etat, tAnim);
+    _dessinerTete(ctx);
+    dessinerYeux(ctx, 88, 68, {
+        ecart: 18,
+        rx: 6.5,
+        ry: 8.5,
+        couleur: P.YEUX,
+        fond: P.ECRAN,
+        regard: regardDepuisEtat(etat),
+        ouverture: effetsReduits ? 1 : clignement(tAnim, 2.1),
+        lueur: 6,
+    });
+    _dessinerMonocle(ctx);
+    const bouche = etat === 'agressif' ? 'moue' : etat === 'vacillant' ? 'cri' : 'ligne';
+    dessinerBouche(ctx, 86, 90, etat === 'vacillant' ? 5 : 9, bouche, P.YEUX);
+    _dessinerPapiers(ctx, tAnim, etat, effetsReduits);
+    ctx.restore();
 }
 
 export function viderCachePortraitArchiviste() {
-    _cache.clear();
+    /* rendu entièrement procédural : aucun cache */
 }

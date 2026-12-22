@@ -85,6 +85,21 @@ function definirZoneJeuInerte(inerte) {
     }
 }
 
+/** Le titre et la carte partagent la même piste ; sans fichier, le titre reste silencieux. */
+function mettreAJourMusiqueEcran(idEcran) {
+    if (idEcran !== ECRANS.TITRE && idEcran !== ECRANS.HISTOIRE_MAP) return;
+    const jouee = AudioMoteur.demarrerMusiqueMenu();
+    if (!jouee && idEcran === ECRANS.TITRE) AudioMoteur.arreterMusique(500);
+}
+
+/** @param {HTMLElement | null} ecran */
+function focaliserPremierControle(ecran) {
+    const cible =
+        ecran?.querySelector('[data-focus-initial]:not(.element-masque)') ??
+        ecran?.querySelector('button:not(.element-masque), [href], input');
+    if (cible instanceof HTMLElement) cible.focus({ preventScroll: true });
+}
+
 export function afficherEcran(idEcran) {
     void _afficherEcranAvecFragments(idEcran);
 }
@@ -104,15 +119,14 @@ async function _afficherEcranAvecFragments(idEcran) {
     const ecran = document.getElementById(idEcran);
     ecran?.classList.add('actif');
     definirZoneJeuInerte(true);
-    const focusable = ecran?.querySelector('button, [href], input');
-    if (focusable instanceof HTMLElement) focusable.focus({ preventScroll: true });
+    focaliserPremierControle(ecran);
 
     mettreAJourVisibilitePartie(idEcran);
+    mettreAJourMusiqueEcran(idEcran);
 
     await _assurerIconesPixelSiBesoin(idEcran);
 
     if (idEcran === ECRANS.TITRE) {
-        AudioMoteur.arreterMusique(500);
         mettreAJourAffichageRecord();
         demarrerAnimationMenu();
         mettreAJourVisibiliteModesDebloques();
