@@ -215,3 +215,28 @@
     border-color: var(--cyan);
     color: var(--cyan);
 }
+
+/* Mission du monde : la partie abandonnée à finir */
+.hud-mission {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 var(--space-1);
+    padding-top: var(--space-1);
+}
+
+.hud-mission .stat-label {
+    color: var(--dossier);
+}
+
+.hud-mission-valeur {
+    font-family: var(--font-stats);
+    font-size: var(--typo-hud-micro);
+    color: var(--dossier);
+    white-space: nowrap;
+}
+
+.hud-mission-accomplie .hud-mission-valeur {
+    color: var(--vert);
+}

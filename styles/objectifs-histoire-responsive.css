@@ -164,6 +164,21 @@
         margin: auto;
     }
 
+    .objectif-etoiles-liste {
+        flex-direction: row;
+        margin-bottom: var(--space-2);
+    }
+
+    .objectif-etoile-slot {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .objectif-mission {
+        margin-bottom: var(--space-2);
+        padding: var(--space-2);
+    }
+
     .objectif-principal-texte {
         font-size: clamp(0.78rem, 2.8vw, 0.92rem);
     }

@@ -43,6 +43,19 @@ export const ICONE_PAR_ENTREE = {
     chronique_avantgarde: 'monde_boss_4',
     chronique_fins: 'chronique_fins',
     chronique_paradoxe: 'monde_trame',
+    dossier_marc: 'monde_lave',
+    dossier_odette: 'monde_rouille',
+    dossier_yann: 'monde_ocean',
+    dossier_nino: 'monde_foret',
+    dossier_boris: 'monde_glace',
+    dossier_samira: 'monde_desert',
+    dossier_jumeaux: 'monde_eclipse',
+    dossier_kenza: 'monde_cyber',
+    dossier_lucien: 'monde_fuochi',
+    dossier_vol: 'monde_cosmos',
+    dossier_inconnu: 'monde_vide',
+    dossier_soeurs: 'monde_miroir',
+    dossier_v: 'chronique_vera',
 };
 
 /** @type {Record<string, string>} */
@@ -90,6 +103,19 @@ export const ACCENT_PAR_ENTREE = {
     chronique_avantgarde: '#7700ff',
     chronique_fins: '#ffe600',
     chronique_paradoxe: '#7700ff',
+    dossier_marc: '#ff4500',
+    dossier_odette: '#cd6839',
+    dossier_yann: '#00cfff',
+    dossier_nino: '#00cc44',
+    dossier_boris: '#aaeeff',
+    dossier_samira: '#ffbb44',
+    dossier_jumeaux: '#ffd700',
+    dossier_kenza: '#ff00ff',
+    dossier_lucien: '#ffe600',
+    dossier_vol: '#7700ff',
+    dossier_inconnu: '#6a5878',
+    dossier_soeurs: '#ff8800',
+    dossier_v: '#ff99ff',
 };
 
 const ACCENT_DEFAUT = '#6644cc';

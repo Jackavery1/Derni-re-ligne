@@ -27,6 +27,8 @@ export const PALIERS_VITESSE_MS = {
 export const VITESSE_PLANCHER_MS = 120;
 
 /**
+ * mission : partie abandonnée à finir (js/logique/mission-monde.js) ; dans une grille, D = bloc à
+ * sauver, x = bloc ordinaire, . = case vide.
  * profilVitesse : vagues { a: fraction objectif, palier: n } — le palier peut monter ou descendre.
  * Boss : phasePaliers[i] → phase i+1. objectifLignes = SEUILS_COMPLETION existants.
  */
@@ -50,6 +52,7 @@ export const DIFFICULTE_MONDES = {
         ],
         etoile2: { type: 'combo', valeur: 3 },
         etoile3: { type: 'tetris', valeur: 1 },
+        mission: { type: 'sauver', valeur: 4, grille: ['xx.....xDx', 'xDxx..xxxx', 'xxDx..xDxx'] },
     },
     monde_rouille: {
         objectifLignes: 11,
@@ -61,6 +64,7 @@ export const DIFFICULTE_MONDES = {
         ],
         etoile2: { type: 'pieces_max', valeur: 48 },
         etoile3: { type: 'combo', valeur: 4 },
+        mission: { type: 'pile_basse', valeur: 14 },
     },
     monde_boss_1: {
         boss: true,
@@ -78,6 +82,7 @@ export const DIFFICULTE_MONDES = {
         ],
         etoile2: { type: 'tetris', valeur: 1 },
         etoile3: { type: 'pieces_max', valeur: 52 },
+        mission: { type: 'sauver', valeur: 6, grille: ['D..xxx...D', 'x..xDx..Dx', 'Dx.xxDx.xx'] },
     },
     monde_foret: {
         objectifLignes: 12,
@@ -89,6 +94,7 @@ export const DIFFICULTE_MONDES = {
         ],
         etoile2: { type: 'combo', valeur: 4 },
         etoile3: { type: 'tetris', valeur: 2 },
+        mission: { type: 'sauver', valeur: 6, grille: ['D.x...x..D', 'Dxx..Dx..x', 'xDxx.xD.xx'] },
     },
     monde_glace: {
         objectifLignes: 12,
@@ -99,6 +105,7 @@ export const DIFFICULTE_MONDES = {
         ],
         etoile2: { type: 'sans_topout' },
         etoile3: { type: 'combo', valeur: 5 },
+        mission: { type: 'multi', valeur: 3 },
     },
     monde_boss_2: {
         boss: true,
@@ -116,6 +123,11 @@ export const DIFFICULTE_MONDES = {
         ],
         etoile2: { type: 'tetris', valeur: 1 },
         etoile3: { type: 'pieces_max', valeur: 56 },
+        mission: {
+            type: 'sauver',
+            valeur: 8,
+            grille: ['DxxDxxxx..', 'xDxxxxDx..', 'xxxxDxxxD.', 'xDxxxDxxx.'],
+        },
     },
     monde_eclipse: {
         objectifLignes: 12,
@@ -127,6 +139,7 @@ export const DIFFICULTE_MONDES = {
         ],
         etoile2: { type: 'combo', valeur: 4 },
         etoile3: { type: 'tetris', valeur: 2 },
+        mission: { type: 'multi', valeur: 4 },
     },
     monde_cyber: {
         objectifLignes: 14,
@@ -139,6 +152,7 @@ export const DIFFICULTE_MONDES = {
         ],
         etoile2: { type: 'tetris', valeur: 1 },
         etoile3: { type: 'tetris_triple', valeur: 3 },
+        mission: { type: 'pile_basse', valeur: 16 },
     },
     monde_boss_3: {
         boss: true,
@@ -157,6 +171,7 @@ export const DIFFICULTE_MONDES = {
         ],
         etoile2: { type: 'combo', valeur: 5 },
         etoile3: { type: 'tetris', valeur: 2 },
+        mission: { type: 'refrain', valeur: 4 },
     },
     monde_cosmos: {
         objectifLignes: 14,
@@ -168,6 +183,11 @@ export const DIFFICULTE_MONDES = {
         ],
         etoile2: { type: 'tetris', valeur: 1 },
         etoile3: { type: 'pieces_max', valeur: 58 },
+        mission: {
+            type: 'sauver',
+            valeur: 8,
+            grille: ['D........D', 'xD......Dx', 'xxx....xxx', 'xDxx..xxDx', 'xxxx..xDDx'],
+        },
     },
     monde_vide: {
         objectifLignes: 11,
@@ -178,6 +198,7 @@ export const DIFFICULTE_MONDES = {
         ],
         etoile2: { type: 'sans_topout' },
         etoile3: { type: 'combo', valeur: 5 },
+        mission: { type: 'pile_basse', valeur: 12 },
     },
     monde_boss_4: {
         boss: true,
@@ -201,6 +222,7 @@ export const DIFFICULTE_MONDES = {
         ],
         etoile2: { type: 'tetris', valeur: 1 },
         etoile3: { type: 'sans_topout' },
+        mission: { type: 'refrain', valeur: 6 },
     },
     monde_trame: {
         objectifLignes: 16,

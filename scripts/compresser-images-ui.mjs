@@ -4,10 +4,7 @@ import { readFileSync, statSync, writeFileSync } from 'fs';
 
 const FOND = { r: 18, g: 8, b: 24, alpha: 1 };
 
-const CIBLES = [
-    { chemin: 'assets/splash-chargement.png', largeurMax: 512 },
-    { chemin: 'img/vera.png', largeurMax: 360 },
-];
+const CIBLES = [{ chemin: 'assets/splash-chargement.png', largeurMax: 512 }];
 
 for (const { chemin, largeurMax } of CIBLES) {
     const avant = statSync(chemin).size;

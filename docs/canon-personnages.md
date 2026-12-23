@@ -92,14 +92,14 @@ Le portrait cutscene consomme le même vocabulaire.
 première (regard levé). VERA regarde le joueur — c'est la bonne pose pour
 le dialogue.
 
-**Silhouette — rendu en jeu (v2.5.34)** :
+**Silhouette — rendu en jeu (v2.8.0)** :
 
-- **Primaire** : sprite `img/vera.png` (buste de face, regard joueur) via
-  `js/portrait-vera-assets.js` / `js/portrait-vera-rendu.js`.
-- **Fallback** : canvas procédural (expressions `glitch`, scanlines) si le
-  sprite n'est pas encore chargé.
+- Dessin procédural lisse, comme les autres personnages :
+  `js/portrait-vera-buste.js`, `js/portrait-vera-rendu.js`,
+  `js/portrait-vera-donnees.js`. Il n'y a plus de sprite.
+- Quatre expressions et un état `glitch`.
 - Le buste N'EST PAS un rectangle : épaules tombantes distinctes, cou
-  visible, tête détachée du tronc (le sprite respecte cette lecture).
+  visible, tête détachée du tronc.
 - Proportions à l'échelle du portrait : tête (casque compris) ≈ 40 % de
   la hauteur du buste ; largeur d'épaules ≈ 2,2× la largeur du cou.
 - Le visage est STRUCTURÉ : sourcils, yeux, nez, lèvres, menton/mâchoire.
@@ -216,3 +216,7 @@ observatoire, comme pour les 18 scènes.)
 
 - La Distorsion (mélancolie imposée — humeurs menacante/souffrante/curieuse/apaisee)
 - Le Système (neutre/alerte)
+
+## Dossiers (v2.8.0)
+
+Les parties abandonnées ont des visages : douze joueurs, un par monde à mission, plus V., n° 1, ouvert après la finale (`js/codex-donnees/dossiers.js`). Ton : drôle, jamais moqueur envers le joueur parti. Le Terminal note, ROBO prend sa défense. Les répliques en partie sont dans `js/histoire-textes/repliques-partie.js`.

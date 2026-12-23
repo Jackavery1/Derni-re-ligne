@@ -32,6 +32,9 @@ export function initialiserBoutonsPartie() {
             obtenirActions().demarrerJeu?.();
         }
     });
+    lierBouton('btn-partager', () => {
+        void import('./partage-partie.js').then((m) => m.partagerPartie());
+    });
     lierBouton('btn-pause-coop', () => {
         void avecCoop().then((m) => m.basculerPauseCoop());
     });

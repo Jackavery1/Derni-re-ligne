@@ -40,6 +40,10 @@
                         <div id="barre-progression-wrapper">
                             <div id="barre-progression-fill"></div>
                         </div>
+                        <div id="hud-mission" class="hud-mission element-masque">
+                            <span id="hud-mission-libelle" class="stat-label"></span>
+                            <span id="hud-mission-valeur" class="hud-mission-valeur"></span>
+                        </div>
                     </div>
                     <div class="stat">
                         <span class="stat-label">TEMPS</span>
@@ -250,6 +254,11 @@
                 <span class="objectif-etoile-icone" aria-hidden="true">★</span>
                 <span class="objectif-etoile-libelle"></span>
             </div>
+        </div>
+        <div class="objectif-mission element-masque" id="objectif-mission">
+            <p class="objectif-mission-titre">PARTIE ABANDONNÉE À FINIR</p>
+            <p class="objectif-mission-texte" id="objectif-mission-texte"></p>
+            <p class="objectif-mission-gain" id="objectif-mission-gain"></p>
         </div>
         <button
             type="button"

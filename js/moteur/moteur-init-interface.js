@@ -19,6 +19,12 @@ function initialiserModulesDifferees() {
     void import('../logique/dev-ecouteur.js').then(({ initialiserEcouteurDev }) =>
         initialiserEcouteurDev()
     );
+    void import('../ui/repliques-partie-ui.js').then(({ initialiserRepliquesPartie }) =>
+        initialiserRepliquesPartie()
+    );
+    void import('../ui/partage-partie.js').then(({ initialiserPartagePartie }) =>
+        initialiserPartagePartie()
+    );
     void import('../ui/tutoriel.js').then(({ initialiserTutoriel }) => initialiserTutoriel());
 }
 

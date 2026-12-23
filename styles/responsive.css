@@ -178,7 +178,14 @@ body.contraste-eleve .btn-cutscene-passer {
     }
 
     :is(#interface-jeu, #interface-jeu-archi)
-        :is(.section-titre, .stat-label, .boss-hp-label, .boss-timer-label, #affichage-restant) {
+        :is(
+            .section-titre,
+            .stat-label,
+            .boss-hp-label,
+            .boss-timer-label,
+            #affichage-restant,
+            .hud-mission-valeur
+        ) {
         font-family: var(--font-ui);
         font-size: max(var(--lisible-label), var(--typo-hud-micro)) !important;
         letter-spacing: 0;

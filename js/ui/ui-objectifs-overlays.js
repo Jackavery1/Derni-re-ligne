@@ -5,6 +5,7 @@ import { store } from '../etat/store-jeu.js';
 import { obtenirEtatHistoire } from '../histoire/histoire-mondes.js';
 import { DIFFICULTE_MONDES } from '../io/difficulte-mondes-chargement.js';
 import { adapterBoss, adapterConfigMonde, modeDifficulte } from '../logique/mode-difficulte.js';
+import { libelleMission, lignesOffertes } from '../config/mission-config.js';
 import { logger } from '../io/logger.js';
 import {
     demarrerSuiviMonde,
@@ -117,6 +118,17 @@ function _remplirPanneauPreMonde(monde) {
         config.zen ? chapitre : `${chapitre} · MODE ${modeDifficulte().nom}`
     );
     _texte('objectif-principal-texte', libelleObjectifPrincipal(config, bossInfo).toUpperCase());
+
+    const mission = config.boss ? null : config.mission;
+    _el('objectif-mission')?.classList.toggle('element-masque', !mission);
+    if (mission) {
+        const clos = etatHist.dossiersClos?.includes(monde.id);
+        _texte('objectif-mission-texte', libelleMission(mission));
+        _texte(
+            'objectif-mission-gain',
+            `${lignesOffertes(config.objectifLignes)} lignes de moins à faire${clos ? '' : ', et une fiche dans le Codex'}`
+        );
+    }
 
     _majEtoileSlot('objectif-etoile-principale', etoilesSave[0], false, 'Objectif principal');
     _majEtoileSlot('objectif-etoile-2', etoilesSave[1], false, libelleEtoile(config.etoile2));

@@ -29,6 +29,8 @@ export function creerEtatDifficulteVide() {
         victoireDeclenchee: false,
         ecouteurSurtension: /** @type {(() => void) | null} */ (null),
         config: null,
+        /** @type {(import('../config/mission-config.js').MissionMonde & { progres: number, accomplie: boolean }) | null} */
+        mission: null,
     };
 }
 

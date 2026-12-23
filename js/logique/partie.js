@@ -16,6 +16,7 @@ import { obtenirIdBiomeFond } from '../etat/biome-fond.js';
 import { emettre } from '../etat/bus-jeu.js';
 import { AudioMoteur } from '../audio/audio.js';
 import { annulerTimersVivant } from './vivant.js';
+import { demarrerMission } from './mission-monde.js';
 import { initialiserEtatPartie } from './partie-etat.js';
 import { quitterVersMenu, quitterVersCarteHistoire } from './partie-arret.js';
 import {
@@ -60,6 +61,7 @@ async function _demarrerJeuApresPrep() {
         arreterBoss();
     }
 
+    demarrerMission();
     initialiserUIPartie();
     emettre('fond-biome:demarrer', { biomeId: obtenirIdBiomeFond() });
     planifierBoucle();

@@ -1,6 +1,5 @@
 import { obtenirHistoireTextesSync } from '../io/charger-histoire-textes.js';
 import { prechargerScenes } from '../rendu/scenes-cutscene.js';
-import { prechargerPortraitsCutscene } from '../rendu/portraits-precache.js';
 import { COULEUR_PERSONNAGE, idPortraitMeta } from './histoire-cutscene-config.js';
 import {
     assurerZoneNarrationCutscene,
@@ -89,7 +88,6 @@ export async function prechargerScenesCutscene(entree) {
     }
     if (ids.size === 0) {
         await Promise.all([
-            prechargerPortraitsCutscene(),
             import('../rendu/expressions-cutscene.js').then(({ prechargerPresetsExpressions }) =>
                 prechargerPresetsExpressions()
             ),
@@ -97,7 +95,6 @@ export async function prechargerScenesCutscene(entree) {
         return;
     }
     await Promise.all([
-        prechargerPortraitsCutscene(),
         prechargerScenes(ids),
         import('../rendu/expressions-cutscene.js').then(({ prechargerPresetsExpressions }) =>
             prechargerPresetsExpressions()

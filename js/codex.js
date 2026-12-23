@@ -247,11 +247,4 @@ export function initialiserCodexUI() {
     abonnerFermeturePanneauDetail(() => {
         void genererListeCodex(chapitreCodexActif);
     });
-
-    document.querySelectorAll('.codex-onglet').forEach((btn) => {
-        if (!(btn instanceof HTMLElement)) return;
-        btn.addEventListener('click', () => {
-            changerChapitreCodex(btn.dataset.chapitre, btn);
-        });
-    });
 }

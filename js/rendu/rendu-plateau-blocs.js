@@ -1,6 +1,7 @@
 /** Blocs verrouillés et overlays mécaniques sur le plateau. */
 import { CONFIG } from '../config/config-jeu.js';
 import { etat, obtenirCtx, obtenirCanvasPlateau } from '../etat/store-jeu.js';
+import { COULEUR_DOSSIER } from '../config/mission-config.js';
 import { dessinerCellule } from './rendu-cellule.js';
 import { celluleEstRouillee } from '../histoire/mecaniques-histoire.js';
 
@@ -51,6 +52,24 @@ function dessinerOverlayRouille(ctx, c, l) {
     ctx.restore();
 }
 
+/** Petite fiche blanche : le bloc se reconnaît aussi sans la couleur. */
+function dessinerFicheDossier(ctx, c, l) {
+    const t = CONFIG.taille;
+    const x = c * t + t * 0.27;
+    const y = l * t + t * 0.2;
+    ctx.save();
+    ctx.fillStyle = '#fffdf2';
+    ctx.fillRect(x, y, t * 0.46, t * 0.6);
+    ctx.strokeStyle = '#4a3b08';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(x, y, t * 0.46, t * 0.6);
+    ctx.fillStyle = '#4a3b08';
+    for (let i = 1; i <= 3; i++) {
+        ctx.fillRect(x + t * 0.09, y + t * 0.14 * i, t * (i === 3 ? 0.16 : 0.28), 1.5);
+    }
+    ctx.restore();
+}
+
 function reconstruireCacheBlocs(w, h) {
     const surface = creerSurfaceCache(w, h);
     const ctxCache = /** @type {CanvasRenderingContext2D} */ (surface.getContext('2d'));
@@ -58,6 +77,7 @@ function reconstruireCacheBlocs(w, h) {
         for (let c = 0; c < CONFIG.colonnes; c++) {
             if (!etat.plateau[l][c]) continue;
             dessinerCellule(ctxCache, c, l, etat.plateau[l][c]);
+            if (etat.plateau[l][c] === COULEUR_DOSSIER) dessinerFicheDossier(ctxCache, c, l);
             if (celluleEstRouillee(c, l)) {
                 dessinerOverlayRouille(ctxCache, c, l);
             }

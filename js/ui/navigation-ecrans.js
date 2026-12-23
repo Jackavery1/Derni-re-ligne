@@ -46,6 +46,22 @@ const ECRANS_AVEC_ICONES_PIXEL = new Set([
     ECRANS.HISTOIRE_MAP,
 ]);
 
+let _ongletsCodexBranches = false;
+
+/** Branché avant le chargement du module : un appui trop rapide n'est plus perdu. */
+function brancherOngletsCodex() {
+    if (_ongletsCodexBranches) return;
+    _ongletsCodexBranches = true;
+    document.querySelectorAll('.codex-onglet').forEach((btn) => {
+        if (!(btn instanceof HTMLElement)) return;
+        btn.addEventListener('click', () => {
+            void import('../codex.js').then((codex) =>
+                codex.changerChapitreCodex(btn.dataset.chapitre, btn)
+            );
+        });
+    });
+}
+
 async function _assurerIconesPixelSiBesoin(idEcran) {
     if (!ECRANS_AVEC_ICONES_PIXEL.has(idEcran)) return;
     await chargerIconesPixel();
@@ -160,6 +176,7 @@ async function _afficherEcranAvecFragments(idEcran) {
     }
 
     if (idEcran === ECRANS.CODEX) {
+        brancherOngletsCodex();
         const codex = await import('../codex.js');
         codex.rechargerCodex();
         codex.initialiserCodexUI();

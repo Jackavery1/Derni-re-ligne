@@ -1,5 +1,5 @@
 // Versions du cache — bumper VERSION_SHELL a chaque livraison ; VERSION_MEDIAS si le format medias change.
-const VERSION_SHELL = 'dl-shell-v82';
+const VERSION_SHELL = 'dl-shell-v83';
 const VERSION_MEDIAS = 'dl-medias-v9';
 
 /** Precache install : splash, CSS cutscenes (+ partials DEV), scènes prologue (parcours early). */
@@ -35,9 +35,6 @@ const SCENES_CUTSCENE_ARRIERE_PLAN = [
     './assets/cutscenes/scene_fin_recommencement.png',
     './assets/cutscenes/scene_vide_errance.png',
 ];
-
-/** PNG portraits cutscene — aligné sur js/portraits-precache.js */
-const PORTRAITS_SHELL_PRECACHE = ['./img/vera.png'];
 
 const MAX_PISTES_EN_CACHE = 12;
 const META_ORDRE_MUSIQUE = './__meta_ordre_musique__';
@@ -203,9 +200,7 @@ async function precacherUrlsMedias(urls) {
 self.addEventListener('install', (evenement) => {
     evenement.waitUntil(
         Promise.all([
-            caches
-                .open(VERSION_SHELL)
-                .then((cache) => cache.addAll([...FICHIERS_A_CACHER, ...PORTRAITS_SHELL_PRECACHE])),
+            caches.open(VERSION_SHELL).then((cache) => cache.addAll(FICHIERS_A_CACHER)),
             caches.open(VERSION_MEDIAS).then((cache) => cache.addAll(SCENES_CUTSCENE_INSTALL)),
         ]).then(() => self.skipWaiting())
     );

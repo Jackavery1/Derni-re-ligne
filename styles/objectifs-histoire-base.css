@@ -206,3 +206,35 @@ body.histoire-active.partie-active #bandeau-trame-run {
 .hud-flash-vitesse-actif {
     opacity: 1;
 }
+
+.objectif-mission {
+    margin-bottom: var(--space-4);
+    padding: var(--space-3);
+    border: 1px dashed var(--dossier);
+    background: color-mix(in srgb, var(--dossier) 7%, transparent);
+}
+
+.objectif-mission p {
+    margin: 0;
+}
+
+.objectif-mission-titre {
+    font-family: var(--font-stats);
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--dossier);
+}
+
+.objectif-mission-texte {
+    padding: var(--space-1) 0;
+    font-family: var(--font-ui);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--texte);
+}
+
+.objectif-mission-gain {
+    font-family: var(--font-ui);
+    font-size: 14px;
+    color: var(--texte);
+}

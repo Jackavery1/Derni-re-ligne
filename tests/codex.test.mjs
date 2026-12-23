@@ -34,18 +34,21 @@ describe('codex', () => {
         statsGlobales.nbAchievementsDebloques = 0;
     });
 
-    it('contient 43 entrées réparties en 3 chapitres', () => {
-        expect(Object.keys(CODEX)).toHaveLength(43);
+    it('contient 56 entrées réparties en 4 chapitres', () => {
+        expect(Object.keys(CODEX)).toHaveLength(56);
         const mondes = Object.values(CODEX).filter((e) => e.chapitre === 'mondes');
         const reliques = Object.values(CODEX).filter((e) => e.chapitre === 'reliques');
         const chroniques = Object.values(CODEX).filter((e) => e.chapitre === 'chroniques');
         expect(mondes).toHaveLength(14);
         expect(reliques).toHaveLength(9);
         expect(chroniques).toHaveLength(20);
+        const dossiers = Object.values(CODEX).filter((e) => e.chapitre === 'dossiers');
+        expect(dossiers).toHaveLength(13);
     });
 
     it('chaque illustration référencée existe', () => {
-        for (const entree of Object.values(CODEX)) {
+        // Les dossiers n'ont pas d'illustration : leur fiche est un texte.
+        for (const entree of Object.values(CODEX).filter((e) => e.chapitre !== 'dossiers')) {
             expect(typeof ILLUSTRATIONS_CODEX[entree.illustration]).toBe('function');
         }
     });

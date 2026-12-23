@@ -185,7 +185,7 @@ flowchart TB
 - **RAF conditionnelle** — `aBesoinDeBoucle()` suspend la boucle principale quand inutile.
 - **FPS adaptatif** — EWMA dans `rendu/boucle-jeu.js` ; effets réduits si FPS < 45 ou `prefers-reduced-motion`.
 - **Cache canvas** — gradients statiques (vignette, ambiance bas, masque météo) en offscreen dans `rendu-plateau.js` ; fonds biome/méta pré-générés (`rendu-fond-biome-donnees.js` + couche statique, particules isolées dans `rendu-fond-biome-particules.js`).
-- **Budget bundle** — `scripts/verifier-bundle.mjs` en CI (max **620 Ko**, confort 610 Ko ; chunks test exclus via `budget-exclus.json` ; strip `logger.debug`/`info` via `esbuild-strip-logger.mjs`) ; `npm run analyze` après build.
+- **Budget bundle** — `scripts/verifier-bundle.mjs` en CI (max **635 Ko**, confort 625 Ko ; chunks test exclus via `budget-exclus.json` ; strip `logger.debug`/`info` via `esbuild-strip-logger.mjs`) ; `npm run analyze` après build.
 
 ## Guides
 

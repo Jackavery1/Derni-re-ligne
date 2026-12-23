@@ -6,6 +6,7 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 
 | Version    | Date       | En bref                                                                                                 |
 | ---------- | ---------- | ------------------------------------------------------------------------------------------------------- |
+| **2.8.0**  | 2026-12-23 | ROBO réagit en jeu, parties abandonnées à finir, dossiers du Codex, image à partager, VERA redessinée   |
 | **2.7.0**  | 2026-12-23 | Terminal retrouvé, quatre modes de difficulté, niveaux qui suivent la musique, histoire allongée        |
 | **2.6.0**  | 2026-12-22 | Dialogues réécrits, vrais visages pour les gardiens, écran titre ROBO, lisibilité, options allégées     |
 | **2.5.34** | 2026-06-27 | Audits B/C/D E2E, portrait VERA sprite, presets cutscene, mute UI, pipeline esbuild/CSS prod            |
@@ -51,6 +52,31 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 | **2.0.0**  | 2026-06-04 | Jeu complet : 7-bag, SRS, hold, FX, Web Audio                                                           |
 
 ---
+
+## [2.8.0] — 2026-12-23
+
+### Jeu
+
+- Douze mondes ont une partie abandonnée à finir : un objectif propre (blocs à sauver, lignes multiples, pile basse, refrain). La réussir retire 20 % des lignes demandées et ouvre une fiche (`js/logique/mission-monde.js`).
+- ROBO et le Terminal commentent la partie à côté du plateau, jamais dessus. Ils se taisent pendant les combats de gardiens et à deux joueurs.
+- Le compteur de campagne affiche les lignes faites et demandées, avec sa barre.
+
+### Codex
+
+- Quatrième onglet, DOSSIERS : treize fiches, à compléter en rejouant les mondes.
+
+### Partage
+
+- Bouton PARTAGER en fin de partie : une image avec ROBO, le résultat et une phrase du Terminal (partage du téléphone, sinon téléchargement).
+
+### Personnages
+
+- VERA est dessinée dans le même style lisse que les autres. L'image en pixels `img/vera.png` est retirée.
+
+### Corrections
+
+- Les annonces de niveau n'apparaissaient pas pendant la partie (placées hors de l'écran).
+- Écran de fin : libellés coupés. Fiche du Codex : texte invisible sur téléphone à l'horizontale.
 
 ## [2.7.0] — 2026-12-23
 

@@ -69,10 +69,14 @@ export function rafraichirStats() {
     const lignesParNiveau = CONFIG.lignesParNiveau;
     const modNiveau = etat.lignes % lignesParNiveau;
     const lignesRestantes = modNiveau === 0 ? lignesParNiveau : lignesParNiveau - modNiveau;
+    const suiviLignes =
+        suiviHistoire?.actif && !suiviHistoire.boss && !suiviHistoire.zen ? suiviHistoire : null;
     const elRestant = document.getElementById('affichage-restant');
     if (elRestant) {
         if (modeHistoireEnCours()) {
-            elRestant.textContent = '';
+            elRestant.textContent = suiviLignes
+                ? `${suiviLignes.lignesEffacees} / ${suiviLignes.lignesObjectif} LIGNES`
+                : '';
         } else {
             elRestant.textContent = `${lignesRestantes} ▸ NIV.${etat.niveau + 1}`;
         }
@@ -81,7 +85,10 @@ export function rafraichirStats() {
     const elBarre = document.getElementById('barre-progression-fill');
     if (elBarre) {
         if (modeHistoireEnCours()) {
-            elBarre.style.setProperty('--barre-progression-pct', '0%');
+            const part = suiviLignes
+                ? suiviLignes.lignesEffacees / Math.max(1, suiviLignes.lignesObjectif)
+                : 0;
+            elBarre.style.setProperty('--barre-progression-pct', `${Math.min(100, part * 100)}%`);
         } else {
             elBarre.style.setProperty(
                 '--barre-progression-pct',

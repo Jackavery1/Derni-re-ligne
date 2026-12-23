@@ -3,7 +3,6 @@ import { obtenirEtatHistoire, mondePeutEtreJoue } from '../histoire/histoire-mon
 import { obtenirHistoireTextesSync } from './charger-histoire-textes.js';
 import { SCENES_CUTSCENE } from '../rendu/scenes-cutscene.js';
 import { SCENE_DEFAUT_POST_MONDE } from '../histoire/histoire-narratif-scenes.js';
-import { URLS_PORTRAITS_PRECACHE } from '../rendu/portraits-precache.js';
 import { choisirPiste, urlsMusiqueFichier } from '../audio/audio-fichiers-musique.js';
 import { ECRANS } from '../ui/ecrans-config.js';
 import { store } from '../etat/store-jeu.js';
@@ -174,11 +173,6 @@ export function demarrerPrechargementCarte() {
         for (const piste of urlsMusiqueNarratifCutscene()) {
             if (signal.aborted) return;
             await fetchSilencieux(piste, signal);
-        }
-
-        for (const portrait of URLS_PORTRAITS_PRECACHE) {
-            if (signal.aborted) return;
-            await fetchSilencieux(portrait, signal);
         }
     })().catch((err) => {
         if (/** @type {Error} */ (err).name !== 'AbortError') {

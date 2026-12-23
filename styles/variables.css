@@ -200,6 +200,13 @@
     --safe-right: env(safe-area-inset-right, 0px);
     --safe-bottom: env(safe-area-inset-bottom, 0px);
     --safe-left: env(safe-area-inset-left, 0px);
+
+    /* Parties abandonnées et répliques en jeu */
+    --dossier: #ffd54a;
+    --bulle-robo-fond: #e6ecf7;
+    --bulle-robo-texte: #070a1c;
+    --terminal-fond: #03180c;
+    --terminal-vert: #3dff86;
 }
 
 *,

@@ -70,6 +70,11 @@
             "etoile3": {
                 "type": "tetris",
                 "valeur": 1
+            },
+            "mission": {
+                "type": "sauver",
+                "valeur": 4,
+                "grille": ["xx.....xDx", "xDxx..xxxx", "xxDx..xDxx"]
             }
         },
         "monde_rouille": {
@@ -99,6 +104,10 @@
             "etoile3": {
                 "type": "combo",
                 "valeur": 4
+            },
+            "mission": {
+                "type": "pile_basse",
+                "valeur": 14
             }
         },
         "monde_boss_1": {
@@ -138,6 +147,11 @@
             "etoile3": {
                 "type": "pieces_max",
                 "valeur": 52
+            },
+            "mission": {
+                "type": "sauver",
+                "valeur": 6,
+                "grille": ["D..xxx...D", "x..xDx..Dx", "Dx.xxDx.xx"]
             }
         },
         "monde_foret": {
@@ -167,6 +181,11 @@
             "etoile3": {
                 "type": "tetris",
                 "valeur": 2
+            },
+            "mission": {
+                "type": "sauver",
+                "valeur": 6,
+                "grille": ["D.x...x..D", "Dxx..Dx..x", "xDxx.xD.xx"]
             }
         },
         "monde_glace": {
@@ -191,6 +210,10 @@
             "etoile3": {
                 "type": "combo",
                 "valeur": 5
+            },
+            "mission": {
+                "type": "multi",
+                "valeur": 3
             }
         },
         "monde_boss_2": {
@@ -230,6 +253,11 @@
             "etoile3": {
                 "type": "pieces_max",
                 "valeur": 56
+            },
+            "mission": {
+                "type": "sauver",
+                "valeur": 8,
+                "grille": ["DxxDxxxx..", "xDxxxxDx..", "xxxxDxxxD.", "xDxxxDxxx."]
             }
         },
         "monde_eclipse": {
@@ -259,6 +287,10 @@
             "etoile3": {
                 "type": "tetris",
                 "valeur": 2
+            },
+            "mission": {
+                "type": "multi",
+                "valeur": 4
             }
         },
         "monde_cyber": {
@@ -292,6 +324,10 @@
             "etoile3": {
                 "type": "tetris_triple",
                 "valeur": 3
+            },
+            "mission": {
+                "type": "pile_basse",
+                "valeur": 16
             }
         },
         "monde_boss_3": {
@@ -335,6 +371,10 @@
             "etoile3": {
                 "type": "tetris",
                 "valeur": 2
+            },
+            "mission": {
+                "type": "refrain",
+                "valeur": 4
             }
         },
         "monde_cosmos": {
@@ -364,6 +404,11 @@
             "etoile3": {
                 "type": "pieces_max",
                 "valeur": 58
+            },
+            "mission": {
+                "type": "sauver",
+                "valeur": 8,
+                "grille": ["D........D", "xD......Dx", "xxx....xxx", "xDxx..xxDx", "xxxx..xDDx"]
             }
         },
         "monde_vide": {
@@ -388,6 +433,10 @@
             "etoile3": {
                 "type": "combo",
                 "valeur": 5
+            },
+            "mission": {
+                "type": "pile_basse",
+                "valeur": 12
             }
         },
         "monde_boss_4": {
@@ -434,6 +483,10 @@
             },
             "etoile3": {
                 "type": "sans_topout"
+            },
+            "mission": {
+                "type": "refrain",
+                "valeur": 6
             }
         },
         "monde_trame": {

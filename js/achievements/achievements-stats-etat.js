@@ -41,6 +41,7 @@ export function creerStatsVides() {
         bossHistoireVaincus: [],
         journauxHistoire: [],
         toutesFinHistoire: [],
+        dossiersHistoire: [],
         mondesHistoireCompletes: [],
         mondesCachesDebloques: [],
     };

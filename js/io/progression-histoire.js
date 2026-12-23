@@ -74,6 +74,7 @@ function _reconcilierFlagsHistoire(etat) {
     if (!Array.isArray(etat.mondesCompletes)) etat.mondesCompletes = [];
     if (!Array.isArray(etat.toutesFinObtenues)) etat.toutesFinObtenues = [];
     if (!Array.isArray(etat.mondesCachesDebloques)) etat.mondesCachesDebloques = [];
+    if (!Array.isArray(etat.dossiersClos)) etat.dossiersClos = [];
     if (!etat.etoilesParMonde) etat.etoilesParMonde = {};
     if (!etat.continuesParBoss) etat.continuesParBoss = {};
     if (!etat.conditionsMiroir) {
