@@ -221,7 +221,7 @@ export function dessinerPortraitSentinelleCanon(ctx, w, h, t, params) {
         fond: P.VISIERE,
         regard: regardDepuisEtat(etat),
         ouverture: effetsReduits ? 1 : clignement(tAnim, 1.3),
-        lueur: 10,
+        lueur: 10 * Number(p?.glow ?? 1),
     });
     if (etat === 'vacillant') _dessinerFleur(ctx, tAnim);
     _dessinerNeige(ctx, tAnim, effetsReduits);

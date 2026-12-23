@@ -97,6 +97,7 @@ export function sectionAuTemps(plan, secondes) {
 }
 
 const REFRAIN_MIN_S = 8;
+/** Au-delà, le jeu ralentit même si le morceau reste fort : une accélération doit laisser souffler. */
 const REFRAIN_MAX_S = 34;
 const MONTEE_S = 7;
 const PONT_MIN_S = 6;

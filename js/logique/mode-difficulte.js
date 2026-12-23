@@ -95,12 +95,12 @@ let _modeEnMemoire = MODE_DIFFICULTE_DEFAUT;
 /** @returns {ModeDifficulte} */
 export function modeDifficulte() {
     const id = lireStockage(CLE_MODE, _modeEnMemoire);
-    return MODES_DIFFICULTE[id] ?? MODES_DIFFICULTE[MODE_DIFFICULTE_DEFAUT];
+    return MODES_DIFFICULTE[Object.hasOwn(MODES_DIFFICULTE, id) ? id : MODE_DIFFICULTE_DEFAUT];
 }
 
 /** @param {string} id */
 export function definirModeDifficulte(id) {
-    if (!MODES_DIFFICULTE[id]) return false;
+    if (!Object.hasOwn(MODES_DIFFICULTE, id)) return false;
     _modeEnMemoire = id;
     ecrireStockage(CLE_MODE, id);
     return true;

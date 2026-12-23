@@ -62,7 +62,6 @@ function _dessinerCorps(ctx) {
         [66, 190],
     ]);
     ctx.fill();
-    ctx.fillStyle = P.COMBINAISON;
     ctx.fillRect(80, 112, 20, 22);
     ctx.fillStyle = P.COMBINAISON_CLAIRE;
     tracerPolygone(ctx, [

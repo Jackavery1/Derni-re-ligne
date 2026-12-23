@@ -27,6 +27,10 @@ import { DIFFICULTE_MONDES } from '../js/io/difficulte-mondes-chargement.js';
 import { ghostEstDesactive } from '../js/histoire/mecaniques-histoire.js';
 
 describe('modes de difficulté', () => {
+    it('refuse un identifiant hérité des objets JavaScript', () => {
+        expect(definirModeDifficulte('toString')).toBe(false);
+    });
+
     beforeEach(() => {
         activerModeHistoire();
         definirModeDifficulte(MODE_DIFFICULTE_DEFAUT);
