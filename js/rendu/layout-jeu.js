@@ -87,6 +87,10 @@ export function obtenirHauteurInterface() {
 
 const LARGEUR_CONTROLES_PAYSAGE = 66;
 
+/** Largeur minimale d'un rail lisible à côté du plateau (plus tolérante sur téléphone couché). */
+const RAIL_MIN = 128;
+const RAIL_MIN_PAYSAGE_COMPACT = 96;
+
 const VARS_NOTIF = [
     '--notif-rail-left',
     '--notif-rail-top',
@@ -137,13 +141,14 @@ export function adapterNotifsJeu() {
                 : 0;
         const sl = br.left - ins.left - bord;
         const sr = window.innerWidth - br.right - ins.right - bord;
+        const railMin = estPaysageCompact() ? RAIL_MIN_PAYSAGE_COMPACT : RAIL_MIN;
         top = br.top;
         height = br.height;
-        if (sl >= 128 && sl >= sr) {
+        if (sl >= railMin && sl >= sr) {
             left = ins.left + bord + 4;
             width = sl - 10;
             layout = 'beside-left';
-        } else if (sr >= 128) {
+        } else if (sr >= railMin) {
             left = br.right + 6;
             width = sr - 10;
             layout = 'beside-right';

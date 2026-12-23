@@ -261,7 +261,7 @@ test.describe('audit E — UI/UX', () => {
         const hasTypoVars = await page.evaluate(() => {
             const root = document.documentElement;
             const style = getComputedStyle(root);
-            const typoVars = ['--police', '--font-ui', '--police-ui'];
+            const typoVars = ['--police', '--font-ui', '--font-stats'];
             return typoVars.every((v) => style.getPropertyValue(v).trim().length > 0);
         });
         expect(hasTypoVars).toBe(true);

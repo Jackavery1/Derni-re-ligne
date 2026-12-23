@@ -13,7 +13,6 @@ function mettreAJourBoutonJouerSuivant() {
     btn.classList.toggle('element-masque', !monde);
     if (!monde) return;
     btn.textContent = `▶ JOUER : ${monde.nomAffiche}`;
-    btn.setAttribute('aria-label', `Jouer le prochain monde : ${monde.nomAffiche}`);
 }
 
 export function mettreAJourEnteteHistoire() {

@@ -156,7 +156,9 @@ body.contraste-eleve .btn-cutscene-passer {
     }
 
     body.partie-active .panneau {
-        max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 8px);
+        max-height: calc(
+            (100dvh - var(--safe-top) - var(--safe-bottom) - 8px) / var(--iface-scale, 1)
+        );
         overflow-x: hidden;
         overflow-y: auto;
         overscroll-behavior: contain;
@@ -165,6 +167,76 @@ body.contraste-eleve .btn-cutscene-passer {
 
     #section-objectifs-histoire {
         grid-column: 1 / -1;
+    }
+}
+
+/* L'interface de jeu est réduite d'un bloc (--iface-scale) : on divise pour garder la taille lue à l'écran. */
+@media (max-width: 768px), (max-height: 600px) {
+    :is(#interface-jeu, #interface-jeu-archi) {
+        --lisible-label: calc(11.5px / var(--iface-scale, 1));
+        --lisible-valeur: calc(15px / var(--iface-scale, 1));
+    }
+
+    :is(#interface-jeu, #interface-jeu-archi)
+        :is(.section-titre, .stat-label, .boss-hp-label, .boss-timer-label, #affichage-restant) {
+        font-family: var(--font-ui);
+        font-size: max(var(--lisible-label), var(--typo-hud-micro)) !important;
+        letter-spacing: 0;
+        line-height: 1.1;
+        margin-bottom: 1px;
+    }
+
+    :is(#interface-jeu, #interface-jeu-archi) .panneau .stat .stat-valeur,
+    #interface-jeu-archi .stat-valeur {
+        font-family: var(--font-ui);
+        font-size: max(var(--lisible-valeur), var(--taille-stats-md)) !important;
+        font-weight: 700;
+        letter-spacing: 0;
+        line-height: 1.1;
+    }
+
+    #interface-jeu :is(#btn-pause, #btn-mute) {
+        font-size: max(var(--lisible-label), var(--typo-hud-micro));
+        letter-spacing: 0;
+        padding-inline: 2px;
+    }
+
+    .section-musique {
+        height: calc(16px / var(--iface-scale, 1));
+    }
+
+    .section-musique-libelle {
+        font-size: var(--lisible-label);
+        letter-spacing: 0;
+    }
+}
+
+/* Téléphone court en portrait : le portrait du gardien poussait le bouton du son sous les contrôles. */
+@media (max-height: 700px) and (orientation: portrait) {
+    #section-boss #canvas-boss-portrait {
+        width: 60%;
+        height: auto;
+    }
+}
+
+/* Paysage court : libellé au-dessus du chiffre, il n'y a pas la place côte à côte à cette taille. */
+@media (max-height: 768px) and (max-width: 900px) and (orientation: landscape) {
+    .panneau .section:nth-child(2) .stat {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    body.partie-active :is(.codex-notif-icone-wrap, .codex-notif-chapitre, .ach-badge) {
+        display: none;
+    }
+
+    body.partie-active :is(#notif-codex, #notif-achievement, #banniere-meteo, #banniere-vivant) {
+        padding: 6px 8px;
+    }
+
+    body.partie-active :is(.codex-notif-label, .ach-entete) {
+        letter-spacing: 0;
+        font-size: 12px;
     }
 }
 

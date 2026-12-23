@@ -184,6 +184,11 @@ body.partie-active[data-notif-layout='beside-right'] .zone-notifs-jeu {
     justify-content: flex-start;
 }
 
+/* L'annonce d'un gardien passe avant les notifications, qui la recouvraient sur téléphone. */
+body.partie-active:has(.boss-presentation-visible) .zone-notifs-jeu {
+    visibility: hidden;
+}
+
 /* En partie, l'infobulle est une notification du rail comme les autres */
 body.partie-active .overlay-infobulle-contexte {
     z-index: auto;

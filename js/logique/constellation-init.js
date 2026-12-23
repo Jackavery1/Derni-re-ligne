@@ -25,6 +25,8 @@ import {
 } from './constellation-spirale.js';
 
 let deps = {};
+/** Fiche affichée : elle peut être celle d'un monde verrouillé, donc différente du biome choisi. */
+let biomeAffiche = null;
 
 function panneauBiomeEstOuvert() {
     return panneauBiomeConstellationOuvert();
@@ -56,6 +58,7 @@ export function masquerInfoBiome() {
 
 /** @param {string} idBiome */
 export function mettreAJourInfoBiome(idBiome) {
+    biomeAffiche = idBiome;
     deps.ouvrirPanneauBiome?.(idBiome, depsPanneauBiome(deps.lancerBiome));
     const canvas = obtenirCanvas('canvas-constellation');
     if (canvas) repositionnerNoeudsConstellation(canvas, panneauBiomeEstOuvert);
@@ -178,10 +181,8 @@ export function initConstellation(traiterSelectionNoeud) {
 export function redimensionnerConstellationInit(traiterSelectionNoeud) {
     if (!document.getElementById('ecran-selection')?.classList.contains('actif')) return;
     const choix = obtenirBiomeChoisi();
-    const panneauOuvert = panneauBiomeEstOuvert();
+    const affiche = panneauBiomeEstOuvert() ? (biomeAffiche ?? choix) : null;
     initConstellation(traiterSelectionNoeud);
-    if (choix && panneauOuvert && BIOMES[choix]) {
-        definirBiomeChoisi(choix);
-        mettreAJourInfoBiome(choix);
-    }
+    if (choix && BIOMES[choix]) definirBiomeChoisi(choix);
+    if (affiche && BIOMES[affiche]) mettreAJourInfoBiome(affiche);
 }

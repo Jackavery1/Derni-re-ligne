@@ -80,6 +80,15 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 ### Corrections
 
 - Version publiée : le script qui prévient quand le jeu ne démarre pas n'était pas copié dans `dist/`.
+- Téléphone : chiffres et libellés en partie d'au moins 11,5 px à l'écran (6 à 9 px avant), jauge du gardien comprise ; bouton du son de nouveau accessible en paysage.
+- Téléphone : les notifications ne recouvrent plus le plateau en paysage, ni le nom du gardien à son arrivée.
+- Tourner le téléphone sur la fiche d'un monde verrouillé affichait la fiche d'un autre monde.
+- Accessibilité : le nom lu des boutons correspond au texte affiché.
+
+### Nettoyage
+
+- Une soixantaine de règles CSS, une trentaine de fonctions et deux scripts inutilisés retirés.
+- Outils de développement à jour : plus aucune alerte `npm audit` (17 avant).
 
 ## [2.6.0] — 2026-12-22
 
