@@ -76,6 +76,25 @@ const bundlePath = `${dist}/js/bundle.js`;
 const bundleIntegrity =
     'sha384-' + createHash('sha384').update(readFileSync(bundlePath)).digest('base64');
 
+/** Modules importés d'office par `bundle.js` : annoncés d'avance, ils arrivent ensemble. */
+function listerModulesDemarrage() {
+    const { outputs } = buildResult.metafile;
+    const vus = new Set();
+    const visiter = (sortie) => {
+        for (const { path, kind } of outputs[sortie]?.imports ?? []) {
+            if (kind !== 'import-statement' || vus.has(path)) continue;
+            vus.add(path);
+            visiter(path);
+        }
+    };
+    visiter(bundlePath);
+    return [...vus].map((chemin) => chemin.slice(dist.length + 1));
+}
+
+const prechargements = listerModulesDemarrage()
+    .map((chemin) => `<link rel="modulepreload" href="${chemin}" />`)
+    .join('\n');
+
 const html = readFileSync('index.html', 'utf8');
 writeFileSync(
     `${dist}/index.html`,
@@ -88,6 +107,7 @@ writeFileSync(
             /\n?\s*<script type="module" src="js\/moteur\/neo-test-init\.js[^"]*"><\/script>/,
             ''
         )
+        .replace('</head>', `${prechargements}\n</head>`)
 );
 
 cpSync('sw.js', `${dist}/sw.js`);

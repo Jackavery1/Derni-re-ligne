@@ -6,6 +6,7 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 
 | Version    | Date       | En bref                                                                                                  |
 | ---------- | ---------- | -------------------------------------------------------------------------------------------------------- |
+| **2.14.0** | 2026-12-24 | Chargement deux fois plus rapide, carte lisible sur téléphone, écran de victoire doré, Fusée réparée     |
 | **2.13.0** | 2026-12-24 | Version anglaise complète, choisie toute seule selon le navigateur ou dans les options                   |
 | **2.12.0** | 2026-12-23 | Plateau net, noms des mondes lisibles, profil vide allégé, options en français, fin de partie en paysage |
 | **2.11.0** | 2026-12-23 | Carte et choix des mondes nets et plus fluides sur téléphone, corrections pour Safari, captures du jeu   |
@@ -58,6 +59,18 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 | **2.0.0**  | 2026-06-04 | Jeu complet : 7-bag, SRS, hold, FX, Web Audio                                                            |
 
 ---
+
+## [2.14.0] — 2026-12-24
+
+### Corrigé
+
+- La Fusée, relique des Feux d'artifice, creusait un puits dans la pile et faisait perdre la partie. Elle emporte maintenant ce qui bouche sa colonne, jusqu'au trou le plus profond, puis s'envole.
+- Carte : choisir un monde l'amène à l'écran, le panneau de détails ne le cache plus, le bouton RETOUR et les noms des mondes restent lisibles, l'en-tête prend moins de place sur téléphone.
+- Fin de partie : une victoire s'affiche en doré, plus dans le rouge des défaites. La dernière case des statistiques ne laisse plus de trou.
+
+### Performances
+
+- Les 56 feuilles de style n'en font plus qu'une à la mise en ligne, et les modules du démarrage sont annoncés d'avance. Lighthouse mobile passe de 74 à 97.
 
 ## [2.13.0] — 2026-12-24
 

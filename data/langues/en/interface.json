@@ -906,7 +906,7 @@
     "VIRUS": "VIRUS",
     "Efface jusqu'à 6 cellules qui bouchent un trou": "Erases up to 6 cells that cover a hole",
     "FUSÉE": "ROCKET",
-    "Détruit entièrement la colonne d'atterrissage": "Destroys the whole column it lands in",
+    "Repart en emportant sa colonne jusqu'au trou le plus profond": "Takes off again with its column, down to the deepest hole",
     "Compacte le plateau : toutes les cellules tombent d'un rang": "Compacts the board: every cell drops by one row",
     "TURBO": "TURBO",
     "ACCÉLÉRATION IMMINENTE": "SPEEDING UP SOON",

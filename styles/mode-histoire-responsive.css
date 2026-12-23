@@ -65,3 +65,36 @@
         line-height: 1.5;
     }
 }
+
+@media (max-width: 480px) and (orientation: portrait) {
+    #histoire-map-header {
+        gap: 6px;
+        padding-bottom: 10px;
+    }
+
+    .histoire-sous-titre {
+        display: none;
+    }
+
+    #histoire-monde-details {
+        bottom: calc(76px + var(--safe-bottom));
+    }
+}
+
+/* Téléphone couché : le panneau passe sur le côté pour laisser voir le monde choisi. */
+@media (max-height: 480px) and (orientation: landscape) {
+    #histoire-monde-details {
+        left: auto;
+        right: max(18px, var(--safe-right));
+        transform: none;
+        width: 300px;
+        max-width: 38vw;
+        padding: 10px 16px;
+    }
+
+    #histoire-monde-details.cote-gauche {
+        /* À droite du bouton RETOUR */
+        left: calc(max(18px, var(--safe-left)) + 124px);
+        right: auto;
+    }
+}

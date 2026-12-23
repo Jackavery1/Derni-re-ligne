@@ -121,7 +121,7 @@ export const CODEX_RELIQUES = {
         conditionTexte: 'Utiliser la relique Fusée',
         illustration: 'dessinerIllustReliqueFusee',
         texte: [
-            'La Fusée ne raisonne pas horizontalement. Elle voit le plateau comme une collection de colonnes, et elle en choisit une pour la purger complètement, de haut en bas.',
+            "La Fusée ne raisonne pas horizontalement. Elle voit le plateau comme une collection de colonnes, et elle en choisit une pour la purger de haut en bas, jusqu'au dernier trou.",
             "Forgée dans l'enthousiasme pyrotechnique des Feux d'artifice, elle est à la fois spectaculaire et efficace — ce qui est rare.",
             "« La première fois que j'ai utilisé la Fusée, j'ai fermé les yeux par réflexe, » raconte Robo. « Puis j'ai réalisé que je n'avais pas de paupières. C'était une réaction purement émotionnelle. Je la considère comme un progrès. »",
         ],

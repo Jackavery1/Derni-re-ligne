@@ -80,7 +80,7 @@ export const RELIQUES = {
     fuochi: {
         nom: 'FUSÉE',
         icone: '🚀',
-        description: "Détruit entièrement la colonne d'atterrissage",
+        description: "Repart en emportant sa colonne jusqu'au trou le plus profond",
         couleur: '#ffe600',
         forme: [
             [0, 1, 0],

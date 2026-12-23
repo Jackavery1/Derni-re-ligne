@@ -1,4 +1,4 @@
-﻿import { hauteurCss } from '../logique/canvas-net.js';
+﻿import { hauteurCss, largeurCss } from '../logique/canvas-net.js';
 import { SEQUENCE_HISTOIRE } from '../histoire/histoire-donnees-exports.js';
 import { obtenirEtatHistoire, mondePeutEtreJoue } from './histoire-mondes.js';
 import { consommerMondeCibleCarte } from './histoire-navigation.js';
@@ -86,5 +86,39 @@ export function mettreAJourCameraCarte(etatCarte, traiterSelection) {
             etatCarte.noeudSelectionne = navCible;
             traiterSelection({ id: navCible, monde }, false);
         }
+    } else if (etatCarte.noeudSelectionne) {
+        // Monde choisi avant la première image : le cadrage de départ ne doit pas l'effacer.
+        degagerMondeChoisi(etatCarte, etatCarte.noeudSelectionne);
     }
+}
+
+/** Place du nom écrit sous un monde, au zoom de départ. */
+const HAUTEUR_NOM_PX = 40;
+
+/**
+ * Amène à l'écran le monde choisi quand il en sort ou que le panneau de détails le couvrirait.
+ * @param {{ camera: { cibleY: number, cibleZoom: number }, canvasCarte: HTMLCanvasElement | null, positionsNoeuds: Record<string, { x: number, y: number, rayon: number }> }} etatCarte
+ * @param {string} idMonde
+ */
+export function degagerMondeChoisi(etatCarte, idMonde) {
+    const { camera: cam, canvasCarte: canvas } = etatCarte;
+    const pos = etatCarte.positionsNoeuds[idMonde];
+    const panneau = document.getElementById('histoire-monde-details');
+    if (!canvas || !pos || !panneau) return;
+
+    // Téléphone couché : le panneau se range à côté du monde, pas dessous.
+    panneau.classList.toggle('cote-gauche', pos.x > largeurCss(canvas) / 2);
+    const aCote = window.matchMedia?.('(max-height: 480px) and (orientation: landscape)').matches;
+
+    const h = hauteurCss(canvas);
+    const haut = document.getElementById('histoire-map-header')?.offsetHeight ?? 0;
+    const bas = aCote ? h : panneau.offsetTop;
+    if (!(bas > haut)) return;
+
+    const rayon = pos.rayon * cam.cibleZoom;
+    const y = (pos.y - h / 2 - cam.cibleY) * cam.cibleZoom + h / 2;
+    if (y - rayon >= haut && y + rayon + HAUTEUR_NOM_PX <= bas) return;
+
+    const yVoulu = Math.max(haut + rayon, (haut + bas - HAUTEUR_NOM_PX) / 2);
+    cam.cibleY = pos.y - h / 2 - (yVoulu - h / 2) / cam.cibleZoom;
 }
