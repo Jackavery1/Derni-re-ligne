@@ -56,7 +56,7 @@ export function mettreAJourToggleDefiJour() {
 
     if (btn) btn.classList.toggle('actif', defiJourActif);
     if (label) {
-        label.textContent = defiJourActif ? 'DÉFI DU JOUR : ON' : 'DÉFI DU JOUR : OFF';
+        label.textContent = defiJourActif ? 'DÉFI DU JOUR : OUI' : 'DÉFI DU JOUR : NON';
     }
     if (desc) {
         desc.textContent = `${biome?.icone ?? ''} ${biome?.nom ?? defi.biomeId} : effacez ${defi.objectifLignes} lignes pour gagner. ${record ? `Votre record du jour : ${record.toLocaleString('fr-FR')}` : 'Pas encore réussi aujourd’hui'}`;

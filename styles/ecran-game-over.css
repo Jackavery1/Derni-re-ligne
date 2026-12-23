@@ -269,3 +269,23 @@
         flex: 1 1 40%;
     }
 }
+
+/* Téléphone couché : tout tient sans défiler, boutons compris. */
+@media (max-height: 480px) and (orientation: landscape) {
+    .go-contenu {
+        max-width: min(94vw, 720px);
+    }
+
+    .go-deco,
+    .go-separateur {
+        display: none;
+    }
+
+    .go-stats {
+        grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+    }
+
+    .go-boutons .bouton {
+        flex: 1 1 20%;
+    }
+}

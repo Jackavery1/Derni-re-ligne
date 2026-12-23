@@ -9,7 +9,9 @@ export function mettreAJourBoutonsMute() {
         btnJeu.setAttribute('aria-pressed', AudioMoteur.muet ? 'true' : 'false');
     }
     if (btnOpts) {
-        btnOpts.textContent = AudioMoteur.muet ? '🔇 SON OFF' : '🔊 SON ON';
+        btnOpts.textContent = AudioMoteur.muet
+            ? '🔇 SON\u00a0:\u00a0NON'
+            : '🔊 SON\u00a0:\u00a0OUI';
         btnOpts.setAttribute('aria-pressed', AudioMoteur.muet ? 'true' : 'false');
         btnOpts.classList.toggle('opt-toggle--on', AudioMoteur.muet);
     }

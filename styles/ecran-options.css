@@ -231,6 +231,12 @@
     width: 100%;
 }
 
+@media (max-width: 480px) {
+    .option-boutons {
+        grid-template-columns: 1fr;
+    }
+}
+
 .options-boutons > .bouton:only-child {
     grid-column: 1 / -1;
 }

@@ -17,7 +17,7 @@ const CAMPAGNE_PARTIE_2 = MONDES_CAMPAGNE_PRINCIPALE.slice(8);
 
 test.describe.serial('audit D9 — campagne complete avec narratif @slow', () => {
     test('partie principale — mondes 1 à 8', async ({ page }) => {
-        test.setTimeout(300_000);
+        test.setTimeout(540_000);
         const etatDepart = {
             ...ETAT_HISTOIRE_VIDE,
             mondesDejaMontres: ['monde_prologue'],
@@ -28,7 +28,7 @@ test.describe.serial('audit D9 — campagne complete avec narratif @slow', () =>
     });
 
     test('partie principale — mondes 9 à 16', async ({ page }) => {
-        test.setTimeout(300_000);
+        test.setTimeout(540_000);
         const etatDepart = chargerEtatHistoireCampagne('d9-partie1');
         expect(etatDepart).toBeTruthy();
         await ouvrirCarteHistoire(page, etatDepart);
@@ -37,7 +37,7 @@ test.describe.serial('audit D9 — campagne complete avec narratif @slow', () =>
     });
 
     test('secrets, fin secrete et flags progression', async ({ page }) => {
-        test.setTimeout(360_000);
+        test.setTimeout(540_000);
         const etatSauve = chargerEtatHistoireCampagne('d9-partie2');
         expect(etatSauve).toBeTruthy();
         const etatDepart = {

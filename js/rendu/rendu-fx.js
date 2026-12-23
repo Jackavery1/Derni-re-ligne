@@ -1,3 +1,4 @@
+import { hauteurCss, largeurCss } from '../logique/canvas-net.js';
 import { CONFIG } from '../config/config-jeu.js';
 import { store } from '../etat/store-jeu.js';
 import {
@@ -64,7 +65,12 @@ export function dessinerFlashLignes() {
     obtenirCtx().globalAlpha = opacite;
     obtenirCtx().fillStyle = '#ffffff';
     for (const l of flashLignes.lignes) {
-        obtenirCtx().fillRect(0, l * CONFIG.taille, obtenirCanvasPlateau().width, CONFIG.taille);
+        obtenirCtx().fillRect(
+            0,
+            l * CONFIG.taille,
+            largeurCss(obtenirCanvasPlateau()),
+            CONFIG.taille
+        );
     }
     obtenirCtx().restore();
 }
@@ -81,7 +87,7 @@ export function dessinerFlashTopout() {
     obtenirCtx().save();
     obtenirCtx().globalAlpha = opacite;
     obtenirCtx().fillStyle = '#ff2244';
-    obtenirCtx().fillRect(0, 0, canvasPlateau.width, canvasPlateau.height);
+    obtenirCtx().fillRect(0, 0, largeurCss(canvasPlateau), hauteurCss(canvasPlateau));
     obtenirCtx().restore();
 }
 
@@ -95,8 +101,8 @@ export function afficherTexteFlottant(texte, couleur, taille, options = {}) {
     const decaleY = textesFlottants.length * 22;
     textesFlottants.push({
         texte,
-        x: options.x ?? obtenirCanvasPlateau().width / 2,
-        y: (options.y ?? obtenirCanvasPlateau().height / 2) + decaleY,
+        x: options.x ?? largeurCss(obtenirCanvasPlateau()) / 2,
+        y: (options.y ?? hauteurCss(obtenirCanvasPlateau()) / 2) + decaleY,
         couleur: couleur ?? '#ffe600',
         opacite: 1,
         vy: options.vy ?? -0.8,

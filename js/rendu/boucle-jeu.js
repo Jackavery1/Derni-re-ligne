@@ -1,3 +1,4 @@
+import { surveillerCadenceJeu } from '../logique/canvas-net.js';
 import { logger, afficherErreurUtilisateur } from '../io/logger.js';
 import {
     etat,
@@ -128,6 +129,7 @@ function boucleJeu(timestamp) {
 
             if (enPartie) {
                 mettreAJourTickPartieActive(deltaTemps, timestamp);
+                surveillerCadenceJeu(canvasPlateau, timestamp);
             }
 
             if (obtenirTransitionAlpha() < 1) mettreAJourTransition();

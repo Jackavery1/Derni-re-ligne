@@ -1,4 +1,5 @@
 /** Rendu des pièces actives, fantômes et overlays boss sur le plateau. */
+import { hauteurCss, largeurCss } from '../logique/canvas-net.js';
 import { CONFIG } from '../config/config-jeu.js';
 import { meteo } from '../logique/meteo.js';
 import {
@@ -82,8 +83,9 @@ export function dessinerPieceActive() {
     if (meteo.masquerPiece) {
         obtenirCtx().fillStyle = 'rgba(255,180,50,0.18)';
         for (let i = 0; i < 20; i++) {
-            const sx = ((performance.now() * 0.15 + i * 53.7) % 1) * obtenirCanvasPlateau().width;
-            const sy = ((i * 17.3) % 1) * obtenirCanvasPlateau().height;
+            const sx =
+                ((performance.now() * 0.15 + i * 53.7) % 1) * largeurCss(obtenirCanvasPlateau());
+            const sy = ((i * 17.3) % 1) * hauteurCss(obtenirCanvasPlateau());
             obtenirCtx().fillRect(sx, sy, 8, 1);
         }
     }

@@ -1,3 +1,4 @@
+import { hauteurCss, largeurCss } from '../logique/canvas-net.js';
 import { CONFIG } from '../config/config-jeu.js';
 import { BIOMES } from '../config/biomes.js';
 import { obtenirForme, obtenirCouleurPieceParType } from '../logique/piece-jeu.js';
@@ -37,7 +38,7 @@ export function archi_dessinerPlateau() {
     const biomeId = archi.niveauActuel?.biome ?? 'classique';
 
     ctx2d.fillStyle = 'rgba(5,5,18,0.97)';
-    ctx2d.fillRect(0, 0, canvas.width, canvas.height);
+    ctx2d.fillRect(0, 0, largeurCss(canvas), hauteurCss(canvas));
     archi_dessinerGrille(ctx2d, biomeId);
 
     for (let l = 0; l < CONFIG.lignes; l++) {

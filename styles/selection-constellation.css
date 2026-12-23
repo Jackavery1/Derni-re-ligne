@@ -23,6 +23,10 @@
         calc(24px + var(--safe-bottom)) calc(20px + var(--safe-left));
     pointer-events: none;
 }
+/* La fiche du monde occupe 380 px à droite sur grand écran. */
+#selection-overlay.a-cote-fiche {
+    padding-right: calc(400px + var(--safe-right));
+}
 #selection-overlay > * {
     pointer-events: auto;
 }

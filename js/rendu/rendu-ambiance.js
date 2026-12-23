@@ -1,3 +1,4 @@
+import { hauteurCss, largeurCss } from '../logique/canvas-net.js';
 import { CONFIG } from '../config/config-jeu.js';
 import { BIOMES } from '../config/biomes.js';
 import {
@@ -56,8 +57,8 @@ export function dessinerFondBiome() {
     if (!ctx || !canvas) return;
 
     const b = BIOMES[obtenirBiomeActif()];
-    const w = canvas.width;
-    const h = canvas.height;
+    const w = largeurCss(canvas);
+    const h = hauteurCss(canvas);
     const t = performance.now() / 1000;
 
     const grad = ctx.createLinearGradient(0, 0, 0, h);

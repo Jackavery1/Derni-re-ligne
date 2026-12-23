@@ -1,3 +1,4 @@
+import { hauteurCss, largeurCss } from './canvas-net.js';
 import { fermerInfobulleContexte } from '../ui/infobulles-contexte.js';
 import { obtenirCtxReserve, obtenirCanvasReserve, definirAccumulateur } from '../etat/store-jeu.js';
 import {
@@ -51,7 +52,7 @@ export function initialiserUIPartie() {
     if (!ctxReserve || !canvasReserve) {
         throw new Error('Canvas réserve indisponible');
     }
-    ctxReserve.clearRect(0, 0, canvasReserve.width, canvasReserve.height);
+    ctxReserve.clearRect(0, 0, largeurCss(canvasReserve), hauteurCss(canvasReserve));
     mettreAJourIndicateurRelique();
 
     rafraichirStats();
