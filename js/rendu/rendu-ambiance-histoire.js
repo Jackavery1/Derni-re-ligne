@@ -1,3 +1,4 @@
+import { hauteurCss, largeurCss } from '../logique/canvas-net.js';
 import { CONFIG } from '../config/config-jeu.js';
 import { BIOMES } from '../config/biomes.js';
 import { obtenirLigneEclipse, obtenirFondTrame } from '../histoire/mecaniques-histoire.js';
@@ -5,7 +6,7 @@ import { obtenirCanvasPlateau, obtenirCtx } from '../etat/store-jeu.js';
 
 export function dessinerLigneEclipse() {
     const ctx = obtenirCtx();
-    const w = obtenirCanvasPlateau().width;
+    const w = largeurCss(obtenirCanvasPlateau());
     const lig = obtenirLigneEclipse();
     const y = lig * CONFIG.taille;
     const t = performance.now() / 1200;
@@ -45,29 +46,29 @@ export function dessinerFondTrame() {
     if (!biome) return;
 
     ctx.save();
-    const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    const grad = ctx.createLinearGradient(0, 0, 0, hauteurCss(canvas));
     grad.addColorStop(0, biome.fondCiel);
     grad.addColorStop(1, biome.fondSol);
     ctx.globalAlpha = (1 - alpha) * 0.65;
     ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillRect(0, 0, largeurCss(canvas), hauteurCss(canvas));
     ctx.restore();
 
     ctx.save();
     const glow = ctx.createRadialGradient(
-        canvas.width * 0.5,
-        canvas.height * 0.5,
+        largeurCss(canvas) * 0.5,
+        hauteurCss(canvas) * 0.5,
         0,
-        canvas.width * 0.5,
-        canvas.height * 0.5,
-        canvas.width * 0.7
+        largeurCss(canvas) * 0.5,
+        hauteurCss(canvas) * 0.5,
+        largeurCss(canvas) * 0.7
     );
     glow.addColorStop(0, 'transparent');
     glow.addColorStop(0.7, 'transparent');
     glow.addColorStop(1, `${biome.lueurCoul}33`);
     ctx.globalAlpha = (1 - alpha) * 0.8;
     ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillRect(0, 0, largeurCss(canvas), hauteurCss(canvas));
     ctx.restore();
 }
 
@@ -85,7 +86,7 @@ export function dessinerFlickerTrame() {
         ctx.save();
         ctx.globalAlpha = alpha;
         ctx.fillStyle = '#b400ff';
-        ctx.fillRect(col * CONFIG.taille, 0, CONFIG.taille, canvas.height);
+        ctx.fillRect(col * CONFIG.taille, 0, CONFIG.taille, hauteurCss(canvas));
         for (let l = 0; l < CONFIG.lignes; l++) {
             if (Math.sin(t * 3 + l * 0.5 + col) > 0.7) {
                 ctx.globalAlpha = alpha * 1.5;

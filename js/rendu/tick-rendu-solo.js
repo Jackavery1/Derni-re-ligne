@@ -1,3 +1,4 @@
+import { hauteurCss, largeurCss } from '../logique/canvas-net.js';
 import { CONFIG } from '../config/config-jeu.js';
 import { etat, obtenirTransitionAlpha, obtenirCanvasPlateau } from '../etat/store-jeu.js';
 import {
@@ -62,7 +63,7 @@ export function dessinerFrameSolo(ctx, enPartie) {
         ctx.save();
         ctx.globalAlpha = 1 - obtenirTransitionAlpha();
         ctx.fillStyle = '#000000';
-        ctx.fillRect(0, 0, canvasPlateau.width, canvasPlateau.height);
+        ctx.fillRect(0, 0, largeurCss(canvasPlateau), hauteurCss(canvasPlateau));
         ctx.restore();
     }
 

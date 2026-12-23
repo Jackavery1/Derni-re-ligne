@@ -80,6 +80,7 @@ body.partie-active #conteneur-principal {
     border: 1px solid var(--rgba-255-255-255-0-05);
     overflow: hidden;
     display: block;
+    width: calc(var(--largeur-canvas) + 2px);
     max-width: 100%;
     height: auto;
 }

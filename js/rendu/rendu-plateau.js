@@ -1,4 +1,5 @@
 /** Orchestration du rendu Canvas du plateau de jeu (fond, blocs, pièces, particules). */
+import { hauteurCss, largeurCss } from '../logique/canvas-net.js';
 import { CONFIG } from '../config/config-jeu.js';
 import { meteo } from '../logique/meteo.js';
 import { logger, afficherErreurUtilisateur } from '../io/logger.js';
@@ -36,16 +37,16 @@ export {
 
 function dessinerAmbianceJeu() {
     if (obtenirEffetsReduits()) return;
-    const w = obtenirCanvasPlateau().width;
-    const h = obtenirCanvasPlateau().height;
+    const w = largeurCss(obtenirCanvasPlateau());
+    const h = hauteurCss(obtenirCanvasPlateau());
     const pieceX = etat.pieceActuelle ? etat.pieceActuelle.x * CONFIG.taille : null;
     dessinerAmbiancePlateauCache(obtenirCtx(), w, h, couleurAmbRgb, pieceX);
 }
 
 function dessinerVignette() {
     if (obtenirEffetsReduits()) return;
-    const w = obtenirCanvasPlateau().width;
-    const h = obtenirCanvasPlateau().height;
+    const w = largeurCss(obtenirCanvasPlateau());
+    const h = hauteurCss(obtenirCanvasPlateau());
     dessinerVignettePlateauCache(obtenirCtx(), w, h);
 }
 
@@ -53,7 +54,12 @@ export function dessinerPlateau() {
     if (!obtenirCtx() || !obtenirCanvasPlateau()) return;
     obtenirCtx().globalAlpha = 1;
     obtenirCtx().globalCompositeOperation = 'source-over';
-    obtenirCtx().clearRect(0, 0, obtenirCanvasPlateau().width, obtenirCanvasPlateau().height);
+    obtenirCtx().clearRect(
+        0,
+        0,
+        largeurCss(obtenirCanvasPlateau()),
+        hauteurCss(obtenirCanvasPlateau())
+    );
     dessinerFondBiome();
     dessinerBlocsVerrouilles();
     dessinerOverlayBraise();
@@ -62,11 +68,11 @@ export function dessinerPlateau() {
     dessinerVignette();
 
     if (meteo.masquerPlateau) {
-        const w = obtenirCanvasPlateau().width;
-        const h = obtenirCanvasPlateau().height;
+        const w = largeurCss(obtenirCanvasPlateau());
+        const h = hauteurCss(obtenirCanvasPlateau());
         const yMasque = (CONFIG.lignes - 4) * CONFIG.taille;
         const cache = obtenirCacheMasqueMeteo(w, h);
-        if (cache) obtenirCtx().drawImage(cache, 0, 0);
+        if (cache) obtenirCtx().drawImage(cache, 0, 0, w, h);
         obtenirCtx().fillStyle = 'rgba(255,255,255,0.7)';
         for (let i = 0; i < 15; i++) {
             const bx = ((performance.now() * 0.02 + i * 73) % 1) * w;
@@ -138,5 +144,5 @@ export function obtenirYHautTas() {
         }
     }
     const canvas = obtenirCanvasPlateau();
-    return canvas ? canvas.height * 0.4 : CONFIG.lignes * CONFIG.taille * 0.4;
+    return canvas ? hauteurCss(canvas) * 0.4 : CONFIG.lignes * CONFIG.taille * 0.4;
 }

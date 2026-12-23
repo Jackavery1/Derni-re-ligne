@@ -1,3 +1,4 @@
+import { hauteurCss, largeurCss } from '../logique/canvas-net.js';
 import { CONFIG } from '../config/config-jeu.js';
 import { BIOMES } from '../config/biomes.js';
 import {
@@ -11,8 +12,8 @@ import { obtenirForme } from '../logique/piece-jeu.js';
 import { oracle } from '../logique/oracle-jeu.js';
 
 export function dessinerFlammesBords(intensite, effetsReduits) {
-    const w = obtenirCanvasPlateau().width;
-    const h = obtenirCanvasPlateau().height;
+    const w = largeurCss(obtenirCanvasPlateau());
+    const h = hauteurCss(obtenirCanvasPlateau());
     const t = performance.now() / 1000;
     const nb = Math.floor(12 * intensite * (effetsReduits ? 0.5 : 1));
     for (let i = 0; i < nb; i++) {
@@ -31,8 +32,8 @@ export function dessinerFlammesBords(intensite, effetsReduits) {
 }
 
 export function dessinerEclairsBords() {
-    const w = obtenirCanvasPlateau().width;
-    const h = obtenirCanvasPlateau().height;
+    const w = largeurCss(obtenirCanvasPlateau());
+    const h = hauteurCss(obtenirCanvasPlateau());
     const t = performance.now() / 1000;
     for (let i = 0; i < 4; i++) {
         if (Math.sin(t * 2.5 + i * 2.1) < 0.6) continue;
@@ -73,8 +74,8 @@ export function dessinerPoulsBordure() {
 }
 
 export function dessinerAuraDoree() {
-    const w = obtenirCanvasPlateau().width;
-    const h = obtenirCanvasPlateau().height;
+    const w = largeurCss(obtenirCanvasPlateau());
+    const h = hauteurCss(obtenirCanvasPlateau());
     const grad = obtenirCtx().createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w * 0.7);
     grad.addColorStop(0, 'rgba(255, 230, 0, 0.06)');
     grad.addColorStop(1, 'transparent');
@@ -85,8 +86,8 @@ export function dessinerAuraDoree() {
 }
 
 export function dessinerAuraCosmos() {
-    const w = obtenirCanvasPlateau().width;
-    const h = obtenirCanvasPlateau().height;
+    const w = largeurCss(obtenirCanvasPlateau());
+    const h = hauteurCss(obtenirCanvasPlateau());
     const t = performance.now() / 2000;
     for (let i = 0; i < 3; i++) {
         const angle = t + (i * Math.PI * 2) / 3;
@@ -104,8 +105,8 @@ export function dessinerAuraCosmos() {
 }
 
 export function dessinerVortexBords() {
-    const w = obtenirCanvasPlateau().width;
-    const h = obtenirCanvasPlateau().height;
+    const w = largeurCss(obtenirCanvasPlateau());
+    const h = hauteurCss(obtenirCanvasPlateau());
     const t = performance.now() / 1500;
     obtenirCtx().save();
     obtenirCtx().globalAlpha = 0.2;
@@ -126,8 +127,8 @@ export function dessinerVortexBords() {
 export function dessinerNotesFlottantes() {
     const notes = ['♩', '♪', '♫', '♬'];
     const t = performance.now() / 1000;
-    const w = obtenirCanvasPlateau().width;
-    const h = obtenirCanvasPlateau().height;
+    const w = largeurCss(obtenirCanvasPlateau());
+    const h = hauteurCss(obtenirCanvasPlateau());
     for (let i = 0; i < 5; i++) {
         const progres = (t * 0.2 + i * 0.37) % 1;
         const x = (i * 0.2 + Math.sin(t + i) * 0.05) * w;
@@ -142,8 +143,8 @@ export function dessinerNotesFlottantes() {
 }
 
 export function dessinerGemmesOrbitales() {
-    const w = obtenirCanvasPlateau().width;
-    const h = obtenirCanvasPlateau().height;
+    const w = largeurCss(obtenirCanvasPlateau());
+    const h = hauteurCss(obtenirCanvasPlateau());
     const t = performance.now() / 1500;
     const gemCouleurs = ['#ff006e', '#00f5ff', '#ffe600'];
     gemCouleurs.forEach((coul, i) => {
@@ -162,8 +163,8 @@ export function dessinerGemmesOrbitales() {
 }
 
 export function dessinerFlashCyan() {
-    const w = obtenirCanvasPlateau().width;
-    const h = obtenirCanvasPlateau().height;
+    const w = largeurCss(obtenirCanvasPlateau());
+    const h = hauteurCss(obtenirCanvasPlateau());
     const pulse = 0.5 + 0.5 * Math.sin(performance.now() / 400);
     obtenirCtx().save();
     obtenirCtx().globalAlpha = 0.04 * pulse;
@@ -174,8 +175,8 @@ export function dessinerFlashCyan() {
 }
 
 export function dessinerParticulesBiome() {
-    const w = obtenirCanvasPlateau().width;
-    const h = obtenirCanvasPlateau().height;
+    const w = largeurCss(obtenirCanvasPlateau());
+    const h = hauteurCss(obtenirCanvasPlateau());
     const couleur = BIOMES[obtenirBiomeActif()]?.ui?.couleurPrimaire || '#00f5ff';
     const t = performance.now() / 1000;
     for (let i = 0; i < 6; i++) {
@@ -193,8 +194,8 @@ export function dessinerParticulesBiome() {
 }
 
 export function dessinerHaloRelique() {
-    const w = obtenirCanvasPlateau().width;
-    const h = obtenirCanvasPlateau().height;
+    const w = largeurCss(obtenirCanvasPlateau());
+    const h = hauteurCss(obtenirCanvasPlateau());
     const grad = obtenirCtx().createRadialGradient(w / 2, h, 0, w / 2, h, w * 0.5);
     grad.addColorStop(0, 'rgba(180, 0, 255, 0.08)');
     grad.addColorStop(1, 'transparent');
@@ -205,8 +206,8 @@ export function dessinerHaloRelique() {
 }
 
 export function dessinerBordureBicolore() {
-    const w = obtenirCanvasPlateau().width;
-    const h = obtenirCanvasPlateau().height;
+    const w = largeurCss(obtenirCanvasPlateau());
+    const h = hauteurCss(obtenirCanvasPlateau());
     const xSep = 5 * CONFIG.taille;
     const ctx = obtenirCtx();
     const lw = 2;

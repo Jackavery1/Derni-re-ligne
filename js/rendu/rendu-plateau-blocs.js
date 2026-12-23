@@ -1,23 +1,14 @@
 /** Blocs verrouillés et overlays mécaniques sur le plateau. */
+import { creerSurfaceJeu, hauteurCss, largeurCss } from '../logique/canvas-net.js';
 import { CONFIG } from '../config/config-jeu.js';
 import { etat, obtenirCtx, obtenirCanvasPlateau } from '../etat/store-jeu.js';
 import { COULEUR_DOSSIER } from '../config/mission-config.js';
 import { dessinerCellule } from './rendu-cellule.js';
 import { celluleEstRouillee } from '../histoire/mecaniques-histoire.js';
 
-/** @type {HTMLCanvasElement | OffscreenCanvas | null} */
+/** @type {HTMLCanvasElement | null} */
 let cacheBlocs = null;
 let cacheBlocsCle = '';
-
-function creerSurfaceCache(w, h) {
-    if (typeof OffscreenCanvas !== 'undefined') {
-        return new OffscreenCanvas(w, h);
-    }
-    const surface = document.createElement('canvas');
-    surface.width = w;
-    surface.height = h;
-    return surface;
-}
 
 function calculerClePlateauVerrouille() {
     let cle = '';
@@ -71,7 +62,7 @@ function dessinerFicheDossier(ctx, c, l) {
 }
 
 function reconstruireCacheBlocs(w, h) {
-    const surface = creerSurfaceCache(w, h);
+    const surface = creerSurfaceJeu(w, h);
     const ctxCache = /** @type {CanvasRenderingContext2D} */ (surface.getContext('2d'));
     for (let l = 0; l < CONFIG.lignes; l++) {
         for (let c = 0; c < CONFIG.colonnes; c++) {
@@ -92,11 +83,11 @@ export function dessinerBlocsVerrouilles() {
     const canvas = obtenirCanvasPlateau();
     if (!ctx || !canvas) return;
 
-    const w = canvas.width;
-    const h = canvas.height;
+    const w = largeurCss(canvas);
+    const h = hauteurCss(canvas);
     const cle = calculerClePlateauVerrouille();
-    if (!cacheBlocs || cacheBlocsCle !== cle || cacheBlocs.width !== w || cacheBlocs.height !== h) {
+    if (!cacheBlocs || cacheBlocsCle !== cle || cacheBlocs.width !== canvas.width) {
         reconstruireCacheBlocs(w, h);
     }
-    if (cacheBlocs) ctx.drawImage(cacheBlocs, 0, 0);
+    if (cacheBlocs) ctx.drawImage(cacheBlocs, 0, 0, w, h);
 }

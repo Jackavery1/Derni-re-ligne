@@ -1,3 +1,4 @@
+import { hauteurCss, largeurCss } from '../logique/canvas-net.js';
 import {
     particulesAmbiance,
     CARACTERES_HEX,
@@ -118,8 +119,8 @@ export function mettreAJourParticulesAmbiance(dt) {
     if (particulesAmbiance.length === 0) return;
     const canvas = obtenirCanvasPlateau();
     if (!canvas) return;
-    const w = canvas.width;
-    const h = canvas.height;
+    const w = largeurCss(canvas);
+    const h = hauteurCss(canvas);
     const t = performance.now() / 1000;
 
     for (let i = 0; i < particulesAmbiance.length; i++) {

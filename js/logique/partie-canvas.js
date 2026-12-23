@@ -1,3 +1,4 @@
+import { affinerCanvasJeu } from './canvas-net.js';
 import { logger, afficherErreurUtilisateur } from '../io/logger.js';
 import { obtenirCanvas } from './dom-utils.js';
 import { etat, definirRefsCanvas } from '../etat/store-jeu.js';
@@ -19,9 +20,12 @@ export function initialiserCanvas() {
     if (!cp || !cprev || !cres) {
         return false;
     }
+    // Le premier getContext fixe les options : l'opacité doit être demandée avant tout le reste.
+    const ctx = cp.getContext('2d', { alpha: false });
+    [cp, cprev, cres].forEach(affinerCanvasJeu);
     definirRefsCanvas({
         canvasPlateau: cp,
-        ctx: cp.getContext('2d', { alpha: false }),
+        ctx,
         canvasPreview: cprev,
         ctxPreview: cprev.getContext('2d'),
         canvasReserve: cres,

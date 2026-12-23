@@ -1,3 +1,4 @@
+import { affinerCanvasJeu, hauteurCss, largeurCss } from '../logique/canvas-net.js';
 import { etat, obtenirCtxPreview, obtenirCanvasPreview } from '../etat/store-jeu.js';
 import { modeHistoireEnCours } from '../etat/mode-histoire.js';
 import { modeDifficulte } from '../logique/mode-difficulte.js';
@@ -8,7 +9,7 @@ import { dessinerMotifsPreview } from './rendu-accessibilite.js';
 function calculerTailleCell(forme, canvasEl, hauteurSlotPx) {
     const largeur = forme[0].length;
     const hauteur = forme.length;
-    const maxCellW = Math.floor(canvasEl.width / largeur);
+    const maxCellW = Math.floor(largeurCss(canvasEl) / largeur);
     const maxCellH = Math.floor(hauteurSlotPx / hauteur);
     return Math.max(1, Math.min(maxCellW, maxCellH, 23));
 }
@@ -30,10 +31,10 @@ function dessinerPieceDansPreview(ctx2d, canvasEl, piece, slotY, slotHauteurPx) 
 
     ctx2d.save();
     ctx2d.beginPath();
-    ctx2d.rect(0, slotY, canvasEl.width, slotHauteurPx);
+    ctx2d.rect(0, slotY, largeurCss(canvasEl), slotHauteurPx);
     ctx2d.clip();
     ctx2d.translate(
-        Math.round(canvasEl.width / 2 - centreX),
+        Math.round(largeurCss(canvasEl) / 2 - centreX),
         Math.round(slotY + slotHauteurPx / 2 - centreY)
     );
 
@@ -48,19 +49,20 @@ function dessinerPieceDansPreview(ctx2d, canvasEl, piece, slotY, slotHauteurPx) 
 }
 
 export function dessinerPreview(ctx2d, canvasEl, piece) {
-    ctx2d.clearRect(0, 0, canvasEl.width, canvasEl.height);
+    affinerCanvasJeu(canvasEl);
+    ctx2d.clearRect(0, 0, largeurCss(canvasEl), hauteurCss(canvasEl));
     if (!piece) return;
-    dessinerPieceDansPreview(ctx2d, canvasEl, piece, 0, canvasEl.height);
+    dessinerPieceDansPreview(ctx2d, canvasEl, piece, 0, hauteurCss(canvasEl));
 }
 
 export function dessinerFileNext() {
     const canvas = obtenirCanvasPreview();
     const ctx = obtenirCtxPreview();
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, largeurCss(canvas), hauteurCss(canvas));
 
     if (!etat.filePieces || etat.filePieces.length === 0) return;
 
-    const hauteurSlot = canvas.height / 3;
+    const hauteurSlot = hauteurCss(canvas) / 3;
     const nbVisibles = modeHistoireEnCours() ? modeDifficulte().apercus : 3;
 
     etat.filePieces.slice(0, nbVisibles).forEach((piece, index) => {

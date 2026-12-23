@@ -1,3 +1,4 @@
+import { hauteurCss, largeurCss } from '../logique/canvas-net.js';
 import { CONFIG } from '../config/config-jeu.js';
 import { etat, obtenirBiomeActif, obtenirCanvasPlateau, obtenirCtx } from '../etat/store-jeu.js';
 import { COMPORTEMENTS_VIVANT, vivant, vivantPlateauTempsPret } from '../logique/vivant.js';
@@ -35,12 +36,12 @@ export function dessinerAvertissementsVivant() {
     });
 
     const progression = 1 - vivant.timerAlerte / vivant.DUREE_ALERTE;
-    const largeur = canvasPlateau.width * progression;
+    const largeur = largeurCss(canvasPlateau) * progression;
     ctx.globalAlpha = 0.7;
     ctx.fillStyle = coul;
     ctx.shadowColor = coul;
     ctx.shadowBlur = 6;
-    ctx.fillRect(0, canvasPlateau.height - 3, largeur, 3);
+    ctx.fillRect(0, hauteurCss(canvasPlateau) - 3, largeur, 3);
 
     ctx.restore();
 }

@@ -1,3 +1,4 @@
+import { hauteurCss, largeurCss } from '../logique/canvas-net.js';
 import {
     particulesAmbiance,
     CARACTERES_HEX,
@@ -43,8 +44,8 @@ export function initParticulesAmbiance() {
 
     const canvas = obtenirCanvasPlateau();
     if (!canvas) return;
-    const w = canvas.width;
-    const h = canvas.height;
+    const w = largeurCss(canvas);
+    const h = hauteurCss(canvas);
 
     switch (obtenirBiomeActif()) {
         case 'classique':

@@ -1,3 +1,4 @@
+import { hauteurCss, largeurCss } from '../logique/canvas-net.js';
 import { CONFIG, TETROMINOS } from '../config/config-jeu.js';
 import {
     obtenirCanvasPlateau,
@@ -29,7 +30,7 @@ function obtenirFormeCoop(piece) {
 function dessinerApercuCoop(canvas, piece) {
     const ctx = canvas?.getContext('2d');
     if (!canvas || !ctx) return;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, largeurCss(canvas), hauteurCss(canvas));
     if (piece) dessinerPreview(ctx, canvas, piece);
 }
 
@@ -54,7 +55,7 @@ export function coop_dessinerPlateau() {
     if (!ctx || !canvasPlateau) return;
 
     ctx.fillStyle = 'rgba(5,5,18,0.97)';
-    ctx.fillRect(0, 0, canvasPlateau.width, canvasPlateau.height);
+    ctx.fillRect(0, 0, largeurCss(canvasPlateau), hauteurCss(canvasPlateau));
 
     const xSep = DEMI_LARGEUR * CONFIG.taille;
     ctx.save();
@@ -65,7 +66,7 @@ export function coop_dessinerPlateau() {
     ctx.shadowBlur = 6;
     ctx.beginPath();
     ctx.moveTo(xSep, 0);
-    ctx.lineTo(xSep, canvasPlateau.height);
+    ctx.lineTo(xSep, hauteurCss(canvasPlateau));
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.restore();
@@ -179,7 +180,7 @@ export function coop_dessinerFlashSynchro() {
     ctx.save();
     ctx.globalAlpha = alpha;
     ctx.fillStyle = '#00ff88';
-    ctx.fillRect(0, 0, canvasPlateau.width, canvasPlateau.height);
+    ctx.fillRect(0, 0, largeurCss(canvasPlateau), hauteurCss(canvasPlateau));
     ctx.restore();
 }
 

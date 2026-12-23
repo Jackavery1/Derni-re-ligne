@@ -98,6 +98,57 @@ describe('cadence', () => {
     });
 });
 
+describe('canvas du jeu', () => {
+    let net;
+    let canvas;
+    let flouNatif;
+
+    beforeEach(async () => {
+        vi.resetModules();
+        net = await import('../js/logique/canvas-net.js');
+        class Contexte {
+            setTransform = vi.fn();
+            get shadowBlur() {
+                return flouNatif;
+            }
+            set shadowBlur(flou) {
+                flouNatif = flou;
+            }
+        }
+        const ctx = new Contexte();
+        canvas = {
+            width: 320,
+            height: 640,
+            style: { setProperty: vi.fn() },
+            getContext: () => ctx,
+        };
+        net.affinerCanvasJeu(canvas);
+    });
+
+    it('double la surface sans changer les mesures ni la taille affichée', () => {
+        net.affinerCanvasJeu(canvas);
+        expect([canvas.width, canvas.height]).toEqual([640, 1280]);
+        expect([net.largeurCss(canvas), net.hauteurCss(canvas)]).toEqual([320, 640]);
+        expect(canvas.style.setProperty).toHaveBeenCalledWith('--largeur-canvas', '320px');
+    });
+
+    it('agrandit les lueurs avec la surface', () => {
+        canvas.getContext().shadowBlur = 8;
+        expect(flouNatif).toBe(16);
+        expect(canvas.getContext().shadowBlur).toBe(8);
+    });
+
+    it('revient à la taille simple, lueurs comprises, sous 50 images par seconde', () => {
+        for (let i = 0; i <= 80; i++) net.surveillerCadenceJeu(canvas, 1000 + i * 17);
+        expect(canvas.width).toBe(640);
+        for (let i = 0; i <= 80; i++) net.surveillerCadenceJeu(canvas, 9000 + i * 27);
+        expect([canvas.width, canvas.height]).toEqual([320, 640]);
+        expect(net.largeurCss(canvas)).toBe(320);
+        canvas.getContext().shadowBlur = 8;
+        expect(flouNatif).toBe(8);
+    });
+});
+
 describe('dessinerSprite', () => {
     const cadre = { x: 50, y: 40, demiLargeur: 20, demiHauteur: 10 };
     let creer;

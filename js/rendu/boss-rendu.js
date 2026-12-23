@@ -1,3 +1,4 @@
+import { hauteurCss, largeurCss } from '../logique/canvas-net.js';
 import { store } from '../etat/store-jeu.js';
 import { obtenirCanvas } from '../logique/dom-utils.js';
 import { modeHistoireEnCours } from '../etat/mode-histoire.js';
@@ -45,8 +46,8 @@ export function rendrePortraitBoss(timestamp) {
     if (!canvas || !store.histoire.boss.actif) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    const w = canvas.width;
-    const h = canvas.height;
+    const w = largeurCss(canvas);
+    const h = hauteurCss(canvas);
     ctx.clearRect(0, 0, w, h);
 
     const etatPortrait = _obtenirEtatPortraitBoss();
