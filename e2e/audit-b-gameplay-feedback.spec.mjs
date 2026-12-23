@@ -29,11 +29,10 @@ test('audit B — sfx lignes et tetris (G5)', async ({ page }) => {
 
 test('audit B — flash topout declenche a la mort (G5)', async ({ page }) => {
     await demarrerPartie(page);
-    await page.evaluate(() => {
-        window.__NEO_TEST__?.emettreEvenementBusJeu?.('partie:topout');
-    });
+    // Lu dans la foulée : le flash dure moins longtemps qu'un aller-retour sur une machine chargée.
     const timer = await page.evaluate(async () => {
         const { flashTopout } = await import('/js/etat/store-jeu.js');
+        window.__NEO_TEST__?.emettreEvenementBusJeu?.('partie:topout');
         return flashTopout.timer;
     });
     expect(timer).toBeGreaterThan(0);

@@ -23,11 +23,29 @@ export async function assertBoutonTactileMin(page, selector, minH = 48) {
     expect(hauteur, `${selector} hauteur tactile`).toBeGreaterThanOrEqual(minH);
 }
 
+/** Un écran reçoit sa classe « actif » avant que son contenu et ses styles soient en place. */
+async function attendreEcranDessine(page, id, selecteurBouton, marge) {
+    await page.waitForFunction(
+        ({ id, selecteurBouton, marge }) => {
+            const conteneur = document.getElementById(id);
+            const bouton = document.querySelector(selecteurBouton);
+            return (
+                conteneur &&
+                parseFloat(getComputedStyle(conteneur)[marge]) > 0 &&
+                bouton?.getBoundingClientRect().height > 0
+            );
+        },
+        { id, selecteurBouton, marge },
+        { timeout: 10000 }
+    );
+}
+
 /**
  * @param {import('@playwright/test').Page} page
  * @param {{ idEcran: string, selecteurBouton: string }} opts
  */
 export async function mesurerEncocheHaut(page, { idEcran, selecteurBouton }) {
+    await attendreEcranDessine(page, idEcran, selecteurBouton, 'paddingTop');
     return page.evaluate(
         ({ idEcran, selecteurBouton }) => {
             const ecran = document.getElementById(idEcran);
@@ -53,6 +71,7 @@ export async function mesurerEncocheHaut(page, { idEcran, selecteurBouton }) {
  * @param {{ idConteneur: string, selecteurBouton: string }} opts
  */
 export async function mesurerEncocheLaterale(page, { idConteneur, selecteurBouton }) {
+    await attendreEcranDessine(page, idConteneur, selecteurBouton, 'paddingLeft');
     return page.evaluate(
         ({ idConteneur, selecteurBouton }) => {
             const conteneur = document.getElementById(idConteneur);
