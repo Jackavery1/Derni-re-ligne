@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 /** @type {Record<string, string>} */
 export const ICONE_PAR_CATEGORIE = {
     score: 'ach_score',
@@ -122,30 +123,31 @@ const CATEGORIES_INDICE_MASQUE = new Set([
     'histoire_secrets',
 ]);
 
-const FRAGMENT_NON_GRAVE = 'Fragment non gravé';
-const FRAGMENT_PANNEAU = 'Fragment non gravé. La Trame ne révèle pas encore ce souvenir.';
-const FRAGMENT_PANNEAU_HISTOIRE =
-    'Fragment non gravé. Avancez dans le mode Histoire pour révéler cet exploit.';
+const FRAGMENT_NON_GRAVE = t('Fragment non gravé');
+const FRAGMENT_PANNEAU = t('Fragment non gravé. La Trame ne révèle pas encore ce souvenir.');
+const FRAGMENT_PANNEAU_HISTOIRE = t(
+    'Fragment non gravé. Avancez dans le mode Histoire pour révéler cet exploit.'
+);
 
 /** @type {Record<string, string>} */
 const LIBELLE_CATEGORIE_FILTRE = {
-    score: 'SCORE',
-    lignes: 'SCORE',
-    survie: 'SCORE',
-    meteo: 'SCORE',
-    coop: 'SCORE',
-    oracle: 'SCORE',
-    biomes: 'MONDES',
-    reliques: 'MONDES',
-    vivant: 'MONDES',
-    histoire: 'HISTOIRE',
+    score: t('SCORE'),
+    lignes: t('SCORE'),
+    survie: t('SCORE'),
+    meteo: t('SCORE'),
+    coop: t('SCORE'),
+    oracle: t('SCORE'),
+    biomes: t('MONDES'),
+    reliques: t('MONDES'),
+    vivant: t('MONDES'),
+    histoire: t('HISTOIRE'),
     histoire_boss: 'BOSS',
     histoire_vera: 'VERA',
-    histoire_fins: 'FINS',
-    histoire_secrets: 'SECRETS',
-    histoire_prouesses: 'PROUESSES',
-    maitrise: 'PROUESSES',
-    architecte: 'FINS',
+    histoire_fins: t('FINS'),
+    histoire_secrets: t('SECRETS'),
+    histoire_prouesses: t('PROUESSES'),
+    maitrise: t('PROUESSES'),
+    architecte: t('FINS'),
 };
 
 /**
@@ -191,7 +193,7 @@ export function obtenirLibelleCategorieFiltre(categorie) {
 
 export function obtenirTexteVerrouille(categorie, description) {
     if (CATEGORIES_INDICE_MASQUE.has(categorie)) return FRAGMENT_NON_GRAVE;
-    if (categorie.startsWith('histoire')) return 'Fragment non gravé (Mode Histoire)';
+    if (categorie.startsWith('histoire')) return t('Fragment non gravé (Mode Histoire)');
     return description;
 }
 

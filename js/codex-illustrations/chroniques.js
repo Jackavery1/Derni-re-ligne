@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import { dessinerIllustLave } from './biomes.js';
 
 export function dessinerIllustChronique4Lignes(ctx2d, w, h) {
@@ -89,7 +90,7 @@ export function dessinerIllustChroniqueMille(ctx2d, w, h) {
     ctx2d.fillText('1000', w / 2, h / 2);
     ctx2d.font = '8px monospace';
     ctx2d.fillStyle = '#ffe60066';
-    ctx2d.fillText('LIGNES', w / 2, h * 0.75);
+    ctx2d.fillText(t('LIGNES'), w / 2, h * 0.75);
     ctx2d.shadowBlur = 0;
 }
 

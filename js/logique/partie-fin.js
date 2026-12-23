@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import { BIOMES } from '../config/biomes.js';
 import { annulerMeteo } from './meteo.js';
 import {
@@ -85,15 +86,15 @@ export function terminerPartie(victoire = false, options = {}) {
     annulerMeteo();
 
     const annonceVictoire = modeHistoireEnCours()
-        ? 'Monde terminé ! Victoire'
+        ? t('Monde terminé ! Victoire')
         : sprintEnCours()
-          ? 'Sprint terminé ! Victoire'
+          ? t('Sprint terminé ! Victoire')
           : defiEnCours()
-            ? 'Défi du jour réussi ! Victoire'
-            : 'Partie terminée ! Victoire';
+            ? t('Défi du jour réussi ! Victoire')
+            : t('Partie terminée ! Victoire');
 
     const textes = BIOMES[obtenirBiomeActif()]?.textes ?? BIOMES.classique.textes;
-    const titreGo = victoire ? 'VICTOIRE !' : textes.gameOver;
+    const titreGo = victoire ? t('VICTOIRE !') : textes.gameOver;
 
     const scoreFinal = obtenirScoreFinalOracle();
     const nouveauRecord = modeHistoireEnCours()
@@ -109,7 +110,7 @@ export function terminerPartie(victoire = false, options = {}) {
         biomeId: obtenirBiomeActif(),
         victoire,
         annonceVictoire,
-        annonceDefaite: 'Partie terminée',
+        annonceDefaite: t('Partie terminée'),
     });
 
     if (!victoire) {

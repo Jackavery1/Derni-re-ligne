@@ -1,4 +1,5 @@
-﻿import { readFileSync } from 'fs';
+﻿import './navigateur-francais.mjs';
+import { readFileSync } from 'fs';
 import { beforeEach } from 'vitest';
 import { reinitialiserBusJeu } from '../js/etat/bus-jeu.js';
 import * as textesHistoire from '../js/histoire-textes.js';

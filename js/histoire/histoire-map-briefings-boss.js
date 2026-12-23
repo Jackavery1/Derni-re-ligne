@@ -1,45 +1,50 @@
+import { t } from '../i18n/langue.js';
 /** Textes carte histoire — mécaniques boss avant combat. */
 export const BRIEFINGS_MECANIQUES_BOSS = {
-    brasier: 'Mécanique : rangées de braise sur le bas du plateau.',
-    sentinelle: 'Mécanique : colonnes gelées — anticipez le gel.',
-    archiviste:
-        'Mécaniques : contrôles inversés, puis faux fantôme (ombre rose décalée — ne la suivez pas).',
-    avantgarde: 'Mécaniques : permutations de colonnes et gel (entraînement ralenti).',
-    distorsion:
-        'Mécaniques : phases multiples — rangées de braise, puis gel/glitch, puis distorsion du plateau.',
+    brasier: t('Mécanique : rangées de braise sur le bas du plateau.'),
+    sentinelle: t('Mécanique : colonnes gelées — anticipez le gel.'),
+    archiviste: t(
+        'Mécaniques : contrôles inversés, puis faux fantôme (ombre rose décalée — ne la suivez pas).'
+    ),
+    avantgarde: t('Mécaniques : permutations de colonnes et gel (entraînement ralenti).'),
+    distorsion: t(
+        'Mécaniques : phases multiples — rangées de braise, puis gel/glitch, puis distorsion du plateau.'
+    ),
 };
 
 /** Infobulles première occurrence en combat (par type d’attaque). */
 export const INFOBULLES_ATTAQUES_BOSS = {
     rangee_braise: {
-        titre: 'RANGÉE DE BRAISE',
+        titre: t('RANGÉE DE BRAISE'),
         texte:
-            'Une rangée de braise apparaît en bas du plateau, avec une seule brèche. ' +
-            'Placez une pièce dans l’ouverture pour contenir la montée.',
+            t('Une rangée de braise apparaît en bas du plateau, avec une seule brèche. ') +
+            t('Placez une pièce dans l’ouverture pour contenir la montée.'),
     },
     colonne_gelee: {
-        titre: 'COLONNES GELÉES',
+        titre: t('COLONNES GELÉES'),
         texte:
-            'Des colonnes se figent temporairement. Anticipez le gel et jouez autour ' +
-            'des colonnes encore libres.',
+            t('Des colonnes se figent temporairement. Anticipez le gel et jouez autour ') +
+            t('des colonnes encore libres.'),
     },
     faux_fantome: {
-        titre: 'FAUX FANTÔME',
+        titre: t('FAUX FANTÔME'),
         texte:
-            'Un second fantôme rose est affiché — ne le suivez pas. ' +
-            'Le fantôme cyan indique la chute réelle.',
+            t('Un second fantôme rose est affiché — ne le suivez pas. ') +
+            t('Le fantôme cyan indique la chute réelle.'),
     },
     inverser_controles: {
-        titre: 'CONTRÔLES INVERSÉS',
-        texte: 'Gauche et droite sont inversés temporairement. Anticipez avant de placer la pièce.',
+        titre: t('CONTRÔLES INVERSÉS'),
+        texte: t(
+            'Gauche et droite sont inversés temporairement. Anticipez avant de placer la pièce.'
+        ),
     },
     distorsion_plateau: {
-        titre: 'DISTORSION DU PLATEAU',
-        texte: 'Le plateau est déformé visuellement — la logique de collision reste normale.',
+        titre: t('DISTORSION DU PLATEAU'),
+        texte: t('Le plateau est déformé visuellement — la logique de collision reste normale.'),
     },
     permutation_colonnes: {
-        titre: 'PERMUTATION',
-        texte: 'Deux colonnes entières échangent leur place. Recomposez votre stratégie.',
+        titre: t('PERMUTATION'),
+        texte: t('Deux colonnes entières échangent leur place. Recomposez votre stratégie.'),
     },
 };
 

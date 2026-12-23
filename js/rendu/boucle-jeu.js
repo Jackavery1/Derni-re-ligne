@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import { surveillerCadenceJeu } from '../logique/canvas-net.js';
 import { logger, afficherErreurUtilisateur } from '../io/logger.js';
 import {
@@ -48,7 +49,7 @@ export function enregistrerErreurBoucle(err) {
     logger.error('Erreur boucle jeu:', err);
     if (erreursConsecutivesBoucle >= SEUIL_ERREURS_BOUCLE) {
         afficherErreurUtilisateur(
-            'Une erreur empêche le jeu de fonctionner. Rechargez la page ou retournez au menu.'
+            t('Une erreur empêche le jeu de fonctionner. Rechargez la page ou retournez au menu.')
         );
         suspendreBoucleSolo();
         return true;

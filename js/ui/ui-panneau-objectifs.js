@@ -1,4 +1,5 @@
 ﻿/** @typedef {import('../histoire/histoire-donnees-exports.js').SEQUENCE_HISTOIRE[number]} MondeHistoire */
+import { t } from '../i18n/langue.js';
 import { modeHistoireEnCours } from '../etat/mode-histoire.js';
 import { obtenirEtatHistoire } from '../histoire/histoire-mondes.js';
 import { ecouter } from '../etat/bus-jeu.js';
@@ -57,7 +58,7 @@ export function initialiserUiObjectifs() {
             _flashVague(montee);
             if (palierApres != null) {
                 afficherNotificationNiveau(
-                    montee ? `VITESSE + P${palierApres}` : `ACCALMIE − P${palierApres}`
+                    montee ? t('VITESSE + P{0}', palierApres) : t('ACCALMIE − P{0}', palierApres)
                 );
             }
             rafraichirHudObjectifsHistoire();

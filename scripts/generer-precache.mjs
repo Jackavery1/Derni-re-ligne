@@ -90,6 +90,7 @@ function construireListePrecache() {
         './',
         './index.html',
         './confidentialite.html',
+        './privacy.html',
         './manifest.json',
         './sw-precache.js',
         './sw-precache-list.js',

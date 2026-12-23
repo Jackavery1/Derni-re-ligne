@@ -1,3 +1,4 @@
+import { LOCALE, t } from '../i18n/langue.js';
 import { dimensionnerCanvasNet } from '../logique/canvas-net.js';
 import { BIOMES } from '../config/biomes.js';
 import { etat } from '../etat/store-jeu.js';
@@ -38,7 +39,7 @@ function afficherTableauRecordsLocaux() {
     const entetes = document.createElement('div');
     entetes.className = 'profil-records-ligne profil-records-entete';
     entetes.setAttribute('role', 'row');
-    for (const label of ['MONDE', 'SANS FIN', 'SPRINT']) {
+    for (const label of [t('MONDE'), t('SANS FIN'), 'SPRINT']) {
         const cell = document.createElement('span');
         cell.className = 'profil-records-cell';
         cell.setAttribute('role', 'columnheader');
@@ -61,7 +62,7 @@ function afficherTableauRecordsLocaux() {
         const marathon = document.createElement('span');
         marathon.className = 'profil-records-cell';
         marathon.setAttribute('role', 'cell');
-        marathon.textContent = ligne.record > 0 ? ligne.record.toLocaleString('fr-FR') : '—';
+        marathon.textContent = ligne.record > 0 ? ligne.record.toLocaleString(LOCALE) : '—';
 
         const sprint = document.createElement('span');
         sprint.className = 'profil-records-cell';

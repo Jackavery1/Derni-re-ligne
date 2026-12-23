@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import { dimensionnerCanvasNet, hauteurCss, largeurCss } from './canvas-net.js';
 import { BIOMES, ORDRE_BIOMES_LIBRE } from '../config/biomes.js';
 import { obtenirDimensionsViewport } from './viewport-dimensions.js';
@@ -100,10 +101,15 @@ function compterBiomesDebloques() {
 function mettreAJourEnteteSelection() {
     const titre = document.getElementById('sel-titre-jeu');
     const sousTitre = document.getElementById('sel-sous-titre');
-    if (titre) titre.textContent = 'CHOISIR UN MONDE';
+    if (titre) titre.textContent = t('CHOISIR UN MONDE');
     if (sousTitre) {
         const nb = compterBiomesDebloques();
-        sousTitre.textContent = `NIVEAU GLOBAL : ${deps.obtenirNiveauGlobal()} — ${nb}/${ORDRE_BIOMES_LIBRE.length} MONDES`;
+        sousTitre.textContent = t(
+            'NIVEAU GLOBAL : {0} — {1}/{2} MONDES',
+            deps.obtenirNiveauGlobal(),
+            nb,
+            ORDRE_BIOMES_LIBRE.length
+        );
     }
 }
 
@@ -117,13 +123,15 @@ function mettreAJourSelectBiomesClavier(traiterSelectionNoeud) {
     select.replaceChildren();
     const placeholder = document.createElement('option');
     placeholder.value = '';
-    placeholder.textContent = 'Choisir un monde';
+    placeholder.textContent = t('Choisir un monde');
     select.appendChild(placeholder);
 
     for (const noeud of constellationNoeuds) {
         const opt = document.createElement('option');
         opt.value = noeud.id;
-        opt.textContent = noeud.verrouille ? `${noeud.biome.nom} (verrouillé)` : noeud.biome.nom;
+        opt.textContent = noeud.verrouille
+            ? t('{0} (verrouillé)', noeud.biome.nom)
+            : noeud.biome.nom;
         opt.disabled = noeud.verrouille;
         if (noeud.id === obtenirBiomeChoisi()) opt.selected = true;
         select.appendChild(opt);

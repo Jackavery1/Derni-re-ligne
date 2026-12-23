@@ -1,4 +1,5 @@
 /** Export / import records et profil (B10) — fusion locale sans serveur. */
+import { t } from '../i18n/langue.js';
 import { logger } from '../io/logger.js';
 
 const PREFIXE_STOCKAGE = 'derniereLigne_';
@@ -97,25 +98,25 @@ function fusionnerValeurB10(cle, local, distant) {
  */
 export function importerProgressionB10(payload) {
     if (!payload || typeof payload !== 'object') {
-        return { ok: false, importes: 0, fusionnes: 0, erreur: 'Fichier invalide' };
+        return { ok: false, importes: 0, fusionnes: 0, erreur: t('Fichier invalide') };
     }
     const bloc =
         /** @type {{ version?: number, app?: string, donnees?: Record<string, string> }} */ (
             payload
         );
     if (bloc.app !== 'derniere-ligne') {
-        return { ok: false, importes: 0, fusionnes: 0, erreur: 'Sauvegarde non reconnue' };
+        return { ok: false, importes: 0, fusionnes: 0, erreur: t('Sauvegarde non reconnue') };
     }
     if (bloc.version !== VERSION_EXPORT_PROGRESSION) {
         return {
             ok: false,
             importes: 0,
             fusionnes: 0,
-            erreur: 'Version de sauvegarde incompatible',
+            erreur: t('Version de sauvegarde incompatible'),
         };
     }
     if (!bloc.donnees || typeof bloc.donnees !== 'object') {
-        return { ok: false, importes: 0, fusionnes: 0, erreur: 'Données manquantes' };
+        return { ok: false, importes: 0, fusionnes: 0, erreur: t('Données manquantes') };
     }
 
     let importes = 0;

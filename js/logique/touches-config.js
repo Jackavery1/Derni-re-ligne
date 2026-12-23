@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import { TOUCHES_DEFAUT } from '../config/config-jeu.js';
 import { lireStockage, ecrireStockage } from '../io/progression.js';
 
@@ -19,14 +20,14 @@ export const ACTIONS_TOUCHES = [
 
 /** @type {Record<keyof MappingTouches, string>} */
 export const LIBELLES_ACTIONS = {
-    gauche: 'Gauche',
-    droite: 'Droite',
-    bas: 'Descendre',
-    tournerH: 'Tourner (horaire)',
-    tournerAH: 'Tourner (anti-horaire)',
-    chute: 'Chute rapide',
-    hold: 'Réserve',
-    pause: 'Pause',
+    gauche: t('Gauche'),
+    droite: t('Droite'),
+    bas: t('Descendre'),
+    tournerH: t('Tourner (horaire)'),
+    tournerAH: t('Tourner (anti-horaire)'),
+    chute: t('Chute rapide'),
+    hold: t('Réserve'),
+    pause: t('Pause'),
 };
 
 /** @returns {MappingTouches} */
@@ -58,8 +59,8 @@ export function formaterCodeTouche(code) {
         ArrowRight: '→',
         ArrowUp: '↑',
         ArrowDown: '↓',
-        Space: 'ESPACE',
-        Escape: 'ÉCHAP',
+        Space: t('ESPACE'),
+        Escape: t('ÉCHAP'),
         ShiftLeft: '⇧ G',
         ShiftRight: '⇧ D',
     };

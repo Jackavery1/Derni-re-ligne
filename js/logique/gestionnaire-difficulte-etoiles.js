@@ -1,4 +1,5 @@
-﻿import { DIFFICULTE_MONDES } from '../io/difficulte-mondes-chargement.js';
+﻿import { t } from '../i18n/langue.js';
+import { DIFFICULTE_MONDES } from '../io/difficulte-mondes-chargement.js';
 import { adapterConfigMonde } from './mode-difficulte.js';
 import { store } from '../etat/store-jeu.js';
 
@@ -77,21 +78,24 @@ export function libelleEtoile(def) {
     if (!def) return '';
     switch (def.type) {
         case 'sans_topout':
-            return 'Terminez sans toucher le plafond';
+            return t('Terminez sans toucher le plafond');
         case 'sans_continue':
-            return 'Vainquez sans échec';
+            return t('Vainquez sans échec');
         case 'tetris':
-            return `Réussissez ${def.valeur ?? 1} quadruplé(s) (4 lignes d'un coup)`;
+            return t("Réussissez {0} quadruplé(s) (4 lignes d'un coup)", def.valeur ?? 1);
         case 'tetris_triple':
-            return `Réussissez ${def.valeur ?? 3} quadruplés d'affilée`;
+            return t("Réussissez {0} quadruplés d'affilée", def.valeur ?? 3);
         case 'combo':
-            return `Réussissez un combo ×${def.valeur ?? 2}`;
+            return t('Réussissez un combo ×{0}', def.valeur ?? 2);
         case 'pieces_max':
-            return `Terminez en ≤ ${def.valeur ?? 0} pièces`;
+            return t('Terminez en ≤ {0} pièces', def.valeur ?? 0);
         case 'attente_sans_effacer':
-            return `Remplissez ≥50 % du plateau puis attendez ${def.valeur ?? 30} s sans effacer`;
+            return t(
+                'Remplissez ≥50 % du plateau puis attendez {0} s sans effacer',
+                def.valeur ?? 30
+            );
         case 'tops_volontaires':
-            return `Perdez exprès ${def.valeur ?? 3} fois`;
+            return t('Perdez exprès {0} fois', def.valeur ?? 3);
         default:
             return '';
     }
@@ -100,7 +104,7 @@ export function libelleEtoile(def) {
 /** @param {object} config @param {{ nom?: string, pvMax?: number }} [bossInfo] */
 export function libelleObjectifPrincipal(config, bossInfo) {
     if (config.boss && bossInfo) {
-        return `Videz la jauge — ${bossInfo.pvMax ?? '?'} PV`;
+        return t('Videz la jauge — {0} PV', bossInfo.pvMax ?? '?');
     }
-    return `Effacez ${config.objectifLignes ?? 0} lignes`;
+    return t('Effacez {0} lignes', config.objectifLignes ?? 0);
 }

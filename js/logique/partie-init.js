@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import { hauteurCss, largeurCss } from './canvas-net.js';
 import { fermerInfobulleContexte } from '../ui/infobulles-contexte.js';
 import { obtenirCtxReserve, obtenirCanvasReserve, definirAccumulateur } from '../etat/store-jeu.js';
@@ -67,7 +68,7 @@ export function initialiserUIPartie() {
     document.body.classList.add('partie-active');
     reinitialiserMascottePartie();
 
-    document.getElementById('btn-pause').textContent = '⏸ PAUSE';
+    document.getElementById('btn-pause').textContent = t('⏸ PAUSE');
 
     if (modeHistoireEnCours()) {
         rafraichirHudObjectifsHistoire();

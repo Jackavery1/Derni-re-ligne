@@ -1,3 +1,4 @@
+import { traduireDonnees } from '../i18n/langue.js';
 import { ACHIEVEMENTS_HISTOIRE, chargerAchievementsHistoire } from './achievements-histoire.js';
 import { ACHIEVEMENTS_CONDITIONS } from './achievements-conditions-core.js';
 
@@ -19,6 +20,7 @@ export async function chargerAchievementsDonnees() {
             if (!reponse.ok) throw new Error(`achievements-core.json : ${reponse.status}`);
             return reponse.json();
         })
+        .then(traduireDonnees)
         .then(async (meta) => {
             for (const [id, ach] of Object.entries(meta)) {
                 ACHIEVEMENTS[id] = {

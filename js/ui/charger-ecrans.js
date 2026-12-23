@@ -1,3 +1,4 @@
+import { traduireDom } from '../i18n/langue.js';
 import {
     ECRANS_CHARGEMENT_IMMEDIAT,
     FRAGMENTS_ARCHI,
@@ -57,6 +58,7 @@ function injecterFragment(nom, html) {
     const conteneur = document.getElementById('conteneur-ecrans');
     if (!conteneur) throw new Error('conteneur-ecrans introuvable');
     const doc = obtenirParseur().parseFromString(html, 'text/html');
+    traduireDom(doc.body);
     conteneur.append(...doc.body.childNodes);
     fragmentsCharges.add(nom);
 }

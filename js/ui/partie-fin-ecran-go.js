@@ -1,3 +1,4 @@
+import { LOCALE, t } from '../i18n/langue.js';
 import { CONFIG } from '../config/config-jeu.js';
 import { etat, obtenirBiomeActif } from '../etat/store-jeu.js';
 import { reagirRoboNouveauRecord, formaterTemps } from './ecrans-ui.js';
@@ -23,7 +24,7 @@ export function appliquerStatsOracleFinPartie(scoreFinal) {
     if (oracle.scoreBonus > 0) {
         const elBonus = document.getElementById('oracle-bonus-go');
         if (elBonus) {
-            elBonus.textContent = `+${oracle.scoreBonus.toLocaleString('fr-FR')}`;
+            elBonus.textContent = `+${oracle.scoreBonus.toLocaleString(LOCALE)}`;
             document.getElementById('oracle-bonus-go-wrap')?.classList.remove('element-masque');
         }
     }
@@ -38,10 +39,10 @@ export function remplirEcranGameOver(scoreFinal, nouveauRecord) {
     const tempsEl = document.getElementById('temps-final');
     if (!scoreEl || !lignesEl || !niveauEl || !recordEl || !tempsEl) return;
 
-    scoreEl.textContent = scoreFinal.toLocaleString('fr-FR');
+    scoreEl.textContent = scoreFinal.toLocaleString(LOCALE);
     lignesEl.textContent = String(etat.lignes);
     niveauEl.textContent = String(etat.niveau);
-    recordEl.textContent = obtenirRecordBiome(obtenirBiomeActif()).toLocaleString('fr-FR');
+    recordEl.textContent = obtenirRecordBiome(obtenirBiomeActif()).toLocaleString(LOCALE);
     tempsEl.textContent = formaterTemps(obtenirTempsEcoule());
 
     const badge = document.getElementById('badge-record');
@@ -64,7 +65,10 @@ function afficherContinuesCampagneGameOver() {
         return;
     }
 
-    el.textContent = `Continues utilisés dans la campagne : ${nb}. Ils comptent pour ouvrir la Trame.`;
+    el.textContent = t(
+        'Continues utilisés dans la campagne : {0}. Ils comptent pour ouvrir la Trame.',
+        nb
+    );
     el.classList.remove('element-masque');
 }
 
@@ -73,15 +77,16 @@ function afficherAvertissementTrameGameOver(continueGratuit) {
     if (!el) return;
 
     if (continueGratuit) {
-        el.textContent = 'Ce Continue est offert : il ne ferme pas la Trame.';
+        el.textContent = t('Ce Continue est offert : il ne ferme pas la Trame.');
         el.classList.remove('element-masque');
         return;
     }
 
     const etatHist = obtenirEtatHistoire();
     if (etatHist.conditionsTrame?.tousBossSansContinue === false) {
-        el.textContent =
-            'Un Continue ferme le chemin de la Trame : il faut vaincre tous les boss sans en utiliser.';
+        el.textContent = t(
+            'Un Continue ferme le chemin de la Trame : il faut vaincre tous les boss sans en utiliser.'
+        );
         el.classList.remove('element-masque');
         return;
     }

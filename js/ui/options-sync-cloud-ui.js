@@ -1,3 +1,4 @@
+import { LOCALE, t } from '../i18n/langue.js';
 import {
     syncCloudActif,
     activerSyncCloud,
@@ -18,16 +19,16 @@ import { formaterTemps } from '../rendu/hud-jeu.js';
 import { BIOMES, ORDRE_BIOMES_LIBRE } from '../config/biomes.js';
 
 const MODES_LEADERBOARD = [
-    { id: 'marathon', libelle: 'SANS FIN' },
+    { id: 'marathon', libelle: t('SANS FIN') },
     { id: 'sprint', libelle: 'SPRINT' },
-    { id: 'coop', libelle: 'COOP' },
+    { id: 'coop', libelle: t('COOP') },
 ];
 
 function formaterLigneLeaderboard(ligne, mode) {
     if (mode === 'sprint' && ligne.sprint_ms) {
         return `${ligne.pseudo} — ${formaterTemps(ligne.sprint_ms)}`;
     }
-    return `${ligne.pseudo} — ${Number(ligne.score).toLocaleString('fr-FR')} pts`;
+    return t('{0} — {1} pts', ligne.pseudo, Number(ligne.score).toLocaleString(LOCALE));
 }
 
 function obtenirSelectLeaderboardMode() {
@@ -72,7 +73,7 @@ function mettreAJourEnteteLeaderboard(mode, biome) {
     if (!entete) return;
     const modeLibelle = MODES_LEADERBOARD.find((m) => m.id === mode)?.libelle ?? mode.toUpperCase();
     const biomeLibelle = BIOMES[biome]?.nom ?? biome.toUpperCase();
-    entete.textContent = `TOP ${modeLibelle} — ${biomeLibelle}`;
+    entete.textContent = t('TOP {0} — {1}', modeLibelle, biomeLibelle);
 }
 
 export async function rafraichirLeaderboardOptions(mode, biome) {
@@ -93,7 +94,7 @@ export async function rafraichirLeaderboardOptions(mode, biome) {
     liste.replaceChildren();
     if (entrees.length === 0) {
         const vide = document.createElement('li');
-        vide.textContent = 'Aucun score en ligne pour ce filtre.';
+        vide.textContent = t('Aucun score en ligne pour ce filtre.');
         liste.appendChild(vide);
         return;
     }
@@ -131,12 +132,12 @@ export function mettreAJourUiSyncCloud() {
     if (statut && actif) {
         statut.classList.remove('element-masque');
         const labels = {
-            idle: 'Sync cloud : inactif',
-            sync: 'Sync cloud : en cours…',
-            ok: 'Sync cloud : à jour',
-            erreur: 'Sync cloud : erreur réseau',
-            'hors-ligne': 'Sync cloud : hors ligne',
-            config: 'Sync cloud : URL Supabase invalide',
+            idle: t('Sync cloud : inactif'),
+            sync: t('Sync cloud : en cours…'),
+            ok: t('Sync cloud : à jour'),
+            erreur: t('Sync cloud : erreur réseau'),
+            'hors-ligne': t('Sync cloud : hors ligne'),
+            config: t('Sync cloud : URL Supabase invalide'),
         };
         const cleStatut = syncCloudConfigure() ? obtenirStatutSyncCloud() : 'config';
         statut.textContent = labels[cleStatut] ?? labels.idle;

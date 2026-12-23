@@ -1,3 +1,4 @@
+import { DEUX_POINTS, t } from '../i18n/langue.js';
 import { lireStockage } from '../io/progression.js';
 import { haptiqueActif } from '../audio/haptique.js';
 import { enchainementCampagneActif } from '../histoire/preferences-campagne.js';
@@ -14,43 +15,42 @@ export function appliquerContrasteDepuisStockage() {
 }
 
 function afficherBascule(btn, libelle, actif) {
-    // Espaces insécables : la réponse ne part pas seule à la ligne.
-    btn.textContent = `${libelle}\u00a0:\u00a0${actif ? 'OUI' : 'NON'}`;
+    btn.textContent = `${libelle}${DEUX_POINTS}${actif ? t('OUI') : t('NON')}`;
     btn.setAttribute('aria-pressed', actif ? 'true' : 'false');
     btn.classList.toggle('opt-toggle--on', actif);
 }
 
 export function mettreAJourBoutonContraste(btn) {
     const actif = document.body.classList.contains('contraste-eleve');
-    afficherBascule(btn, '◐ CONTRASTE FORT', actif);
+    afficherBascule(btn, t('◐ CONTRASTE FORT'), actif);
 }
 
 export function mettreAJourBoutonDaltonien(btn) {
     const actif = obtenirDaltonien();
-    afficherBascule(btn, '◎ DALTONIEN', actif);
+    afficherBascule(btn, t('◎ DALTONIEN'), actif);
 }
 
 export function mettreAJourBoutonReduireEffets(btn) {
     const actif = obtenirReduireEffetsAccessibilite();
-    afficherBascule(btn, '◇ EFFETS RÉDUITS', actif);
+    afficherBascule(btn, t('◇ EFFETS RÉDUITS'), actif);
 }
 
 export function mettreAJourBoutonConstellationClic(btn) {
     const actif = obtenirConstellationClicSeul();
-    afficherBascule(btn, '◎ CONSTELLATION AU CLIC', actif);
+    afficherBascule(btn, t('◎ CONSTELLATION AU CLIC'), actif);
 }
 
 export function mettreAJourBoutonHaptique(btn) {
     const actif = haptiqueActif();
-    afficherBascule(btn, '📳 VIBRATIONS', actif);
+    afficherBascule(btn, t('📳 VIBRATIONS'), actif);
 }
 
 export function mettreAJourBoutonControlesTactiles(btn) {
     const actif = controlesTactilesActifs();
-    afficherBascule(btn, '👆 TOUCHES TACTILES', actif);
+    afficherBascule(btn, t('👆 TOUCHES TACTILES'), actif);
 }
 
 export function mettreAJourBoutonEnchainementCampagne(btn) {
     const actif = enchainementCampagneActif();
-    afficherBascule(btn, '▶ ENCHAÎNER LES CHAPITRES', actif);
+    afficherBascule(btn, t('▶ ENCHAÎNER LES CHAPITRES'), actif);
 }

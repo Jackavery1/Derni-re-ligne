@@ -1,4 +1,5 @@
 /** Combat boss — dégâts, phases, victoire et attaques spéciales. */
+import { t } from '../i18n/langue.js';
 import { CONFIG } from '../config/config-jeu.js';
 import { store } from '../etat/store-jeu.js';
 import { etat } from '../etat/store-jeu.js';
@@ -97,7 +98,7 @@ export function declencherVictoireBoss() {
     }
 
     const boss = store.histoire.boss.actif;
-    const texte = boss?.texteDefaite ?? boss?.texteDefaite_normal ?? 'Defaite...';
+    const texte = boss?.texteDefaite ?? boss?.texteDefaite_normal ?? t('Défaite...');
     enqueueDialogueBoss(texte);
     reagirRoboBossVaincu();
 
@@ -140,36 +141,40 @@ function afficherEffetAttaqueBoss(type, dureeMs, resultat) {
     switch (type) {
         case 'rangee_braise':
             if (resultat === false) {
-                enqueueDialogueBoss('🔥 BRAISE CONTENUE');
+                enqueueDialogueBoss(t('🔥 BRAISE CONTENUE'));
             } else {
-                enqueueDialogueBoss('🔥 RANGÉE DE BRAISE');
+                enqueueDialogueBoss(t('🔥 RANGÉE DE BRAISE'));
                 jouerSonAttaqueBoss(type);
             }
             break;
         case 'colonne_gelee': {
             const colonnes = /** @type {number[] | undefined} */ (resultat);
             if (colonnes?.length) {
-                enqueueDialogueBoss(`❄ COLONNES ${colonnes.map((c) => c + 1).join(', ')} GELÉES`);
+                enqueueDialogueBoss(
+                    t('❄ COLONNES {0} GELÉES', colonnes.map((c) => c + 1).join(', '))
+                );
                 jouerSonAttaqueBoss(type);
             }
             break;
         }
         case 'inverser_controles':
-            enqueueDialogueBoss('⚠ CONTRÔLES INVERSÉS');
+            enqueueDialogueBoss(t('⚠ CONTRÔLES INVERSÉS'));
             jouerSonAttaqueBoss(type);
             break;
         case 'faux_fantome':
-            enqueueDialogueBoss('⚠ FANTÔME ROSE = PIÈGE');
+            enqueueDialogueBoss(t('⚠ FANTÔME ROSE = PIÈGE'));
             jouerSonAttaqueBoss(type);
             break;
         case 'distorsion_plateau':
-            enqueueDialogueBoss('∞ DISTORSION ACTIVE');
+            enqueueDialogueBoss(t('∞ DISTORSION ACTIVE'));
             jouerSonAttaqueBoss(type);
             break;
         case 'permutation_colonnes': {
             const cols = /** @type {[number, number] | null | undefined} */ (resultat);
             if (cols) {
-                enqueueDialogueBoss(`🌀 PERMUTATION DES COLONNES ${cols[0] + 1} ↔ ${cols[1] + 1}`);
+                enqueueDialogueBoss(
+                    t('🌀 PERMUTATION DES COLONNES {0} ↔ {1}', cols[0] + 1, cols[1] + 1)
+                );
                 jouerSonAttaqueBoss(type);
             }
             break;
@@ -207,7 +212,7 @@ export function verifierPhaseBoss() {
             if (modeHistoireEnCours()) {
                 notifierTransitionPhaseBoss(phaseAvant, store.histoire.boss.phase);
             } else {
-                enqueueDialogueBoss('⚠ NOUVELLE PHASE');
+                enqueueDialogueBoss(t('⚠ NOUVELLE PHASE'));
             }
             if (!AudioMoteur.muet) AudioMoteur.son('niveau');
             setTimeout(executerAttaqueBossCombat, 800);

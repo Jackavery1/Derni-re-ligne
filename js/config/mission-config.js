@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 /** Missions des mondes : une partie abandonnée à finir, en plus des lignes à effacer. */
 
 /** @typedef {{ type: 'sauver' | 'multi' | 'refrain' | 'pile_basse', valeur: number, grille?: string[] }} MissionMonde */
@@ -11,12 +12,18 @@ export const PART_LIGNES_OFFERTES = 0.2;
 
 /** @type {Record<MissionMonde['type'], { court: string, long: (n: number) => string }>} */
 const LIBELLES = {
-    sauver: { court: 'FICHES', long: (n) => `Sauvez les ${n} blocs marqués d'une fiche` },
-    multi: { court: 'DOUBLÉS', long: (n) => `Effacez ${n} fois deux lignes ou plus d'un coup` },
-    refrain: { court: 'SURTENSION', long: (n) => `Effacez ${n} lignes pendant une surtension` },
+    sauver: { court: t('FICHES'), long: (n) => t("Sauvez les {0} blocs marqués d'une fiche", n) },
+    multi: {
+        court: t('DOUBLÉS'),
+        long: (n) => t("Effacez {0} fois deux lignes ou plus d'un coup", n),
+    },
+    refrain: {
+        court: t('SURTENSION'),
+        long: (n) => t('Effacez {0} lignes pendant une surtension', n),
+    },
     pile_basse: {
-        court: 'PILE BASSE',
-        long: (n) => `Posez ${n} pièces de suite sans dépasser la mi-hauteur`,
+        court: t('PILE BASSE'),
+        long: (n) => t('Posez {0} pièces de suite sans dépasser la mi-hauteur', n),
     },
 };
 

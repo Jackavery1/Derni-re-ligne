@@ -1,4 +1,5 @@
 /** Chargement runtime des textes histoire depuis JSON (fallback module source en dev). */
+import { chargerDictionnaire, traduireDonnees } from '../i18n/langue.js';
 import { logger } from '../io/logger.js';
 
 /** @type {typeof import('../histoire-textes.js') | null} */
@@ -28,9 +29,10 @@ export async function chargerHistoireTextes() {
                 logger.warn('[histoire] JSON indisponible, tentative fallback', err);
                 return chargerDepuisModuleSource();
             })
-            .then((textes) => {
-                cache = textes;
-                return textes;
+            .then(async (textes) => {
+                await chargerDictionnaire('histoire');
+                cache = traduireDonnees(textes);
+                return cache;
             });
     }
     return promesse;

@@ -1,3 +1,4 @@
+import { chargerDictionnaire, traduireDonnees } from '../i18n/langue.js';
 import { CONDITIONS_CODEX } from './codex-conditions.js';
 
 /** @typedef {import('./codex-types.js').EntreeCodex} EntreeCodex */
@@ -25,15 +26,15 @@ let promesse = null;
 export async function chargerCodexComplet() {
     if (cache) return cache;
     if (!promesse) {
-        promesse = fetch('./data/codex-textes.json')
-            .then((reponse) => {
+        promesse = Promise.all([fetch('./data/codex-textes.json'), chargerDictionnaire('codex')])
+            .then(([reponse]) => {
                 if (!reponse.ok) {
                     throw new Error('Impossible de charger data/codex-textes.json');
                 }
                 return reponse.json();
             })
             .then((textes) => {
-                cache = assemblerCodex(textes);
+                cache = assemblerCodex(traduireDonnees(textes));
                 return cache;
             })
             .catch((err) => {

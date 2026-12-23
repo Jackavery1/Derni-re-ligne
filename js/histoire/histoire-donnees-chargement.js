@@ -1,4 +1,5 @@
-﻿export const SEQUENCE_HISTOIRE = [];
+﻿import { traduireDonnees } from '../i18n/langue.js';
+export const SEQUENCE_HISTOIRE = [];
 export const JOURNAUX_VERA = [];
 export const BOSS = {};
 export const FINS = {};
@@ -19,6 +20,7 @@ export async function chargerHistoireDonneesMetier() {
             if (!reponse.ok) throw new Error(`histoire-donnees.json : ${reponse.status}`);
             return reponse.json();
         })
+        .then(traduireDonnees)
         .then((donnees) => {
             SEQUENCE_HISTOIRE.push(...(donnees.SEQUENCE_HISTOIRE ?? []));
             JOURNAUX_VERA.push(...(donnees.JOURNAUX_VERA ?? []));

@@ -1,3 +1,4 @@
+import { LOCALE, t } from '../i18n/langue.js';
 import { etat } from '../etat/store-jeu.js';
 import { emettre } from '../etat/bus-jeu.js';
 import { obtenirDefiDuJour, lireScoreDefiJour } from './defi-jour.js';
@@ -56,9 +57,17 @@ export function mettreAJourToggleDefiJour() {
 
     if (btn) btn.classList.toggle('actif', defiJourActif);
     if (label) {
-        label.textContent = defiJourActif ? 'DÉFI DU JOUR : OUI' : 'DÉFI DU JOUR : NON';
+        label.textContent = defiJourActif ? t('DÉFI DU JOUR : OUI') : t('DÉFI DU JOUR : NON');
     }
     if (desc) {
-        desc.textContent = `${biome?.icone ?? ''} ${biome?.nom ?? defi.biomeId} : effacez ${defi.objectifLignes} lignes pour gagner. ${record ? `Votre record du jour : ${record.toLocaleString('fr-FR')}` : 'Pas encore réussi aujourd’hui'}`;
+        desc.textContent = t(
+            '{0} {1} : effacez {2} lignes pour gagner. {3}',
+            biome?.icone ?? '',
+            biome?.nom ?? defi.biomeId,
+            defi.objectifLignes,
+            record
+                ? t('Votre record du jour : {0}', record.toLocaleString(LOCALE))
+                : t('Pas encore réussi aujourd’hui')
+        );
     }
 }

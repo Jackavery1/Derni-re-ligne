@@ -1,4 +1,5 @@
-﻿import { store } from '../etat/store-jeu.js';
+﻿import { t } from '../i18n/langue.js';
+import { store } from '../etat/store-jeu.js';
 import { logger } from '../io/logger.js';
 import { FINS, ETAT_HISTOIRE_VIDE } from '../histoire/histoire-donnees-exports.js';
 import { obtenirEtatHistoirePersiste, persisterEtatHistoire } from './histoire-etat.js';
@@ -102,7 +103,7 @@ async function _afficherEcranFin(finId, etatHist) {
 
     if (elBtnR) {
         elBtnR.textContent =
-            finId === 'fin_secrete' ? '↺ UNE AUTRE FIN ?' : '↺ REJOUER LE MODE HISTOIRE';
+            finId === 'fin_secrete' ? t('↺ UNE AUTRE FIN ?') : t('↺ REJOUER LE MODE HISTOIRE');
     }
 
     _decorerEcranFin(finId);
@@ -110,7 +111,7 @@ async function _afficherEcranFin(finId, etatHist) {
     const elHint = document.getElementById('histoire-fin-hint');
     if (elHint) {
         elHint.textContent =
-            finId === 'fin_normale' ? "D'autres fins existent. Explorez encore." : '';
+            finId === 'fin_normale' ? t("D'autres fins existent. Explorez encore.") : '';
         elHint.classList.toggle('element-masque', finId !== 'fin_normale');
     }
 
@@ -140,11 +141,11 @@ function _obtenirItemsStats(etatHist, finId) {
     const nbBoss = etatHist.bossVaincus?.length ?? 0;
 
     const items = [
-        { label: 'MONDES TRAVERSÉS', valeur: `${nbMondes} / 17`, accent: 'cyan' },
-        { label: 'TRANSMISSIONS VERA', valeur: `${nbJournaux} / 9`, accent: 'rose' },
-        { label: 'BOSS VAINCUS', valeur: `${nbBoss} / 5`, accent: 'jaune' },
+        { label: t('MONDES TRAVERSÉS'), valeur: `${nbMondes} / 17`, accent: 'cyan' },
+        { label: t('TRANSMISSIONS VERA'), valeur: `${nbJournaux} / 9`, accent: 'rose' },
+        { label: t('BOSS VAINCUS'), valeur: `${nbBoss} / 5`, accent: 'jaune' },
         {
-            label: 'CONTINUES UTILISÉS',
+            label: t('CONTINUES UTILISÉS'),
             valeur: String(nbContinues),
             accent: nbContinues === 0 ? 'vert' : 'orange',
         },
@@ -152,15 +153,19 @@ function _obtenirItemsStats(etatHist, finId) {
 
     if (finId === 'fin_vraie' || finId === 'fin_secrete') {
         items.push({
-            label: 'MONDE MIROIR',
-            valeur: etatHist.mondesCompletes.includes('monde_miroir') ? '✓ DÉCOUVERT' : '✗ MANQUÉ',
+            label: t('MONDE MIROIR'),
+            valeur: etatHist.mondesCompletes.includes('monde_miroir')
+                ? t('✓ DÉCOUVERT')
+                : t('✗ MANQUÉ'),
             accent: 'orange',
         });
     }
     if (finId === 'fin_secrete') {
         items.push({
-            label: 'TRAME PRIMORDIALE',
-            valeur: etatHist.mondesCompletes.includes('monde_trame') ? '✓ DÉCOUVERTE' : '✗ MANQUÉE',
+            label: t('TRAME PRIMORDIALE'),
+            valeur: etatHist.mondesCompletes.includes('monde_trame')
+                ? t('✓ DÉCOUVERTE')
+                : t('✗ MANQUÉE'),
             accent: 'jaune',
         });
     }

@@ -1,4 +1,5 @@
 /** Pipeline partagé de fin de partie (solo et coop) — sans dépendances UI. */
+import { t } from '../i18n/langue.js';
 import { obtenirTempsEcoule } from './temps-partie.js';
 import { emettre } from '../etat/bus-jeu.js';
 import { finaliserStatsPartie } from '../achievements.js';
@@ -12,8 +13,8 @@ export function finaliserPartieCommune(opts) {
         lignes,
         biomeId,
         victoire = false,
-        annonceVictoire = 'Victoire',
-        annonceDefaite = 'Partie terminée',
+        annonceVictoire = t('Victoire'),
+        annonceDefaite = t('Partie terminée'),
     } = opts;
     const tempsPartie = Math.floor(obtenirTempsEcoule() / 1000);
     finaliserStatsPartie(score, tempsPartie);

@@ -1,4 +1,5 @@
-﻿import { store } from '../etat/store-jeu.js';
+﻿import { traduireDonnees } from '../i18n/langue.js';
+import { store } from '../etat/store-jeu.js';
 import { chargerEtatHistoire, sauvegarderEtatHistoire } from '../io/progression.js';
 import { modeHistoireEnCours } from '../etat/mode-histoire.js';
 import { ETAT_HISTOIRE_VIDE } from '../histoire/histoire-donnees-exports.js';
@@ -61,6 +62,7 @@ export async function chargerAchievementsHistoire() {
             if (!reponse.ok) throw new Error(`achievements-histoire.json : ${reponse.status}`);
             return reponse.json();
         })
+        .then(traduireDonnees)
         .then((meta) => {
             for (const [id, ach] of Object.entries(meta)) {
                 ACHIEVEMENTS_HISTOIRE[id] = {

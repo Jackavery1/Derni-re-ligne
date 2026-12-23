@@ -1,3 +1,4 @@
+import { LOCALE, t } from '../i18n/langue.js';
 import { chargerNiveauGlobal, chargerBiomeActif, obtenirRecordBiome } from '../io/progression.js';
 import {
     etat,
@@ -26,7 +27,7 @@ export function chargerProgression() {
 
 export function mettreAJourAffichageRecord() {
     const el = document.getElementById('menu-record-val');
-    if (el) el.textContent = obtenirRecordBiome(obtenirBiomeActif()).toLocaleString('fr-FR');
+    if (el) el.textContent = obtenirRecordBiome(obtenirBiomeActif()).toLocaleString(LOCALE);
 }
 
 export function mettreAJourAffichageTemps() {
@@ -44,7 +45,7 @@ export function rafraichirStats() {
         ? `P${suiviHistoire.palierCourant}`
         : String(etat.niveau);
     const ids = {
-        'affichage-score': score.toLocaleString('fr-FR'),
+        'affichage-score': score.toLocaleString(LOCALE),
         'affichage-lignes': String(etat.lignes),
         'affichage-niveau': niveauAffiche,
     };
@@ -53,7 +54,7 @@ export function rafraichirStats() {
         if (!el) continue;
         el.textContent = valeur;
         if (id === 'affichage-niveau' && suiviHistoire?.actif) {
-            el.title = 'Palier de vitesse de chute (1 = lent, 20 = très rapide)';
+            el.title = t('Palier de vitesse de chute (1 = lent, 20 = très rapide)');
         }
         el.classList.remove('anime');
         void el.offsetWidth;
@@ -63,8 +64,18 @@ export function rafraichirStats() {
 
     annoncer(
         suiviHistoire?.actif
-            ? `Score ${score.toLocaleString('fr-FR')}, ${etat.lignes} lignes, vitesse palier ${suiviHistoire.palierCourant}`
-            : `Score ${score.toLocaleString('fr-FR')}, ${etat.lignes} lignes, niveau ${etat.niveau}`
+            ? t(
+                  'Score {0}, {1} lignes, vitesse palier {2}',
+                  score.toLocaleString(LOCALE),
+                  etat.lignes,
+                  suiviHistoire.palierCourant
+              )
+            : t(
+                  'Score {0}, {1} lignes, niveau {2}',
+                  score.toLocaleString(LOCALE),
+                  etat.lignes,
+                  etat.niveau
+              )
     );
 
     const lignesParNiveau = CONFIG.lignesParNiveau;
@@ -77,12 +88,16 @@ export function rafraichirStats() {
     if (elRestant) {
         if (modeHistoireEnCours()) {
             elRestant.textContent = suiviLignes
-                ? `${suiviLignes.lignesEffacees} / ${suiviLignes.lignesObjectif} LIGNES`
+                ? t('{0} / {1} LIGNES', suiviLignes.lignesEffacees, suiviLignes.lignesObjectif)
                 : '';
         } else if (objectifLibre > 0) {
-            elRestant.textContent = `${Math.min(etat.lignes, objectifLibre)} / ${objectifLibre} LIGNES`;
+            elRestant.textContent = t(
+                '{0} / {1} LIGNES',
+                Math.min(etat.lignes, objectifLibre),
+                objectifLibre
+            );
         } else {
-            elRestant.textContent = `${lignesRestantes} ▸ NIV.${etat.niveau + 1}`;
+            elRestant.textContent = t('{0} ▸ NIV.{1}', lignesRestantes, etat.niveau + 1);
         }
     }
 
@@ -112,6 +127,6 @@ export function rafraichirStats() {
 }
 
 export function afficherNotifNiveau() {
-    afficherNotificationNiveau(`NIVEAU ${etat.niveau} !`);
-    annoncer(`Niveau ${etat.niveau} atteint`);
+    afficherNotificationNiveau(t('NIVEAU {0} !', etat.niveau));
+    annoncer(t('Niveau {0} atteint', etat.niveau));
 }

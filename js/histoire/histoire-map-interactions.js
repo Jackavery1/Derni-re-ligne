@@ -1,4 +1,5 @@
-﻿import { SEQUENCE_HISTOIRE } from '../histoire/histoire-donnees-exports.js';
+﻿import { t } from '../i18n/langue.js';
+import { SEQUENCE_HISTOIRE } from '../histoire/histoire-donnees-exports.js';
 import {
     obtenirEtatHistoire,
     mondePeutEtreJoue,
@@ -21,8 +22,9 @@ export function mettreAJourAriaCarteHistoire(etatCarte) {
     const canvas = etatCarte.canvasCarte;
     if (!canvas) return;
 
-    const base =
-        'Carte des mondes de la campagne. Utilisez la liste de sélection pour choisir un monde au clavier.';
+    const base = t(
+        'Carte des mondes de la campagne. Utilisez la liste de sélection pour choisir un monde au clavier.'
+    );
     const noeudId = etatCarte.noeudSurvole ?? etatCarte.noeudSelectionne;
     if (!noeudId) {
         canvas.setAttribute('aria-label', base);
@@ -38,14 +40,14 @@ export function mettreAJourAriaCarteHistoire(etatCarte) {
     const etatMonde = obtenirEtatMonde(noeudId, obtenirEtatHistoire());
     const statut =
         etatMonde === 'complete'
-            ? 'complete'
+            ? t('terminé')
             : etatMonde === 'disponible'
-              ? 'disponible'
-              : 'verrouille';
-    const interaction = etatCarte.noeudSurvole ? 'survole' : 'selectionne';
+              ? t('disponible')
+              : t('verrouillé');
+    const interaction = etatCarte.noeudSurvole ? t('survolé') : t('sélectionné');
     canvas.setAttribute(
         'aria-label',
-        `${base} Monde ${monde.nomAffiche}, ${statut}, ${interaction}.`
+        t('{0} Monde {1}, {2}, {3}.', base, monde.nomAffiche, statut, interaction)
     );
 }
 
@@ -58,7 +60,7 @@ export function mettreAJourSelectMondesClavier(etatCarte, traiterSelectionNoeud)
     select.replaceChildren();
     const placeholder = document.createElement('option');
     placeholder.value = '';
-    placeholder.textContent = 'Choisir un monde';
+    placeholder.textContent = t('Choisir un monde');
     select.appendChild(placeholder);
 
     const etatHist = obtenirEtatHistoire();
@@ -69,7 +71,7 @@ export function mettreAJourSelectMondesClavier(etatCarte, traiterSelectionNoeud)
         const opt = document.createElement('option');
         opt.value = monde.id;
         const labelAccents =
-            etatMonde === 'verrouille' ? `${monde.nomAffiche} (verrouillé)` : monde.nomAffiche;
+            etatMonde === 'verrouille' ? t('{0} (verrouillé)', monde.nomAffiche) : monde.nomAffiche;
         definirTexteUi(opt, labelAccents);
         opt.disabled = !modeDevActif() && etatMonde === 'verrouille';
         if (etatCarte.noeudSelectionne === monde.id) opt.selected = true;

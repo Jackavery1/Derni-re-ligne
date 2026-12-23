@@ -1,4 +1,5 @@
 /** ROBO et le Terminal commentent la partie : une phrase courte, rarement, jamais sur le plateau. */
+import { t } from '../i18n/langue.js';
 import { CONFIG } from '../config/config-jeu.js';
 import { etat, store } from '../etat/store-jeu.js';
 import { ecouter } from '../etat/bus-jeu.js';
@@ -136,7 +137,9 @@ function _rafraichirHudMission() {
     const valeur = document.getElementById('hud-mission-valeur');
     if (libelle) libelle.textContent = libelleCourtMission(mission);
     if (valeur) {
-        valeur.textContent = mission.accomplie ? 'FINI' : `${mission.progres} / ${mission.valeur}`;
+        valeur.textContent = mission.accomplie
+            ? t('FINI')
+            : `${mission.progres} / ${mission.valeur}`;
     }
 }
 
@@ -147,9 +150,9 @@ function _surMissionProgres({ avant, progres, valeur }) {
 
 function _surMissionAccomplie({ mondeId, lignesOffertes }) {
     _rafraichirHudMission();
-    const gain = lignesOffertes > 0 ? ` −${lignesOffertes} LIGNES` : '';
-    afficherNotificationNiveau(`DOSSIER CLOS !${gain}`);
-    annoncer('Mission accomplie, dossier clos');
+    const gain = lignesOffertes > 0 ? t(' −{0} LIGNES', lignesOffertes) : '';
+    afficherNotificationNiveau(t('DOSSIER CLOS !{0}', gain));
+    annoncer(t('Mission accomplie, dossier clos'));
     void import('../codex.js').then((m) => m.planifierVerifierCodex());
     const replique = _textes?.REPLIQUES_DOSSIERS?.[mondeId];
     if (!replique) return;

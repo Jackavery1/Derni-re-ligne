@@ -1,3 +1,4 @@
+import { LOCALE, t } from '../i18n/langue.js';
 import { BIOMES } from '../config/biomes.js';
 import { AudioMoteur } from '../audio/audio.js';
 import {
@@ -154,7 +155,7 @@ export function basculerPauseCoop() {
         AudioMoteur.definirVolumePauseMusique(true);
         const elS = document.getElementById('coop-pause-score');
         const elN = document.getElementById('coop-pause-niveau');
-        if (elS) elS.textContent = coop.score.toLocaleString('fr-FR');
+        if (elS) elS.textContent = coop.score.toLocaleString(LOCALE);
         if (elN) elN.textContent = String(coop.niveau);
         afficherEcran(ECRANS.PAUSE_COOP);
     } else {
@@ -165,7 +166,7 @@ export function basculerPauseCoop() {
         }
         cacherEcrans();
         emettre('coop:reprise-timestamp');
-        const libellePause = '⏸ PAUSE';
+        const libellePause = t('⏸ PAUSE');
         for (const id of ['btn-pause-coop', 'btn-pause-coop-mobile']) {
             const btn = document.getElementById(id);
             if (btn) btn.textContent = libellePause;
@@ -188,12 +189,12 @@ export function terminerCooperatif(joueurFautif) {
     const elFautif = document.getElementById('coop-go-fautif');
     const elRecord = document.getElementById('coop-go-record');
 
-    if (elScore) elScore.textContent = coop.score.toLocaleString('fr-FR');
+    if (elScore) elScore.textContent = coop.score.toLocaleString(LOCALE);
     if (elLignes) elLignes.textContent = String(coop.lignes);
     if (elNiveau) elNiveau.textContent = String(coop.niveau);
     if (elFautif) {
         elFautif.textContent =
-            joueurFautif === 'j1' ? 'J1 a dépassé le sommet !' : 'J2 a dépassé le sommet !';
+            joueurFautif === 'j1' ? t('J1 a dépassé le sommet !') : t('J2 a dépassé le sommet !');
     }
 
     // Record coop separe : ne doit pas ecraser le record solo du biome.
@@ -208,14 +209,14 @@ export function terminerCooperatif(joueurFautif) {
     }
     mettreAJourAffichageRecord();
     if (elRecord) {
-        elRecord.textContent = obtenirRecordCoopBiome(obtenirBiomeActif()).toLocaleString('fr-FR');
+        elRecord.textContent = obtenirRecordCoopBiome(obtenirBiomeActif()).toLocaleString(LOCALE);
     }
 
     finaliserPartieCommune({
         score: coop.score,
         lignes: coop.lignes,
         biomeId: obtenirBiomeActif(),
-        annonceDefaite: 'Mission coop échouée',
+        annonceDefaite: t('Mission coop échouée'),
     });
 
     setTimeout(() => {

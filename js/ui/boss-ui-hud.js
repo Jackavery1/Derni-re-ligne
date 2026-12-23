@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import { store } from '../etat/store-jeu.js';
 import {
     obtenirSecondesRestantesAttenteTrame,
@@ -58,7 +59,8 @@ function afficherUiAttenteTrame(el, attaqueEl, trameWrap, trameFill) {
     const secRestantes = obtenirSecondesRestantesAttenteTrame();
     const progression = obtenirProgressionAttenteTrameMs();
     if (el) {
-        el.textContent = secRestantes > 0 ? `ATTENTE : ${secRestantes}s` : 'CONDITION VALIDÉE';
+        el.textContent =
+            secRestantes > 0 ? t('ATTENTE : {0}s', secRestantes) : t('CONDITION VALIDÉE');
     }
     if (trameWrap) {
         trameWrap.classList.remove('element-masque');
@@ -68,7 +70,7 @@ function afficherUiAttenteTrame(el, attaqueEl, trameWrap, trameFill) {
         trameFill.style.width = `${Math.round(progression * 100)}%`;
     }
     if (attaqueEl && !dialogueBossActif()) {
-        mettreAJourLabelBossAttaque('NE RIEN EFFACER…');
+        mettreAJourLabelBossAttaque(t('NE RIEN EFFACER…'));
     }
 }
 
@@ -96,12 +98,12 @@ export function mettreAJourTimerUIBoss() {
             ct.tousJournauxTrouves &&
             ct.tousBossSansContinue;
         if (prerequisOk) {
-            mettreAJourLabelBossAttaque("UN ÉCHO RÉSONNE… REMPLISSEZ LE PLATEAU SANS L'EFFACER");
+            mettreAJourLabelBossAttaque(t("UN ÉCHO RÉSONNE… REMPLISSEZ LE PLATEAU SANS L'EFFACER"));
         }
     }
 
     if (el && store.histoire.boss.actif) {
         const sec = Math.ceil(store.histoire.boss.timerAttaque / 1000);
-        el.textContent = sec > 0 ? `PROCHAINE : ${sec}s` : 'ATTAQUE !';
+        el.textContent = sec > 0 ? t('PROCHAINE : {0}s', sec) : t('ATTAQUE !');
     }
 }

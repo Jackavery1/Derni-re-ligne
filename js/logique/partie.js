@@ -1,4 +1,5 @@
-﻿import {
+﻿import { t } from '../i18n/langue.js';
+import {
     etat,
     definirAccumulateur,
     definirDernierTimestamp,
@@ -95,5 +96,7 @@ export function basculerPause() {
         definirDerniereSecondeTemps(-1);
     }
 
-    document.getElementById('btn-pause').textContent = etat.estEnPause ? '▶ REPRENDRE' : '⏸ PAUSE';
+    document.getElementById('btn-pause').textContent = etat.estEnPause
+        ? t('▶ REPRENDRE')
+        : t('⏸ PAUSE');
 }

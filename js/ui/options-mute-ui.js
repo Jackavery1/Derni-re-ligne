@@ -1,3 +1,4 @@
+import { DEUX_POINTS, t } from '../i18n/langue.js';
 import { AudioMoteur } from '../audio/audio.js';
 
 export function mettreAJourBoutonsMute() {
@@ -10,8 +11,8 @@ export function mettreAJourBoutonsMute() {
     }
     if (btnOpts) {
         btnOpts.textContent = AudioMoteur.muet
-            ? '🔇 SON\u00a0:\u00a0NON'
-            : '🔊 SON\u00a0:\u00a0OUI';
+            ? `${t('🔇 SON')}${DEUX_POINTS}${t('NON')}`
+            : `${t('🔊 SON')}${DEUX_POINTS}${t('OUI')}`;
         btnOpts.setAttribute('aria-pressed', AudioMoteur.muet ? 'true' : 'false');
         btnOpts.classList.toggle('opt-toggle--on', AudioMoteur.muet);
     }

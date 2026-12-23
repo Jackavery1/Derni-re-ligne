@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import { proposerInfobulleMeteo } from '../ui/infobulles-contexte.js';
 import { meteo, ETATS_METEO, depsMeteo, effacerTimeoutsMeteo } from './meteo-etat.js';
 
@@ -62,7 +63,7 @@ export function mettreAJourIndicateurMeteo() {
         indic.classList.remove('meteo-telegraphie');
         indic.style.setProperty('--meteo-actif-couleur', 'rgba(255, 230, 0, 0.6)');
         if (iconeEl) iconeEl.textContent = '⚠ ';
-        if (nomEl) nomEl.textContent = 'Météo imminente';
+        if (nomEl) nomEl.textContent = t('Météo imminente');
         if (barreEl) {
             const pct = ((1 - meteo.timerProchain / 10000) * 100).toFixed(1);
             barreEl.style.width = pct + '%';

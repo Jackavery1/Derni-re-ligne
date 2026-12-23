@@ -1,4 +1,5 @@
 /** Journal narratif histoire. */
+import { t } from '../i18n/langue.js';
 import { ECRANS } from '../ui/ecrans-config.js';
 import { logger } from '../io/logger.js';
 import { obtenirCanvas } from '../logique/dom-utils.js';
@@ -48,7 +49,7 @@ function _remplirEtAfficherJournal(journal, onFermer) {
     const elNum = document.getElementById('histoire-journal-numero');
     const canvas = obtenirCanvas('canvas-journal-illust');
 
-    if (elNum) elNum.textContent = `TRANSMISSION ${String(journal.numero).padStart(2, '0')}`;
+    if (elNum) elNum.textContent = t('TRANSMISSION {0}', String(journal.numero).padStart(2, '0'));
     if (elTitre) elTitre.textContent = journal.titre;
     if (elSsTitre) elSsTitre.textContent = journal.sousTitre;
 

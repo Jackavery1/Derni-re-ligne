@@ -1,4 +1,5 @@
 /** Modes de difficulté de la campagne : un seul endroit pour tous les réglages. */
+import { t } from '../i18n/langue.js';
 import { CONFIG } from '../config/config-jeu.js';
 import { modeHistoireEnCours } from '../etat/mode-histoire.js';
 import { lireStockage, ecrireStockage } from '../io/progression-stockage.js';
@@ -27,8 +28,8 @@ export const MODE_DIFFICULTE_DEFAUT = 'moyen';
 export const MODES_DIFFICULTE = {
     facile: {
         id: 'facile',
-        nom: 'FACILE',
-        description: "Pour suivre l'histoire. Robo a un coussin.",
+        nom: t('FACILE'),
+        description: t("Pour suivre l'histoire. Robo a un coussin."),
         lignes: 1,
         palier: 0,
         plancherMs: 120,
@@ -42,8 +43,8 @@ export const MODES_DIFFICULTE = {
     },
     moyen: {
         id: 'moyen',
-        nom: 'MOYEN',
-        description: 'Le voyage normal. La musique accélère, les pièces aussi.',
+        nom: t('MOYEN'),
+        description: t('Le voyage normal. La musique accélère, les pièces aussi.'),
         lignes: 1.6,
         palier: 2,
         plancherMs: 100,
@@ -57,8 +58,8 @@ export const MODES_DIFFICULTE = {
     },
     dur: {
         id: 'dur',
-        nom: 'DUR',
-        description: 'Le Terminal vous a prévenu. Il préviendra encore.',
+        nom: t('DUR'),
+        description: t('Le Terminal vous a prévenu. Il préviendra encore.'),
         lignes: 2,
         palier: 4,
         plancherMs: 80,
@@ -72,8 +73,8 @@ export const MODES_DIFFICULTE = {
     },
     hardcore: {
         id: 'hardcore',
-        nom: 'HARDCORE',
-        description: 'Une seule pièce annoncée, aucun guide au sol. Le Terminal décline.',
+        nom: t('HARDCORE'),
+        description: t('Une seule pièce annoncée, aucun guide au sol. Le Terminal décline.'),
         lignes: 2.5,
         palier: 6,
         plancherMs: 60,

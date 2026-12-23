@@ -1,3 +1,4 @@
+import { traduireDonnees } from '../i18n/langue.js';
 export const BIOMES = {};
 export const ORDRE_BIOMES = [];
 export const ORDRE_BIOMES_LIBRE = [];
@@ -20,6 +21,7 @@ export async function chargerBiomesJeu() {
             if (!reponse.ok) throw new Error(`biomes.json : ${reponse.status}`);
             return reponse.json();
         })
+        .then(traduireDonnees)
         .then((donnees) => {
             Object.assign(BIOMES, donnees.BIOMES ?? {});
             if (donnees.BIOMES_HISTOIRE) {

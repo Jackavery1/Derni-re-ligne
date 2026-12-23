@@ -1,4 +1,5 @@
-﻿/** @typedef {import('../archi-donnees/assembleur-niveaux.js').NiveauArchi} NiveauArchi */
+﻿import { traduireDonnees } from '../i18n/langue.js';
+/** @typedef {import('../archi-donnees/assembleur-niveaux.js').NiveauArchi} NiveauArchi */
 
 /** @type {NiveauArchi[] | null} */
 let cache = null;
@@ -15,6 +16,7 @@ export async function chargerNiveauxArchi() {
                 }
                 return reponse.json();
             })
+            .then(traduireDonnees)
             .then((niveaux) => {
                 cache = niveaux;
                 return cache;

@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import { BOSS } from '../histoire/histoire-donnees-exports.js';
 
 /** @typedef {import('../histoire/histoire-donnees-exports.js').SEQUENCE_HISTOIRE[number]} MondeHistoire */
@@ -22,12 +23,12 @@ import {
 import { activerFocusTrap } from './focus-trap.js';
 
 const CHAPITRES_LABEL = {
-    prologue: 'PROLOGUE',
-    chapitre_1: 'CHAPITRE I',
-    chapitre_2: 'CHAPITRE II',
-    chapitre_3: 'CHAPITRE III',
-    chapitre_4: 'CHAPITRE IV',
-    finale: 'FINALE',
+    prologue: t('PROLOGUE'),
+    chapitre_1: t('CHAPITRE I'),
+    chapitre_2: t('CHAPITRE II'),
+    chapitre_3: t('CHAPITRE III'),
+    chapitre_4: t('CHAPITRE IV'),
+    finale: t('FINALE'),
 };
 
 const IDS_OVERLAYS = ['overlay-objectifs-pre', 'overlay-recap-monde'];
@@ -107,7 +108,7 @@ function _remplirPanneauPreMonde(monde) {
     const etoilesSave = obtenirEtoilesPersistees(etatHist, monde.id);
     const chapitre = monde.chapitreId
         ? (CHAPITRES_LABEL[monde.chapitreId] ?? monde.chapitreId.toUpperCase())
-        : 'MONDE SECRET';
+        : t('MONDE SECRET');
 
     const bossInfo =
         monde.bossId && BOSS[monde.bossId] ? adapterBoss(BOSS[monde.bossId]) : undefined;
@@ -115,7 +116,7 @@ function _remplirPanneauPreMonde(monde) {
     _texte('objectif-monde-nom', monde.nomAffiche ?? monde.id);
     _texte(
         'objectif-monde-chapitre',
-        config.zen ? chapitre : `${chapitre} · MODE ${modeDifficulte().nom}`
+        config.zen ? chapitre : t('{0} · MODE {1}', chapitre, modeDifficulte().nom)
     );
     _texte('objectif-principal-texte', libelleObjectifPrincipal(config, bossInfo).toUpperCase());
 
@@ -126,11 +127,15 @@ function _remplirPanneauPreMonde(monde) {
         _texte('objectif-mission-texte', libelleMission(mission));
         _texte(
             'objectif-mission-gain',
-            `${lignesOffertes(config.objectifLignes)} lignes de moins à faire${clos ? '' : ', et une fiche dans le Codex'}`
+            t(
+                '{0} lignes de moins à faire{1}',
+                lignesOffertes(config.objectifLignes),
+                clos ? '' : t(', et une fiche dans le Codex')
+            )
         );
     }
 
-    _majEtoileSlot('objectif-etoile-principale', etoilesSave[0], false, 'Objectif principal');
+    _majEtoileSlot('objectif-etoile-principale', etoilesSave[0], false, t('Objectif principal'));
     _majEtoileSlot('objectif-etoile-2', etoilesSave[1], false, libelleEtoile(config.etoile2));
     _majEtoileSlot('objectif-etoile-3', etoilesSave[2], true, libelleEtoile(config.etoile3));
 

@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import { rendreIconeSurCanvas, rendreIconeGlitchSurCanvas } from '../rendu/icones-pixel.js';
 
 /**
@@ -139,7 +140,7 @@ function appliquerBoutonsPanneau(refs, config) {
         const visible = Boolean(action?.onAction) && !config.verrouille;
         refs.btnJouer.classList.toggle('element-masque', !visible);
         if (visible) {
-            refs.btnJouer.textContent = action?.libelle ?? '▶ JOUER';
+            refs.btnJouer.textContent = action?.libelle ?? t('▶ JOUER');
         }
     }
 
@@ -148,7 +149,7 @@ function appliquerBoutonsPanneau(refs, config) {
         const visible = Boolean(action?.onAction);
         refs.btnSecondaire.classList.toggle('element-masque', !visible);
         if (visible) {
-            refs.btnSecondaire.textContent = action?.libelle ?? 'ACTION';
+            refs.btnSecondaire.textContent = action?.libelle ?? t('ACTION');
         }
     }
 }

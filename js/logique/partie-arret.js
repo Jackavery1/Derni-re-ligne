@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import { AudioMoteur } from '../audio/audio.js';
 import { etat, particules } from '../etat/store-jeu.js';
 import { annulerMeteo } from './meteo.js';
@@ -21,7 +22,7 @@ export function arreterPartieEnCours() {
     AudioMoteur.arreterMusique();
     reinitialiserMascottePartie();
     const btnPause = document.getElementById('btn-pause');
-    if (btnPause) btnPause.textContent = '⏸ PAUSE';
+    if (btnPause) btnPause.textContent = t('⏸ PAUSE');
 }
 
 export function quitterVersMenu() {

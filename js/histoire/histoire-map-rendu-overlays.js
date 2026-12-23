@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import { dessinerSprite } from '../rendu/sprites-cache.js';
 import { obtenirEtatHistoire } from './histoire-mondes.js';
 import { mondeVersEcran } from './histoire-map-camera.js';
@@ -27,12 +28,12 @@ export function dessinerEtiquettesChapitres(etatCarte, w, h) {
         finale: '#ff006e',
     };
     const chapitresLabels = {
-        prologue: 'PROLOGUE',
-        chapitre_1: '— CHAPITRE I — LE FEU',
-        chapitre_2: '— CHAPITRE II — LES PROFONDEURS',
-        chapitre_3: '— CHAPITRE III — LA MÉMOIRE',
-        chapitre_4: '— CHAPITRE IV — LA FRACTURE',
-        finale: '— FINALE —',
+        prologue: t('PROLOGUE'),
+        chapitre_1: t('— CHAPITRE I — LE FEU'),
+        chapitre_2: t('— CHAPITRE II — LES PROFONDEURS'),
+        chapitre_3: t('— CHAPITRE III — LA MÉMOIRE'),
+        chapitre_4: t('— CHAPITRE IV — LA FRACTURE'),
+        finale: t('— FINALE —'),
     };
 
     const rangees = [

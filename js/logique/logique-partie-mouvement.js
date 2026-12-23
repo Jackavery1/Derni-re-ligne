@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import { TETROMINOS } from '../config/config-jeu.js';
 import { meteo, ETATS_METEO } from './meteo.js';
 import { emettre } from '../etat/bus-jeu.js';
@@ -162,7 +163,7 @@ export function tourner(sens) {
             emettre('piece:son', { type: 'rotation' });
             reinitialiserLockDelay();
             compterRotation();
-            annoncer('Pièce tournée');
+            annoncer(t('Pièce tournée'));
             return;
         }
     }
@@ -185,7 +186,7 @@ export function utiliserReserve() {
     etat.reserveUtilisee = true;
     compterHold();
     emettre('piece:son', { type: 'hold' });
-    annoncer('Réserve utilisée');
+    annoncer(t('Réserve utilisée'));
     reinitialiserLockDelay();
     signalerApparitionPiece();
     annoncerPieceCourante();

@@ -1,4 +1,5 @@
-﻿import { ACHIEVEMENTS } from '../achievements/achievements-donnees-chargement.js';
+﻿import { t } from '../i18n/langue.js';
+import { ACHIEVEMENTS } from '../achievements/achievements-donnees-chargement.js';
 import { statsGlobales } from './achievements-stats.js';
 import { rendreIconeSurCanvas, rendreIconeGlitchSurCanvas } from '../rendu/icones-pixel.js';
 import {
@@ -50,7 +51,7 @@ export function ouvrirExploitMemorial(ach) {
         description: debloque ? ach.description : '',
         typoDescription: 'ui',
         lignesMeta: debloque
-            ? [`Gravé le ${formaterDateGravure(statsGlobales.debloqués[ach.id])}`]
+            ? [t('Gravé le {0}', formaterDateGravure(statsGlobales.debloqués[ach.id]))]
             : undefined,
         verrouille: !debloque,
         conditionTexte: debloque ? '' : obtenirTexteVerrouillePanneau(categorie, ach.description),
@@ -87,7 +88,7 @@ export function genererGalerieAchievements() {
     const nb = Object.keys(statsGlobales.debloqués).length;
     const total = Object.keys(ACHIEVEMENTS).length;
     const compteur = document.getElementById('ach-compteur');
-    if (compteur) compteur.textContent = `${nb} / ${total} EXPLOITS GRAVÉS`;
+    if (compteur) compteur.textContent = t('{0} / {1} EXPLOITS GRAVÉS', nb, total);
 
     for (const [, ach] of Object.entries(ACHIEVEMENTS)) {
         const debloque = !!statsGlobales.debloqués[ach.id];

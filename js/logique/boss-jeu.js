@@ -1,4 +1,5 @@
-﻿import { store } from '../etat/store-jeu.js';
+﻿import { t } from '../i18n/langue.js';
+import { store } from '../etat/store-jeu.js';
 import { etat } from '../etat/store-jeu.js';
 import { BOSS } from '../histoire/histoire-donnees-exports.js';
 import { adapterBoss } from './mode-difficulte.js';
@@ -68,7 +69,7 @@ export function demarrerBoss(bossId) {
         demarrerPresentationBoss(bossId);
         afficherTexteBoss(
             boss.entrainement
-                ? 'ENTRAÎNEMENT — attaques ralenties, apprenez le rythme avant la Distorsion.'
+                ? t('ENTRAÎNEMENT — attaques ralenties, apprenez le rythme avant la Distorsion.')
                 : ''
         );
     } else {

@@ -6,13 +6,14 @@ Le jeu s'ouvre dans le navigateur, sur ordinateur ou sur téléphone. Rien à in
 
 Jeu de blocs narratif en Vanilla JS + Canvas 2D. PWA hors-ligne. [Confidentialité](https://jackavery1.github.io/Derni-re-ligne/confidentialite.html).
 
-**Version : 2.12.0** — détails dans [CHANGELOG.md](CHANGELOG.md).
+**Version : 2.13.0** — détails dans [CHANGELOG.md](CHANGELOG.md).
 
 ## Contenu
 
 - Solo, **Coop** (2 joueurs), **Architecte** (puzzles), **Histoire** (campagne)
 - Guideline : hold, ghost, 7-bag, SRS, DAS/ARR, lock delay, T-Spin
 - 9 biomes arcade, achievements, profil, codex
+- En français et en anglais (langue du navigateur, ou bouton dans les options)
 
 | Touche    | Action       |
 | --------- | ------------ |

@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import { dimensionnerCanvasNet } from '../logique/canvas-net.js';
 import { SEQUENCE_HISTOIRE } from './histoire-donnees-exports.js';
 import { obtenirCanvas } from '../logique/dom-utils.js';
@@ -124,7 +125,7 @@ export async function demarrerCarteHistoire() {
     } catch {
         const { afficherEcranChargement, definirMessageChargement } =
             await import('../ui/ecran-chargement.js');
-        definirMessageChargement('Chargement de la campagne…');
+        definirMessageChargement(t('Chargement de la campagne…'));
         afficherEcranChargement();
         overlayChargement = true;
     }

@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import { fondJournal } from './histoire-illustrations-utils.js';
 
 // ---- Journal 7 — CYBER, message direct ----
@@ -38,7 +39,7 @@ export function dessinerJournal7(ctx, w, h) {
     ctx.fillStyle = '#ff006e';
     ctx.font = '600 11px Orbitron, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('ROBO.', w / 2, h * 0.78);
+    ctx.fillText(t('ROBO.'), w / 2, h * 0.78);
     ctx.restore();
 }
 
@@ -99,6 +100,6 @@ export function dessinerJournal9(ctx, w, h) {
     ctx.fillStyle = 'rgba(255,255,255,0.35)';
     ctx.font = '600 11px Orbitron, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('INACHEVÉ', w / 2, h * 0.7);
+    ctx.fillText(t('INACHEVÉ'), w / 2, h * 0.7);
     ctx.restore();
 }
