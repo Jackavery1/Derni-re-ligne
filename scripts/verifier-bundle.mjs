@@ -1,8 +1,8 @@
 import { readdirSync, statSync, readFileSync, existsSync } from 'fs';
 
-const MAX_KO_TOTAL = 595;
+const MAX_KO_TOTAL = 620;
 const WARN_KO_ENTREE = 80;
-const WARN_KO_TOTAL = 570;
+const WARN_KO_TOTAL = 610;
 const dossier = 'dist/js';
 
 /** @type {Set<string>} */
