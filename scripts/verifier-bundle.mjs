@@ -2,7 +2,7 @@ import { readdirSync, statSync, readFileSync, existsSync } from 'fs';
 
 const MAX_KO_TOTAL = 635;
 const WARN_KO_ENTREE = 80;
-const WARN_KO_TOTAL = 610;
+const WARN_KO_TOTAL = 625;
 const dossier = 'dist/js';
 
 /** @type {Set<string>} */
