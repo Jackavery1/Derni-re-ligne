@@ -6,6 +6,7 @@
 }
 #ecran-titre.ecran {
     background: var(--fond);
+    -webkit-backdrop-filter: none;
     backdrop-filter: none;
 }
 

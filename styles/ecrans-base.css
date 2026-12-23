@@ -12,6 +12,7 @@
     align-items: center;
     justify-content: center;
     background: var(--rgba-8-8-26-0-93);
+    -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     z-index: 100;
 }
@@ -24,6 +25,7 @@
 #ecran-achievements.ecran,
 #ecran-archi-selection.ecran {
     background: transparent;
+    -webkit-backdrop-filter: none;
     backdrop-filter: none;
 }
 
@@ -44,6 +46,7 @@
     box-shadow:
         0 0 18px var(--rgba-102-68-204-0-18),
         inset 0 0 24px var(--rgba-0-0-0-0-45);
+    -webkit-backdrop-filter: blur(2px);
     backdrop-filter: blur(2px);
 }
 .panneau-meta--accent-cyan {

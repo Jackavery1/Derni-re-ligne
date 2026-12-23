@@ -1,12 +1,13 @@
-﻿import { SEQUENCE_HISTOIRE } from '../histoire/histoire-donnees-exports.js';
+﻿import { hauteurCss, largeurCss } from '../logique/canvas-net.js';
+import { SEQUENCE_HISTOIRE } from '../histoire/histoire-donnees-exports.js';
 import { ecranVersMonde } from './histoire-map-camera.js';
 
 /** @param {{ canvasCarte: HTMLCanvasElement | null }} etatCarte @param {number} clientX @param {number} clientY */
 export function coordsCanvas(etatCarte, clientX, clientY) {
     if (!etatCarte.canvasCarte) return { cx: clientX, cy: clientY };
     const rect = etatCarte.canvasCarte.getBoundingClientRect();
-    const scaleX = etatCarte.canvasCarte.width / rect.width;
-    const scaleY = etatCarte.canvasCarte.height / rect.height;
+    const scaleX = largeurCss(etatCarte.canvasCarte) / rect.width;
+    const scaleY = hauteurCss(etatCarte.canvasCarte) / rect.height;
     return {
         cx: (clientX - rect.left) * scaleX,
         cy: (clientY - rect.top) * scaleY,
@@ -25,8 +26,8 @@ export function coordsCanvas(etatCarte, clientX, clientY) {
  */
 export function noeudSousCurseur(etatCarte, cx, cy) {
     const cvs = etatCarte.canvasCarte;
-    const w = cvs?.width ?? 0;
-    const h = cvs?.height ?? 0;
+    const w = cvs ? largeurCss(cvs) : 0;
+    const h = cvs ? hauteurCss(cvs) : 0;
     const { mx, my } = ecranVersMonde(etatCarte.camera, cx, cy, w, h);
     for (const [id, pos] of Object.entries(etatCarte.positionsNoeuds)) {
         if (!etatCarte.mondesVisibles.has(id)) continue;

@@ -83,8 +83,12 @@ function _ajusterDimensions() {
 function _genererCouche(config) {
     const w = _canvas.width;
     const h = _canvas.height;
-    _couche = new OffscreenCanvas(w, h);
+    // Canvas classique : OffscreenCanvas manque aux iPhone d'avant iOS 16.4.
+    _couche = document.createElement('canvas');
+    _couche.width = w;
+    _couche.height = h;
     const c = _couche.getContext('2d');
+    if (!c) return;
 
     const g = c.createLinearGradient(0, 0, 0, h);
     g.addColorStop(0, config.fond[0]);

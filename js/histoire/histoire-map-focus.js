@@ -1,4 +1,5 @@
-﻿import { SEQUENCE_HISTOIRE } from '../histoire/histoire-donnees-exports.js';
+﻿import { hauteurCss } from '../logique/canvas-net.js';
+import { SEQUENCE_HISTOIRE } from '../histoire/histoire-donnees-exports.js';
 import { obtenirEtatHistoire, mondePeutEtreJoue } from './histoire-mondes.js';
 import { consommerMondeCibleCarte } from './histoire-navigation.js';
 import { logger } from '../io/logger.js';
@@ -44,7 +45,7 @@ export function mettreAJourCameraCarte(etatCarte, traiterSelection) {
 
     const canvas = etatCarte.canvasCarte;
     if (!canvas) return;
-    const h = canvas.height;
+    const h = hauteurCss(canvas);
 
     const etatHist = obtenirEtatHistoire();
     const navCible = consommerMondeCibleCarte();

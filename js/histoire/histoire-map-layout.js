@@ -1,3 +1,4 @@
+import { largeurCss } from '../logique/canvas-net.js';
 import { obtenirEtatHistoirePersiste } from './histoire-etat.js';
 import { mondePeutEtreJoue } from './histoire-mondes.js';
 
@@ -31,7 +32,7 @@ function placerNoeud(positions, id, x, y, rayon) {
 export function calculerPositionsNoeuds(etatCarte) {
     const canvas = etatCarte.canvasCarte;
     if (!canvas) return;
-    const w = canvas.width;
+    const w = largeurCss(canvas);
 
     const PAS_Y = 140;
     const MARGE_Y = 100;

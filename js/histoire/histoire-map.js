@@ -1,3 +1,4 @@
+import { dimensionnerCanvasNet } from '../logique/canvas-net.js';
 import { SEQUENCE_HISTOIRE } from './histoire-donnees-exports.js';
 import { obtenirCanvas } from '../logique/dom-utils.js';
 import { dessinerCarteHistoire, invaliderDonneesEtoilesHistoire } from './histoire-map-rendu.js';
@@ -107,8 +108,7 @@ export function initialiserCarteMonde() {
 
 function redimensionnerCanvas() {
     if (!etatCarte.canvasCarte) return;
-    etatCarte.canvasCarte.width = window.innerWidth;
-    etatCarte.canvasCarte.height = window.innerHeight;
+    dimensionnerCanvasNet(etatCarte.canvasCarte, window.innerWidth, window.innerHeight);
 }
 
 export async function demarrerCarteHistoire() {

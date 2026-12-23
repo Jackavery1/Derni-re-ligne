@@ -1,4 +1,6 @@
 /** Fond étoilé animé — carte mode Histoire. */
+import { hauteurCss, largeurCss } from '../logique/canvas-net.js';
+import { dessinerSprite } from '../rendu/sprites-cache.js';
 import {
     obtenirCouchesFondHistoire,
     invaliderDonneesEtoilesHistoire,
@@ -10,8 +12,8 @@ export { invaliderDonneesEtoilesHistoire };
 export function dessinerEtoilesFond(etatCarte, timestamp) {
     const { canvasCarte, ctxCarte } = etatCarte;
     if (!canvasCarte || !ctxCarte) return;
-    const w = canvasCarte.width;
-    const h = canvasCarte.height;
+    const w = largeurCss(canvasCarte);
+    const h = hauteurCss(canvasCarte);
     const t = timestamp / 1000;
 
     const { etoiles, constellations, nebuleuses, planetes } = obtenirCouchesFondHistoire(w, h);
@@ -19,61 +21,46 @@ export function dessinerEtoilesFond(etatCarte, timestamp) {
 
     for (const neb of nebuleuses) {
         const ny = neb.y - offsetNeb;
-        const grad = ctxCarte.createRadialGradient(
-            neb.x,
-            ny,
-            0,
-            neb.x,
-            ny,
-            Math.max(neb.rx, neb.ry)
-        );
-        grad.addColorStop(0, neb.c1);
-        grad.addColorStop(0.5, neb.c2);
-        grad.addColorStop(1, 'transparent');
-
-        ctxCarte.save();
-        ctxCarte.scale(1, neb.ry / neb.rx);
-        ctxCarte.fillStyle = grad;
-        ctxCarte.beginPath();
-        ctxCarte.arc(neb.x, ny * (neb.rx / neb.ry), neb.rx, 0, Math.PI * 2);
-        ctxCarte.fill();
-        ctxCarte.restore();
+        if (ny < -neb.ry || ny > h + neb.ry) continue;
+        const cadre = { x: neb.x, y: ny, demiLargeur: neb.rx, demiHauteur: neb.ry };
+        dessinerSprite(ctxCarte, `nebuleuse|${neb.c1}|${neb.c2}`, cadre, (c) => {
+            c.scale(1, neb.ry / neb.rx);
+            const grad = c.createRadialGradient(0, 0, 0, 0, 0, neb.rx);
+            grad.addColorStop(0, neb.c1);
+            grad.addColorStop(0.5, neb.c2);
+            grad.addColorStop(1, 'transparent');
+            c.fillStyle = grad;
+            c.beginPath();
+            c.arc(0, 0, neb.rx, 0, Math.PI * 2);
+            c.fill();
+        });
     }
 
     const offsetPlan = (etatCarte.camera?.y ?? 0) * 0.08;
     for (const plan of planetes) {
         const py = plan.y - offsetPlan;
 
-        const gradPlan = ctxCarte.createRadialGradient(
-            plan.x,
-            py,
-            plan.r * 0.5,
-            plan.x,
-            py,
-            plan.r * 3.5
-        );
-        gradPlan.addColorStop(0, plan.halo);
-        gradPlan.addColorStop(1, 'transparent');
-        ctxCarte.fillStyle = gradPlan;
-        ctxCarte.beginPath();
-        ctxCarte.arc(plan.x, py, plan.r * 3.5, 0, Math.PI * 2);
-        ctxCarte.fill();
-
-        const gradCorps = ctxCarte.createRadialGradient(
-            plan.x - plan.r * 0.3,
-            py - plan.r * 0.3,
-            plan.r * 0.1,
-            plan.x,
-            py,
-            plan.r
-        );
-        gradCorps.addColorStop(0, plan.couleur + 'ff');
-        gradCorps.addColorStop(0.6, plan.couleur + 'aa');
-        gradCorps.addColorStop(1, plan.couleur + '44');
-        ctxCarte.fillStyle = gradCorps;
-        ctxCarte.beginPath();
-        ctxCarte.arc(plan.x, py, plan.r, 0, Math.PI * 2);
-        ctxCarte.fill();
+        const demi = plan.r * 3.5;
+        if (py < -demi || py > h + demi) continue;
+        const cadre = { x: plan.x, y: py, demiLargeur: demi, demiHauteur: demi };
+        dessinerSprite(ctxCarte, `planete|${plan.couleur}|${plan.halo}`, cadre, (c) => {
+            const disque = (rayon, remplissage) => {
+                c.fillStyle = remplissage;
+                c.beginPath();
+                c.arc(0, 0, rayon, 0, Math.PI * 2);
+                c.fill();
+            };
+            const { r } = plan;
+            const gradHalo = c.createRadialGradient(0, 0, r * 0.5, 0, 0, demi);
+            gradHalo.addColorStop(0, plan.halo);
+            gradHalo.addColorStop(1, 'transparent');
+            disque(demi, gradHalo);
+            const gradCorps = c.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.1, 0, 0, r);
+            gradCorps.addColorStop(0, plan.couleur + 'ff');
+            gradCorps.addColorStop(0.6, plan.couleur + 'aa');
+            gradCorps.addColorStop(1, plan.couleur + '44');
+            disque(r, gradCorps);
+        });
     }
 
     const offsetEt = (etatCarte.camera?.y ?? 0) * 0.05;

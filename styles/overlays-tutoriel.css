@@ -12,6 +12,7 @@
     padding: calc(var(--space-3) + var(--safe-top)) var(--space-3)
         calc(var(--space-3) + var(--safe-bottom));
     background: var(--rgba-0-0-8-0-82);
+    -webkit-backdrop-filter: blur(4px);
     backdrop-filter: blur(4px);
 }
 

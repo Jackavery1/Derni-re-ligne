@@ -1,4 +1,5 @@
 import { eclaircir, assombrir } from './rendu-blocs-utils.js';
+import { dessinerSprite } from './sprites-cache.js';
 import { rendreIconeSurCanvas } from './icones-pixel.js';
 import { obtenirIdIconeBiome } from './biome-icones-map.js';
 export { NOMS_MONDES_REQUIS } from '../config/constellation-donnees.js';
@@ -51,7 +52,10 @@ export function dessinerFondBiomeConstellationCache(ctx, w, h, biomeId) {
         if (ctxCache) dessinerFondBiome(ctxCache, w, h, biomeId);
         cacheFondsConstellation.set(cle, surface);
     }
+    // Dégradé doux : l'agrandir sans lissage ne se voit pas et coûte bien moins.
+    ctx.imageSmoothingEnabled = false;
     ctx.drawImage(surface, 0, 0);
+    ctx.imageSmoothingEnabled = true;
 }
 
 /** @type {Map<string, HTMLCanvasElement>} */
@@ -79,40 +83,79 @@ function dessinerIconeNoeud(ctx, noeud, rayon) {
     ctx.drawImage(icone, noeud.x - taille / 2, noeud.y - taille / 2, taille, taille);
 }
 
+function remplirDisque(ctx, rayon, remplissage) {
+    ctx.fillStyle = remplissage;
+    ctx.beginPath();
+    ctx.arc(0, 0, rayon, 0, Math.PI * 2);
+    ctx.fill();
+}
+
+function dessinerNom(ctx, noeud, decalage, couleur) {
+    const { nom } = noeud.biome;
+    dessinerSprite(
+        ctx,
+        `nom-monde|${nom}|${couleur}`,
+        { x: noeud.x, y: noeud.y + decalage, demiLargeur: 100, demiHauteur: 10 },
+        (c) => {
+            c.font = '600 12px Orbitron, sans-serif';
+            c.textAlign = 'center';
+            c.textBaseline = 'middle';
+            c.fillStyle = couleur;
+            c.fillText(nom, 0, 0);
+        }
+    );
+}
+
 function dessinerNoeudVerrouille(ctx, noeud, rayon) {
+    const demi = Math.ceil(rayon * 1.8);
+    dessinerSprite(
+        ctx,
+        `monde-verrouille|${rayon}`,
+        { x: noeud.x, y: noeud.y, demiLargeur: demi, demiHauteur: demi },
+        (c) => {
+            const gradLock = c.createRadialGradient(0, 0, 0, 0, 0, rayon * 1.8);
+            gradLock.addColorStop(0, 'rgba(10,5,20,0.8)');
+            gradLock.addColorStop(1, 'rgba(5,5,10,0.4)');
+            remplirDisque(c, rayon * 1.8, gradLock);
+            remplirDisque(c, rayon, 'rgba(30,20,50,0.9)');
+        }
+    );
     ctx.save();
-    const gradLock = ctx.createRadialGradient(noeud.x, noeud.y, 0, noeud.x, noeud.y, rayon * 1.8);
-    gradLock.addColorStop(0, 'rgba(10,5,20,0.8)');
-    gradLock.addColorStop(1, 'rgba(5,5,10,0.4)');
-    ctx.fillStyle = gradLock;
-    ctx.beginPath();
-    ctx.arc(noeud.x, noeud.y, rayon * 1.8, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = 'rgba(30,20,50,0.9)';
-    ctx.beginPath();
-    ctx.arc(noeud.x, noeud.y, rayon, 0, Math.PI * 2);
-    ctx.fill();
     ctx.globalAlpha = 0.55;
     dessinerIconeNoeud(ctx, noeud, rayon * 0.85);
     ctx.globalAlpha = 1;
-    ctx.font = '600 12px Orbitron, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = 'rgba(170,160,195,0.85)';
-    if (noeud.nomVisible) ctx.fillText(noeud.biome.nom, noeud.x, noeud.y + rayon + 13);
     ctx.restore();
+    if (noeud.nomVisible) dessinerNom(ctx, noeud, rayon + 13, 'rgba(170,160,195,0.85)');
 }
 
-function dessinerHaloNoeud(ctx, noeud, rayon, couleur) {
-    ctx.save();
-    const gradHalo = ctx.createRadialGradient(noeud.x, noeud.y, 0, noeud.x, noeud.y, rayon * 2.2);
-    gradHalo.addColorStop(0, couleur + '18');
-    gradHalo.addColorStop(1, 'transparent');
-    ctx.fillStyle = gradHalo;
-    ctx.beginPath();
-    ctx.arc(noeud.x, noeud.y, rayon * 2.2, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
+/** Halo, anneau et sphère lumineuse : tout ce qui ne bouge pas dans un monde ouvert. */
+function dessinerSphereNoeud(ctx, noeud, rayon, couleur, sansLueur) {
+    const demi = Math.ceil(rayon * 2.2) + 4;
+    dessinerSprite(
+        ctx,
+        `monde|${couleur}|${rayon}|${sansLueur}`,
+        { x: noeud.x, y: noeud.y, demiLargeur: demi, demiHauteur: demi },
+        (c, densite) => {
+            const gradHalo = c.createRadialGradient(0, 0, 0, 0, 0, rayon * 2.2);
+            gradHalo.addColorStop(0, couleur + '18');
+            gradHalo.addColorStop(1, 'transparent');
+            remplirDisque(c, rayon * 2.2, gradHalo);
+
+            c.strokeStyle = couleur + '55';
+            c.lineWidth = 1;
+            c.beginPath();
+            c.arc(0, 0, rayon + 4, 0, Math.PI * 2);
+            c.stroke();
+
+            const grad = c.createRadialGradient(-rayon * 0.2, -rayon * 0.2, 0, 0, 0, rayon);
+            grad.addColorStop(0, eclaircir(couleur, 1.35));
+            grad.addColorStop(0.55, couleur);
+            grad.addColorStop(1, assombrir(couleur, 0.45));
+            c.shadowColor = couleur;
+            c.shadowBlur = sansLueur ? 0 : 12 * densite;
+            remplirDisque(c, rayon, grad);
+        }
+    );
 }
 
 /** Relie les mondes dans l'ordre : le chemin que ROBO suit dans l'histoire. */
@@ -153,8 +196,6 @@ export function dessinerNoeudBiome(ctx, noeud, timestamp, biomeHover, biomeChois
         return;
     }
 
-    dessinerHaloNoeud(ctx, noeud, rayon, couleur);
-
     ctx.save();
 
     if (estChoisi) {
@@ -189,38 +230,10 @@ export function dessinerNoeudBiome(ctx, noeud, timestamp, biomeHover, biomeChois
     ctx.arc(noeud.x, noeud.y, rayon + 8 + pulse * 4, 0, Math.PI * 2);
     ctx.stroke();
 
-    ctx.strokeStyle = couleur + '55';
-    ctx.beginPath();
-    ctx.arc(noeud.x, noeud.y, rayon + 4, 0, Math.PI * 2);
-    ctx.stroke();
-
-    const grad = ctx.createRadialGradient(
-        noeud.x - rayon * 0.2,
-        noeud.y - rayon * 0.2,
-        0,
-        noeud.x,
-        noeud.y,
-        rayon
-    );
-    grad.addColorStop(0, eclaircir(couleur, 1.35));
-    grad.addColorStop(0.55, couleur);
-    grad.addColorStop(1, assombrir(couleur, 0.45));
-    ctx.fillStyle = grad;
-    ctx.shadowColor = couleur;
-    ctx.shadowBlur = estHover || estChoisi ? 0 : 12;
-    ctx.beginPath();
-    ctx.arc(noeud.x, noeud.y, rayon, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.shadowBlur = 0;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
+    dessinerSphereNoeud(ctx, noeud, rayon, couleur, estHover || estChoisi);
     dessinerIconeNoeud(ctx, noeud, rayon);
-
-    ctx.font = '600 12px Orbitron, sans-serif';
-    ctx.fillStyle = eclaircir(couleur, 1.35);
     if (noeud.nomVisible || estChoisi || estHover) {
-        ctx.fillText(noeud.biome.nom, noeud.x, noeud.y + rayon + 14);
+        dessinerNom(ctx, noeud, rayon + 14, eclaircir(couleur, 1.35));
     }
 
     ctx.restore();

@@ -69,6 +69,15 @@ function tracerChemin(ctx, posA, posB) {
     ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, endX, endY);
 }
 
+/** Lueur du tracé courant : deux traits larges et pâles, bien moins coûteux qu'une ombre floue. */
+function tracerLueur(ctx, couleur, largeur) {
+    ctx.strokeStyle = couleur + '1c';
+    for (const ajout of [12, 6]) {
+        ctx.lineWidth = largeur + ajout;
+        ctx.stroke();
+    }
+}
+
 /** @param {object} etatCarte @param {number} timestamp */
 export function dessinerCheminsCarte(etatCarte, timestamp) {
     const { ctxCarte: ctx, positionsNoeuds, mondesVisibles, mondesFantomes } = etatCarte;
@@ -100,13 +109,10 @@ export function dessinerCheminsCarte(etatCarte, timestamp) {
             ctx.strokeStyle = 'rgba(0,0,0,0.55)';
             ctx.lineWidth = 14;
             ctx.stroke();
-            tracerChemin(ctx, posA, posB);
+            tracerLueur(ctx, couleur, 8);
             ctx.strokeStyle = couleur + '99';
-            ctx.shadowColor = couleur;
-            ctx.shadowBlur = 8;
             ctx.lineWidth = 8;
             ctx.stroke();
-            ctx.shadowBlur = 0;
             tracerChemin(ctx, posA, posB);
             ctx.strokeStyle = 'rgba(255,255,255,0.14)';
             ctx.lineWidth = 2;
@@ -127,12 +133,9 @@ export function dessinerCheminsCarte(etatCarte, timestamp) {
                     u * u * u * posB.y;
                 ctx.globalAlpha = Math.sin(u * Math.PI) * 0.75;
                 ctx.fillStyle = '#ffffff';
-                ctx.shadowColor = couleur;
-                ctx.shadowBlur = 5;
                 ctx.beginPath();
                 ctx.arc(px, py, 2.5, 0, Math.PI * 2);
                 ctx.fill();
-                ctx.shadowBlur = 0;
             }
             ctx.globalAlpha = 1;
         } else if (aComplete && bDispo) {
@@ -141,13 +144,10 @@ export function dessinerCheminsCarte(etatCarte, timestamp) {
             ctx.strokeStyle = 'rgba(0,0,0,0.40)';
             ctx.lineWidth = 12;
             ctx.stroke();
-            tracerChemin(ctx, posA, posB);
+            tracerLueur(ctx, '#00f5ff', 7);
             ctx.strokeStyle = `rgba(0,245,255,${alpha})`;
-            ctx.shadowColor = '#00f5ff';
-            ctx.shadowBlur = 7;
             ctx.lineWidth = 7;
             ctx.stroke();
-            ctx.shadowBlur = 0;
         } else {
             tracerChemin(ctx, posA, posB);
             ctx.strokeStyle = 'rgba(40,35,65,0.55)';

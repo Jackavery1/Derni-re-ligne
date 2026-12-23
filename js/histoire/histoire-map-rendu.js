@@ -1,3 +1,4 @@
+import { hauteurCss, largeurCss, surveillerCadence } from '../logique/canvas-net.js';
 import { appliquerTransformCamera } from './histoire-map-camera.js';
 import { dessinerEtoilesFond, invaliderDonneesEtoilesHistoire } from './histoire-map-fond.js';
 import { dessinerTousLesNoeuds } from './histoire-map-noeuds.js';
@@ -15,8 +16,9 @@ export { invaliderDonneesEtoilesHistoire };
 export function dessinerCarteHistoire(etatCarte, timestamp) {
     const { canvasCarte: cvs, ctxCarte: ctx } = etatCarte;
     if (!cvs || !ctx) return;
-    const w = cvs.width;
-    const h = cvs.height;
+    surveillerCadence(cvs, timestamp);
+    const w = largeurCss(cvs);
+    const h = hauteurCss(cvs);
 
     ctx.fillStyle = '#020210';
     ctx.fillRect(0, 0, w, h);
