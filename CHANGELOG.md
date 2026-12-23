@@ -6,6 +6,7 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 
 | Version    | Date       | En bref                                                                                                 |
 | ---------- | ---------- | ------------------------------------------------------------------------------------------------------- |
+| **2.9.1**  | 2026-12-23 | Jeu au doigt réparé (téléphone et tablette), Monde libre jouable, Coop et Architecte à la bonne taille  |
 | **2.9.0**  | 2026-12-23 | Mondes rééquilibrés, trois reliques et le courant corrigés, « Recommencer » réparé, confidentialité     |
 | **2.8.0**  | 2026-12-23 | ROBO réagit en jeu, parties abandonnées à finir, dossiers du Codex, image à partager, VERA redessinée   |
 | **2.7.0**  | 2026-12-23 | Terminal retrouvé, quatre modes de difficulté, niveaux qui suivent la musique, histoire allongée        |
@@ -53,6 +54,18 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 | **2.0.0**  | 2026-06-04 | Jeu complet : 7-bag, SRS, hold, FX, Web Audio                                                           |
 
 ---
+
+## [2.9.1] — 2026-12-23
+
+- **Boutons tactiles** : ils s'affichaient sans être branchés, car ils arrivent à l'écran après l'initialisation des commandes. Ils sont maintenant branchés au moment où la partie les reçoit.
+- **Tablette** : les boutons apparaissent, à la taille du pouce, sous le plateau en portrait et de chaque côté en paysage. Même règle pour les grands téléphones couchés.
+- **Gestes** : la pièce suit le doigt case par case ; toucher pour tourner, lancer vers le haut pour lâcher. Aussi en mode Architecte.
+- **Menus** : un toucher comptait double. Il ouvrait un écran, puis appuyait sur le bouton placé au même endroit.
+- **Monde libre** : la fiche du monde se ferme au lancement, les 15 mondes ne se chevauchent plus et les modes Sprint, Coop, Oracle et Défi du jour se choisissent dans la fiche.
+- **Coop** : le plateau s'adapte à l'écran et les quatorze boutons tiennent sur un téléphone couché.
+- **Architecte** : boutons PAUSE et REFAIRE lisibles, bouton Annuler ajouté en paysage, aide du clavier masquée au doigt.
+- **Tutoriel** : le bouton SUIVANT reste à l'écran sur petit téléphone et l'aide parle des doigts ou du clavier selon l'appareil.
+- **Tests** : `e2e/tactile.spec.mjs` joue avec de vrais touchers sur six formats, dans tous les modes ; `e2e/monde-libre.spec.mjs` lance une partie avec de vrais clics.
 
 ## [2.9.0] — 2026-12-23
 

@@ -1,5 +1,10 @@
 import { LAYOUT } from '../config/config-jeu.js';
 import { calculerEchelleInterface } from './layout-calcul.js';
+import {
+    appliquerControlesTactilesDepuisStockage,
+    dispositionControles,
+    encombrementControles,
+} from '../logique/controles-tactiles.js';
 import { lireInsetsSafeArea } from '../logique/safe-area.js';
 import { estViewportPortrait, obtenirDimensionsViewport } from '../logique/viewport-dimensions.js';
 
@@ -13,7 +18,6 @@ import { demarrerFondBiome, invaliderCacheFond } from './rendu-fond-biome.js';
 import { etat } from '../etat/store-jeu.js';
 
 const SEUIL_PAYSAGE_COMPACT = 768;
-const MARGE_COOP_COTES = 112;
 
 function ecouterViewport(callback) {
     window.addEventListener('resize', callback);
@@ -34,15 +38,6 @@ const LAYOUT_ARCHI = {
 function estPaysageCompact() {
     const { largeur, hauteur } = obtenirDimensionsViewport();
     return hauteur <= SEUIL_PAYSAGE_COMPACT && largeur > hauteur && largeur <= 900;
-}
-
-function hauteurControlesTactiles() {
-    const { largeur, hauteur } = obtenirDimensionsViewport();
-    if (estPaysageCompact()) return 0;
-    if (largeur <= SEUIL_PAYSAGE_COMPACT || hauteur <= 600) {
-        return LAYOUT.hauteurControles + lireInsetsSafeArea().bottom;
-    }
-    return 0;
 }
 
 /**
@@ -84,8 +79,6 @@ export function obtenirHauteurInterface() {
     const hDroite = 210 + 20 + hMascotte + 20 + LAYOUT.pauseHauteur + 20;
     return Math.max(hGauche, hDroite, LAYOUT.plateauHauteur) + LAYOUT.paddingVertical;
 }
-
-const LARGEUR_CONTROLES_PAYSAGE = 66;
 
 /** Largeur minimale d'un rail lisible à côté du plateau (plus tolérante sur téléphone couché). */
 const RAIL_MIN = 128;
@@ -135,10 +128,7 @@ export function adapterNotifsJeu() {
         layout = 'above';
     } else {
         // Les boutons tactiles occupent les deux bords en paysage : le rail les évite.
-        const bord =
-            body.classList.contains('controles-tactiles-actifs') && estPaysageCompact()
-                ? LARGEUR_CONTROLES_PAYSAGE
-                : 0;
+        const bord = encombrementControles().largeurCote;
         const sl = br.left - ins.left - bord;
         const sr = window.innerWidth - br.right - ins.right - bord;
         const railMin = estPaysageCompact() ? RAIL_MIN_PAYSAGE_COMPACT : RAIL_MIN;
@@ -174,7 +164,7 @@ export function adapterInterface() {
     if (!echelle || !iface) return;
 
     const { largeur, hauteur } = obtenirDimensionsViewport();
-    const mobileControles = hauteurControlesTactiles();
+    const { hauteurBas, largeurCote } = encombrementControles();
 
     iface.style.flexDirection = 'row';
     iface.style.alignItems = 'flex-start';
@@ -182,11 +172,17 @@ export function adapterInterface() {
     const largeurTotale = LAYOUT.panneauLargeur * 2 + LAYOUT.gap * 2 + LAYOUT.plateauLargeur;
     const hauteurTotale = obtenirHauteurInterface();
 
-    const scale = calculerEchelleInterface(largeur, hauteur, largeurTotale, hauteurTotale, {
-        margeScale: LAYOUT.margeScale,
-        hauteurControles: mobileControles,
-        scaleMax: 2.2,
-    });
+    const scale = calculerEchelleInterface(
+        largeur - largeurCote * 2,
+        hauteur,
+        largeurTotale,
+        hauteurTotale,
+        {
+            margeScale: LAYOUT.margeScale,
+            hauteurControles: hauteurBas,
+            scaleMax: 2.2,
+        }
+    );
 
     appliquerEchelleInterface(echelle, iface, largeurTotale, hauteurTotale, scale);
     adapterNotifsJeu();
@@ -204,7 +200,7 @@ export function adapterInterfaceArchi() {
     if (!echelle || !iface) return;
 
     const estPaysageMobile = estPaysageCompact();
-    const mobileControles = hauteurControlesTactiles();
+    const { hauteurBas, largeurCote } = encombrementControles();
     const { largeur, hauteur } = obtenirDimensionsViewport();
 
     iface.style.flexDirection = 'row';
@@ -216,14 +212,29 @@ export function adapterInterfaceArchi() {
         ? Math.max(LAYOUT_ARCHI.plateauHauteur, 280) + LAYOUT_ARCHI.paddingVertical
         : LAYOUT_ARCHI.plateauHauteur + LAYOUT_ARCHI.paddingVertical;
 
-    const scale = calculerEchelleInterface(largeur, hauteur, largeurTotale, hauteurTotale, {
-        margeScale: LAYOUT_ARCHI.margeScale,
-        hauteurControles: mobileControles,
-        scaleMax: 2.2,
-    });
+    const scale = calculerEchelleInterface(
+        largeur - largeurCote * 2,
+        hauteur,
+        largeurTotale,
+        hauteurTotale,
+        {
+            margeScale: LAYOUT_ARCHI.margeScale,
+            hauteurControles: hauteurBas,
+            scaleMax: 2.2,
+        }
+    );
 
     appliquerEchelleInterface(echelle, iface, largeurTotale, hauteurTotale, scale);
     adapterNotifsJeu();
+}
+
+/** Bouton PAUSE posé au-dessus du plateau partagé. */
+const HAUTEUR_PAUSE_COOP = 56;
+
+/** Deux colonnes de boutons (mêmes seuils que `interface-coop.css`). */
+function largeurCotesCoop(largeur, hauteur) {
+    if (hauteur <= 420) return 236;
+    return largeur > 768 && hauteur > 600 ? 200 : 120;
 }
 
 export function adapterInterfaceCoop() {
@@ -232,33 +243,22 @@ export function adapterInterfaceCoop() {
     if (!echelle || !iface) return;
 
     const { largeur, hauteur } = obtenirDimensionsViewport();
-    const mobileCoop = largeur <= SEUIL_PAYSAGE_COMPACT;
+    // Au doigt, les panneaux laissent la place aux boutons de chaque joueur, à gauche et à droite.
+    const auDoigt = dispositionControles() !== 'aucun';
 
-    let largeurTotale;
-    let hauteurTotale;
-    let margeScale = LAYOUT.margeScale;
-    let hauteurControles = 0;
+    iface.style.flexDirection = 'row';
+    iface.style.alignItems = auDoigt ? 'center' : 'flex-start';
+    iface.style.justifyContent = 'center';
+    const largeurTotale = auDoigt
+        ? LAYOUT.plateauLargeur
+        : LAYOUT.panneauLargeur * 2 + LAYOUT.gap * 2 + LAYOUT.plateauLargeur;
+    const hauteurTotale = LAYOUT.plateauHauteur + LAYOUT.paddingVertical;
+    const cotes = auDoigt ? largeurCotesCoop(largeur, hauteur) : 0;
 
-    if (mobileCoop) {
-        iface.style.flexDirection = 'row';
-        iface.style.alignItems = 'center';
-        iface.style.justifyContent = 'center';
-        largeurTotale = LAYOUT.plateauLargeur;
-        hauteurTotale = LAYOUT.plateauHauteur + LAYOUT.paddingVertical;
-        margeScale = MARGE_COOP_COTES + LAYOUT.margeScale;
-        hauteurControles = 48;
-    } else {
-        iface.style.flexDirection = 'row';
-        iface.style.alignItems = 'flex-start';
-        iface.style.justifyContent = 'center';
-        largeurTotale = LAYOUT.panneauLargeur * 2 + LAYOUT.gap * 2 + LAYOUT.plateauLargeur;
-        hauteurTotale = Math.max(LAYOUT.plateauHauteur, 360) + LAYOUT.paddingVertical;
-        hauteurControles = hauteurControlesTactiles();
-    }
-
-    const scale = calculerEchelleInterface(largeur, hauteur, largeurTotale, hauteurTotale, {
-        margeScale,
-        hauteurControles,
+    const scale = calculerEchelleInterface(largeur - cotes, hauteur, largeurTotale, hauteurTotale, {
+        margeScale: LAYOUT.margeScale,
+        hauteurControles: auDoigt ? HAUTEUR_PAUSE_COOP : 0,
+        scaleMin: auDoigt ? 0.3 : undefined,
         scaleMax: 2.2,
     });
 
@@ -268,6 +268,7 @@ export function adapterInterfaceCoop() {
 
 export function initialiserLayout() {
     ecouterViewport(() => {
+        appliquerControlesTactilesDepuisStockage();
         adapterInterface();
         if (modeArchiEnCours()) adapterInterfaceArchi();
         if (modeCoopEnCours()) adapterInterfaceCoop();

@@ -33,7 +33,6 @@ export {
     obtenirReliqueActive,
     obtenirTransitionAlpha,
     obtenirTransitionDebut,
-    obtenirTouchDepart,
     obtenirLockDelayRestant,
     obtenirNbLockResets,
     obtenirPieceAuSol,
@@ -69,7 +68,6 @@ export {
     definirBoucleActive,
     definirDernierTimestamp,
     definirAccumulateur,
-    definirTouchDepart,
 } from './store-etat-partie.js';
 
 export {

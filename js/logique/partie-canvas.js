@@ -1,11 +1,6 @@
 import { logger, afficherErreurUtilisateur } from '../io/logger.js';
 import { obtenirCanvas } from './dom-utils.js';
-import {
-    etat,
-    obtenirTouchDepart,
-    definirRefsCanvas,
-    definirTouchDepart,
-} from '../etat/store-jeu.js';
+import { etat, definirRefsCanvas } from '../etat/store-jeu.js';
 import {
     deplacerGauche,
     deplacerDroite,
@@ -13,6 +8,8 @@ import {
     chuteRapide,
     tourner,
 } from './logique-partie.js';
+import { definirActionsGestes, attacherGestesPlateau } from './gestes-plateau.js';
+import { attacherBoutonsTactiles } from './input-jeu.js';
 import { vibrerRotation, vibrerChuteRapide } from '../audio/haptique.js';
 
 export function initialiserCanvas() {
@@ -33,65 +30,21 @@ export function initialiserCanvas() {
 
     if (!cp.dataset.evenementsOk) {
         cp.dataset.evenementsOk = '1';
-        let gesteSwipe = false;
-
-        cp.addEventListener(
-            'touchstart',
-            (e) => {
-                gesteSwipe = false;
-                definirTouchDepart({ x: e.touches[0].clientX, y: e.touches[0].clientY });
+        definirActionsGestes('solo', {
+            gauche: deplacerGauche,
+            droite: deplacerDroite,
+            bas: deplacerBas,
+            chute: () => {
+                vibrerChuteRapide();
+                chuteRapide();
             },
-            { passive: true }
-        );
-        cp.addEventListener(
-            'touchmove',
-            (e) => {
-                const touchDepart = obtenirTouchDepart();
-                if (!touchDepart) return;
-                const dx = e.touches[0].clientX - touchDepart.x;
-                const dy = e.touches[0].clientY - touchDepart.y;
-                if (Math.abs(dx) > 12 || Math.abs(dy) > 12) gesteSwipe = true;
-            },
-            { passive: true }
-        );
-        cp.addEventListener(
-            'touchend',
-            (e) => {
-                const touchDepart = obtenirTouchDepart();
-                if (!touchDepart) return;
-                const dx = e.changedTouches[0].clientX - touchDepart.x;
-                const dy = e.changedTouches[0].clientY - touchDepart.y;
-                const seuil = 25;
-                const amplitude = Math.max(Math.abs(dx), Math.abs(dy));
-                if (amplitude < seuil) {
-                    definirTouchDepart(null);
-                    return;
-                }
-                gesteSwipe = true;
-                if (Math.abs(dx) > Math.abs(dy)) {
-                    if (dx > seuil) deplacerDroite();
-                    else if (dx < -seuil) deplacerGauche();
-                } else {
-                    if (dy > seuil) deplacerBas();
-                    else if (dy < -seuil) {
-                        vibrerChuteRapide();
-                        chuteRapide();
-                    }
-                }
-                definirTouchDepart(null);
-            },
-            { passive: true }
-        );
-        cp.addEventListener('click', () => {
-            if (gesteSwipe) {
-                gesteSwipe = false;
-                return;
-            }
-            if (!etat.pieceActuelle?.reliqueForme) {
+            tourner: () => {
+                if (etat.pieceActuelle?.reliqueForme) return;
                 vibrerRotation();
                 tourner(1);
-            }
+            },
         });
+        attacherGestesPlateau(cp);
     }
     return true;
 }
@@ -108,6 +61,7 @@ export function assurerCanvasPartie() {
         );
         return false;
     }
+    attacherBoutonsTactiles();
     _canvasPartiePret = true;
     return true;
 }

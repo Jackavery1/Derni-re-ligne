@@ -42,8 +42,8 @@ export function ouvrirPanneauBiomeConstellation(idBiome, deps) {
         ).length;
         recordTexte =
             nbVerrouilles > 0
-                ? `${nbVerrouilles} monde(s) à débloquer en histoire`
-                : 'A débloquer en mode histoire';
+                ? `${nbVerrouilles} ${nbVerrouilles > 1 ? 'mondes' : 'monde'} à débloquer dans l’histoire`
+                : 'À débloquer en mode histoire';
     } else if (modeSprintActif) {
         const ms = obtenirRecordSprintBiome(idBiome);
         recordTexte =
@@ -54,15 +54,23 @@ export function ouvrirPanneauBiomeConstellation(idBiome, deps) {
 
     let statut;
     if (verrouille) {
-        statut = requis ? `Complète ${requis} en mode histoire pour débloquer` : 'Monde verrouille';
+        statut = requis
+            ? `Terminez ${requis} dans l’histoire pour débloquer ce monde`
+            : 'Monde verrouillé';
     } else if (idBiome === 'cosmos' || idBiome === 'fuochi') {
-        statut = 'Rythme modéré — courbe adoucie en chapitre 4';
+        statut = 'Rythme modéré : ce monde laisse le temps de réfléchir';
     } else {
         statut = "Prêt pour l'aventure";
     }
 
     const meta = [recordTexte];
     if (biome.description) meta.push(biome.description);
+
+    /** La fiche vit au-dessus de tous les écrans : sans la fermer, elle recouvrirait la partie. */
+    const jouer = () => {
+        fermerPanneauBiomeConstellation();
+        deps.lancerBiome();
+    };
 
     /** @type {import('../ui/ui-panneau-detail.js').ConfigPanneauDetail} */
     const config = {
@@ -76,14 +84,15 @@ export function ouvrirPanneauBiomeConstellation(idBiome, deps) {
         verrouille,
         afficherTeaserVerrouille: verrouille,
         icone: { id: obtenirIdIconeBiome(idBiome), taillePixel: 10 },
-        actionPrincipale: verrouille
-            ? undefined
-            : { libelle: '▶ JOUER', onAction: () => deps.lancerBiome() },
+        actionPrincipale: verrouille ? undefined : { libelle: '▶ JOUER', onAction: jouer },
         actionSecondaire:
             verrouille && mondeHistoire
                 ? {
                       libelle: '◈ MODE HISTOIRE',
-                      onAction: () => deps.ouvrirHistoireVersMonde?.(mondeHistoire),
+                      onAction: () => {
+                          fermerPanneauBiomeConstellation();
+                          deps.ouvrirHistoireVersMonde?.(mondeHistoire);
+                      },
                   }
                 : undefined,
     };

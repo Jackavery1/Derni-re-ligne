@@ -2,7 +2,7 @@
     <canvas
         id="canvas-constellation"
         role="img"
-        aria-label="Constellation des biomes. Sur mobile, choisissez un monde dans la liste ou touchez un noeud."
+        aria-label="Constellation des mondes. Touchez un monde pour ouvrir sa fiche, ou choisissez-le dans la liste."
     ></canvas>
     <div id="selection-overlay">
         <div id="selection-header">
@@ -10,11 +10,7 @@
             <span id="sel-sous-titre" class="sel-sous-titre"></span>
             <div id="sel-biome-picker" class="sel-biome-picker">
                 <label for="sel-biome-clavier" class="sel-biome-label">Choisir un monde</label>
-                <select
-                    id="sel-biome-clavier"
-                    class="sel-biome-select"
-                    aria-label="Sélection de biome"
-                ></select>
+                <select id="sel-biome-clavier" class="sel-biome-select"></select>
             </div>
         </div>
         <button
@@ -26,61 +22,6 @@
             ← RETOUR
         </button>
     </div>
-    <aside
-        id="sel-barre-modes"
-        class="sel-barre-modes element-masque"
-        aria-hidden="true"
-        aria-label="Modes de jeu pour le biome sélectionné"
-    >
-        <p class="sel-barre-modes-titre">Mode de jeu</p>
-        <div id="toggle-sprint-wrap" class="toggle-oracle-wrap">
-            <button
-                id="toggle-sprint"
-                class="toggle-oracle"
-                type="button"
-                aria-label="Basculer entre Sans fin et Sprint"
-            >
-                <span id="sprint-toggle-label">SANS FIN</span>
-            </button>
-            <div id="sprint-mode-desc" class="oracle-toggle-desc">
-                Partie ouverte : progressez sans limite de lignes. En solo, un timer par niveau vous
-                pousse a avancer.
-            </div>
-        </div>
-        <div id="toggle-coop-wrap" class="toggle-oracle-wrap element-masque" aria-hidden="true">
-            <button
-                id="toggle-coop"
-                class="toggle-oracle"
-                type="button"
-                aria-label="Activer ou désactiver le mode coopératif"
-            >
-                <span id="coop-toggle-label">COOP : OFF</span>
-            </button>
-            <div class="oracle-toggle-desc">
-                J1 : WASD + Shift. J2 : Flèches + Shift droit. Deux joueurs, un plateau partagé.
-                Incompatible avec l'Oracle — voir le tutoriel au premier lancement.
-            </div>
-        </div>
-        <div id="toggle-oracle-wrap" class="toggle-oracle-wrap element-masque" aria-hidden="true">
-            <button
-                id="toggle-oracle"
-                class="toggle-oracle"
-                type="button"
-                aria-label="Activer ou désactiver l'Oracle"
-            >
-                <span id="oracle-toggle-label">ORACLE : OFF</span>
-            </button>
-            <div id="oracle-toggle-desc" class="oracle-toggle-desc">
-                Suggestions de placement et multiplicateur de score. Incompatible avec le mode Coop.
-            </div>
-        </div>
-        <div id="toggle-defi-jour-wrap" class="toggle-oracle-wrap element-masque">
-            <button id="toggle-defi-jour" class="toggle-oracle" type="button">
-                <span id="defi-jour-label">DÉFI DU JOUR : OFF</span>
-            </button>
-            <div id="defi-jour-desc" class="oracle-toggle-desc"></div>
-        </div>
-    </aside>
 </div>
 
 <!-- ========================================================

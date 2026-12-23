@@ -14,6 +14,7 @@ import {
     archi_mettreAJourInventaireUI,
     archi_mettreAJourScore,
 } from './archi-jeu.js';
+import { definirActionsGestes } from './gestes-plateau.js';
 import { attacherRepetitionBouton } from './input-repetition.js';
 
 function archiPeutRecevoirInput() {
@@ -141,4 +142,13 @@ export function initialiserInputArchi() {
     attacherArchi('btn-archi-chute-p', archiChute);
     attacherArchi('btn-archi-changer-p', archiChanger);
     attacherArchi('btn-archi-valider-p', archiValider);
+    attacherArchi('btn-archi-annuler-p', archiAnnuler);
+
+    definirActionsGestes('archi', {
+        gauche: archiDeplacerGauche,
+        droite: archiDeplacerDroite,
+        bas: archiDeplacerBas,
+        chute: archiChute,
+        tourner: archiTourner,
+    });
 }

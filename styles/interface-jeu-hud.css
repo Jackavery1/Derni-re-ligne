@@ -179,7 +179,8 @@
     opacity: 0.85;
 }
 
-#btn-pause {
+#btn-pause,
+.btn-pause-style {
     background: transparent;
     border: 1px solid var(--theme-bordure, var(--bordure));
     color: var(--theme-primaire, var(--texte-dim));
@@ -192,7 +193,8 @@
     letter-spacing: 1px;
     touch-action: manipulation;
 }
-#btn-pause:hover {
+#btn-pause:hover,
+.btn-pause-style:hover {
     border-color: var(--theme-accent, var(--cyan));
     color: var(--theme-accent, var(--cyan));
 }

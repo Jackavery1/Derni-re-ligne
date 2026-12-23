@@ -70,7 +70,7 @@ export const NOMBRE_SLIDES_LIBRE = SLIDES_LIBRE.length;
 
 /** @type {{ touche: string, action: string }[]} */
 export const CONTROLES_CLAVIER = [
-    { touche: '← →', action: 'Deplacer' },
+    { touche: '← →', action: 'Déplacer' },
     { touche: '↑ / Z', action: 'Tourner (horaire)' },
     { touche: 'X', action: 'Tourner (anti-horaire)' },
     { touche: '↓', action: 'Chute lente' },
@@ -86,8 +86,9 @@ export const CONTENUS = {
         lignes: [
             'Deux joueurs partagent UN SEUL plateau : J1 colonnes 1–5 (gauche), J2 colonnes 6–10 (droite).',
             'Schéma : [ J1 | J1 | J1 | J1 | J1 | J2 | J2 | J2 | J2 | J2 ] — une ligne ne s’efface que si les DEUX moitiés sont remplies.',
-            'J1 : WASD déplacer, W/Q tourner, Shift gauche = chute rapide, E = réserve, R = passerelle.',
-            'J2 : flèches déplacer, ↑ / Pave num. 8 tourner, Shift droit = chute rapide, Pave num. 7 = réserve, 9 = passerelle.',
+            'Au doigt : chaque joueur a ses boutons, J1 à gauche du plateau, J2 à droite.',
+            'Au clavier, J1 : Q, S, D pour déplacer, Z pour tourner, Maj gauche pour lâcher, E pour la réserve, R pour la passerelle (WASD sur un clavier anglais).',
+            'Au clavier, J2 : flèches pour déplacer et tourner, Maj droit pour lâcher, 7 du pavé numérique pour la réserve, 9 pour la passerelle.',
             'La passerelle envoie votre prochaine pièce à l’autre joueur (1 par niveau). Coordonnez-vous !',
         ],
     },
@@ -95,7 +96,7 @@ export const CONTENUS = {
         titre: 'MODE ARCHITECTE',
         lignes: [
             'Placez les pièces sans gravité automatique pour remplir l’objectif du puzzle.',
-            'Backspace annule le dernier placement. Visez la précision et le nombre minimal de pièces pour les étoiles.',
+            'La touche Retour arrière (ou le bouton ↩) annule le dernier placement. Visez la précision et le nombre minimal de pièces pour les étoiles.',
         ],
     },
     oracle: {

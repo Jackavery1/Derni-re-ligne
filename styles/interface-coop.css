@@ -100,6 +100,7 @@ body.coop-active #conteneur-principal {
 }
 
 .controles-coop {
+    display: none;
     position: fixed;
     top: 50%;
     transform: translateY(-50%);
@@ -132,7 +133,10 @@ body.coop-active #conteneur-principal {
     display: flex;
     align-items: center;
     justify-content: center;
+    -webkit-user-select: none;
     user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: none;
     -webkit-tap-highlight-color: transparent;
 }
 .btn-coop-tactile.j1 {
@@ -201,83 +205,41 @@ body.coop-active #conteneur-principal {
     -webkit-tap-highlight-color: transparent;
 }
 
-body.coop-active.controles-tactiles-actifs .btn-pause-coop-mobile {
+body.coop-active:is([data-controles='bas'], [data-controles='cotes'])
+    :is(.btn-pause-coop-mobile, #controles-coop-j1, #controles-coop-j2) {
     display: flex;
 }
-
-@media (pointer: coarse) {
-    body.coop-active .btn-pause-coop-mobile {
-        display: flex;
-    }
-}
-
-@media (max-width: 768px) {
-    body.coop-active .btn-pause-coop-mobile {
-        display: flex;
-    }
-}
-
-@media (max-height: 768px) and (orientation: landscape) {
-    body.coop-active .btn-pause-coop-mobile {
-        display: flex;
-    }
-}
-
-@media (pointer: coarse) {
-    body.coop-active #controles-coop-j1,
-    body.coop-active #controles-coop-j2 {
-        display: flex;
-    }
-    body.coop-active #interface-jeu-coop .panneau-coop {
-        display: none;
-    }
-    body.coop-active #interface-jeu-coop {
-        justify-content: center;
-    }
-}
-
-@media (max-width: 768px) {
-    body.coop-active #controles-coop-j1,
-    body.coop-active #controles-coop-j2 {
-        display: flex;
-    }
-    body.coop-active #interface-jeu-coop .panneau-coop {
-        display: none;
-    }
-    body.coop-active #interface-jeu-coop {
-        justify-content: center;
-    }
-}
-
-@media (max-height: 768px) and (orientation: landscape) {
-    body.coop-active #controles-coop-j1,
-    body.coop-active #controles-coop-j2 {
-        display: flex;
-    }
-    body.coop-active #interface-jeu-coop .panneau-coop {
-        display: none;
-    }
-    body.coop-active #interface-jeu-coop {
-        justify-content: center;
-    }
-
-    #controles-coop-j1 {
-        padding-left: max(8px, var(--safe-left));
-    }
-    #controles-coop-j2 {
-        padding-right: max(8px, var(--safe-right));
-    }
-}
-
-body.coop-active.controles-tactiles-actifs #controles-coop-j1,
-body.coop-active.controles-tactiles-actifs #controles-coop-j2 {
-    display: flex;
-}
-
-body.coop-active.controles-tactiles-actifs #interface-jeu-coop .panneau-coop {
+body.coop-active:is([data-controles='bas'], [data-controles='cotes'])
+    #interface-jeu-coop
+    .panneau-coop {
     display: none;
 }
-
-body.coop-active.controles-tactiles-actifs #interface-jeu-coop {
+body.coop-active:is([data-controles='bas'], [data-controles='cotes']) #interface-jeu-coop {
     justify-content: center;
+}
+
+@media (min-width: 769px) and (min-height: 601px) {
+    .controles-coop {
+        gap: 10px;
+    }
+    .btn-coop-tactile {
+        width: 80px;
+        height: 72px;
+        font-size: var(--typo-ui-moyen);
+    }
+    .btn-coop-petit {
+        font-size: var(--typo-ui-secondaire);
+    }
+}
+
+/* Téléphone couché : sept boutons ne tiennent pas l'un sous l'autre. */
+@media (max-height: 420px) {
+    body.coop-active:is([data-controles='bas'], [data-controles='cotes'])
+        :is(#controles-coop-j1, #controles-coop-j2) {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+}
+body.coop-active:is([data-controles='bas'], [data-controles='cotes']) #conteneur-principal-coop {
+    padding-top: calc(var(--safe-top) + 56px);
 }

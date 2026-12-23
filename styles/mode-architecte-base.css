@@ -12,7 +12,8 @@
     height: 100dvh;
     overflow: visible;
     box-sizing: border-box;
-    padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+    padding: var(--safe-top) var(--safe-right) calc(var(--safe-bottom) + var(--controles-bas, 0px))
+        var(--safe-left);
 }
 
 #conteneur-principal-archi.element-masque {

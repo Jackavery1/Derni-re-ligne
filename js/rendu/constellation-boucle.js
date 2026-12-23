@@ -9,8 +9,6 @@ import {
     obtenirBiomeChoisi,
     obtenirCanvasConstellation,
     obtenirCtxConstellation,
-    obtenirPanConstellationX,
-    obtenirPanConstellationY,
     obtenirSourisCX,
     obtenirSourisCY,
     obtenirBiomeHover,
@@ -32,8 +30,8 @@ export function boucleConstellation(timestamp) {
     const w = canvasConst.width;
     const h = canvasConst.height;
     const parallax = window.innerWidth <= 768 ? 36 : 18;
-    const offsetCamX = (obtenirSourisCX() / w - 0.5) * parallax + obtenirPanConstellationX();
-    const offsetCamY = (obtenirSourisCY() / h - 0.5) * parallax + obtenirPanConstellationY();
+    const offsetCamX = (obtenirSourisCX() / w - 0.5) * parallax;
+    const offsetCamY = (obtenirSourisCY() / h - 0.5) * parallax;
 
     dessinerFondBiomeConstellationCache(ctxConst, w, h, obtenirBiomeChoisi() ?? 'classique');
 

@@ -12,24 +12,14 @@
             NOUVELLE PARTIE ?
         </p>
         <p id="dialog-nouvelle-partie-texte" class="dialog-nouvelle-partie-texte">
-            Toute la progression sera effacée : campagne, cutscenes, modes débloqués, codex,
-            achievements et records. Vos réglages (volume, touches, accessibilité) seront conservés.
+            Toute la progression sera effacée : campagne, scènes, modes débloqués, codex, succès et
+            records. Vos réglages (volume, touches, accessibilité) seront conservés.
         </p>
         <div class="dialog-nouvelle-partie-actions">
-            <button
-                type="button"
-                id="btn-annuler-nouvelle-partie"
-                class="bouton discret"
-                aria-label="Annuler la nouvelle partie"
-            >
+            <button type="button" id="btn-annuler-nouvelle-partie" class="bouton discret">
                 ANNULER
             </button>
-            <button
-                type="button"
-                id="btn-confirm-nouvelle-partie"
-                class="bouton bouton-danger"
-                aria-label="Confirmer la nouvelle partie"
-            >
+            <button type="button" id="btn-confirm-nouvelle-partie" class="bouton bouton-danger">
                 OUI, RECOMMENCER
             </button>
         </div>
@@ -76,20 +66,10 @@
             effaces.
         </p>
         <div class="dialog-nouvelle-partie-actions">
-            <button
-                type="button"
-                id="btn-annuler-recommencer-partie"
-                class="bouton discret"
-                aria-label="Annuler le recommencement"
-            >
+            <button type="button" id="btn-annuler-recommencer-partie" class="bouton discret">
                 ANNULER
             </button>
-            <button
-                type="button"
-                id="btn-confirm-recommencer-partie"
-                class="bouton bouton-danger"
-                aria-label="Confirmer le recommencement"
-            >
+            <button type="button" id="btn-confirm-recommencer-partie" class="bouton bouton-danger">
                 OUI, RECOMMENCER
             </button>
         </div>
@@ -225,6 +205,52 @@
         </div>
         <ul id="panneau-detail-meta" class="panneau-detail-meta element-masque"></ul>
         <p id="panneau-detail-condition" class="panneau-detail-condition element-masque"></p>
+        <div
+            id="sel-barre-modes"
+            class="sel-barre-modes element-masque"
+            aria-hidden="true"
+            role="group"
+            aria-labelledby="sel-barre-modes-titre"
+        >
+            <p id="sel-barre-modes-titre" class="sel-barre-modes-titre">Mode de jeu</p>
+            <div id="toggle-sprint-wrap" class="toggle-oracle-wrap">
+                <button id="toggle-sprint" class="toggle-oracle" type="button">
+                    <span id="sprint-toggle-label">SANS FIN</span>
+                </button>
+                <div id="sprint-mode-desc" class="oracle-toggle-desc">
+                    Partie ouverte : progressez sans limite de lignes. En solo, un timer par niveau
+                    vous pousse à avancer.
+                </div>
+            </div>
+            <div id="toggle-coop-wrap" class="toggle-oracle-wrap element-masque" aria-hidden="true">
+                <button id="toggle-coop" class="toggle-oracle" type="button">
+                    <span id="coop-toggle-label">COOP : OFF</span>
+                </button>
+                <div class="oracle-toggle-desc">
+                    Deux joueurs, un plateau partagé, chacun sa moitié. Au doigt ou au clavier.
+                    Incompatible avec l'Oracle — voir le tutoriel au premier lancement.
+                </div>
+            </div>
+            <div
+                id="toggle-oracle-wrap"
+                class="toggle-oracle-wrap element-masque"
+                aria-hidden="true"
+            >
+                <button id="toggle-oracle" class="toggle-oracle" type="button">
+                    <span id="oracle-toggle-label">ORACLE : OFF</span>
+                </button>
+                <div id="oracle-toggle-desc" class="oracle-toggle-desc">
+                    Suggestions de placement et multiplicateur de score. Incompatible avec le mode
+                    Coop.
+                </div>
+            </div>
+            <div id="toggle-defi-jour-wrap" class="toggle-oracle-wrap element-masque">
+                <button id="toggle-defi-jour" class="toggle-oracle" type="button">
+                    <span id="defi-jour-label">DÉFI DU JOUR : OFF</span>
+                </button>
+                <div id="defi-jour-desc" class="oracle-toggle-desc"></div>
+            </div>
+        </div>
         <button
             type="button"
             id="btn-panneau-detail-secondaire"
