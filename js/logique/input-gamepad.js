@@ -58,7 +58,3 @@ export function mettreAJourGamepad(obtenirActions) {
         etatBoutons['stick-b'] = false;
     }
 }
-
-export function _reinitialiserEtatGamepad() {
-    for (const k of Object.keys(etatBoutons)) delete etatBoutons[k];
-}

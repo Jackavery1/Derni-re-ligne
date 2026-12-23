@@ -5,3 +5,4 @@ rapport-poids.json
 assets/cutscenes/*.meta.json
 _audit-glyphes-output/
 scripts/_*-temp.mjs
+data/histoire-textes.json

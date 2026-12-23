@@ -12,6 +12,7 @@ import {
     selectionnerBiomeVerrouilleConstellation,
     ETAT_DEBLOCAGE_MONDE_LIBRE,
     ETAT_DEBLOCAGE_META_RAPIDE,
+    choisirDifficulte,
 } from './helpers.mjs';
 
 test('réserve hold accepte une pièce via clavier', async ({ page }) => {
@@ -74,6 +75,7 @@ test('premier lancement — nouvelle partie mène à la carte histoire', async (
     await expect(page.locator('#btn-continuer')).toBeHidden();
 
     await page.locator('#btn-nouvelle-partie').click();
+    await choisirDifficulte(page);
     await passerCutsceneHistoire(page);
     await expect(page.locator('#canvas-histoire-map')).toBeVisible();
 });

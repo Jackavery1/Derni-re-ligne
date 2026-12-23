@@ -37,7 +37,7 @@ export function initialiserPartieFinEffets() {
             const {
                 lignes = 0,
                 biomeId = 'classique',
-                annonce = 'Partie terminee',
+                annonce = 'Partie terminée',
             } = payload ?? {};
             sauvegarderSnapshotProfil(lignes, biomeId);
             annoncer(annonce);

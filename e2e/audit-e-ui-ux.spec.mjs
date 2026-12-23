@@ -116,7 +116,7 @@ test.describe('audit E — UI/UX', () => {
         await page.locator('#btn-jouer').click();
         await expect(page.locator('#ecran-selection')).toHaveClass(/actif/);
         await selectionnerBiomeClavier(page);
-        await page.locator('#btn-panneau-detail-jouer').click({ force: true });
+        await page.locator('#btn-panneau-detail-jouer').click();
 
         const overlay = page.locator('#overlay-tutoriel');
         await expect(overlay).not.toHaveClass(/element-masque/);
@@ -261,7 +261,7 @@ test.describe('audit E — UI/UX', () => {
         const hasTypoVars = await page.evaluate(() => {
             const root = document.documentElement;
             const style = getComputedStyle(root);
-            const typoVars = ['--police', '--font-ui', '--police-ui'];
+            const typoVars = ['--police', '--font-ui', '--font-stats'];
             return typoVars.every((v) => style.getPropertyValue(v).trim().length > 0);
         });
         expect(hasTypoVars).toBe(true);

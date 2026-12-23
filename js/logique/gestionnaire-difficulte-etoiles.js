@@ -1,4 +1,5 @@
 ﻿import { DIFFICULTE_MONDES } from '../io/difficulte-mondes-chargement.js';
+import { adapterConfigMonde } from './mode-difficulte.js';
 import { store } from '../etat/store-jeu.js';
 
 /**
@@ -8,7 +9,10 @@ import { store } from '../etat/store-jeu.js';
  */
 export function calculerEtoiles(mondeId, etatHist) {
     const d = store.histoire.difficulte;
-    const config = DIFFICULTE_MONDES[mondeId] ?? d?.config;
+    const config =
+        d?.mondeId === mondeId && d.config
+            ? d.config
+            : adapterConfigMonde(DIFFICULTE_MONDES[mondeId] ?? d?.config);
     const suivi = d?.suiviEtoiles ?? {
         topout: true,
         comboMax: 0,
@@ -77,9 +81,9 @@ export function libelleEtoile(def) {
         case 'sans_continue':
             return 'Vainquez sans échec';
         case 'tetris':
-            return `Réussissez ${def.valeur ?? 1} Tetris`;
+            return `Réussissez ${def.valeur ?? 1} quadruplé(s) (4 lignes d'un coup)`;
         case 'tetris_triple':
-            return `Réussissez ${def.valeur ?? 3} Tetris triples`;
+            return `Réussissez ${def.valeur ?? 3} quadruplés d'affilée`;
         case 'combo':
             return `Réussissez un combo ×${def.valeur ?? 2}`;
         case 'pieces_max':

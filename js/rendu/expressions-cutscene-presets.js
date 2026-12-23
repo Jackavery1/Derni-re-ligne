@@ -95,11 +95,7 @@ export const PRESETS_BOSS = {
 export const PRESETS_SYSTEME = {
     neutre: { alerte: false, clignotement: 1 },
     alerte: { alerte: true, clignotement: 2.8 },
-};
-
-export const PRESETS_FALLBACK = {
-    veraNeutre: PRESETS_VERA.neutre,
-    distorsionMenacante: PRESETS_DISTORSION.menacante,
-    bossCalme: PRESETS_BOSS.calme,
-    systemeNeutre: PRESETS_SYSTEME.neutre,
+    content: { alerte: false, clignotement: 1 },
+    triste: { alerte: false, clignotement: 0.6 },
+    gene: { alerte: false, clignotement: 1.6 },
 };

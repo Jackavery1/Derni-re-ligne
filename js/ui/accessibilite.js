@@ -18,10 +18,6 @@ export function obtenirReduireEffetsAccessibilite() {
     return store.accessibilite.reduireEffets;
 }
 
-export function reduireEffetsAccessibiliteConfigure() {
-    return store.accessibilite.reduireEffetsConfigure;
-}
-
 export function definirReduireEffetsAccessibilite(actif, configure = true) {
     store.accessibilite.reduireEffets = actif;
     if (configure) store.accessibilite.reduireEffetsConfigure = true;

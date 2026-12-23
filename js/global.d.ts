@@ -47,13 +47,7 @@ declare global {
             };
             bufferiserInputTest?: (
                 action:
-                    | 'tourner_cw'
-                    | 'tourner_ccw'
-                    | 'hold'
-                    | 'gauche'
-                    | 'droite'
-                    | 'bas'
-                    | 'chute'
+                    'tourner_cw' | 'tourner_ccw' | 'hold' | 'gauche' | 'droite' | 'bas' | 'chute'
             ) => void;
             tickGameFeel?: (deltaMs: number) => void;
             forcerAreTest?: () => void;

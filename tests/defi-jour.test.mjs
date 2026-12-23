@@ -26,6 +26,6 @@ describe('guide mondes secrets', () => {
     it('documente miroir trame et paradoxe', () => {
         expect(obtenirGuideMondeSecret('monde_miroir')).toMatch(/Archiviste/i);
         expect(obtenirGuideMondeSecret('monde_trame')).toMatch(/transmissions/i);
-        expect(obtenirGuideMondeSecret('monde_paradoxe')).toMatch(/fin secrete/i);
+        expect(obtenirGuideMondeSecret('monde_paradoxe')).toMatch(/fin secrète/i);
     });
 });

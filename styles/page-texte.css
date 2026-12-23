@@ -1,0 +1,56 @@
+/* Pages de texte hors du jeu (confidentialite.html). */
+.page-texte {
+    margin: 0;
+    background: var(--fond);
+    color: var(--texte);
+    font-family: system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+}
+
+.page-texte main {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 4rem;
+}
+
+.page-texte h1 {
+    margin: 0 0 1rem;
+    font-size: 2rem;
+    line-height: 1.2;
+}
+
+.page-texte h2 {
+    margin: 2.25rem 0 0.5rem;
+    font-size: 1.25rem;
+    color: var(--cyan);
+}
+
+.page-texte p,
+.page-texte ul {
+    margin: 0 0 0.75rem;
+}
+
+.page-texte ul {
+    padding-left: 1.25rem;
+}
+
+.page-texte a {
+    color: var(--jaune);
+}
+
+.page-texte-resume {
+    font-size: 1.1875rem;
+}
+
+.page-texte-retour a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    margin-top: 1.5rem;
+}
+
+.page-texte-date {
+    font-size: 0.875rem;
+    color: var(--texte-secondaire);
+}

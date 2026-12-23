@@ -78,14 +78,6 @@ export function obtenirOuCreerSyncId() {
     return id;
 }
 
-export function reinitialiserSyncId() {
-    try {
-        localStorage.removeItem(CLE_SYNC_ID);
-    } catch {
-        /* ignore */
-    }
-}
-
 /** @returns {string} */
 export function obtenirPseudoLeaderboard() {
     const brut = lireStockageSync(CLE_LEADERBOARD_PSEUDO, '').trim();

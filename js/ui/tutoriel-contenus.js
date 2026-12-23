@@ -53,7 +53,7 @@ export const SLIDES_LIBRE = [
     {
         titre: 'SCORE ET PROGRESSION',
         lignes: [
-            'Tetris, combos et back-to-back multiplient les points. Battez vos records par biome.',
+            'Quadruplés, combos et back-to-back multiplient les points. Battez vos records par biome.',
             'Les reliques apparaissent après un nombre de pièces — le compteur est affiché sous NEXT.',
         ],
     },
@@ -75,7 +75,7 @@ export const CONTROLES_CLAVIER = [
     { touche: 'X', action: 'Tourner (anti-horaire)' },
     { touche: '↓', action: 'Chute lente' },
     { touche: 'ESPACE', action: 'Chute rapide' },
-    { touche: 'C / ⇧', action: 'Reserve (hold)' },
+    { touche: 'C / ⇧', action: 'Réserve (hold)' },
     { touche: 'P / Échap', action: 'Pause' },
 ];
 
@@ -85,35 +85,35 @@ export const CONTENUS = {
         titre: 'MODE COOPÉRATIF',
         lignes: [
             'Deux joueurs partagent UN SEUL plateau : J1 colonnes 1–5 (gauche), J2 colonnes 6–10 (droite).',
-            'Schema : [ J1 | J1 | J1 | J1 | J1 | J2 | J2 | J2 | J2 | J2 ] — une ligne ne s’efface que si les DEUX moities sont remplies.',
-            'J1 : WASD deplacer, W/Q tourner, Shift gauche = chute rapide, E = reserve, R = passerelle.',
-            'J2 : fleches deplacer, ↑ / Pave num. 8 tourner, Shift droit = chute rapide, Pave num. 7 = reserve, 9 = passerelle.',
-            'La passerelle envoie votre prochaine piece à l’autre joueur (1 par niveau). Coordonnez-vous !',
+            'Schéma : [ J1 | J1 | J1 | J1 | J1 | J2 | J2 | J2 | J2 | J2 ] — une ligne ne s’efface que si les DEUX moitiés sont remplies.',
+            'J1 : WASD déplacer, W/Q tourner, Shift gauche = chute rapide, E = réserve, R = passerelle.',
+            'J2 : flèches déplacer, ↑ / Pave num. 8 tourner, Shift droit = chute rapide, Pave num. 7 = réserve, 9 = passerelle.',
+            'La passerelle envoie votre prochaine pièce à l’autre joueur (1 par niveau). Coordonnez-vous !',
         ],
     },
     architecte: {
         titre: 'MODE ARCHITECTE',
         lignes: [
-            'Placez les pieces sans gravite automatique pour remplir l’objectif du puzzle.',
-            'Backspace annule le dernier placement. Visez la precision et le nombre minimal de pieces pour les etoiles.',
+            'Placez les pièces sans gravité automatique pour remplir l’objectif du puzzle.',
+            'Backspace annule le dernier placement. Visez la précision et le nombre minimal de pièces pour les étoiles.',
         ],
     },
     oracle: {
         titre: 'MODE ORACLE',
         lignes: [
-            'L’Oracle suggere un placement optimal pour la piece en cours (fantome cyan).',
-            'Suivez la suggestion : bonus de score. Ignorez-la avec succes : multiplicateur jusqu’a ×5.0.',
-            'Echouez en ignorant : le multiplicateur retombe a ×1.0. Ideal pour les joueurs avances !',
-            'Disponible apres le boss Avant-Garde. Activez-le depuis le menu ou en partie.',
+            'L’Oracle suggère un placement optimal pour la pièce en cours (fantôme cyan).',
+            'Suivez la suggestion : bonus de score. Ignorez-la avec succès : multiplicateur jusqu’a ×5.0.',
+            'Échouez en ignorant : le multiplicateur retombe a ×1.0. Idéal pour les joueurs avances !',
+            'Disponible après le boss Avant-Garde. Activez-le depuis le menu ou en partie.',
         ],
     },
     distorsion: {
-        titre: 'ENTRAINEMENT — PUIS DISTORSION',
+        titre: 'ENTRAÎNEMENT — PUIS DISTORSION',
         lignes: [
-            "L'Avant-Garde est un combat d'entrainement : PV reduits, attaques ralenties.",
-            'La Distorsion a 3 phases : rangees de braise, glace + glitch, puis distorsion du plateau.',
+            "L'Avant-Garde est un combat d'entraînement : PV réduits, attaques ralenties.",
+            'La Distorsion a 3 phases : rangées de braise, glace + glitch, puis distorsion du plateau.',
             'Observez la jauge de vie et anticipez les changements de phase a 50 % et 25 % des PV.',
-            "Validez l'entrainement avant d'affronter la finale.",
+            "Validez l'entraînement avant d'affronter la finale.",
         ],
     },
 };

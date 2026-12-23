@@ -22,21 +22,10 @@
 }
 
 /* S'assurer que le contenu existant (portrait + texte) passe au-dessus */
-.cutscene-contenu,
-.cutscene-nom,
-#canvas-cutscene-portrait,
-.histoire-cutscene-lignes,
 .cutscene-controles,
-.cutscene-portrait-zone,
-.cutscene-texte-zone,
-.cutscene-lignes,
 .cutscene-progress {
     position: relative;
     z-index: 2;
-}
-
-.cutscene-fond-overlay {
-    z-index: 1;
 }
 
 #ecran-histoire-cutscene:has(.cutscene-bg-canvas),
@@ -45,13 +34,13 @@
     animation: none;
 }
 
-#ecran-histoire-cutscene:has(.cutscene-bg-canvas) .cutscene-fond-overlay,
-#ecran-histoire-cutscene.cutscene-scene-image .cutscene-fond-overlay {
-    background: transparent !important;
-}
-
 #ecran-histoire-cutscene.ecran.actif {
+    --largeur-portrait: clamp(170px, min(18vw, 30vh), 300px);
     display: grid;
+    /* Largeur fixe : sans elle, la bulle et les personnages bougent à chaque réplique. */
+    grid-template-columns: minmax(0, min(1120px, 100%));
+    justify-content: center;
+    justify-items: stretch;
     grid-template-rows:
         clamp(96px, 18vh, 180px)
         minmax(0, 1fr)
@@ -108,7 +97,10 @@
 #zone-dialogue-cutscene {
     grid-area: dialogue;
     display: grid;
-    grid-template-columns: minmax(0, 180px) minmax(0, 1fr) minmax(0, 180px);
+    grid-template-columns:
+        minmax(0, var(--largeur-portrait))
+        minmax(0, 1fr)
+        minmax(0, var(--largeur-portrait));
     gap: 0 16px;
     align-items: start;
     align-self: stretch;
@@ -162,33 +154,52 @@
 }
 
 #canvas-portrait-gauche,
+#canvas-portrait-terminal,
 #canvas-portrait-droite {
-    width: 180px;
-    height: 260px;
+    /* Halo sombre derrière chaque personnage : il se détache de tous les décors. */
+    background: radial-gradient(
+        ellipse 58% 48% at 50% 58%,
+        var(--rgba-4-4-18-0-9),
+        transparent 100%
+    );
+    width: var(--largeur-portrait);
+    height: auto;
+    aspect-ratio: 180 / 260;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: 50% 100%;
     flex-shrink: 0;
+    transform-origin: 50% 100%;
     transition:
         opacity 0.25s ease,
+        filter 0.25s ease,
         transform 0.25s ease;
 }
 
+/* Le Terminal tient la place du milieu, un peu en retrait. */
+#canvas-portrait-terminal {
+    width: calc(var(--largeur-portrait) * 0.78);
+}
+
 #canvas-portrait-gauche.parle,
+#canvas-portrait-terminal.parle,
 #canvas-portrait-droite.parle {
     opacity: 1;
+    filter: drop-shadow(0 0 1px var(--rgba-255-255-255-0-55));
     transform: translateY(0px);
 }
 
 #canvas-portrait-gauche.ecoute,
+#canvas-portrait-terminal.ecoute,
 #canvas-portrait-droite.ecoute {
-    opacity: 0.4;
-    transform: translateY(14px);
-}
-
-#canvas-portrait-gauche[data-personnage='distorsion'].ecoute,
-#canvas-portrait-droite[data-personnage='distorsion'].ecoute {
-    opacity: 0.72;
+    /* Assombri, jamais transparent : le personnage reste présent dans la scène. */
+    opacity: 1;
+    filter: brightness(0.72) saturate(0.85);
+    transform: scale(0.94);
 }
 
 #canvas-portrait-gauche.absent,
+#canvas-portrait-terminal.absent,
 #canvas-portrait-droite.absent {
     opacity: 0;
     pointer-events: none;

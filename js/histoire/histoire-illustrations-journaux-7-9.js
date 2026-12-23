@@ -36,7 +36,7 @@ export function dessinerJournal7(ctx, w, h) {
     ctx.stroke();
     // Texte "ROBO"
     ctx.fillStyle = '#ff006e';
-    ctx.font = '6px "Press Start 2P", monospace';
+    ctx.font = '600 11px Orbitron, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('ROBO.', w / 2, h * 0.78);
     ctx.restore();
@@ -97,7 +97,7 @@ export function dessinerJournal9(ctx, w, h) {
     ctx.stroke();
     // Un seul mot
     ctx.fillStyle = 'rgba(255,255,255,0.35)';
-    ctx.font = '5px "Press Start 2P", monospace';
+    ctx.font = '600 11px Orbitron, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('INACHEVÉ', w / 2, h * 0.7);
     ctx.restore();

@@ -13,7 +13,7 @@ export function afficherNotifSynchro(nbLignes) {
         1: 'SYNCHRO !',
         2: 'DOUBLE SYNCHRO !',
         3: 'TRIPLE !',
-        4: '✦ TETRIS COOP ✦',
+        4: '✦ QUADRUPLÉ COOP ✦',
     };
     const msg = messages[nbLignes] || `×${nbLignes} SYNCHRO !`;
     const notif = document.getElementById('notif-niveau');
@@ -78,7 +78,7 @@ function afficherNotifLigneEnAttenteCoop(cote) {
     if (typeof document === 'undefined') return;
     const notif = document.getElementById('notif-niveau');
     if (!notif) return;
-    notif.textContent = cote === 'j1' ? 'J1 PRET — ATTENTE J2' : 'J2 PRET — ATTENTE J1';
+    notif.textContent = cote === 'j1' ? 'J1 PRÊT — ATTENTE J2' : 'J2 PRÊT — ATTENTE J1';
     notif.classList.remove('notif-niveau-vert');
     notif.classList.add('notif-synchro');
     notif.classList.remove('visible');

@@ -8,10 +8,9 @@
             "nomAffiche": "L'ÉVEIL",
             "estBoss": false,
             "textesEntree": [
-                "Un signal. Puis la conscience.",
-                "Je suis Robo. Je viens d'être activé.",
-                "VERA me parle. Puis : connexion perdue.",
-                "Il y a quelque chose à faire."
+                "Je viens de me réveiller.",
+                "VERA m'a parlé, puis elle a été coupée.",
+                "Je vais la retrouver."
             ]
         },
         {
@@ -21,7 +20,7 @@
             "ordreGlobal": 2,
             "nomAffiche": "INFERNO",
             "estBoss": false,
-            "textesEntree": ["Le feu brûle trop fort. Plus fort que ce que ça devrait."]
+            "textesEntree": ["Il fait 900 degrés. J'ai connu des réveils plus frais."]
         },
         {
             "id": "monde_rouille",
@@ -30,7 +29,7 @@
             "ordreGlobal": 3,
             "nomAffiche": "LA ROUILLE",
             "estBoss": false,
-            "textesEntree": ["Ces machines n'auraient pas dû continuer de fonctionner."]
+            "textesEntree": ["Des machines qui travaillent pour personne. Des collègues !"]
         },
         {
             "id": "monde_boss_1",
@@ -41,8 +40,8 @@
             "estBoss": true,
             "bossId": "brasier",
             "textesEntree": [
-                "Je sens sa chaleur avant de le voir.",
-                "Le Brasier Perpétuel. Il brûle depuis plus longtemps que les mondes."
+                "Le feu a une voix.",
+                "Elle est très forte, et elle a l'air de s'ennuyer."
             ]
         },
         {
@@ -52,7 +51,7 @@
             "ordreGlobal": 5,
             "nomAffiche": "ABYSSES",
             "estBoss": false,
-            "textesEntree": ["Sous la surface, tout est plus calme."]
+            "textesEntree": ["On n'entend plus rien. Enfin, presque plus rien."]
         },
         {
             "id": "monde_foret",
@@ -61,7 +60,7 @@
             "ordreGlobal": 6,
             "nomAffiche": "LA CANOPÉE",
             "estBoss": false,
-            "textesEntree": ["La forêt me regarde. Je ne suis pas sûr de ce que ça signifie."]
+            "textesEntree": ["VERA a gravé des flèches partout. Elles se contredisent."]
         },
         {
             "id": "monde_glace",
@@ -70,7 +69,7 @@
             "ordreGlobal": 7,
             "nomAffiche": "ARCTIQUE",
             "estBoss": false,
-            "textesEntree": ["Le froid ne me dérange pas. L'immobilité, si."]
+            "textesEntree": ["Ça sonne quand je pose un bloc. Ding."]
         },
         {
             "id": "monde_boss_2",
@@ -81,9 +80,8 @@
             "estBoss": true,
             "bossId": "sentinelle",
             "textesEntree": [
-                "Elle ne bougera pas.",
-                "Elle pense que l'immobilité est la sécurité.",
-                "Elle a tort."
+                "Elle veut que je reste ici, immobile, pour toujours.",
+                "C'est gentil, mais non."
             ]
         },
         {
@@ -93,7 +91,7 @@
             "ordreGlobal": 9,
             "nomAffiche": "LE DÉSERT",
             "estBoss": false,
-            "textesEntree": ["Le désert garde tout. Même ce qu'on voudrait oublier."]
+            "textesEntree": ["VERA est passée par ici. Et elle est repartie en courant."]
         },
         {
             "id": "monde_eclipse",
@@ -102,7 +100,7 @@
             "ordreGlobal": 10,
             "nomAffiche": "L'ÉCLIPSE",
             "estBoss": false,
-            "textesEntree": ["Ce monde ne sait pas s'il fait nuit ou jour.", "Je comprends."]
+            "textesEntree": ["Moitié jour, moitié nuit. Mes capteurs protestent."]
         },
         {
             "id": "monde_cyber",
@@ -111,7 +109,10 @@
             "ordreGlobal": 11,
             "nomAffiche": "CYBER",
             "estBoss": false,
-            "textesEntree": ["Son laboratoire est ici.", "Elle a laissé quelque chose pour moi."]
+            "textesEntree": [
+                "Le laboratoire de VERA.",
+                "« Vraiment fermé », dit la porte. « Sauf Robo. »"
+            ]
         },
         {
             "id": "monde_boss_3",
@@ -122,8 +123,8 @@
             "estBoss": true,
             "bossId": "archiviste",
             "textesEntree": [
-                "Il garde les archives.",
-                "Il ne veut pas que je lise ce qu'elles contiennent."
+                "Il garde les archives de VERA.",
+                "Il veut un numéro de dossier. Je n'en ai pas."
             ]
         },
         {
@@ -133,7 +134,10 @@
             "ordreGlobal": 13,
             "nomAffiche": "FEUX D'ARTIFICE",
             "estBoss": false,
-            "textesEntree": ["Quelqu'un célèbre quelque chose.", "Je ne sais pas quoi."]
+            "textesEntree": [
+                "Quelqu'un a allumé des feux d'artifice.",
+                "Je ne sais pas qui, mais merci."
+            ]
         },
         {
             "id": "monde_cosmos",
@@ -142,7 +146,10 @@
             "ordreGlobal": 14,
             "nomAffiche": "COSMOS",
             "estBoss": false,
-            "textesEntree": ["Au bord du cosmos, il n'y a plus rien à voir.", "Sauf elle."]
+            "textesEntree": [
+                "Le bord de la carte.",
+                "Il y a quelqu'un, dans le noir. Je connais sa voix."
+            ]
         },
         {
             "id": "monde_vide",
@@ -151,25 +158,21 @@
             "ordreGlobal": 15,
             "nomAffiche": "LE VIDE",
             "estBoss": false,
-            "textesEntree": [
-                "Le Vide n'est pas vide.",
-                "Il est rempli de ce que VERA m'a laissé.",
-                "Une ligne. Incomplète. Exprès."
-            ]
+            "textesEntree": ["Elle m'avait dit de partir.", "J'ai très mal obéi."]
         },
         {
             "id": "monde_boss_4",
             "biomeId": "cosmos",
             "chapitreId": "chapitre_4",
             "ordreGlobal": 16,
-            "nomAffiche": "ENTRAINEMENT — AVANT-GARDE",
+            "nomAffiche": "L'AVANT-GARDE",
             "estBoss": true,
             "entrainement": true,
             "bossId": "avantgarde",
             "textesEntree": [
-                "Simulation de combat avant la Distorsion.",
-                "Attaques ralenties, PV réduits — apprenez le rythme.",
-                "Validez cet entraînement pour affronter la finale."
+                "L'Avant-Garde garde la dernière porte.",
+                "Elle va me montrer comment frappe La Distorsion, en plus doux.",
+                "Après ça, il faudra y aller."
             ]
         },
         {
@@ -182,9 +185,9 @@
             "bossId": "distorsion",
             "estFinale": true,
             "textesEntree": [
-                "Je comprends maintenant.",
-                "La Distorsion n'est pas mon ennemie.",
-                "Elle est ce que je deviendrais si personne ne me complétait."
+                "VERA est derrière cette porte.",
+                "La Distorsion aussi.",
+                "Je vais commencer par dire bonjour."
             ]
         },
         {
@@ -195,7 +198,7 @@
             "nomAffiche": "LE MIROIR",
             "estBoss": false,
             "estCache": true,
-            "textesEntree": ["Ceci n'aurait pas dû exister.", "Et pourtant."]
+            "textesEntree": ["Tout est à l'envers.", "Et j'entends des gens parler."]
         },
         {
             "id": "monde_trame",
@@ -206,7 +209,7 @@
             "estBoss": false,
             "estCache": true,
             "estUltraSecret": true,
-            "textesEntree": ["VERA.", "Je t'ai trouvée."]
+            "textesEntree": ["Il y a quelqu'un, assis au milieu.", "VERA ?"]
         },
         {
             "id": "monde_paradoxe",
@@ -217,7 +220,7 @@
             "estBoss": false,
             "estCache": true,
             "estUltraSecret": true,
-            "textesEntree": ["..."]
+            "textesEntree": ["Cet endroit n'est sur aucune carte."]
         }
     ],
     "JOURNAUX_VERA": [
@@ -225,14 +228,14 @@
             "id": "journal_1",
             "numero": 1,
             "titre": "TRANSMISSION 01",
-            "sousTitre": "Inferno — Jour inconnu",
+            "sousTitre": "Inferno, premier jour",
             "biomeId": "lave",
             "condition": "effacer_10_lignes_biome",
             "texte": [
-                "Je l'ai trouvé. La source.",
-                "Elle n'est pas où je croyais.",
-                "Ce n'est pas une anomalie technique.",
-                "C'est quelque chose qui souffre."
+                "Premier jour de marche. 900 degrés à l'ombre, et j'ai pris des chaussettes en laine.",
+                "Au fond, il y a quelqu'un qui brûle, et ça n'a pas l'air de l'amuser.",
+                "J'avais apporté un extincteur. J'ai eu un peu honte.",
+                "Je lui ai raconté ma journée à la place."
             ],
             "illustration": "dessinerJournalVera1"
         },
@@ -240,14 +243,14 @@
             "id": "journal_2",
             "numero": 2,
             "titre": "TRANSMISSION 02",
-            "sousTitre": "La Rouille — Atelier abandonne",
+            "sousTitre": "La Rouille, deuxième jour",
             "biomeId": "rouille",
             "condition": "effacer_8_lignes_biome",
             "texte": [
-                "Ces machines n'auraient pas dû continuer de fonctionner.",
-                "Et pourtant. Elles produisent des pièces.",
-                "Des pièces que personne ne commande.",
-                "Comme si elles attendaient quelqu'un."
+                "Des machines qui travaillent pour personne.",
+                "J'ai voulu les débrancher. Elles avaient l'air si contentes de voir quelqu'un.",
+                "Je les ai laissées allumées.",
+                "Je ferais une très mauvaise cheffe d'atelier."
             ],
             "illustration": "dessinerJournalVera2"
         },
@@ -255,14 +258,14 @@
             "id": "journal_3",
             "numero": 3,
             "titre": "TRANSMISSION 03",
-            "sousTitre": "Abysses — Profondeur 400m",
+            "sousTitre": "Abysses, troisième jour",
             "biomeId": "ocean",
             "condition": "effacer_10_lignes_biome",
             "texte": [
-                "Elle m'a répondu.",
-                "Je n'ai pas compris sa langue.",
-                "Mais j'ai compris sa douleur.",
-                "Elle n'attaque pas. Elle se défend."
+                "Elle m'a répondu !",
+                "Pas avec des mots. Elle a chanté. Faux, d'ailleurs.",
+                "Je crois qu'elle répète ce qu'elle entend, parce que personne ne lui a rien appris d'autre.",
+                "Ce soir, je lui ai chanté une berceuse. Elle n'a rien cassé de la nuit."
             ],
             "illustration": "dessinerJournalVera3"
         },
@@ -270,14 +273,14 @@
             "id": "journal_4",
             "numero": 4,
             "titre": "TRANSMISSION 04",
-            "sousTitre": "La Canopee — Quelque part en hauteur",
+            "sousTitre": "La Canopée, quatrième jour",
             "biomeId": "foret",
             "condition": "effacer_10_lignes_biome",
             "texte": [
-                "Elle m'a montré sa forme réelle.",
-                "Pas un monstre. Une accumulation.",
-                "Des millions de frustrations, cristallisées.",
-                "Qui d'entre nous aurait résisté ?"
+                "Je me suis perdue trois fois. Les flèches, c'est moi. Désolée.",
+                "Elle m'a montré à quoi elle ressemble. Je m'attendais à un monstre.",
+                "C'est une foule. Des milliers de gens qui parlent en même temps, et personne qui écoute.",
+                "J'aurais dû leur dire bonjour. J'ai pris des notes."
             ],
             "illustration": "dessinerJournalVera4"
         },
@@ -285,14 +288,14 @@
             "id": "journal_5",
             "numero": 5,
             "titre": "TRANSMISSION 05",
-            "sousTitre": "Arctique — Apres la Sentinelle",
+            "sousTitre": "Arctique, cinquième jour",
             "biomeId": "glace",
             "condition": "debloquer_apres_boss_sentinelle",
             "texte": [
-                "J'ai une théorie.",
-                "Si compléter des lignes renforce la Trame,",
-                "alors laisser une ligne incomplète l'affaiblit.",
-                "La Distorsion n'est pas née d'une erreur. Elle est née d'un choix."
+                "Une dame en armure m'a arrêtée parce que je marchais.",
+                "Elle garde ce monde gelé pour que rien n'y meure. Rien n'y vit non plus.",
+                "J'ai pensé à ce trou, dans la Trame, que je rebouche chaque matin.",
+                "Et si c'était moi qui l'empêchais de respirer ?"
             ],
             "illustration": "dessinerJournalVera5"
         },
@@ -300,7 +303,7 @@
             "id": "journal_6",
             "numero": 6,
             "titre": "TRANSMISSION 06",
-            "sousTitre": "Le Desert — Incomplet",
+            "sousTitre": "Le Désert, transmission abîmée",
             "biomeId": "desert",
             "condition": "effacer_10_lignes_biome",
             "texte": [],
@@ -311,14 +314,14 @@
             "id": "journal_7",
             "numero": 7,
             "titre": "TRANSMISSION 07",
-            "sousTitre": "CYBER — Laboratoire de VERA",
+            "sousTitre": "Cyber, sixième jour",
             "biomeId": "cyber",
             "condition": "trouver_laboratoire_vera",
             "texte": [
-                "Robo.",
-                "Si tu lis ceci, c'est que tu es arrivé jusqu'ici.",
-                "Je suis fière de toi. Je ne pensais pas que tu en serais capable.",
-                "Maintenant : je vais entrer dans la Trame. Ne m'attends pas. Je reviendrai."
+                "Robo. Si tu lis ça, tu es dans mon laboratoire, et tu as sûrement touché à la tasse.",
+                "Je pars la voir. Pas à travers un trou, cette fois. En face.",
+                "Tu te réveilles demain. Si je suis rentrée d'ici là, on prendra le thé.",
+                "Sinon, viens me chercher. S'il te plaît."
             ],
             "illustration": "dessinerJournalVera7",
             "estMessageDirect": true
@@ -327,14 +330,14 @@
             "id": "journal_8",
             "numero": 8,
             "titre": "TRANSMISSION 08",
-            "sousTitre": "Cosmos — Bord de la Trame",
+            "sousTitre": "Cosmos, septième jour",
             "biomeId": "cosmos",
             "condition": "effacer_12_lignes_biome",
             "texte": [
-                "Robo. Si tu trouves ceci,",
-                "c'est que je n'ai pas réussi à revenir.",
-                "Mais j'ai laissé quelque chose dans la Trame.",
-                "Une ligne. Incomplète. Exprès."
+                "Je suis devant sa porte depuis une heure.",
+                "J'ai répété ce que j'allais lui dire. C'était très bien. J'ai tout oublié.",
+                "Robo, si je ne ressors pas, ce n'est pas qu'elle est méchante.",
+                "C'est que je n'aurai pas eu le cœur de la laisser toute seule."
             ],
             "illustration": "dessinerJournalVera8"
         },
@@ -342,14 +345,14 @@
             "id": "journal_9",
             "numero": 9,
             "titre": "TRANSMISSION 09",
-            "sousTitre": "Le Vide — Dernier signal",
+            "sousTitre": "Le Vide, dernier signal",
             "biomeId": "vide",
             "condition": "effacer_8_lignes_biome",
             "texte": [
-                "La ligne incomplète que j'ai laissée —",
-                "c'est une porte.",
-                "Pour y entrer, tu dois faire ce qui te coûte le plus :",
-                "laisser quelque chose inachevé."
+                "J'ai laissé une ligne ouverte, tout au fond. C'est la première que j'ai trouvée.",
+                "Tu vas avoir envie de la finir. C'est comme ça que je t'ai fait.",
+                "Résiste. Ne la finis pas tout seul.",
+                "Laisser quelque chose en plan, c'est horrible, je sais. Moi aussi, je déteste ça."
             ],
             "illustration": "dessinerJournalVera9"
         }
@@ -365,8 +368,8 @@
             "attaqueIntervalleMs": 22000,
             "attaqueType": "rangee_braise",
             "portrait": "drawBossPortraitBrasier",
-            "texteApparition": "Je suis tout ce que tu as laissé brûler.",
-            "texteDefaite": "Tu... complètes... tout."
+            "texteApparition": "QUI EST LÀ ?",
+            "texteDefaite": "Ah... C'est donc ça, s'arrêter."
         },
         "sentinelle": {
             "id": "sentinelle",
@@ -380,8 +383,8 @@
             "nbColonnesGelees": 2,
             "dureeGelee": 8000,
             "portrait": "drawBossPortraitSentinelle",
-            "texteApparition": "Arrêtez. Arrêtez tout. Le gel préserve.",
-            "texteDefaite": "Le temps... ne peut pas... tout arrêter."
+            "texteApparition": "HALTE ! Plus un geste !",
+            "texteDefaite": "La glace... elle fond."
         },
         "archiviste": {
             "id": "archiviste",
@@ -405,8 +408,8 @@
                 }
             ],
             "portrait": "drawBossPortraitArchiviste",
-            "texteApparition": "Les archives ne mentent pas. Toi, si.",
-            "texteDefaite": "Erreur_404: logique_introuvable."
+            "texteApparition": "Numéro de dossier ?",
+            "texteDefaite": "Mon classement... Tout est par terre."
         },
         "avantgarde": {
             "id": "avantgarde",
@@ -420,8 +423,8 @@
             "attaqueType": "combinaison",
             "attaquesDisponibles": ["permutation_colonnes", "colonne_gelee", "inverser_controles"],
             "portrait": "drawBossPortraitAvantgarde",
-            "texteApparition": "La Distorsion t'attend. Je te prépare.",
-            "texteDefaite": "Tu... es prêt. Elle... aussi."
+            "texteApparition": "Tu es en retard. En garde.",
+            "texteDefaite": "Voilà. Tu es prêt."
         },
         "distorsion": {
             "id": "distorsion",
@@ -448,11 +451,11 @@
                 }
             ],
             "portrait": "drawBossPortraitDistorsion",
-            "texteApparition": "Enfin. Tu comprends, n'est-ce pas ? Tout cela est inutile.",
-            "texteDefaite": "J'ai... perdu... cette fois.",
-            "texteDefaite_normal": "J'ai... perdu... cette fois.",
-            "texteDefaite_vrai": "Tu m'as... complétée.",
-            "texteDefaite_secret": "VERA... dit bonjour."
+            "texteApparition": "Ne t'arrête pas au milieu.",
+            "texteDefaite": "...Tiens. C'est silencieux.",
+            "texteDefaite_normal": "...Tiens. C'est silencieux.",
+            "texteDefaite_vrai": "Tu prends... quel côté ?",
+            "texteDefaite_secret": "C'était... pour ça ?"
         }
     },
     "FINS": {
@@ -460,11 +463,9 @@
             "id": "fin_normale",
             "titre": "FIN : LE CYCLE",
             "texte": [
-                "La Distorsion est vaisseau.",
-                "La Trame tient. VERA est libre.",
-                "Dans mille ans, peut-être, quelqu'un d'autre devra refaire le chemin.",
-                "Robo pose la derniere piece. Le plateau est vide.",
-                "Pour la premiere fois, il comprend que c'etait ça, le but."
+                "La Distorsion est vaincue. VERA est libre.",
+                "Robo laisse une lumière allumée, au fond de la Trame.",
+                "Certains soirs, quelqu'un y chante. C'est un peu faux."
             ]
         },
         "fin_vraie": {
@@ -474,11 +475,9 @@
                 "mondeCache": "miroir"
             },
             "texte": [
-                "Robo n'a pas detruit La Distorsion.",
-                "Il lui a tendu la main.",
-                "La completion et l'incompletude forment un nouveau type de Trame.",
-                "Plus fragile. Plus honnête.",
-                "VERA sourit pour la premiere fois depuis longtemps."
+                "Robo n'a pas vaincu La Distorsion.",
+                "Il lui a demandé quel côté elle préférait.",
+                "Elle a choisi la droite."
             ]
         },
         "fin_secrete": {
@@ -488,11 +487,8 @@
                 "mondeCache": "trame"
             },
             "texte": [
-                "La ligne incomplete de VERA.",
-                "Robo la complete. Doucement. Sans hâte.",
-                "La Distorsion ressent quelque chose qu'elle n'a jamais ressenti :",
-                "la satisfaction d'une ligne effacee.",
-                "Elle pleure. En binaire. 0 et 1."
+                "Il manquait trois cases. Ils étaient trois.",
+                "La ligne brille toujours. Personne n'a envie de l'effacer."
             ]
         }
     }

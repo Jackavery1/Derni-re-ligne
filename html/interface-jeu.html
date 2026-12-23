@@ -12,9 +12,9 @@
     <div id="interface-echelle">
         <div id="interface-jeu">
             <!-- Panneau gauche : reserve + statistiques -->
-            <aside class="panneau" tabindex="0" aria-label="Reserve et statistiques">
+            <aside class="panneau" tabindex="0" aria-label="Réserve et statistiques">
                 <div class="section">
-                    <div class="section-titre" data-label="hold">HOLD</div>
+                    <div class="section-titre" data-label="hold">RÉSERVE</div>
                     <canvas
                         id="canvas-reserve"
                         class="canvas-preview"
@@ -39,6 +39,10 @@
                         <span id="affichage-restant">10 ▸ NIV.2</span>
                         <div id="barre-progression-wrapper">
                             <div id="barre-progression-fill"></div>
+                        </div>
+                        <div id="hud-mission" class="hud-mission element-masque">
+                            <span id="hud-mission-libelle" class="stat-label"></span>
+                            <span id="hud-mission-valeur" class="hud-mission-valeur"></span>
                         </div>
                     </div>
                     <div class="stat">
@@ -69,7 +73,7 @@
                         <span class="stat-valeur oracle-mult-vert" id="oracle-mult">×1.0</span>
                     </div>
                     <div class="stat">
-                        <span class="stat-label">DEVIATIONS</span>
+                        <span class="stat-label">DÉVIATIONS</span>
                         <span class="stat-valeur oracle-dev-val" id="oracle-dev">0</span>
                     </div>
                 </div>
@@ -131,13 +135,16 @@
                     height="640"
                     tabindex="0"
                     role="application"
-                    aria-label="Plateau de jeu Derniere Ligne, 10 colonnes sur 20 lignes"
+                    aria-label="Plateau de jeu Dernière Ligne, 10 colonnes sur 20 lignes"
                     aria-describedby="annonce-jeu"
                 ></canvas>
+                <div id="section-musique" class="section-musique" aria-hidden="true">
+                    <span id="section-musique-libelle" class="section-musique-libelle"></span>
+                </div>
             </main>
 
             <!-- Panneau droit : prochaine piece + mascotte -->
-            <aside class="panneau" tabindex="0" aria-label="Prochaine piece et mascotte">
+            <aside class="panneau" tabindex="0" aria-label="Prochaine pièce et mascotte">
                 <div class="section">
                     <div class="section-titre" data-label="next">NEXT</div>
                     <canvas
@@ -175,7 +182,7 @@
                         <div class="boss-trame-attente-libelle">STABILISATION TRAME</div>
                         <div id="boss-trame-attente-aide" class="boss-trame-attente-aide">
                             Remplissez le plateau a 50 % puis attendez 30 s sans effacer (condition
-                            secrete 4/4)
+                            secrète 4/4)
                         </div>
                         <div id="boss-trame-attente-barre" class="boss-trame-attente-barre">
                             <div id="boss-trame-attente-fill" class="boss-trame-attente-fill"></div>
@@ -231,7 +238,7 @@
 >
     <div class="objectif-panneau">
         <p class="objectif-chapitre" id="objectif-monde-chapitre">PROLOGUE</p>
-        <h2 class="objectif-monde-nom" id="objectif-monde-nom">L'EVEIL</h2>
+        <h2 class="objectif-monde-nom" id="objectif-monde-nom">L'ÉVEIL</h2>
         <p class="objectif-principal-label">OBJECTIF</p>
         <p class="objectif-principal-texte" id="objectif-principal-texte">EFFACEZ 8 LIGNES</p>
         <div class="objectif-etoiles-liste">
@@ -247,6 +254,11 @@
                 <span class="objectif-etoile-icone" aria-hidden="true">★</span>
                 <span class="objectif-etoile-libelle"></span>
             </div>
+        </div>
+        <div class="objectif-mission element-masque" id="objectif-mission">
+            <p class="objectif-mission-titre">PARTIE ABANDONNÉE À FINIR</p>
+            <p class="objectif-mission-texte" id="objectif-mission-texte"></p>
+            <p class="objectif-mission-gain" id="objectif-mission-gain"></p>
         </div>
         <button
             type="button"
@@ -267,7 +279,7 @@
     aria-labelledby="recap-monde-nom"
 >
     <div class="objectif-panneau objectif-recap">
-        <p class="objectif-recap-titre">MONDE COMPLETE</p>
+        <p class="objectif-recap-titre">MONDE COMPLÉTÉ</p>
         <h2 class="objectif-monde-nom" id="recap-monde-nom">MONDE</h2>
         <div class="objectif-recap-etoiles">
             <span id="recap-etoile-0" class="objectif-recap-etoile" aria-hidden="true">★</span>
@@ -279,7 +291,7 @@
             type="button"
             class="bouton objectif-btn-commencer"
             id="btn-recap-continuer"
-            aria-label="Continuer apres le recap"
+            aria-label="Continuer après le recap"
         >
             CONTINUER
         </button>

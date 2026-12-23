@@ -24,6 +24,7 @@ test('filtres achievements activent un bouton', async ({ page }) => {
     await attendreApplicationPrete(page);
     await page.locator('#btn-achievements').click();
     await expect(page.locator('#ecran-achievements')).toHaveClass(/actif/);
+    await expect(page.locator('#ach-galerie-grille .ach-carte').first()).toBeVisible();
     const filtreScore = page.locator('.ach-filtre-btn[data-filtre="score"]');
     await filtreScore.click();
     await expect(filtreScore).toHaveClass(/actif/);

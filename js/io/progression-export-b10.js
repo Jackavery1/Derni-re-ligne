@@ -115,7 +115,7 @@ export function importerProgressionB10(payload) {
         };
     }
     if (!bloc.donnees || typeof bloc.donnees !== 'object') {
-        return { ok: false, importes: 0, fusionnes: 0, erreur: 'Donnees manquantes' };
+        return { ok: false, importes: 0, fusionnes: 0, erreur: 'Données manquantes' };
     }
 
     let importes = 0;

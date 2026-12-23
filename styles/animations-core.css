@@ -149,25 +149,6 @@
     }
 }
 
-@keyframes feedbackOracle {
-    0% {
-        transform: translate(-50%, -50%) scale(0);
-        opacity: 0;
-    }
-    15% {
-        transform: translate(-50%, -50%) scale(1.1);
-        opacity: 1;
-    }
-    75% {
-        transform: translate(-50%, -50%) scale(1);
-        opacity: 1;
-    }
-    100% {
-        transform: translate(-50%, -50%) scale(0);
-        opacity: 0;
-    }
-}
-
 @keyframes flotterLettre {
     0%,
     100% {
@@ -243,17 +224,6 @@
     }
 }
 
-@keyframes apparitionLigneCutscene {
-    from {
-        opacity: 0;
-        transform: translateX(-6px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
 @keyframes continuer-pulse {
     0%,
     100% {
@@ -269,5 +239,12 @@
             0 0 40px var(--rgba-0-229-255-0-28),
             inset 0 1px 0 var(--rgba-255-255-255-0-1),
             inset 0 -1px 0 var(--rgba-0-0-0-0-35);
+    }
+}
+
+@keyframes apparition-replique {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
     }
 }

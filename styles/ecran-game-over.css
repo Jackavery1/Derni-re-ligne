@@ -119,7 +119,7 @@
 /* Grille des statistiques */
 .go-stats {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-2);
     width: 100%;
 }
@@ -139,7 +139,9 @@
 }
 
 .go-stat-label {
+    font-family: var(--font-ui);
     font-size: var(--typo-corps);
+    text-align: center;
     color: var(--texte-dim);
     letter-spacing: 0.08em;
 }
@@ -259,11 +261,11 @@
     }
 
     .go-boutons {
-        flex-direction: column;
+        flex-flow: row wrap;
         width: 100%;
     }
 
     .go-boutons .bouton {
-        width: 100%;
+        flex: 1 1 40%;
     }
 }

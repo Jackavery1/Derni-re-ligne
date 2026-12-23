@@ -7,6 +7,7 @@ import {
     preparerPageSansSw,
     attendreApplicationPrete,
     attendreNotificationsInitiales,
+    choisirDifficulte,
 } from './helpers-page.mjs';
 import { attendreTypewriterInactif } from './helpers-narratif.mjs';
 import { passerFluxLancementMonde } from './helpers-partie.mjs';
@@ -18,6 +19,7 @@ export async function ouvrirIntroHistoire(page) {
     await attendreApplicationPrete(page);
     await attendreNotificationsInitiales(page);
     await page.locator('#btn-nouvelle-partie').click();
+    await choisirDifficulte(page);
     await expect(page.locator('#ecran-histoire-cutscene')).toHaveClass(/actif/, {
         timeout: 20000,
     });
@@ -64,6 +66,7 @@ export async function ouvrirCarteHistoire(page, etatHistoire = ETAT_HISTOIRE_BOS
         await continuer.click();
     } else {
         await page.locator('#btn-nouvelle-partie').click();
+        await choisirDifficulte(page);
     }
     await expect(page.locator('#ecran-histoire-map')).toHaveClass(/actif/);
     await expect(page.locator('#histoire-prog-mondes')).toContainText(/\d+\/\d+\s+MONDES/i, {

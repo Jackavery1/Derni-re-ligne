@@ -1,282 +1,263 @@
-export const JOURNAUX_VERA_DIALOGUES = {
-    journal_6: [
-        { personnage: 'systeme', texte: 'TRANSMISSION 06 — INTÉGRITÉ : 31%', humeur: 'alerte' },
-        { personnage: 'vera', texte: '...pas la détruire... com—', humeur: 'glitch' },
-        {
-            personnage: 'vera',
-            texte: "—prendre ce qu'elle res—",
-            humeur: 'glitch',
-        },
-        {
-            personnage: 'systeme',
-            texte: 'SEGMENTS MANQUANTS. RECONSTRUCTION IMPOSSIBLE.',
-            humeur: 'alerte',
-        },
-        {
-            personnage: 'robo',
-            texte: "Encore un trou. Je n'aurai jamais la phrase complète.",
-            humeur: 'alerte',
-        },
-        { personnage: 'robo', texte: 'Le reste est du sable.', humeur: 'triste' },
-    ],
-};
-
-// ============================================================
-// DÉCOUVERTES LABORATOIRE VERA (CYBER)
-// ============================================================
 export const DECOUVERTE_LABO = [
-    {
-        personnage: 'narrateur',
-        scene: 'labo',
-        texte: "Les archives s'ouvrent.",
-    },
+    { personnage: 'narrateur', scene: 'labo', texte: "Le verrou saute. Un écran s'allume." },
     {
         personnage: 'vera',
         scene: 'labo',
-        texte: 'Si tu lis ceci, tu as réussi le triple Tetris. Bien joué.',
+        texte: "Quatre lignes d'un coup, trois fois de suite. Je savais que tu y arriverais. Bon. J'espérais.",
         humeur: 'douce',
     },
     {
         personnage: 'vera',
         scene: 'labo',
-        texte: "J'ai laissé une serrure algorithmique. Seule la précision l'ouvre.",
+        texte: "Assieds-toi, si tu sais t'asseoir. J'ai oublié de vérifier.",
         humeur: 'determinee',
     },
     {
         personnage: 'vera',
         scene: 'labo',
-        texte: 'Bon. Voici ce que tu dois savoir sur La Distorsion — accroche-toi.',
+        texte: "Tu vas rencontrer quelqu'un. J'ai écrit « La Distorsion » dans mes rapports, mais ce n'est pas une panne. C'est une personne. Plusieurs, même.",
         humeur: 'determinee',
     },
     {
         personnage: 'vera',
         scene: 'labo',
-        texte: "Elle n'est pas née d'une erreur. Elle est née d'un choix collectif.",
-        humeur: 'determinee',
-    },
-    {
-        personnage: 'vera',
-        scene: 'labo',
-        texte: "Des millions de joueurs, sur des millions d'années, qui abandonnaient leurs parties.",
-        humeur: 'determinee',
-    },
-    {
-        personnage: 'vera',
-        scene: 'labo',
-        texte: 'Chaque ligne incomplète laissée dans la Trame. Accumulée. Cristallisée.',
+        texte: "Chaque partie abandonnée a laissé un petit morceau ici. Un « tant pis ». Un « j'y arriverai jamais ». Il y en a des millions, et un jour, ils se sont mis à parler d'une seule voix.",
         humeur: 'inquiete',
     },
     {
         personnage: 'vera',
         scene: 'labo',
-        texte: 'Elle est la somme de toutes les frustrations. Et elle souffre.',
+        texte: "Et cette voix a mal, Robo. Tout le temps. C'est pour ça qu'elle casse tout.",
         humeur: 'inquiete',
     },
     {
         personnage: 'vera',
         scene: 'labo',
-        texte: "Je vais entrer dans la Trame pour lui parler. Ne m'attends pas. Je reviendrai, d'accord ? Je reviendrai.",
+        texte: "Je pars la voir. Je reviens, d'accord ? Ne m'attends pas pour manger. Enfin, tu ne manges pas. Tu vois ce que je veux dire.",
         humeur: 'determinee',
     },
     {
         personnage: 'robo',
         scene: 'labo',
-        texte: "... Elle savait ce qu'elle faisait.",
+        texte: 'Elle fait des blagues quand elle a peur. Je le note.',
         humeur: 'triste',
     },
 ];
 
-// ============================================================
-// FRAGMENTS SIGNAL VERA
-// ============================================================
 export const FRAGMENTS_VERA_SIGNAL = {
     apres_ocean: [
-        {
-            personnage: 'systeme',
-            texte: '> SIGNAL PARASITE — FRÉQUENCE INCONNUE',
-            humeur: 'alerte',
-        },
-        { personnage: 'vera', texte: '...Robo... tu... entends...', humeur: 'glitch' },
+        { personnage: 'systeme', texte: 'SIGNAL PARASITE. FRÉQUENCE INCONNUE.', humeur: 'alerte' },
         {
             personnage: 'vera',
-            texte: "...ne... laisse pas La Distorsion te convaincre qu'elle a... raison...",
+            texte: "...Robo... elle t'a entendu chanter, pas vrai ?...",
+            humeur: 'glitch',
+        },
+        {
+            personnage: 'vera',
+            texte: "...si elle te dit qu'elle est toute seule, c'est vrai... mais ne va pas la voir tout de suite, tu n'es pas...",
             humeur: 'inquiete',
         },
-        { personnage: 'systeme', texte: '> SIGNAL PERDU', humeur: 'alerte' },
+        { personnage: 'systeme', texte: 'SIGNAL PERDU', humeur: 'alerte' },
     ],
 
     apres_foret: [
         {
             personnage: 'systeme',
-            texte: '> INTERFÉRENCE DÉTECTÉE — 0.3 SECONDES',
+            texte: 'INTERFÉRENCE DÉTECTÉE. DURÉE : 3 SECONDES.',
             humeur: 'alerte',
         },
         {
             personnage: 'vera',
-            texte: "...dans la Trame... elle n'est pas seule... il y a... autre chose...",
+            texte: "...ils sont des milliers, là-dedans... ils parlent tous en même temps, et personne n'écoute...",
             humeur: 'inquiete',
         },
-        {
-            personnage: 'systeme',
-            texte: '> SIGNAL CORROMPU — ANALYSE IMPOSSIBLE',
-            humeur: 'alerte',
-        },
+        { personnage: 'systeme', texte: 'SIGNAL PERDU', humeur: 'alerte' },
     ],
 
     apres_glace: [
         {
             personnage: 'systeme',
-            texte: '> TRANSMISSION PARTIELLE — ORIGINE : SECTEUR OMEGA',
+            texte: 'TRANSMISSION PARTIELLE. ORIGINE INCONNUE.',
             humeur: 'neutre',
         },
         {
             personnage: 'vera',
-            texte: "...j'ai compris ce qu'elle cherche... ce n'est pas la destruction...",
-            humeur: 'inquiete',
+            texte: "...j'ai enfin compris ce qu'elle veut... elle ne veut pas nous détruire, elle veut juste...",
+            humeur: 'determinee',
         },
-        {
-            personnage: 'vera',
-            texte: "...c'est...",
-            humeur: 'glitch',
-        },
-        { personnage: 'systeme', texte: '> COUPURE FORCÉE PAR TIERS INCONNU', humeur: 'alerte' },
+        { personnage: 'vera', texte: "...juste qu'on...", humeur: 'glitch' },
+        { personnage: 'systeme', texte: 'COUPURE FORCÉE PAR UN TIERS', humeur: 'alerte' },
     ],
 
     apres_desert: [
-        { personnage: 'systeme', texte: '> FRAGMENT — 1.1 SECONDES', humeur: 'alerte' },
+        {
+            personnage: 'systeme',
+            texte: 'FRAGMENT RETROUVÉ. DURÉE : 4 SECONDES.',
+            humeur: 'alerte',
+        },
         {
             personnage: 'vera',
-            texte: "...je t'ai construit trop vite. J'aurais dû t'apprendre à avoir peur d'abord...",
+            texte: "...je t'ai construit trop vite... j'aurais dû t'apprendre à avoir peur d'abord...",
             humeur: 'inquiete',
         },
         {
             personnage: 'vera',
-            texte: '...mais tu as appris tout seul. Je suis désolée et fière en même temps...',
-            humeur: 'glitch',
+            texte: "...je suis désolée... et je suis fière... les deux en même temps, c'est épuisant...",
+            humeur: 'douce',
         },
-        { personnage: 'systeme', texte: '> FIN DU FRAGMENT', humeur: 'alerte' },
+        { personnage: 'systeme', texte: 'FIN DU FRAGMENT', humeur: 'alerte' },
     ],
 
     apres_eclipse: [
-        { personnage: 'systeme', texte: '> ANOMALIE — SOURCE NON IDENTIFIABLE', humeur: 'alerte' },
-        {
-            personnage: 'distorsion',
-            texte: "...laisse-le continuer. Il doit arriver jusqu'à moi...",
-            humeur: 'curieuse',
-        },
         {
             personnage: 'systeme',
-            texte: '> SIGNAL : NON-VERA. ORIGINE : INTERNE À LA TRAME.',
+            texte: 'SIGNAL ENTRANT. SOURCE NON IDENTIFIÉE.',
             humeur: 'alerte',
         },
+        {
+            personnage: 'distorsion',
+            texte: '...le petit robot... il dit bonjour à tout le monde... même aux blocs...',
+            humeur: 'curieuse',
+        },
+        { personnage: 'systeme', texte: "ATTENTION : CE N'ÉTAIT PAS VERA.", humeur: 'alerte' },
     ],
 
     apres_lave: [
-        { personnage: 'systeme', texte: '> BRUIT THERMIQUE — CANAL 7', humeur: 'alerte' },
+        { personnage: 'systeme', texte: 'BRUIT THERMIQUE SUR LE CANAL 7', humeur: 'alerte' },
         {
             personnage: 'vera',
-            texte: "...la chaleur ici... ce n'est pas du feu normal... c'est de la colère solidifiée...",
+            texte: "...la chaleur, ce n'est pas un accident... il y a quelqu'un, au fond... ne lui crie pas dessus, il...",
             humeur: 'inquiete',
         },
-        { personnage: 'systeme', texte: '> SATURATION DU CAPTEUR', humeur: 'alerte' },
+        { personnage: 'systeme', texte: 'CAPTEUR SATURÉ', humeur: 'alerte' },
     ],
 
     apres_prologue: [
-        { personnage: 'systeme', texte: '> PREMIER CONTACT — CANAL VERA', humeur: 'neutre' },
+        { personnage: 'systeme', texte: 'PREMIER SIGNAL. CANAL DE VERA.', humeur: 'neutre' },
         {
             personnage: 'vera',
-            texte: "...Robo... si tu m'entends... ne t'arrête pas après la première grille...",
+            texte: "...toutes ces lignes ! J'ai vu la lumière d'ici... continue, petit, tu es sur le bon...",
             humeur: 'douce',
         },
-        { personnage: 'systeme', texte: '> SIGNAL FAIBLE', humeur: 'alerte' },
+        { personnage: 'systeme', texte: 'SIGNAL PERDU', humeur: 'alerte' },
     ],
 
     apres_rouille: [
-        { personnage: 'systeme', texte: '> INTERFÉRENCE MÉTALLIQUE', humeur: 'alerte' },
+        { personnage: 'systeme', texte: 'INTERFÉRENCE MÉTALLIQUE', humeur: 'alerte' },
         {
             personnage: 'vera',
-            texte: '...ces machines rouillées... elles gardent la mémoire de ce qui a été abandonné...',
-            humeur: 'inquiete',
+            texte: "...si tu croises les vieilles machines, dis-leur bonjour de ma part... je leur parlais souvent... ça m'évitait de parler toute seule...",
+            humeur: 'douce',
         },
-        { personnage: 'systeme', texte: '> FIN DU FRAGMENT', humeur: 'alerte' },
+        { personnage: 'systeme', texte: 'FIN DU FRAGMENT', humeur: 'alerte' },
     ],
 
     apres_cyber: [
-        { personnage: 'systeme', texte: '> PAQUET CHIFFRÉ — CLÉ VERA', humeur: 'neutre' },
+        {
+            personnage: 'systeme',
+            texte: 'MESSAGE CHIFFRÉ. CLÉ DE VERA ACCEPTÉE.',
+            humeur: 'neutre',
+        },
         {
             personnage: 'vera',
-            texte: '...si tu lis ceci dans le réseau : ne fais pas confiance aux scores parfaits. Ils mentent par omission.',
+            texte: "...l'Archiviste va t'énerver, il énerve tout le monde... reste poli, il adore ça...",
             humeur: 'determinee',
         },
-        { personnage: 'systeme', texte: '> DÉCHIFFREMENT INTERROMPU', humeur: 'alerte' },
+        { personnage: 'systeme', texte: 'DÉCHIFFREMENT INTERROMPU', humeur: 'alerte' },
     ],
 
     apres_fuochi: [
-        { personnage: 'systeme', texte: '> ÉCHO SONORE — 0.7 SECONDES', humeur: 'alerte' },
+        { personnage: 'systeme', texte: 'ÉCHO SONORE. DURÉE : 2 SECONDES.', humeur: 'alerte' },
         {
             personnage: 'vera',
-            texte: '...ces feux... regarde-les bien... rien ne brille tout seul, ici...',
+            texte: "...le bouquet final, tu l'as vu ?... rien ne s'allume tout seul, ici... tu y réfléchiras...",
             humeur: 'douce',
         },
-        { personnage: 'systeme', texte: "> FIN DE L'ÉCHO", humeur: 'alerte' },
+        { personnage: 'systeme', texte: "FIN DE L'ÉCHO", humeur: 'alerte' },
     ],
 
     apres_cosmos: [
-        { personnage: 'systeme', texte: '> SIGNAL FAIBLE — DISTANCE : INCONNUE', humeur: 'neutre' },
+        {
+            personnage: 'systeme',
+            texte: 'SIGNAL FAIBLE. DISTANCE : TRÈS COURTE.',
+            humeur: 'neutre',
+        },
         {
             personnage: 'vera',
-            texte: '...de si loin... je vois encore ta grille... ne lâche pas quand tout devient silence...',
+            texte: "...je vois ta petite lumière, d'ici... surtout, ne l'éteins pas...",
             humeur: 'inquiete',
         },
-        { personnage: 'systeme', texte: '> DÉRIVE ORBITALE DU MESSAGE', humeur: 'alerte' },
+        { personnage: 'systeme', texte: 'SIGNAL PERDU', humeur: 'alerte' },
     ],
 
     apres_vide: [
-        { personnage: 'systeme', texte: '> SILENCE ABSOLU — 2.0 SECONDES', humeur: 'alerte' },
+        { personnage: 'systeme', texte: 'SILENCE. DURÉE : INDÉTERMINÉE.', humeur: 'alerte' },
         {
             personnage: 'vera',
-            texte: "...ici il n'y a rien... c'est le pire endroit... et pourtant tu avances...",
+            texte: "...si tu trouves une ligne avec un trou, ne la bouche pas... je t'expliquerai... c'est idiot, mais j'y tiens...",
             humeur: 'glitch',
         },
-        { personnage: 'systeme', texte: '> REPRISE DU BRUIT DE FOND', humeur: 'alerte' },
+        { personnage: 'systeme', texte: 'REPRISE DU BRUIT DE FOND', humeur: 'alerte' },
     ],
 
     apres_miroir: [
-        { personnage: 'systeme', texte: '> REFLET INSTABLE — CANAL 9', humeur: 'alerte' },
+        { personnage: 'systeme', texte: 'REFLET INSTABLE SUR LE CANAL 9', humeur: 'alerte' },
         {
             personnage: 'vera',
-            texte: "...de l'autre côté du miroir... tu as vu ce qu'elle voit... n'oublie pas que ce n'est pas toi...",
+            texte: "...tu as entendu ce qu'elle entend... ne garde pas tout ça pour toi, Robo... moi, je l'ai fait, et regarde où je suis...",
             humeur: 'inquiete',
         },
-        { personnage: 'systeme', texte: '> IMAGE INVERSÉE', humeur: 'alerte' },
+        { personnage: 'systeme', texte: 'IMAGE INVERSÉE', humeur: 'alerte' },
     ],
 
     apres_trame: [
-        { personnage: 'systeme', texte: '> DÉPÔT DANS LA TRAME — 1.4 SECONDES', humeur: 'neutre' },
+        { personnage: 'systeme', texte: 'SIGNAL CLAIR. DISTANCE : ZÉRO.', humeur: 'neutre' },
         {
             personnage: 'vera',
-            texte: "...tu as tout gardé jusqu'au bout... la phrase que j'ai laissée... tu l'as lue...",
+            texte: "Tu es venu jusqu'ici, et tu n'as rien bouché. Merci.",
             humeur: 'douce',
         },
         {
             personnage: 'vera',
-            texte: '...maintenant tu peux choisir... partir ou rester... les deux comptent...',
+            texte: "Va la voir, maintenant. Moi, je ne bouge pas. C'était une blague, Robo. Tu peux rire.",
             humeur: 'determinee',
         },
-        { personnage: 'systeme', texte: '> FIN DU DÉPÔT', humeur: 'alerte' },
+        { personnage: 'systeme', texte: 'RIRE ENREGISTRÉ', humeur: 'neutre' },
     ],
 
     apres_paradoxe: [
+        { personnage: 'systeme', texte: 'ANOMALIE : DÉFAITE VOLONTAIRE', humeur: 'alerte' },
+        {
+            personnage: 'vera',
+            texte: '...trois fois le même mur, exprès... tu fais ça depuis que tu es petit... enfin, depuis la semaine dernière...',
+            humeur: 'douce',
+        },
+        { personnage: 'systeme', texte: 'BOUCLE FERMÉE', humeur: 'neutre' },
+    ],
+};
+
+export const JOURNAUX_VERA_DIALOGUES = {
+    journal_6: [
+        { personnage: 'systeme', texte: 'TRANSMISSION 06. INTÉGRITÉ : 31 %.', humeur: 'alerte' },
+        {
+            personnage: 'vera',
+            texte: '...et surtout, ne la détruis pas, il faut la com...',
+            humeur: 'glitch',
+        },
         {
             personnage: 'systeme',
-            texte: '> ANOMALIE VOLONTAIRE — TOP NON DEMANDÉ',
+            texte: 'SEGMENT MANQUANT. RECONSTRUCTION IMPOSSIBLE.',
             humeur: 'alerte',
         },
         {
-            personnage: 'vera',
-            texte: "...tu es revenu ici sans qu'on te le demande... trois fois... c'est comme ça qu'on trouve les portes secrètes...",
-            humeur: 'douce',
+            personnage: 'robo',
+            texte: 'La combattre ? La comprendre ? La compléter ?',
+            humeur: 'alerte',
         },
-        { personnage: 'systeme', texte: '> BOUCLE PARADOXALE FERMÉE', humeur: 'alerte' },
+        {
+            personnage: 'robo',
+            texte: 'VERA, il faut vraiment que tu finisses tes phrases.',
+            humeur: 'triste',
+        },
     ],
 };

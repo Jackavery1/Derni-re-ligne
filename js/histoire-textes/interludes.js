@@ -1,105 +1,152 @@
+import { INTERLUDES_CAMPEMENT } from './interludes-campement.js';
+
 export const INTERLUDES = {
+    ...INTERLUDES_CAMPEMENT,
     interlude_gardiens: {
         scene: 'interlude_gardiens',
         lignes: [
             {
                 personnage: 'systeme',
-                texte: "ALERTE. ENTITÉ MASSIVE DÉTECTÉE AU CŒUR D'INFERNO. CLASSIFICATION : GARDIEN.",
+                texte: "ENTITÉ DÉTECTÉE AU CŒUR D'INFERNO. TAILLE : OUI.",
                 humeur: 'alerte',
             },
             {
-                personnage: 'narrateur',
-                texte: 'Avant La Distorsion, la Trame avait des gardiens. Nés des biomes eux-mêmes, pour les maintenir.',
-            },
-            {
-                personnage: 'narrateur',
-                texte: "Des siècles d'abandon les ont laissés seuls avec leur fonction. Le Brasier chauffe. La Sentinelle fige. L'Archiviste classe. Sans plus savoir pourquoi.",
-            },
-            {
-                personnage: 'narrateur',
-                texte: "La Distorsion ne les a pas créés. Elle les a trouvés — déjà cassés. Certains la servent. D'autres se servent d'elle comme excuse.",
-            },
-            {
                 personnage: 'robo',
-                texte: "Et je vais devoir passer à travers eux. Pas parce qu'ils sont mauvais. Parce qu'ils bloquent la route.",
+                texte: "« Taille : oui » ? Ce n'est pas une taille, ça.",
                 humeur: 'neutre',
             },
             {
+                personnage: 'narrateur',
+                texte: "Autrefois, chaque monde avait son gardien. Le Brasier chauffait Inferno. La Sentinelle veillait sur les glaces. L'Archiviste rangeait la mémoire.",
+            },
+            {
+                personnage: 'narrateur',
+                texte: "Puis tout le monde est parti, et personne n'a pensé à leur dire que leur journée était finie.",
+            },
+            {
+                personnage: 'systeme',
+                texte: 'NOTE DE SERVICE N° 1 : « LES GARDIENS SERONT PRÉVENUS EN TEMPS UTILE. » STATUT : BROUILLON.',
+                humeur: 'gene',
+            },
+
+            {
                 personnage: 'robo',
-                texte: "J'espère que la différence existe.",
+                texte: 'Alors il travaille depuis tout ce temps ? Sans une seule pause ?',
                 humeur: 'triste',
+            },
+            {
+                personnage: 'robo',
+                texte: 'Je vais aller lui parler. Au pire, il me fait fondre.',
+                humeur: 'content',
             },
         ],
     },
 
-    interlude_veille: {
-        scene: 'interlude_veille',
-        lignes: [
-            {
-                personnage: 'narrateur',
-                texte: 'Au seuil de la Finale. Deux silhouettes.',
-            },
-            {
-                personnage: 'avantgarde',
-                texte: "Il arrive. Tu veux que je l'arrête ?",
-                humeur: 'calme',
-            },
-            {
-                personnage: 'distorsion',
-                texte: 'Non. Je veux que tu vérifies.',
-                humeur: 'souffrante',
-            },
-            {
-                personnage: 'avantgarde',
-                texte: 'Vérifier quoi ?',
-                humeur: 'calme',
-            },
-            {
-                personnage: 'distorsion',
-                texte: "Qu'il survivra à ce que je suis. Le dernier être qui m'a vue en entier, c'était VERA. Elle n'est jamais ressortie.",
-                humeur: 'souffrante',
-            },
-            {
-                personnage: 'avantgarde',
-                texte: "Et s'il n'est pas prêt ?",
-                humeur: 'calme',
-            },
-            {
-                personnage: 'distorsion',
-                texte: 'Alors renvoie-le. Doucement. ... Je ne veux pas en casser un autre.',
-                humeur: 'souffrante',
-            },
-        ],
-    },
+    interlude_veille: [
+        {
+            personnage: 'narrateur',
+            scene: 'interlude_veille',
+            texte: 'Devant la dernière porte, deux silhouettes attendent.',
+        },
+        {
+            personnage: 'avantgarde',
+            scene: 'interlude_veille',
+            texte: 'Il arrive. Je lui dis quoi ?',
+            humeur: 'calme',
+        },
+        {
+            personnage: 'distorsion',
+            scene: 'interlude_veille',
+            texte: "Rien. Vérifie seulement qu'il est solide.",
+            humeur: 'souffrante',
+        },
+        {
+            personnage: 'avantgarde',
+            scene: 'interlude_veille',
+            texte: "Et s'il ne l'est pas ?",
+            humeur: 'calme',
+        },
+        {
+            personnage: 'distorsion',
+            scene: 'interlude_veille',
+            texte: 'Renvoie-le chez lui. Gentiment. Je ne veux pas en casser un de plus.',
+            humeur: 'souffrante',
+        },
+        {
+            personnage: 'avantgarde',
+            scene: 'interlude_veille',
+            texte: "VERA n'est pas cassée.",
+            humeur: 'calme',
+        },
+        {
+            personnage: 'distorsion',
+            scene: 'interlude_veille',
+            texte: 'Elle ne peut plus partir. Je la tiens trop fort, et je ne sais pas faire moins fort.',
+            humeur: 'souffrante',
+        },
+        {
+            personnage: 'avantgarde',
+            scene: 'interlude_veille',
+            texte: 'Tu pourrais la laisser choisir.',
+            humeur: 'calme',
+        },
+        {
+            personnage: 'distorsion',
+            scene: 'interlude_veille',
+            texte: "Je l'ai déjà fait, une fois. Elle m'a dit : « Je reviens. » C'était il y a très longtemps.",
+            humeur: 'souffrante',
+        },
+        {
+            personnage: 'avantgarde',
+            scene: 'interlude_veille',
+            texte: 'Et elle est revenue ?',
+            humeur: 'calme',
+        },
+        {
+            personnage: 'distorsion',
+            scene: 'interlude_veille',
+            texte: "...Oui. C'est bien pour ça que je ne la lâche plus.",
+            humeur: 'souffrante',
+        },
+    ],
 
     interlude_elle: {
         scene: 'interlude_elle',
         lignes: [
-            { personnage: 'narrateur', texte: 'Ailleurs. Au centre de la Trame.' },
+            { personnage: 'narrateur', texte: 'Au même moment, au centre de la Trame.' },
             {
                 personnage: 'distorsion',
-                texte: "Il avance. Il complète. Il ne casse rien d'autre que ce qu'il répare.",
+                texte: "Il a demandé au Brasier s'il avait mal. Vous avez entendu ça ?",
+                humeur: 'curieuse',
+            },
+            {
+                personnage: 'distorsion',
+                texte: 'Personne ne demande jamais.',
                 humeur: 'souffrante',
             },
             {
                 personnage: 'distorsion',
-                texte: "Les autres gardiens détruisaient ce qu'ils ne comprenaient pas. Lui, il écoute en empilant.",
-                humeur: 'souffrante',
+                texte: "C'est un piège. C'est toujours un piège.",
+                humeur: 'menacante',
             },
             {
                 personnage: 'distorsion',
-                texte: "VERA... c'est ça que tu m'envoyais ? Pas une arme. Une oreille.",
+                texte: 'Il dit bonjour aux blocs. Quel genre de piège dit bonjour aux blocs ?',
+                humeur: 'curieuse',
+            },
+            {
+                personnage: 'distorsion',
+                texte: 'Taisez-vous, toutes. On le laisse passer.',
                 humeur: 'souffrante',
             },
-            { personnage: 'distorsion', texte: 'Laissez-le passer.', humeur: 'souffrante' },
             {
                 personnage: 'systeme',
-                texte: 'ORDRE PROPAGÉ À 61% DES FRAGMENTS. 39% REFUSENT.',
+                texte: 'ORDRE SUIVI PAR 61 % DES FRAGMENTS. 39 % REFUSENT.',
                 humeur: 'alerte',
             },
             {
                 personnage: 'distorsion',
-                texte: "... Évidemment. Je ne suis même pas d'accord avec moi-même.",
+                texte: "Évidemment. Je n'arrive même pas à être d'accord avec moi-même.",
                 humeur: 'souffrante',
             },
         ],

@@ -1,4 +1,6 @@
 import { etat, obtenirCtxPreview, obtenirCanvasPreview } from '../etat/store-jeu.js';
+import { modeHistoireEnCours } from '../etat/mode-histoire.js';
+import { modeDifficulte } from '../logique/mode-difficulte.js';
 import { obtenirForme, obtenirCouleurPiece } from '../logique/piece-jeu.js';
 import { dessinerCellule } from './rendu-cellule.js';
 import { dessinerMotifsPreview } from './rendu-accessibilite.js';
@@ -49,10 +51,10 @@ export function dessinerFileNext() {
 
     if (!etat.filePieces || etat.filePieces.length === 0) return;
 
-    const nbSlots = 3;
-    const hauteurSlot = canvas.height / nbSlots;
+    const hauteurSlot = canvas.height / 3;
+    const nbVisibles = modeHistoireEnCours() ? modeDifficulte().apercus : 3;
 
-    etat.filePieces.slice(0, nbSlots).forEach((piece, index) => {
+    etat.filePieces.slice(0, nbVisibles).forEach((piece, index) => {
         if (!piece) return;
         dessinerPieceDansPreview(ctx, canvas, piece, index * hauteurSlot, hauteurSlot);
     });

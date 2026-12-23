@@ -35,24 +35,6 @@
     flex-shrink: 0;
 }
 
-.cna-difficulte {
-    font-size: max(8px, 0.5rem);
-    letter-spacing: 2px;
-    line-height: 1;
-}
-
-.cna-difficulte--1 {
-    color: var(--vert-architecte);
-}
-
-.cna-difficulte--2 {
-    color: var(--jaune);
-}
-
-.cna-difficulte--3 {
-    color: var(--rose);
-}
-
 .cna-nom {
     font-family: var(--font-titre);
     font-size: var(--typo-nom-carte);

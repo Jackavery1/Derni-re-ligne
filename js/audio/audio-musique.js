@@ -1,6 +1,9 @@
 import { GAMMES } from './audio-donnees.js';
 import { obtenirConfigMusiqueBiome } from './audio-fallback-biomes.js';
-import { creerMethodesMusiqueFichier } from './audio-fichiers-musique.js';
+import { choisirPiste, creerMethodesMusiqueFichier } from './audio-fichiers-musique.js';
+
+/** Piste du titre et de la carte (assets/musique/menu_titre). */
+export const PISTE_MENU = 'menu_titre';
 
 function genererSequence(config, biomeId, noteVersFreq) {
     const gamme = GAMMES[config.gamme] ?? GAMMES.dorien;
@@ -26,6 +29,8 @@ export function creerMethodesMusique({ calculerTempoActuel, noteVersFreq, obteni
     const multMusique = () => (typeof obtenirMultMusique === 'function' ? obtenirMultMusique() : 1);
     return /** @type {any} */ ({
         ...methodesFichier,
+        /** @type {string | null} Section jouée en campagne (voir sections-musique.js). */
+        sectionMusique: null,
         jouerNoteMusique(freq, config, volume) {
             if (!this.ctx || !this.gainMusique || this.muet) return;
             if (this.ctx.state === 'suspended') this.ctx.resume();
@@ -125,6 +130,32 @@ export function creerMethodesMusique({ calculerTempoActuel, noteVersFreq, obteni
             osc.stop(t + duree + 0.01);
         },
 
+        /** Percussions de la section : la montée se resserre, le refrain cogne. */
+        jouerRythmeSection(section, step) {
+            if (!this.ctx || !this.gainMusique || this.muet) return;
+            if (section === 'montee') {
+                if (step % 4 === 0 || (step >= 8 && step % 2 === 0)) this.jouerPercussion(420, 0.1);
+            } else if (section === 'refrain') {
+                if (step % 4 === 0) this.jouerPercussion(130, 0.34);
+                else if (step % 4 === 2) this.jouerPercussion(2400, 0.05);
+            }
+        },
+
+        jouerPercussion(freq, volume) {
+            const t = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const env = this.ctx.createGain();
+            osc.type = freq > 1000 ? 'square' : 'sine';
+            osc.frequency.setValueAtTime(freq, t);
+            osc.frequency.exponentialRampToValueAtTime(Math.max(40, freq / 3), t + 0.1);
+            env.gain.setValueAtTime(volume, t);
+            env.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+            osc.connect(env);
+            env.connect(this.gainMusique);
+            osc.start(t);
+            osc.stop(t + 0.15);
+        },
+
         tickerMusique() {
             if (!this.musiqueActive || this.muet || !this.configMusique) return;
             const config = this.configMusique;
@@ -132,9 +163,16 @@ export function creerMethodesMusique({ calculerTempoActuel, noteVersFreq, obteni
             const freq = this.sequenceActuelle[step];
             const freqB = this.seqBasse?.[step];
 
+            const section = this.sectionMusique;
             if (freq !== null && freq !== undefined) {
-                this.jouerNoteMusique(freq, config, config.volumeMelodie * multMusique());
+                const attenuation = section === 'pont' ? 0.6 : 1;
+                const volume = config.volumeMelodie * multMusique() * attenuation;
+                this.jouerNoteMusique(freq, config, volume);
+                if (section === 'refrain') {
+                    this.jouerNoteSimple(freq * 2, config.timbre, volume * 0.35, 0.16);
+                }
             }
+            this.jouerRythmeSection(section, step);
             if (freqB !== null && freqB !== undefined) {
                 this.jouerBasse(freqB, config, config.volumeBasse ?? 0.3);
             }
@@ -152,6 +190,11 @@ export function creerMethodesMusique({ calculerTempoActuel, noteVersFreq, obteni
         },
 
         demarrerMusique(biomeId, conserverPosition = false) {
+            if (biomeId === PISTE_MENU) {
+                this.musiqueActive = false;
+                this.demarrerMusiqueMenu();
+                return;
+            }
             const config = obtenirConfigMusiqueBiome(biomeId);
             if (!config) return;
 
@@ -180,17 +223,63 @@ export function creerMethodesMusique({ calculerTempoActuel, noteVersFreq, obteni
                     : this.gainMusiqueNormal * this.volumeMusique;
             }
 
-            const msParStep = 60000 / calculerTempoActuel(config.tempo) / 4;
-            if (!this.intervalMusique) {
+            const lancerSynthese = () => {
+                if (this.intervalMusique) return;
+                const msParStep = 60000 / calculerTempoActuel(config.tempo) / 4;
                 this.tickerMusique();
                 this.intervalMusique = setInterval(() => this.tickerMusique(), msParStep);
-            }
+            };
 
-            void this.tenterMusiqueFichier(biomeId);
+            // La synthèse ne joue que si aucun fichier n'existe (ou s'il est illisible).
+            if (conserverPosition || !choisirPiste(biomeId, this.mondeMusique)) {
+                lancerSynthese();
+                return;
+            }
+            void this.tenterMusiqueFichier(biomeId).then((/** @type {boolean} */ joue) => {
+                if (!joue && this.musiqueActive && this.biomeMusique === biomeId) lancerSynthese();
+            });
+        },
+
+        /**
+         * Musique du titre et de la carte : jouée seulement si le fichier existe.
+         * @returns {boolean} true si la piste est lancée ou déjà en cours
+         */
+        demarrerMusiqueMenu() {
+            if (!choisirPiste(PISTE_MENU)) return false;
+            if (!this.initialise || !this.ctx) {
+                this.attendreGestePourMenu();
+                return false;
+            }
+            if (this.biomeMusique === PISTE_MENU && this.musiqueActive) return true;
+            this.mondeMusique = null;
+            this.arreterMusique(0);
+            this.biomeMusique = PISTE_MENU;
+            this.musiqueActive = true;
+            if (this.ctx.state === 'suspended') this.ctx.resume();
+            void this.tenterMusiqueFichier(PISTE_MENU);
+            return true;
+        },
+
+        /** Les navigateurs n'autorisent le son qu'après un premier geste. */
+        attendreGestePourMenu() {
+            if (this._gesteMenuAttendu || typeof document === 'undefined') return;
+            this._gesteMenuAttendu = true;
+            const surGeste = () => {
+                document.removeEventListener('pointerdown', surGeste);
+                document.removeEventListener('keydown', surGeste);
+                this.init();
+                const surMenu = document.querySelector(
+                    '#ecran-titre.actif, #ecran-histoire-map.actif'
+                );
+                if (surMenu) this.demarrerMusiqueMenu();
+            };
+            document.addEventListener('pointerdown', surGeste);
+            document.addEventListener('keydown', surGeste);
         },
 
         relancerIntervalleMusique() {
             if (!this.musiqueActive || !this.biomeMusique || !this.configMusique) return;
+            if (!this.intervalMusique) return;
             clearInterval(this.intervalMusique);
             const msParStep = 60000 / calculerTempoActuel(this.configMusique.tempo) / 4;
             this.intervalMusique = setInterval(() => this.tickerMusique(), msParStep);
@@ -227,6 +316,7 @@ export function creerMethodesMusique({ calculerTempoActuel, noteVersFreq, obteni
         },
 
         arreterMusique(fadeDuree = 0, options = {}) {
+            this.sectionMusique = null;
             this.musiqueActive = false;
             clearInterval(this.intervalMusique);
             this.intervalMusique = null;

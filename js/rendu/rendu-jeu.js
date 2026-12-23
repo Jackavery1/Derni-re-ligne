@@ -41,7 +41,6 @@ export { dessinerPreview, dessinerFileNext } from './rendu-previews.js';
 export {
     dessinerRobo,
     demarrerBoucleRobo,
-    arreterBoucleRobo,
     definirHumeurRobo,
     definirArcEnCiel,
 } from './rendu-robo.js';

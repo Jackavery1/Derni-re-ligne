@@ -6,6 +6,10 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 
 | Version    | Date       | En bref                                                                                                 |
 | ---------- | ---------- | ------------------------------------------------------------------------------------------------------- |
+| **2.9.0**  | 2026-12-23 | Mondes rééquilibrés, trois reliques et le courant corrigés, « Recommencer » réparé, confidentialité     |
+| **2.8.0**  | 2026-12-23 | ROBO réagit en jeu, parties abandonnées à finir, dossiers du Codex, image à partager, VERA redessinée   |
+| **2.7.0**  | 2026-12-23 | Terminal retrouvé, quatre modes de difficulté, niveaux qui suivent la musique, histoire allongée        |
+| **2.6.0**  | 2026-12-22 | Dialogues réécrits, vrais visages pour les gardiens, écran titre ROBO, lisibilité, options allégées     |
 | **2.5.34** | 2026-06-27 | Audits B/C/D E2E, portrait VERA sprite, presets cutscene, mute UI, pipeline esbuild/CSS prod            |
 | **2.5.33** | 2026-06-23 | Audit A/D : bundle test hors budget, E2E post-monde texte+scène, campagne secrets narratif, docs 560 Ko |
 | **2.5.32** | 2026-06-18 | Compléments audit : yeux VERA, haptique leaderboard, E2E entrées/fin vraie, ESLint 0 warn               |
@@ -49,6 +53,116 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 | **2.0.0**  | 2026-06-04 | Jeu complet : 7-bag, SRS, hold, FX, Web Audio                                                           |
 
 ---
+
+## [2.9.0] — 2026-12-23
+
+- **Difficulté mesurée** : `scripts/simuler-campagne.mjs` fait jouer un robot dans 19 mondes. Vitesses, lignes et grilles sont réglées d'après ses résultats.
+- **Mondes** : Cyber, L'Archiviste, l'Océan et les Feux d'artifice sont adoucis ; le Désert, le Cosmos, Le Vide et L'Avant-Garde sont plus fermes.
+- **Objectifs** : garder la pile basse demande 26 à 30 pièces au lieu de 12 à 16 ; « deux lignes d'un coup » se fait 2 fois au lieu de 3 ou 4.
+- **Reliques** : le Virus ouvre les trous au lieu d'en percer, la Spore comble ses propres creux, la Bulle s'envole sans laisser de trou.
+- **Courant et distorsion** : une pièce poussée après la pose retombe sur le tas au lieu de rester suspendue.
+- **Recommencer** : en campagne, les lignes et l'objectif repartent aussi de zéro.
+- **Confidentialité** : une page explique ce que le jeu garde et où, avec un lien dans les options.
+
+## [2.8.0] — 2026-12-23
+
+### Jeu
+
+- Douze mondes ont une partie abandonnée à finir : un objectif propre (blocs à sauver, lignes multiples, pile basse, refrain). La réussir retire 20 % des lignes demandées et ouvre une fiche (`js/logique/mission-monde.js`).
+- ROBO et le Terminal commentent la partie à côté du plateau, jamais dessus. Ils se taisent pendant les combats de gardiens et à deux joueurs.
+- Le compteur de campagne affiche les lignes faites et demandées, avec sa barre.
+
+### Codex
+
+- Quatrième onglet, DOSSIERS : treize fiches, à compléter en rejouant les mondes.
+
+### Partage
+
+- Bouton PARTAGER en fin de partie : une image avec ROBO, le résultat et une phrase du Terminal (partage du téléphone, sinon téléchargement).
+
+### Personnages
+
+- VERA est dessinée dans le même style lisse que les autres. L'image en pixels `img/vera.png` est retirée.
+
+### Corrections
+
+- Les annonces de niveau n'apparaissaient pas pendant la partie (placées hors de l'écran).
+- Une mise à jour du jeu ne recharge plus la page en pleine partie : elle attend le retour à l'écran titre. La première visite ne recharge plus rien.
+- Écran de fin : libellés coupés. Fiche du Codex : texte invisible sur téléphone à l'horizontale.
+
+## [2.7.0] — 2026-12-23
+
+### Personnages
+
+- Le Terminal est de nouveau à l'écran : son écran vert d'origine, avec un visage, des pieds et cinq humeurs. Il a sa propre place et ne cache plus personne.
+- Les gardiens sont visibles dès le début de leur scène ; un halo détache chaque personnage du décor.
+- Titre « DERNIERE » de nouveau multicolore (écran titre et carte).
+
+### Difficulté
+
+- Quatre modes : facile, moyen, dur, hardcore. Choix à la nouvelle partie, modifiable depuis la carte.
+- Le mode règle la longueur du monde, la vitesse, le temps de pose, les gardiens, les pièces annoncées et la pièce fantôme (`js/logique/mode-difficulte.js`).
+- Chapitre IV et finale accélérés : ils étaient plus lents que le chapitre III.
+
+### Musique et niveaux
+
+- Le niveau suit la musique : la montée prévient, le refrain passe en SURTENSION (plus vite, points doublés, rangées qui montent), le pont ralentit.
+- Effacer des lignes pendant la montée bloque les rangées annoncées.
+- Chaque monde a sa structure ; pour les fichiers audio, les sections sont détectées automatiquement (`js/audio/sections-musique-plan.js`).
+
+### Histoire
+
+- 630 répliques au lieu de 432 : neuf haltes entre les mondes, dossiers des parties abandonnées, scènes entre gardiens.
+- Le Terminal devient un compagnon ; on apprend pourquoi la phrase de VERA a été coupée et à qui appartient la ligne au trou.
+
+### Corrections
+
+- Version publiée : le script qui prévient quand le jeu ne démarre pas n'était pas copié dans `dist/`.
+- Téléphone : chiffres et libellés en partie d'au moins 11,5 px à l'écran (6 à 9 px avant), jauge du gardien comprise ; bouton du son de nouveau accessible en paysage.
+- Téléphone : les notifications ne recouvrent plus le plateau en paysage, ni le nom du gardien à son arrivée.
+- Tourner le téléphone sur la fiche d'un monde verrouillé affichait la fiche d'un autre monde.
+- Accessibilité : le nom lu des boutons correspond au texte affiché.
+
+### Nettoyage
+
+- Une soixantaine de règles CSS, une trentaine de fonctions et deux scripts inutilisés retirés.
+- Outils de développement à jour : plus aucune alerte `npm audit` (17 avant).
+
+## [2.6.0] — 2026-12-22
+
+### Histoire
+
+- Tous les dialogues réécrits (432 répliques, voix distinctes, un fil rouge : la phrase coupée de VERA). Voir `docs/guide-narration-boss.md`.
+- Transmissions de VERA, entrées de mondes, répliques de combat et fins réécrites. Chronologie corrigée.
+- Accents rétablis partout ; le mot « Tetris » n'apparaît plus à l'écran.
+
+### Personnages et cutscenes
+
+- Le Brasier, La Sentinelle, L'Archiviste, L'Avant-Garde et La Distorsion ont un visage et de vraies humeurs.
+- Un personnage n'apparaît que lorsqu'il parle ; celui qui écoute est assombri au lieu d’être à moitié transparent.
+- La bulle et les personnages ne changent plus de place d'une réplique à l'autre.
+- Téléphone en paysage : portraits non écrasés, bulle entre les personnages, boutons dégagés.
+- Silhouettes humaines retirées de six décors.
+
+### Interface
+
+- Écran titre : ROBO devant sa ligne incomplète, titre en deux couleurs, fond de lignes à trous.
+- Carte : bouton « JOUER » vers le prochain monde, caméra centrée dessus (elle visait toujours le prologue).
+- Textes d'au moins 12 px, police pixel réservée au logo.
+- Infobulles dans le rail de notifications, sans capture du clavier ; plus d'infobulle au premier bloc.
+- Réplique du gardien sous le plateau sur téléphone, au lieu de le recouvrir.
+- Options : réglages avancés repliés, sauvegarde en ligne masquée tant qu'elle est éteinte.
+- Icônes et image de chargement refaites avec ROBO.
+
+### Corrections
+
+- Version publiée : la compression CSS cassait tous les `calc(a + b)` (marges d'encoche, bas d'écran). Elle passe par esbuild.
+- `npm run media:musique` échouait toujours : l'encodeur Opus refuse 44,1 kHz, la sortie est en 48 kHz.
+- Une infobulle ouverte sur la sélection de monde restait affichée en partie.
+- Un volume réglé à 0 revenait à 100 % au redémarrage.
+- Le défilement de la carte s'accélérait après chaque redimensionnement.
+- Plus de requêtes 404 vers des musiques absentes ; la synthèse ne se superpose plus à un fichier.
+- Musique propre à chaque gardien et au menu prise en charge (`menu_titre`, `monde_boss_1`…).
 
 ## [2.5.34] — 2026-06-27
 

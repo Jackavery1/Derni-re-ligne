@@ -1,107 +1,197 @@
+/** LA SENTINELLE — une garde en armure de glace, très à cheval sur le règlement. */
+import { etatBossDepuisParams, seedFraction } from './portrait-rendu-utils.js';
 import {
-    etatBossDepuisParams,
-    obtenirCoucheStatique,
-    seedFraction,
-} from './portrait-rendu-utils.js';
+    cadrerPortrait,
+    clignement,
+    dessinerYeux,
+    lireParamsGardien,
+    regardDepuisEtat,
+    tracerPolygone,
+} from './portrait-visage-utils.js';
 
 export const PALETTE_SENTINELLE = {
-    HEX_EXT: '#bfe6ff',
-    HEX_MID: '#7ac4f0',
-    HEX_INT: '#4aa8e8',
-    NOEUD: '#d8f0ff',
-    COEUR: '#f0faff',
-    HALO: '#a8d8f8',
-    CRISTAL: '#6ab4e0',
-    FISSURE: '#2a5070',
-    NOEUD_ETEINT: '#3a6888',
+    GLACE_CLAIRE: '#e6f7ff',
+    GLACE: '#a9d8f2',
+    GLACE_MED: '#6aa9d6',
+    GLACE_OMBRE: '#3a6f9f',
+    VISIERE: '#0b1c33',
+    YEUX: '#8ff0ff',
+    CAPE: '#27527f',
+    HAMPE: '#c9d6e6',
+    FLEUR: '#ff8fc0',
+    TIGE: '#5fd08a',
 };
 
-const _cache = new Map();
+function _dessinerCape(ctx, t) {
+    const vent = Math.sin(t * 1.1) * 3;
+    ctx.fillStyle = PALETTE_SENTINELLE.CAPE;
+    tracerPolygone(ctx, [
+        [58, 122],
+        [122, 122],
+        [148 + vent, 244],
+        [118, 238],
+        [90, 248],
+        [62, 238],
+        [32 + vent, 244],
+    ]);
+    ctx.fill();
+}
 
-/**
- * @param {CanvasRenderingContext2D} ctx
- * @param {number} cx
- * @param {number} cy
- * @param {number} r
- * @param {number} rotation
- * @param {string} couleur
- * @param {number} epaisseur
- * @param {boolean[]} noeudsActifs
- */
-function _dessinerHexagone(ctx, cx, cy, r, rotation, couleur, epaisseur, noeudsActifs) {
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(rotation);
-    ctx.strokeStyle = couleur;
-    ctx.lineWidth = epaisseur;
+function _dessinerArmure(ctx) {
+    const P = PALETTE_SENTINELLE;
+    ctx.fillStyle = P.GLACE_MED;
+    tracerPolygone(ctx, [
+        [60, 126],
+        [120, 126],
+        [112, 200],
+        [90, 214],
+        [68, 200],
+    ]);
+    ctx.fill();
+    ctx.fillStyle = P.GLACE;
+    tracerPolygone(ctx, [
+        [60, 126],
+        [90, 134],
+        [90, 214],
+        [68, 200],
+    ]);
+    ctx.fill();
+    ctx.strokeStyle = P.GLACE_CLAIRE;
+    ctx.lineWidth = 2;
     ctx.beginPath();
-    for (let i = 0; i < 6; i++) {
-        const angle = (i / 6) * Math.PI * 2 - Math.PI / 2;
-        const px = Math.cos(angle) * r;
-        const py = Math.sin(angle) * r;
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-    }
-    ctx.closePath();
+    ctx.moveTo(70, 150);
+    ctx.lineTo(90, 158);
+    ctx.lineTo(110, 150);
+    ctx.moveTo(72, 170);
+    ctx.lineTo(90, 178);
+    ctx.lineTo(108, 170);
     ctx.stroke();
 
-    for (let i = 0; i < 6; i++) {
-        const angle = (i / 6) * Math.PI * 2 - Math.PI / 2;
-        const px = Math.cos(angle) * r;
-        const py = Math.sin(angle) * r;
-        ctx.fillStyle = noeudsActifs[i]
-            ? PALETTE_SENTINELLE.NOEUD
-            : PALETTE_SENTINELLE.NOEUD_ETEINT;
-        ctx.beginPath();
-        ctx.arc(px, py, epaisseur * 1.1, 0, Math.PI * 2);
+    for (const c of [-1, 1]) {
+        ctx.fillStyle = c < 0 ? P.GLACE_CLAIRE : P.GLACE;
+        tracerPolygone(ctx, [
+            [90 + c * 26, 118],
+            [90 + c * 46, 104],
+            [90 + c * 56, 128],
+            [90 + c * 42, 146],
+            [90 + c * 26, 138],
+        ]);
         ctx.fill();
     }
+}
+
+function _dessinerCasque(ctx, etat) {
+    const P = PALETTE_SENTINELLE;
+    ctx.fillStyle = P.GLACE;
+    [-26, -13, 0, 13, 26].forEach((dx, i) => {
+        const haut = [40, 26, 10, 26, 40][i];
+        tracerPolygone(ctx, [
+            [90 + dx - 8, 62],
+            [90 + dx * 1.15, haut],
+            [90 + dx + 8, 62],
+        ]);
+        ctx.fillStyle = i % 2 ? P.GLACE_CLAIRE : P.GLACE;
+        ctx.fill();
+    });
+    ctx.fillStyle = P.GLACE;
+    tracerPolygone(ctx, [
+        [56, 56],
+        [90, 46],
+        [124, 56],
+        [128, 92],
+        [112, 120],
+        [90, 128],
+        [68, 120],
+        [52, 92],
+    ]);
+    ctx.fill();
+    ctx.fillStyle = P.GLACE_MED;
+    tracerPolygone(ctx, [
+        [90, 46],
+        [124, 56],
+        [128, 92],
+        [112, 120],
+        [90, 128],
+    ]);
+    ctx.fill();
+    ctx.fillStyle = P.VISIERE;
+    tracerPolygone(ctx, [
+        [61, 72],
+        [119, 72],
+        [122, 94],
+        [100, 108],
+        [80, 108],
+        [58, 94],
+    ]);
+    ctx.fill();
+    if (etat === 'vacillant') {
+        ctx.strokeStyle = P.GLACE_OMBRE;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(108, 50);
+        ctx.lineTo(102, 60);
+        ctx.lineTo(110, 68);
+        ctx.moveTo(74, 118);
+        ctx.lineTo(80, 134);
+        ctx.lineTo(74, 148);
+        ctx.stroke();
+    }
+}
+
+function _dessinerLance(ctx, t, etat) {
+    const P = PALETTE_SENTINELLE;
+    ctx.save();
+    ctx.translate(150, 150);
+    const angle = etat === 'agressif' ? -0.32 + Math.sin(t * 10) * 0.02 : 0.03;
+    ctx.rotate(etat === 'vacillant' ? 0.45 : angle);
+    ctx.fillStyle = P.HAMPE;
+    ctx.fillRect(-2.5, -96, 5, 186);
+    ctx.fillStyle = P.GLACE_CLAIRE;
+    tracerPolygone(ctx, [
+        [0, -134],
+        [11, -104],
+        [0, -92],
+        [-11, -104],
+    ]);
+    ctx.fill();
+    ctx.fillStyle = P.GLACE;
+    ctx.beginPath();
+    ctx.arc(0, 4, 10, 0, Math.PI * 2);
+    ctx.fill();
     ctx.restore();
 }
 
-/**
- * @param {CanvasRenderingContext2D} ctx
- * @param {number} w
- * @param {number} h
- */
-function _dessinerCoucheStatique(ctx, w, h) {
-    const cx = w * 0.5;
-    const cy = h * 0.46;
-    const s = w / 180;
+/** Une fleur sort de la glace quand la Sentinelle doute. */
+function _dessinerFleur(ctx, t) {
     const P = PALETTE_SENTINELLE;
-
-    ctx.clearRect(0, 0, w, h);
-
-    for (let i = 0; i < 10; i++) {
-        const px = cx + (seedFraction(i + 20) - 0.5) * w * 0.7;
-        const py = cy + (seedFraction(i + 30) - 0.5) * h * 0.55;
-        ctx.fillStyle = P.CRISTAL;
-        ctx.globalAlpha = 0.25 + seedFraction(i) * 0.2;
-        ctx.fillRect(px, py, 2 * s, 2 * s);
-    }
-    ctx.globalAlpha = 1;
-
-    ctx.fillStyle = P.COEUR;
-    ctx.shadowColor = P.HALO;
-    ctx.shadowBlur = 6 * s;
-    for (let i = 0; i < 4; i++) {
-        const angle = (i / 4) * Math.PI * 2 - Math.PI / 4;
-        const px = cx + Math.cos(angle) * 8 * s;
-        const py = cy + Math.sin(angle) * 8 * s;
+    const x = 40 + Math.sin(t) * 1.5;
+    ctx.strokeStyle = P.TIGE;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(40, 246);
+    ctx.quadraticCurveTo(36, 230, x, 216);
+    ctx.stroke();
+    ctx.fillStyle = P.FLEUR;
+    for (let i = 0; i < 5; i++) {
+        const a = (i / 5) * Math.PI * 2 + t * 0.2;
         ctx.beginPath();
-        ctx.arc(px, py, 2.5 * s, 0, Math.PI * 2);
+        ctx.arc(x + Math.cos(a) * 6, 212 + Math.sin(a) * 6, 4.6, 0, Math.PI * 2);
         ctx.fill();
     }
-    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#ffe28a';
+    ctx.beginPath();
+    ctx.arc(x, 212, 3.6, 0, Math.PI * 2);
+    ctx.fill();
 }
 
-/**
- * @param {number} tAnim
- * @param {boolean} effetsReduits
- */
-function _contractionAgressif(tAnim, effetsReduits) {
-    if (effetsReduits) return 1;
-    return Math.floor(tAnim * 3.5) % 2 === 0 ? 0.82 : 0.94;
+function _dessinerNeige(ctx, t, effetsReduits) {
+    ctx.fillStyle = PALETTE_SENTINELLE.GLACE_CLAIRE;
+    for (let i = 0; i < 9; i++) {
+        const prog = effetsReduits ? i / 9 : (t * 0.12 + seedFraction(i + 3)) % 1;
+        ctx.globalAlpha = 0.6 * Math.sin(prog * Math.PI);
+        ctx.fillRect(12 + seedFraction(i + 40) * 156 + Math.sin(t + i) * 4, prog * 240, 3, 3);
+    }
+    ctx.globalAlpha = 1;
 }
 
 /**
@@ -112,107 +202,32 @@ function _contractionAgressif(tAnim, effetsReduits) {
  * @param {Record<string, number | boolean | number[]> | null | undefined} params
  */
 export function dessinerPortraitSentinelleCanon(ctx, w, h, t, params) {
-    const p = params ?? {};
-    const effetsReduits = p.effetsReduits === true;
-    const tAnim = effetsReduits ? 0 : t * /** @type {number} */ (p.vitesseAnim ?? 1);
+    const { tAnim, effetsReduits, echelle, params: p } = lireParamsGardien(params, t);
     const etat = etatBossDepuisParams(p);
-    const cx = w * 0.5;
-    const cy = h * 0.46;
-    const s = w / 180;
-    const glow = /** @type {number} */ (p.glow ?? 1);
+    const P = PALETTE_SENTINELLE;
 
     ctx.clearRect(0, 0, w, h);
-
-    const statique = obtenirCoucheStatique(_cache, `${w}x${h}`, w, h, _dessinerCoucheStatique);
-    if (statique) ctx.drawImage(statique, 0, 0);
-    else _dessinerCoucheStatique(ctx, w, h);
-
-    const contract = etat === 'agressif' ? _contractionAgressif(tAnim, effetsReduits) : 1;
-    const rotExt = effetsReduits
-        ? 0
-        : tAnim * 0.08 * (etat === 'vacillant' ? (Math.floor(tAnim * 4) % 2 ? 1.6 : -0.4) : 1);
-    const rotMid = effetsReduits ? 0 : -tAnim * 0.12;
-    const rotInt = effetsReduits ? 0 : tAnim * 0.05;
-
-    const noeudsExt = [true, true, true, true, true, true];
-    const noeudsMid = [true, true, true, true, true, true];
-    const noeudsInt = [true, true, true, true, true, true];
-
-    if (etat === 'vacillant') {
-        noeudsExt[1] = false;
-        noeudsExt[4] = false;
-        noeudsMid[3] = false;
-    }
-
-    if (etat === 'agressif' && !effetsReduits) {
-        const flash = Math.floor(tAnim * 6) % 6;
-        for (let i = 0; i < 6; i++) noeudsExt[i] = i === flash;
-    }
-
-    ctx.globalAlpha = glow;
-    _dessinerHexagone(
-        ctx,
-        cx,
-        cy,
-        40 * s * contract,
-        rotExt,
-        PALETTE_SENTINELLE.HEX_EXT,
-        3.5 * s,
-        noeudsExt
-    );
-    _dessinerHexagone(
-        ctx,
-        cx,
-        cy,
-        28 * s * contract,
-        rotMid,
-        PALETTE_SENTINELLE.HEX_MID,
-        3 * s,
-        noeudsMid
-    );
-    _dessinerHexagone(
-        ctx,
-        cx,
-        cy,
-        16 * s * contract,
-        rotInt,
-        PALETTE_SENTINELLE.HEX_INT,
-        2.5 * s,
-        noeudsInt
-    );
-
-    if (etat === 'vacillant') {
-        ctx.strokeStyle = PALETTE_SENTINELLE.FISSURE;
-        ctx.lineWidth = 1 * s;
-        ctx.globalAlpha = 0.7;
-        for (let f = 0; f < 4; f++) {
-            const a = seedFraction(f + 8) * Math.PI * 2 + rotExt;
-            ctx.beginPath();
-            ctx.moveTo(cx + Math.cos(a) * 34 * s, cy + Math.sin(a) * 34 * s);
-            ctx.lineTo(cx + Math.cos(a) * 42 * s, cy + Math.sin(a) * 42 * s);
-            ctx.stroke();
-        }
-    }
-
-    const coeurAlpha =
-        etat === 'vacillant' && !effetsReduits ? 0.45 + 0.35 * Math.sin(tAnim * 3) : 1;
-    ctx.globalAlpha = coeurAlpha * glow;
-    ctx.fillStyle = etat === 'agressif' ? PALETTE_SENTINELLE.COEUR : PALETTE_SENTINELLE.COEUR;
-    for (let i = 0; i < 4; i++) {
-        const angle = (i / 4) * Math.PI * 2 - Math.PI / 4 + rotInt;
-        ctx.beginPath();
-        ctx.arc(
-            cx + Math.cos(angle) * 8 * s,
-            cy + Math.sin(angle) * 8 * s,
-            2.5 * s,
-            0,
-            Math.PI * 2
-        );
-        ctx.fill();
-    }
-    ctx.globalAlpha = 1;
+    ctx.save();
+    cadrerPortrait(ctx, w, h, 86, echelle);
+    _dessinerCape(ctx, tAnim);
+    _dessinerArmure(ctx);
+    _dessinerLance(ctx, tAnim, etat);
+    _dessinerCasque(ctx, etat);
+    dessinerYeux(ctx, 90, 88, {
+        ecart: 15,
+        rx: 7.5,
+        ry: 8.5,
+        couleur: P.YEUX,
+        fond: P.VISIERE,
+        regard: regardDepuisEtat(etat),
+        ouverture: effetsReduits ? 1 : clignement(tAnim, 1.3),
+        lueur: 10 * Number(p?.glow ?? 1),
+    });
+    if (etat === 'vacillant') _dessinerFleur(ctx, tAnim);
+    _dessinerNeige(ctx, tAnim, effetsReduits);
+    ctx.restore();
 }
 
 export function viderCachePortraitSentinelle() {
-    _cache.clear();
+    /* rendu entièrement procédural : aucun cache */
 }

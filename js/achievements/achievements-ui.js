@@ -1,5 +1,4 @@
 ﻿import { ACHIEVEMENTS } from '../achievements/achievements-donnees-chargement.js';
-import { sansAccentsE } from '../logique/texte-jeu.js';
 import { statsGlobales } from './achievements-stats.js';
 import { rendreIconeSurCanvas, rendreIconeGlitchSurCanvas } from '../rendu/icones-pixel.js';
 import {
@@ -88,7 +87,7 @@ export function genererGalerieAchievements() {
     const nb = Object.keys(statsGlobales.debloqués).length;
     const total = Object.keys(ACHIEVEMENTS).length;
     const compteur = document.getElementById('ach-compteur');
-    if (compteur) compteur.textContent = `${nb} / ${total} EXPLOITS GRAVES`;
+    if (compteur) compteur.textContent = `${nb} / ${total} EXPLOITS GRAVÉS`;
 
     for (const [, ach] of Object.entries(ACHIEVEMENTS)) {
         const debloque = !!statsGlobales.debloqués[ach.id];
@@ -116,13 +115,13 @@ export function genererGalerieAchievements() {
 
         const nomEl = document.createElement('div');
         nomEl.className = 'ach-carte-nom';
-        nomEl.textContent = sansAccentsE(debloque ? ach.nom : '???');
+        nomEl.textContent = debloque ? ach.nom : '???';
 
         const descEl = document.createElement('div');
         descEl.className = 'ach-carte-desc';
-        descEl.textContent = sansAccentsE(
-            debloque ? ach.description : obtenirTexteVerrouille(categorie, ach.description)
-        );
+        descEl.textContent = debloque
+            ? ach.description
+            : obtenirTexteVerrouille(categorie, ach.description);
 
         carte.append(iconeEl, nomEl, descEl);
 

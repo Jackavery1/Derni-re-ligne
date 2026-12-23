@@ -31,10 +31,8 @@ export {
     obtenirSeuilProchRelique,
     obtenirReliqueEnAttente,
     obtenirReliqueActive,
-    obtenirEcranActuel,
     obtenirTransitionAlpha,
     obtenirTransitionDebut,
-    obtenirTempsAmbianceDecor,
     obtenirTouchDepart,
     obtenirLockDelayRestant,
     obtenirNbLockResets,
@@ -72,8 +70,6 @@ export {
     definirDernierTimestamp,
     definirAccumulateur,
     definirTouchDepart,
-    reinitialiserTempsAmbianceDecor,
-    ajouterTempsAmbianceDecor,
 } from './store-etat-partie.js';
 
 export {

@@ -1,8 +1,8 @@
 {
     "name": "derniere-ligne",
-    "version": "2.5.34",
+    "version": "2.9.0",
     "type": "module",
-    "description": "Dernière Ligne — Tetris narratif, PWA hors-ligne",
+    "description": "Dernière Ligne — Jeu de blocs narratif, PWA hors-ligne",
     "private": true,
     "devServer": {
         "url": "http://127.0.0.1:3000",
@@ -14,7 +14,7 @@
         "node": ">=18"
     },
     "scripts": {
-        "prestart": "node scripts/exporter-donnees-json.mjs",
+        "prestart": "node scripts/exporter-donnees-json.mjs && node scripts/lister-musique.mjs",
         "pretest": "node scripts/exporter-donnees-json.mjs",
         "start": "serve . -c serve.json -l tcp://127.0.0.1:3000",
         "sync:data": "node scripts/exporter-donnees-json.mjs",
@@ -57,6 +57,7 @@
         "audit:lighthouse:mobile": "npm run build && npx --yes @lhci/cli autorun --config=lighthouserc-mobile.cjs",
         "media:icones": "node scripts/compresser-icones.mjs",
         "media:musique": "node scripts/convertir-musique.mjs",
+        "musique:liste": "node scripts/lister-musique.mjs",
         "media:sfx-boss": "node scripts/generer-sfx-boss.mjs",
         "media:scenes": "node scripts/convertir-scenes.mjs",
         "media:scenes:force": "node scripts/convertir-scenes.mjs --force",
@@ -93,7 +94,7 @@
         "madge": "^8.0.0",
         "prettier": "^3.4.2",
         "serve": "^14.2.4",
-        "sharp": "^0.34.2",
+        "sharp": "^0.35.6",
         "@fontsource/crimson-pro": "^5.2.5",
         "@fontsource/orbitron": "^5.2.5",
         "@fontsource/press-start-2p": "^5.2.5",

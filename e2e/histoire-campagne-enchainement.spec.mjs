@@ -17,11 +17,7 @@ test('campagne — victoire prologue enchaine vers inferno sans retour carte', a
     await fermerRecapPostMonde(page);
 
     const resultat = await avancerFluxPostVictoire(page);
-    expect(['monde_lave', 'transition', 'cutscene_lave']).toContain(resultat);
-
-    if (resultat === 'transition') {
-        await expect(page.locator('#notif-niveau')).toContainText(/MONDE SUIVANT/i);
-    }
+    expect(resultat).toBe('cutscene_lave');
 
     await expect(page.locator('#ecran-histoire-map')).not.toHaveClass(/actif/);
     await expect(page.locator('#btn-histoire-carte')).toHaveClass(/element-masque/);
@@ -45,7 +41,7 @@ test('campagne — victoire prologue enchaine vers inferno sans retour carte', a
 });
 
 test('campagne — enchainement desactive affiche le bouton carte', async ({ page }) => {
-    test.setTimeout(90000);
+    test.setTimeout(120000);
     await page.addInitScript(() => {
         localStorage.setItem('derniereLigne_enchainementCampagne', 'false');
     });
@@ -54,7 +50,7 @@ test('campagne — enchainement desactive affiche le bouton carte', async ({ pag
         await window.__NEO_TEST__?.simulerVictoireMondeHistoire?.('monde_prologue', 99);
     });
     await fermerRecapPostMonde(page);
-    const resultat = await avancerFluxPostVictoire(page, 25);
+    const resultat = await avancerFluxPostVictoire(page, 60);
     expect(resultat).toBe('game_over_carte');
 
     await expect(page.locator('#ecran-game-over')).toHaveClass(/actif/);

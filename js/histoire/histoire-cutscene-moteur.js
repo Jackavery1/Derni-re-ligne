@@ -1,6 +1,5 @@
 import { obtenirHistoireTextesSync } from '../io/charger-histoire-textes.js';
 import { prechargerScenes } from '../rendu/scenes-cutscene.js';
-import { prechargerPortraitsCutscene } from '../rendu/portraits-precache.js';
 import { COULEUR_PERSONNAGE, idPortraitMeta } from './histoire-cutscene-config.js';
 import {
     assurerZoneNarrationCutscene,
@@ -9,10 +8,7 @@ import {
     estLigneNarration,
     obtenirElTexteLigneCourante,
 } from './histoire-cutscene-ui.js';
-import {
-    mettreAJourPortraitsCutscene,
-    definirPersonnageParlantCutscene,
-} from './histoire-cutscene-portraits.js';
+import { mettreAJourPortraitsCutscene } from './histoire-cutscene-portraits.js';
 import {
     typewriterEstActif,
     arreterMachineAEcrire,
@@ -26,6 +22,14 @@ export function extraireLignesCutscene(entree) {
     if (!entree) return [];
     if (Array.isArray(entree)) return entree;
     return /** @type {{ lignes?: unknown[] }} */ (entree).lignes ?? [];
+}
+
+/**
+ * Espaces insécables devant la ponctuation double : un « ? » ne part jamais seul à la ligne.
+ * @param {string} texte
+ */
+export function typographierTexte(texte) {
+    return texte.replace(/ (?=[?!:;»])/g, '\u00a0').replace(/« /g, '«\u00a0');
 }
 
 /** @param {unknown} textes @param {string[] | null | undefined} personnages */
@@ -53,7 +57,9 @@ export function normaliserEntreeCutscene(textes, personnages) {
     ) {
         return {
             sceneDefaut,
-            lignes: lignesRaw.map((l) => /** @type {{ texte: string }} */ (l).texte ?? ''),
+            lignes: lignesRaw.map((l) =>
+                typographierTexte(/** @type {{ texte: string }} */ (l).texte ?? '')
+            ),
             personnages: lignesRaw.map(
                 (l, i) =>
                     /** @type {{ personnage?: string }} */ (l).personnage ??
@@ -82,7 +88,6 @@ export async function prechargerScenesCutscene(entree) {
     }
     if (ids.size === 0) {
         await Promise.all([
-            prechargerPortraitsCutscene(),
             import('../rendu/expressions-cutscene.js').then(({ prechargerPresetsExpressions }) =>
                 prechargerPresetsExpressions()
             ),
@@ -90,7 +95,6 @@ export async function prechargerScenesCutscene(entree) {
         return;
     }
     await Promise.all([
-        prechargerPortraitsCutscene(),
         prechargerScenes(ids),
         import('../rendu/expressions-cutscene.js').then(({ prechargerPresetsExpressions }) =>
             prechargerPresetsExpressions()
@@ -202,7 +206,6 @@ export function afficherProchaineLigneCutscene(session) {
     });
     if (!prep) return;
 
-    definirPersonnageParlantCutscene(personnageId);
     appliquerFondPersonnageEcran(personnageId);
     session.appliquerFondPourLigne(personnageId);
 

@@ -23,7 +23,8 @@ const INTERLUDES_PAR_MONDE = {
 function texteVersMarqueur(texte) {
     const extrait = texte.replace(/^>\s*/, '').slice(0, 40);
     const echappe = extrait.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    return new RegExp(echappe, 'i');
+    // Certaines espaces deviennent insécables à l'affichage.
+    return new RegExp(echappe.replace(/ /g, '\\s'), 'i');
 }
 
 export const CAS_FRAGMENTS_VERA = Object.entries(CLE_FRAGMENT_PAR_MONDE).map(

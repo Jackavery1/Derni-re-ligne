@@ -1,5 +1,4 @@
 import { rendreIconeSurCanvas, rendreIconeGlitchSurCanvas } from '../rendu/icones-pixel.js';
-import { sansAccentsE } from '../logique/texte-jeu.js';
 
 /**
  * @typedef {import('./ui-panneau-detail.js').ConfigPanneauDetail} ConfigPanneauDetail
@@ -65,7 +64,7 @@ function remplirDescription(el, description, typo) {
             if (!partie.trim()) continue;
             const p = document.createElement('p');
             p.className = 'panneau-detail-para';
-            p.textContent = sansAccentsE(partie.trim());
+            p.textContent = partie.trim();
             el.appendChild(p);
         }
     }
@@ -85,7 +84,7 @@ function remplirProgression(refs, progression) {
     const texte = progression.formaterTexte
         ? progression.formaterTexte(progression.actuel, progression.cible)
         : `${progression.actuel} / ${progression.cible}`;
-    if (refs.progressionTexte) refs.progressionTexte.textContent = sansAccentsE(texte);
+    if (refs.progressionTexte) refs.progressionTexte.textContent = texte;
 }
 
 /** @param {HTMLElement | null} el @param {string[] | undefined} lignes */
@@ -99,7 +98,7 @@ function remplirMeta(el, lignes) {
     el.classList.remove('element-masque');
     for (const ligne of lignes) {
         const li = document.createElement('li');
-        li.textContent = sansAccentsE(ligne);
+        li.textContent = ligne;
         el.appendChild(li);
     }
 }
@@ -107,11 +106,11 @@ function remplirMeta(el, lignes) {
 /** @param {Record<string, HTMLElement | null>} refs @param {ConfigPanneauDetail} config @param {boolean} masquerSpoiler */
 function appliquerTextesPanneau(refs, config, masquerSpoiler) {
     if (refs.titre) {
-        refs.titre.textContent = sansAccentsE(masquerSpoiler ? '???' : config.titre);
+        refs.titre.textContent = masquerSpoiler ? '???' : config.titre;
     }
     if (refs.sousTitre) {
         const st = masquerSpoiler ? '' : (config.sousTitre ?? '');
-        refs.sousTitre.textContent = sansAccentsE(st);
+        refs.sousTitre.textContent = st;
         refs.sousTitre.classList.toggle('element-masque', !st);
     }
 
@@ -126,7 +125,7 @@ function appliquerTextesPanneau(refs, config, masquerSpoiler) {
 
     if (refs.condition) {
         const cond = config.conditionTexte ?? '';
-        refs.condition.textContent = sansAccentsE(cond);
+        refs.condition.textContent = cond;
         refs.condition.classList.toggle('element-masque', !cond);
     }
 
@@ -140,7 +139,7 @@ function appliquerBoutonsPanneau(refs, config) {
         const visible = Boolean(action?.onAction) && !config.verrouille;
         refs.btnJouer.classList.toggle('element-masque', !visible);
         if (visible) {
-            refs.btnJouer.textContent = sansAccentsE(action?.libelle ?? '▶ JOUER');
+            refs.btnJouer.textContent = action?.libelle ?? '▶ JOUER';
         }
     }
 
@@ -149,7 +148,7 @@ function appliquerBoutonsPanneau(refs, config) {
         const visible = Boolean(action?.onAction);
         refs.btnSecondaire.classList.toggle('element-masque', !visible);
         if (visible) {
-            refs.btnSecondaire.textContent = sansAccentsE(action?.libelle ?? 'ACTION');
+            refs.btnSecondaire.textContent = action?.libelle ?? 'ACTION';
         }
     }
 }

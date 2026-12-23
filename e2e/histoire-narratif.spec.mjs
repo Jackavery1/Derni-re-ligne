@@ -97,7 +97,7 @@ test('interlude rouille — gardiens detectes', async ({ page }) => {
             const t = await page.evaluate(
                 () => document.getElementById('ecran-histoire-cutscene')?.textContent ?? ''
             );
-            return /GARDIEN/i.test(t);
+            return /ENTITÉ DÉTECTÉE/i.test(t);
         })
         .toBe(true);
     await assertScenePngCutsceneChargee(page, 'interlude_gardiens');
@@ -187,7 +187,7 @@ test('decouverte labo cyber — journal VERA', async ({ page }) => {
                     const texteJournal = await page
                         .locator('#histoire-journal-texte')
                         .textContent();
-                    expect(texteJournal ?? '').toMatch(/Si tu lis ceci|laboratoire|Trame/i);
+                    expect(texteJournal ?? '').toMatch(/Si tu lis ça|laboratoire|Trame/i);
                     await page.evaluate(() => {
                         document.getElementById('btn-journal-fermer')?.click();
                     });

@@ -1,5 +1,8 @@
 /** Lecture fichier assets/musique/{biomeId}.{ogg,m4a} avec fallback procédural. */
 
+import { analyserMorceau } from './sections-musique-plan.js';
+import { PISTES_DISPONIBLES } from './pistes-disponibles.js';
+
 /** @type {Map<string, AudioBuffer | null>} */
 const cacheBuffers = new Map();
 
@@ -13,6 +16,26 @@ const chargementsEnCours = new Map();
 export function urlsMusiqueFichier(biomeId) {
     const base = `assets/musique/${biomeId}`;
     return [`${base}.ogg`, `${base}.m4a`];
+}
+
+/**
+ * @param {string | null | undefined} id
+ * @returns {boolean}
+ */
+export function pisteDisponible(id) {
+    return Boolean(id) && PISTES_DISPONIBLES.includes(/** @type {string} */ (id));
+}
+
+/**
+ * Choisit la piste à jouer : celle du monde (les gardiens ont la leur), sinon celle du biome.
+ * @param {string} biomeId
+ * @param {string | null} [mondeId]
+ * @param {(id: string) => boolean} [estDisponible]
+ * @returns {string | null}
+ */
+export function choisirPiste(biomeId, mondeId = null, estDisponible = pisteDisponible) {
+    if (biomeId !== 'narratif_cutscene' && mondeId && estDisponible(mondeId)) return mondeId;
+    return estDisponible(biomeId) ? biomeId : null;
 }
 
 /**
@@ -49,6 +72,20 @@ export async function chargerBufferMusique(biomeId, ctx) {
     }
 }
 
+/** @type {WeakMap<AudioBuffer, ReturnType<typeof analyserMorceau>>} */
+const plansMorceaux = new WeakMap();
+
+/** @param {AudioBuffer} buffer */
+function obtenirPlanMorceau(buffer) {
+    if (typeof buffer?.getChannelData !== 'function') return null;
+    let plan = plansMorceaux.get(buffer);
+    if (!plan) {
+        plan = analyserMorceau(buffer);
+        plansMorceaux.set(buffer, plan);
+    }
+    return plan;
+}
+
 export function viderCacheBuffersMusique() {
     cacheBuffers.clear();
     chargementsEnCours.clear();
@@ -58,6 +95,11 @@ export function creerMethodesMusiqueFichier() {
     return {
         /** @type {AudioBufferSourceNode | null} */
         sourceFichierMusique: null,
+        /** @type {ReturnType<typeof analyserMorceau> | null} */
+        planMorceau: null,
+        debutMorceau: 0,
+        /** @type {string | null} Monde de campagne en cours, pour les pistes qui lui sont propres. */
+        mondeMusique: null,
 
         arreterLectureFichier() {
             if (!this.sourceFichierMusique) return;
@@ -67,6 +109,14 @@ export function creerMethodesMusiqueFichier() {
                 /* déjà arrêté */
             }
             this.sourceFichierMusique = null;
+            this.planMorceau = null;
+        },
+
+        /** Où en est le morceau joué, et comment il est découpé (null si synthé ou muet). */
+        obtenirPositionMorceau() {
+            if (!this.sourceFichierMusique || !this.planMorceau || !this.ctx) return null;
+            const ecoule = this.ctx.currentTime - this.debutMorceau;
+            return { plan: this.planMorceau, secondes: Math.max(0, ecoule) };
         },
 
         /**
@@ -81,6 +131,8 @@ export function creerMethodesMusiqueFichier() {
             source.connect(this.gainMusique);
             source.start(0);
             this.sourceFichierMusique = source;
+            this.debutMorceau = this.ctx.currentTime;
+            this.planMorceau = obtenirPlanMorceau(buffer);
         },
 
         /**
@@ -89,7 +141,9 @@ export function creerMethodesMusiqueFichier() {
          */
         async tenterMusiqueFichier(biomeId) {
             if (!this.ctx) return false;
-            const buffer = await chargerBufferMusique(biomeId, this.ctx);
+            const piste = choisirPiste(biomeId, this.mondeMusique);
+            if (!piste) return false;
+            const buffer = await chargerBufferMusique(piste, this.ctx);
             if (!buffer || this.biomeMusique !== biomeId || !this.musiqueActive) return false;
             clearInterval(this.intervalMusique);
             this.intervalMusique = null;

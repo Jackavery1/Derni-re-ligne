@@ -4,8 +4,9 @@ import { BOSS } from '../histoire/histoire-donnees-exports.js';
 import { store } from '../etat/store-jeu.js';
 import { obtenirEtatHistoire } from '../histoire/histoire-mondes.js';
 import { DIFFICULTE_MONDES } from '../io/difficulte-mondes-chargement.js';
+import { adapterBoss, adapterConfigMonde, modeDifficulte } from '../logique/mode-difficulte.js';
+import { libelleMission, lignesOffertes } from '../config/mission-config.js';
 import { logger } from '../io/logger.js';
-import { sansAccentsE } from '../logique/texte-jeu.js';
 import {
     demarrerSuiviMonde,
     obtenirEtoilesPersistees,
@@ -94,12 +95,12 @@ function _majEtoileSlot(id, obtenue, cachee, libelle) {
     el.classList.toggle('objectif-etoile-obtenue', obtenue);
     el.classList.toggle('objectif-etoile-cachee', cachee && !obtenue);
     const lbl = el.querySelector('.objectif-etoile-libelle');
-    if (lbl) lbl.textContent = sansAccentsE(cachee && !obtenue ? '???' : libelle);
+    if (lbl) lbl.textContent = cachee && !obtenue ? '???' : libelle;
 }
 
 /** @param {MondeHistoire} monde */
 function _remplirPanneauPreMonde(monde) {
-    const config = DIFFICULTE_MONDES[monde.id];
+    const config = adapterConfigMonde(DIFFICULTE_MONDES[monde.id]);
     if (!config) return;
 
     const etatHist = obtenirEtatHistoire();
@@ -108,11 +109,26 @@ function _remplirPanneauPreMonde(monde) {
         ? (CHAPITRES_LABEL[monde.chapitreId] ?? monde.chapitreId.toUpperCase())
         : 'MONDE SECRET';
 
-    const bossInfo = monde.bossId ? BOSS[monde.bossId] : undefined;
+    const bossInfo =
+        monde.bossId && BOSS[monde.bossId] ? adapterBoss(BOSS[monde.bossId]) : undefined;
 
     _texte('objectif-monde-nom', monde.nomAffiche ?? monde.id);
-    _texte('objectif-monde-chapitre', chapitre);
+    _texte(
+        'objectif-monde-chapitre',
+        config.zen ? chapitre : `${chapitre} · MODE ${modeDifficulte().nom}`
+    );
     _texte('objectif-principal-texte', libelleObjectifPrincipal(config, bossInfo).toUpperCase());
+
+    const mission = config.boss ? null : config.mission;
+    _el('objectif-mission')?.classList.toggle('element-masque', !mission);
+    if (mission) {
+        const clos = etatHist.dossiersClos?.includes(monde.id);
+        _texte('objectif-mission-texte', libelleMission(mission));
+        _texte(
+            'objectif-mission-gain',
+            `${lignesOffertes(config.objectifLignes)} lignes de moins à faire${clos ? '' : ', et une fiche dans le Codex'}`
+        );
+    }
 
     _majEtoileSlot('objectif-etoile-principale', etoilesSave[0], false, 'Objectif principal');
     _majEtoileSlot('objectif-etoile-2', etoilesSave[1], false, libelleEtoile(config.etoile2));
@@ -215,7 +231,7 @@ export function fermerOverlayRecapMonde() {
 
 /** @param {[boolean, boolean, boolean]} etoiles @param {MondeHistoire} monde */
 function _afficherRecap(etoiles, monde) {
-    const config = DIFFICULTE_MONDES[monde.id];
+    const config = adapterConfigMonde(DIFFICULTE_MONDES[monde.id]);
     _texte('recap-monde-nom', monde.nomAffiche ?? monde.id);
 
     const slots = ['recap-etoile-0', 'recap-etoile-1', 'recap-etoile-2'];

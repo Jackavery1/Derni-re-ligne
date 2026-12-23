@@ -2,7 +2,7 @@
     "premiere_ligne": {
         "id": "premiere_ligne",
         "nom": "PREMIÈRE LIGNE",
-        "description": "Effacer votre premiere ligne",
+        "description": "Effacer votre première ligne",
         "icone": "▬",
         "decoration": "trainee_simple",
         "categorie": "lignes"
@@ -18,7 +18,7 @@
     "centenaire": {
         "id": "centenaire",
         "nom": "CENTENAIRE",
-        "description": "100 lignes effacees au total (toutes parties)",
+        "description": "100 lignes effacées au total (toutes parties)",
         "icone": "💯",
         "decoration": "bordure_pulse",
         "categorie": "lignes"
@@ -26,7 +26,7 @@
     "millenaire": {
         "id": "millenaire",
         "nom": "MILLÉNAIRE",
-        "description": "1000 lignes effacees au total",
+        "description": "1000 lignes effacées au total",
         "icone": "🏆",
         "decoration": "aura_doree",
         "categorie": "lignes"
@@ -74,7 +74,7 @@
     "explorateur": {
         "id": "explorateur",
         "nom": "EXPLORATEUR",
-        "description": "Jouer une partie dans 3 biomes differents",
+        "description": "Jouer une partie dans 3 biomes différents",
         "icone": "🗺",
         "decoration": "particules_biome",
         "categorie": "biomes"
@@ -122,7 +122,7 @@
     "meteorologue": {
         "id": "meteorologue",
         "nom": "MÉTÉOROLOGUE",
-        "description": "Survivre à 5 evenements meteo",
+        "description": "Survivre à 5 événements météo",
         "icone": "🌩",
         "decoration": "eclairs_bords",
         "categorie": "meteo"
@@ -146,7 +146,7 @@
     "robo_ami": {
         "id": "robo_ami",
         "nom": "AMI DE ROBO",
-        "description": "Faire reagir la mascotte 20 fois",
+        "description": "Faire réagir la mascotte 20 fois",
         "icone": "🤖",
         "decoration": "robo_arc_en_ciel",
         "categorie": "maitrise"
@@ -154,7 +154,7 @@
     "compositeur": {
         "id": "compositeur",
         "nom": "COMPOSITEUR",
-        "description": "Composer une melodie de 15 notes ou plus",
+        "description": "Composer une mélodie de 15 notes ou plus",
         "icone": "🎵",
         "decoration": "notes_flottantes",
         "categorie": "maitrise"
@@ -162,7 +162,7 @@
     "grand_maitre": {
         "id": "grand_maitre",
         "nom": "GRAND MAÎTRE",
-        "description": "Debloquer 10 achievements",
+        "description": "Débloquer 10 achievements",
         "icone": "🎖",
         "decoration": "couronne_lumineuse",
         "categorie": "maitrise"
@@ -170,7 +170,7 @@
     "oracle_debutant": {
         "id": "oracle_debutant",
         "nom": "APPRENTI",
-        "description": "Ignorer l'Oracle 5 fois avec succes en une partie",
+        "description": "Ignorer l'Oracle 5 fois avec succès en une partie",
         "icone": "🔮",
         "decoration": "halo_oracle",
         "categorie": "oracle"
@@ -186,7 +186,7 @@
     "premiers_pas_coop": {
         "id": "premiers_pas_coop",
         "nom": "PARTENAIRES",
-        "description": "Effacer 10 lignes en mode cooperatif",
+        "description": "Effacer 10 lignes en mode coopératif",
         "icone": "👥",
         "decoration": "bordure_bicolore",
         "categorie": "coop"
@@ -194,7 +194,7 @@
     "synchro_parfaite": {
         "id": "synchro_parfaite",
         "nom": "SYMBIOSE",
-        "description": "Effacer 4 lignes simultanees en coop (Tetris Coop)",
+        "description": "Effacer 4 lignes simultanées en coop (quadruplé)",
         "icone": "🔗",
         "decoration": "eclairs_bords",
         "categorie": "coop"
@@ -202,7 +202,7 @@
     "archi_premier": {
         "id": "archi_premier",
         "nom": "APPRENTI ARCHITECTE",
-        "description": "Completer un niveau Architecte",
+        "description": "Compléter un niveau Architecte",
         "icone": "🏛",
         "decoration": "bordure_pulse",
         "categorie": "architecte"
@@ -218,7 +218,7 @@
     "archi_parfait": {
         "id": "archi_parfait",
         "nom": "PERFECTION",
-        "description": "Terminer un niveau avec 100% de precision",
+        "description": "Terminer un niveau avec 100% de précision",
         "icone": "💎",
         "decoration": "gemmes_orbitales",
         "categorie": "architecte"
@@ -226,7 +226,7 @@
     "archi_econome": {
         "id": "archi_econome",
         "nom": "ÉCONOME",
-        "description": "Terminer un niveau avec le nombre minimal de pieces",
+        "description": "Terminer un niveau avec le nombre minimal de pièces",
         "icone": "✂",
         "decoration": "trainee_simple",
         "categorie": "architecte"
@@ -234,7 +234,7 @@
     "vivant_premier": {
         "id": "vivant_premier",
         "nom": "LE MONDE RESPIRE",
-        "description": "Subir un premier evenement du Vivant",
+        "description": "Subir un premier événement du Vivant",
         "icone": "🌱",
         "decoration": "notes_flottantes",
         "categorie": "vivant"
@@ -242,7 +242,7 @@
     "vivant_survivant": {
         "id": "vivant_survivant",
         "nom": "COEXISTENCE",
-        "description": "Survivre à 10 evenements du Vivant en une partie",
+        "description": "Survivre à 10 événements du Vivant en une partie",
         "icone": "🌿",
         "decoration": "halo_relique",
         "categorie": "vivant"
@@ -250,7 +250,7 @@
     "vivant_tous_biomes": {
         "id": "vivant_tous_biomes",
         "nom": "NATURALISTE",
-        "description": "Subir un evenement du Vivant dans 7 biomes differents",
+        "description": "Subir un événement du Vivant dans 7 biomes différents",
         "icone": "🌍",
         "decoration": "aura_cosmos",
         "categorie": "vivant"
@@ -258,7 +258,7 @@
     "vivant_maitre": {
         "id": "vivant_maitre",
         "nom": "MAÎTRE DU CHAOS NATUREL",
-        "description": "Effacer 50 lignes pendant un evenement actif du Vivant",
+        "description": "Effacer 50 lignes pendant un événement actif du Vivant",
         "icone": "⚗",
         "decoration": "flammes_intenses",
         "categorie": "vivant"
@@ -266,7 +266,7 @@
     "premier_monde": {
         "id": "premier_monde",
         "nom": "L'ÉVEIL",
-        "description": "Completer le Prologue du Mode Histoire",
+        "description": "Compléter le Prologue du Mode Histoire",
         "icone": "🤖",
         "categorie": "histoire",
         "decoration": "trainee_simple"
@@ -274,7 +274,7 @@
     "premier_chapitre": {
         "id": "premier_chapitre",
         "nom": "SURVIVANT DU FEU",
-        "description": "Completer le Chapitre I",
+        "description": "Compléter le Chapitre I",
         "icone": "🔥",
         "categorie": "histoire",
         "decoration": "flammes_bords"
@@ -282,7 +282,7 @@
     "tous_chapitres": {
         "id": "tous_chapitres",
         "nom": "TRAVERSÉE",
-        "description": "Completer les quatre chapitres principaux",
+        "description": "Compléter les quatre chapitres principaux",
         "icone": "🗺",
         "categorie": "histoire",
         "decoration": "particules_biome"
@@ -290,7 +290,7 @@
     "premier_boss": {
         "id": "premier_boss",
         "nom": "PREMIER ADVERSAIRE",
-        "description": "Vaincre un boss pour la premiere fois",
+        "description": "Vaincre un boss pour la première fois",
         "icone": "⚔",
         "categorie": "histoire_boss",
         "decoration": "eclairs_bords"
@@ -346,7 +346,7 @@
     "labo_vera": {
         "id": "labo_vera",
         "nom": "ADRESSE TROUVÉE",
-        "description": "Decouvrir le laboratoire de VERA dans CYBER",
+        "description": "Découvrir le laboratoire de VERA dans CYBER",
         "icone": "🔬",
         "categorie": "histoire_vera",
         "decoration": "halo_oracle"
@@ -370,7 +370,7 @@
     "fin_secrete_obtenue": {
         "id": "fin_secrete_obtenue",
         "nom": "LA LIGNE PARFAITE",
-        "description": "Obtenir la Fin Secrete du Mode Histoire",
+        "description": "Obtenir la Fin Secrète du Mode Histoire",
         "icone": "✦",
         "categorie": "histoire_fins",
         "decoration": "aura_doree"
@@ -386,7 +386,7 @@
     "miroir_decouvert": {
         "id": "miroir_decouvert",
         "nom": "REFLET",
-        "description": "Decouvrir LE MIROIR",
+        "description": "Découvrir LE MIROIR",
         "icone": "🪞",
         "categorie": "histoire_secrets",
         "decoration": "bordure_bicolore"
@@ -394,7 +394,7 @@
     "miroir_complete": {
         "id": "miroir_complete",
         "nom": "AU-DELÀ DU REFLET",
-        "description": "Completer LE MIROIR",
+        "description": "Compléter LE MIROIR",
         "icone": "✧",
         "categorie": "histoire_secrets",
         "decoration": "vortex_bords"
@@ -402,7 +402,7 @@
     "trame_decouverte": {
         "id": "trame_decouverte",
         "nom": "FIL INVISIBLE",
-        "description": "Decouvrir LA TRAME PRIMORDIALE",
+        "description": "Découvrir LA TRAME PRIMORDIALE",
         "icone": "✦",
         "categorie": "histoire_secrets",
         "decoration": "aura_cosmos"
@@ -410,7 +410,7 @@
     "trame_complete": {
         "id": "trame_complete",
         "nom": "TISSEUR",
-        "description": "Completer LA TRAME PRIMORDIALE",
+        "description": "Compléter LA TRAME PRIMORDIALE",
         "icone": "🌌",
         "categorie": "histoire_secrets",
         "decoration": "etoiles_trainee"
@@ -450,7 +450,7 @@
     "miroir_sans_erreur": {
         "id": "miroir_sans_erreur",
         "nom": "INVERSÉ PARFAIT",
-        "description": "Completer LE MIROIR pile au seuil, sans ligne superflue",
+        "description": "Compléter LE MIROIR pile au seuil, sans ligne superflue",
         "icone": "💎",
         "categorie": "histoire_prouesses",
         "decoration": "gemmes_orbitales"
@@ -458,7 +458,7 @@
     "patience_distorsion": {
         "id": "patience_distorsion",
         "nom": "L'ART DE L'INACHÈVEMENT",
-        "description": "Maintenir le plateau à moitie plein 30 secondes face à La Distorsion",
+        "description": "Maintenir le plateau à moitié plein 30 secondes face à La Distorsion",
         "icone": "⏳",
         "categorie": "histoire_prouesses",
         "decoration": "halo_oracle"

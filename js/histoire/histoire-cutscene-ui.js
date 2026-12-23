@@ -5,8 +5,10 @@ import { lierCanvasFondCutscene } from './histoire-cutscene-fonds.js';
 export const refsDomCutscene = {
     canvasGauche: /** @type {HTMLCanvasElement | null} */ (null),
     canvasDroite: /** @type {HTMLCanvasElement | null} */ (null),
+    canvasTerminal: /** @type {HTMLCanvasElement | null} */ (null),
     ctxGauche: /** @type {CanvasRenderingContext2D | null} */ (null),
     ctxDroite: /** @type {CanvasRenderingContext2D | null} */ (null),
+    ctxTerminal: /** @type {CanvasRenderingContext2D | null} */ (null),
     canvasBg: /** @type {HTMLCanvasElement | null} */ (null),
     uiPret: false,
     fondPersonnageId: 'narrateur',
@@ -101,6 +103,10 @@ export function initialiserDomCutscene() {
     refsDomCutscene.canvasDroite = /** @type {HTMLCanvasElement | null} */ (
         document.getElementById('canvas-portrait-droite')
     );
+    refsDomCutscene.canvasTerminal = /** @type {HTMLCanvasElement | null} */ (
+        document.getElementById('canvas-portrait-terminal')
+    );
+    refsDomCutscene.ctxTerminal = refsDomCutscene.canvasTerminal?.getContext('2d') ?? null;
     refsDomCutscene.canvasBg = /** @type {HTMLCanvasElement | null} */ (
         document.getElementById('canvas-cutscene-bg')
     );
@@ -116,25 +122,16 @@ export function initialiserDomCutscene() {
 }
 
 export function reinitDomPortraitsCutscene() {
-    refsDomCutscene.canvasGauche?.classList.remove('parle', 'ecoute');
-    refsDomCutscene.canvasDroite?.classList.remove('parle', 'ecoute');
-    refsDomCutscene.canvasGauche?.classList.add('absent');
-    refsDomCutscene.canvasDroite?.classList.add('absent');
-    if (refsDomCutscene.ctxGauche && refsDomCutscene.canvasGauche) {
-        refsDomCutscene.ctxGauche.clearRect(
-            0,
-            0,
-            refsDomCutscene.canvasGauche.width,
-            refsDomCutscene.canvasGauche.height
-        );
-    }
-    if (refsDomCutscene.ctxDroite && refsDomCutscene.canvasDroite) {
-        refsDomCutscene.ctxDroite.clearRect(
-            0,
-            0,
-            refsDomCutscene.canvasDroite.width,
-            refsDomCutscene.canvasDroite.height
-        );
+    const r = refsDomCutscene;
+    for (const [canvas, ctx] of /** @type {const} */ ([
+        [r.canvasGauche, r.ctxGauche],
+        [r.canvasTerminal, r.ctxTerminal],
+        [r.canvasDroite, r.ctxDroite],
+    ])) {
+        if (!canvas) continue;
+        canvas.classList.remove('parle', 'ecoute');
+        canvas.classList.add('absent');
+        ctx?.clearRect(0, 0, canvas.width, canvas.height);
     }
 }
 

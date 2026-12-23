@@ -4,25 +4,20 @@ export const CUTSCENES_POST_MONDE_OCEAN = {
         lignes: [
             {
                 personnage: 'robo',
-                texte: "Sous l'eau, les sons voyagent différemment.",
+                texte: "Quelqu'un chantait, pendant que je jouais. Très loin, et pas très juste.",
                 humeur: 'neutre',
             },
             {
                 personnage: 'robo',
-                texte: "J'ai entendu quelque chose de lointain. Pas un signal. Pas un bruit.",
-                humeur: 'neutre',
-            },
-            { personnage: 'robo', texte: 'Une question. Sans mots.', humeur: 'neutre' },
-            {
-                personnage: 'robo',
-                texte: "Je pense que c'était elle.",
-                humeur: 'triste',
+                texte: "J'ai répondu. Je ne connais qu'une chanson, celle de mon démarrage.",
+                humeur: 'content',
             },
             {
                 personnage: 'robo',
-                texte: "... Je remarque que je ne sais plus laquelle des deux j'appelle « elle ».",
-                humeur: 'triste',
+                texte: "La voix s'est arrêtée net. Et puis elle l'a reprise, note pour note.",
+                humeur: 'alerte',
             },
+            { personnage: 'robo', texte: "Ce n'était pas VERA.", humeur: 'triste' },
         ],
     },
 
@@ -30,17 +25,28 @@ export const CUTSCENES_POST_MONDE_OCEAN = {
         scene: 'fragmentation',
         lignes: [
             {
-                personnage: 'narrateur',
-                texte: 'Dans la Forêt, rien ne se perd. Tout se transforme.',
-            },
-            {
                 personnage: 'robo',
-                texte: "Un bloc effacé n'est pas un bloc détruit. C'est de l'espace libéré.",
+                texte: "Ici, dès que j'efface une ligne, quelque chose repousse à la place.",
                 humeur: 'neutre',
             },
             {
                 personnage: 'robo',
-                texte: "Je n'avais pas pensé à ça avant.",
+                texte: "Je croyais qu'effacer, c'était perdre. En fait, ça fait de la place.",
+                humeur: 'content',
+            },
+            {
+                personnage: 'robo',
+                texte: "Ça aussi, je le note. J'en suis déjà à deux pages !",
+                humeur: 'excite',
+            },
+            {
+                personnage: 'systeme',
+                texte: "JE POURRAIS STOCKER VOS NOTES. J'AI DE LA PLACE. BEAUCOUP. ENFIN, SI VOUS VOULEZ.",
+                humeur: 'gene',
+            },
+            {
+                personnage: 'robo',
+                texte: 'Alors tu gardes les doubles. Au cas où je les perdrais, comme VERA.',
                 humeur: 'content',
             },
         ],
@@ -51,23 +57,18 @@ export const CUTSCENES_POST_MONDE_OCEAN = {
         lignes: [
             {
                 personnage: 'robo',
-                texte: "J'ai compté le temps entre deux pièces. Il est plus long ici. Comme si le monde retenait son souffle.",
+                texte: "Elle m'a suivi tout du long. Elle ne dit rien, elle prend des notes.",
                 humeur: 'neutre',
             },
             {
                 personnage: 'robo',
-                texte: "Quelque chose patrouille au loin. Elle me regarde empiler. Elle n'attaque pas.",
+                texte: 'Moi aussi, je prends des notes. On a un point commun !',
+                humeur: 'content',
+            },
+            {
+                personnage: 'robo',
+                texte: "Je crois surtout qu'elle attend que je fasse une erreur.",
                 humeur: 'alerte',
-            },
-            {
-                personnage: 'robo',
-                texte: 'Soit elle attend que je parte. Soit elle attend que je comprenne quelque chose.',
-                humeur: 'neutre',
-            },
-            {
-                personnage: 'robo',
-                texte: "Je n'aime pas ne pas savoir laquelle des deux.",
-                humeur: 'neutre',
             },
         ],
     },

@@ -3,6 +3,7 @@ import {
     attendreApplicationPrete,
     preparerPremierLancement,
     passerCutsceneHistoire,
+    choisirDifficulte,
 } from './helpers.mjs';
 import { assertScenePngCutsceneChargee } from './helpers-narratif.mjs';
 import { lireCheminsScenesArrierePlanSw } from './helpers-sw-precache.mjs';
@@ -122,6 +123,7 @@ test('offline — cutscene intro jouable (audit C5/D3)', async ({ page, context 
     await page.evaluate(() => {
         document.getElementById('btn-nouvelle-partie')?.click();
     });
+    await choisirDifficulte(page);
     await expect(page.locator('#ecran-histoire-cutscene')).toHaveClass(/actif/, {
         timeout: 20000,
     });

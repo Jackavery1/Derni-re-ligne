@@ -119,6 +119,8 @@ export function mettreAJourUiSyncCloud() {
     btn?.setAttribute('aria-pressed', actif ? 'true' : 'false');
     btn?.classList.toggle('opt-toggle--on', actif);
     panneau?.classList.toggle('element-masque', !actif);
+    document.getElementById('btn-sync-maintenant')?.classList.toggle('element-masque', !actif);
+    if (actif) document.getElementById('options-avancees')?.setAttribute('open', '');
     panneauLeaderboard?.classList.toggle('element-masque', !actif || !syncCloudConfigure());
     if (inputSyncId && actif) {
         inputSyncId.value = obtenirOuCreerSyncId();

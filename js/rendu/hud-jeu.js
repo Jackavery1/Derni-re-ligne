@@ -1,9 +1,4 @@
-import {
-    chargerNiveauGlobal,
-    chargerBiomeActif,
-    obtenirRecordBiome,
-    sauvegarderRecordBiome,
-} from '../io/progression.js';
+import { chargerNiveauGlobal, chargerBiomeActif, obtenirRecordBiome } from '../io/progression.js';
 import {
     etat,
     obtenirBiomeActif,
@@ -28,10 +23,6 @@ export function chargerProgression() {
     definirBiomeActif(chargerBiomeActif());
 }
 
-export function sauvegarderRecord(score) {
-    return sauvegarderRecordBiome(obtenirBiomeActif(), score, etat.niveau);
-}
-
 export function mettreAJourAffichageRecord() {
     const el = document.getElementById('menu-record-val');
     if (el) el.textContent = obtenirRecordBiome(obtenirBiomeActif()).toLocaleString('fr-FR');
@@ -49,7 +40,7 @@ export function rafraichirStats() {
     const score = obtenirScoreAffiche();
     const suiviHistoire = modeHistoireEnCours() ? obtenirSuiviDifficulte() : null;
     const niveauAffiche = suiviHistoire?.actif
-        ? `P${suiviHistoire.palierCourant}/14`
+        ? `P${suiviHistoire.palierCourant}`
         : String(etat.niveau);
     const ids = {
         'affichage-score': score.toLocaleString('fr-FR'),
@@ -78,10 +69,14 @@ export function rafraichirStats() {
     const lignesParNiveau = CONFIG.lignesParNiveau;
     const modNiveau = etat.lignes % lignesParNiveau;
     const lignesRestantes = modNiveau === 0 ? lignesParNiveau : lignesParNiveau - modNiveau;
+    const suiviLignes =
+        suiviHistoire?.actif && !suiviHistoire.boss && !suiviHistoire.zen ? suiviHistoire : null;
     const elRestant = document.getElementById('affichage-restant');
     if (elRestant) {
         if (modeHistoireEnCours()) {
-            elRestant.textContent = '';
+            elRestant.textContent = suiviLignes
+                ? `${suiviLignes.lignesEffacees} / ${suiviLignes.lignesObjectif} LIGNES`
+                : '';
         } else {
             elRestant.textContent = `${lignesRestantes} ▸ NIV.${etat.niveau + 1}`;
         }
@@ -90,7 +85,10 @@ export function rafraichirStats() {
     const elBarre = document.getElementById('barre-progression-fill');
     if (elBarre) {
         if (modeHistoireEnCours()) {
-            elBarre.style.setProperty('--barre-progression-pct', '0%');
+            const part = suiviLignes
+                ? suiviLignes.lignesEffacees / Math.max(1, suiviLignes.lignesObjectif)
+                : 0;
+            elBarre.style.setProperty('--barre-progression-pct', `${Math.min(100, part * 100)}%`);
         } else {
             elBarre.style.setProperty(
                 '--barre-progression-pct',

@@ -157,7 +157,7 @@ export function basculerOracle() {
         if (coopBtn) coopBtn.disabled = true;
         if (desc) {
             desc.textContent =
-                "Ignorez les suggestions avec succes pour multiplier votre score jusqu'a x5.0. " +
+                "Ignorez les suggestions avec succès pour multiplier votre score jusqu'a x5.0. " +
                 'Incompatible avec le mode Coop.';
         }
     } else {
@@ -167,7 +167,7 @@ export function basculerOracle() {
         if (desc) {
             desc.textContent =
                 "Activez l'Oracle pour obtenir des suggestions de placement. " +
-                'Deviez avec succes pour multiplier votre score. Incompatible avec le mode Coop.';
+                'Deviez avec succès pour multiplier votre score. Incompatible avec le mode Coop.';
         }
     }
 }

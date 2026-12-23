@@ -95,24 +95,21 @@ function supprimerLignesCompletes() {
     return nbSupprimees;
 }
 
+/** Pousse la pièce posée d'une case (courant, distorsion), puis la laisse retomber sur le tas. */
+function deriverPiece(decalage) {
+    const piece = etat.pieceActuelle;
+    if (!piece || decalage === 0 || !estPositionValide(piece, decalage, 0)) return;
+    piece.x += decalage;
+    while (estPositionValide(piece, 0, 1)) piece.y++;
+}
+
 export function verrouillerPiece() {
     if (!etat.pieceActuelle) return;
-    if (meteo.decalageForce !== 0) {
-        if (estPositionValide(etat.pieceActuelle, meteo.decalageForce, 0)) {
-            etat.pieceActuelle.x += meteo.decalageForce;
-        }
-    }
+    deriverPiece(meteo.decalageForce);
 
     sauvegarderPlacementOracle();
 
-    const _decalageBoss = obtenirDecalageDistorsionBoss();
-    if (
-        _decalageBoss !== 0 &&
-        etat.pieceActuelle &&
-        estPositionValide(etat.pieceActuelle, _decalageBoss, 0)
-    ) {
-        etat.pieceActuelle.x += _decalageBoss;
-    }
+    deriverPiece(obtenirDecalageDistorsionBoss());
 
     const formeVerrou = obtenirForme(etat.pieceActuelle);
     const pieceVerrou = etat.pieceActuelle;

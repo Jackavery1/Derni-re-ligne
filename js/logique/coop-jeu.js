@@ -193,7 +193,7 @@ export function terminerCooperatif(joueurFautif) {
     if (elNiveau) elNiveau.textContent = String(coop.niveau);
     if (elFautif) {
         elFautif.textContent =
-            joueurFautif === 'j1' ? 'J1 a depasse le sommet !' : 'J2 a depasse le sommet !';
+            joueurFautif === 'j1' ? 'J1 a dépassé le sommet !' : 'J2 a dépassé le sommet !';
     }
 
     // Record coop separe : ne doit pas ecraser le record solo du biome.
@@ -215,7 +215,7 @@ export function terminerCooperatif(joueurFautif) {
         score: coop.score,
         lignes: coop.lignes,
         biomeId: obtenirBiomeActif(),
-        annonceDefaite: 'Mission coop echouee',
+        annonceDefaite: 'Mission coop échouée',
     });
 
     setTimeout(() => {

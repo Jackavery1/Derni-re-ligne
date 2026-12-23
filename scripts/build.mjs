@@ -18,6 +18,7 @@ const dist = 'dist';
 execSync('node scripts/compresser-icones.mjs', { stdio: 'inherit' });
 execSync('node scripts/compresser-images-ui.mjs', { stdio: 'inherit' });
 execSync('node scripts/exporter-donnees-json.mjs', { stdio: 'inherit' });
+execSync('node scripts/lister-musique.mjs', { stdio: 'inherit' });
 
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(`${dist}/js`, { recursive: true });
@@ -64,7 +65,11 @@ if (existsSync('assets')) {
     });
 }
 execSync('node scripts/bundler-cutscenes-css.mjs dist/assets/cutscenes', { stdio: 'inherit' });
+// Script autonome charge avant le bundle : previent si le jeu ne demarre pas.
+mkdirSync(`${dist}/js/ui`, { recursive: true });
+cpSync('js/ui/chargement-watchdog.js', `${dist}/js/ui/chargement-watchdog.js`);
 cpSync('manifest.json', `${dist}/manifest.json`);
+cpSync('confidentialite.html', `${dist}/confidentialite.html`);
 cpSync('img', `${dist}/img`, { recursive: true });
 
 const bundlePath = `${dist}/js/bundle.js`;

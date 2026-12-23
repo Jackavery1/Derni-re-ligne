@@ -12,6 +12,7 @@ import {
     passerCutsceneHistoire,
     attendreRenduCarteHistoire,
     lancerMondeDepuisCarte,
+    choisirDifficulte,
 } from './helpers.mjs';
 import { ETAT_HISTOIRE_VIDE } from '../js/histoire/histoire-donnees-exports.js';
 
@@ -24,12 +25,13 @@ test('intro Jour 2 554 — première visite depuis Nouvelle partie', async ({ pa
 
     await expect(page.locator('#btn-nouvelle-partie')).toBeVisible();
     await page.locator('#btn-nouvelle-partie').click();
+    await choisirDifficulte(page);
 
     await expect(page.locator('#ecran-histoire-cutscene')).toHaveClass(/actif/, {
         timeout: 10000,
     });
     await expect(page.locator('#ecran-histoire-cutscene')).toHaveClass(/cutscene-mode-narration/);
-    await expect(page.locator('#texte-narration-cutscene')).toContainText(/invent.*jeu/i);
+    await expect(page.locator('#texte-narration-cutscene')).toContainText(/juste un jeu/i);
 
     await passerCutsceneHistoire(page);
     await expect(page.locator('#canvas-histoire-map')).toBeVisible();
@@ -89,11 +91,12 @@ test('nouvelle partie après progression — reset et rejoue l intro', async ({ 
     await page.locator('#btn-nouvelle-partie').click();
     await expect(page.locator('#dialog-nouvelle-partie')).not.toHaveClass(/element-masque/);
     await page.locator('#btn-confirm-nouvelle-partie').click();
+    await choisirDifficulte(page);
 
     await expect(page.locator('#ecran-histoire-cutscene')).toHaveClass(/actif/, {
         timeout: 10000,
     });
-    await expect(page.locator('#texte-narration-cutscene')).toContainText(/invent.*jeu/i);
+    await expect(page.locator('#texte-narration-cutscene')).toContainText(/juste un jeu/i);
 
     await passerCutsceneHistoire(page);
     await expect(page.locator('#canvas-histoire-map')).toBeVisible();
@@ -122,7 +125,8 @@ test('lancement boss affiche le HUD boss', async ({ page }) => {
     await lancerMondeBossBrasier(page);
 
     await expect(page.locator('#boss-nom-affiche')).toContainText('BRASIER');
-    await expect(page.locator('#boss-hp-label')).toHaveText('14 / 14');
+    // 14 PV de base, ×1,4 dans le mode par defaut (moyen).
+    await expect(page.locator('#boss-hp-label')).toHaveText('20 / 20');
     await expect(page.locator('#canvas-boss-portrait')).toBeVisible();
 });
 

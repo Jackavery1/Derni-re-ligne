@@ -5,6 +5,8 @@ import { AudioMoteur } from '../audio/audio.js';
 import { reagirRoboRelique } from '../ui/mascotte-robo.js';
 import { proposerInfobulleRelique } from '../ui/infobulles-contexte.js';
 
+const MAX_CELLULES_VIRUS = 6;
+
 let deps = {};
 
 export function configurerReliques(dependances) {
@@ -53,26 +55,17 @@ function appliquerExplosion(piece, forme, plateau) {
     }
 }
 
+/** La Bulle remonte à la surface et s'envole : elle n'encombre jamais le plateau. */
 function appliquerFlottaison(piece, forme, plateau) {
-    const cellules = [];
     for (let l = 0; l < forme.length; l++) {
         for (let c = 0; c < forme[l].length; c++) {
-            if (!forme[l][c]) continue;
             const x = piece.x + c;
             const y = piece.y + l;
-            if (y >= 0 && y < CONFIG.lignes) {
-                cellules.push({ x, y, couleur: plateau[y][x] });
-            }
+            if (!forme[l][c] || y < 0 || y >= CONFIG.lignes || plateau[y][x] === 0) continue;
+            deps.creerParticulesExplosion(x, y, plateau[y][x]);
+            plateau[y][x] = 0;
         }
     }
-    cellules.forEach(({ x, y }) => {
-        plateau[y][x] = 0;
-    });
-    cellules.forEach(({ x, y, couleur }) => {
-        const ny = Math.max(0, y - 2);
-        const dest = plateau[ny][x] === 0 ? ny : y - 1 >= 0 && plateau[y - 1][x] === 0 ? y - 1 : y;
-        plateau[dest][x] = couleur;
-    });
 }
 
 function appliquerCroissance(piece, forme, plateau, relique) {
@@ -103,8 +96,11 @@ function appliquerCroissance(piece, forme, plateau, relique) {
             });
         }
     }
+    // Les creux de la pièce d'abord : la Spore forme un bloc plein au lieu de semer des trous.
+    const dansPiece = ({ x, y }) =>
+        x >= piece.x && x < piece.x + forme[0].length && y >= piece.y && y < piece.y + forme.length;
     voisins
-        .sort(() => Math.random() - 0.5)
+        .sort((a, b) => Number(dansPiece(b)) - Number(dansPiece(a)))
         .slice(0, 4)
         .forEach(({ x, y }) => {
             plateau[y][x] = relique.couleur;
@@ -141,26 +137,25 @@ function appliquerRemplissage(plateau, relique) {
         });
 }
 
+/** Efface, colonne par colonne, les cellules posées au-dessus d'un trou (6 au plus). */
 function appliquerHack(plateau) {
-    const lignesOccupees = [];
-    for (let l = CONFIG.lignes - 1; l >= 0; l--) {
-        const nbOccupees = plateau[l].filter((c) => c !== 0).length;
-        if (nbOccupees >= 5) lignesOccupees.push(l);
-    }
-    if (lignesOccupees.length === 0) return;
-    const ligneCible =
-        lignesOccupees[Math.floor(Math.random() * Math.min(3, lignesOccupees.length))];
-    const nbAEffacer = Math.floor(Math.random() * 3) + 4;
-    const colonnesOccupees = [];
+    const colonnesBouchees = [];
     for (let c = 0; c < CONFIG.colonnes; c++) {
-        if (plateau[ligneCible][c] !== 0) colonnesOccupees.push(c);
+        const bouchon = [];
+        let trouve = false;
+        for (let l = 0; l < CONFIG.lignes && !trouve; l++) {
+            if (plateau[l][c] !== 0) bouchon.push({ x: c, y: l });
+            else trouve = bouchon.length > 0;
+        }
+        if (trouve) colonnesBouchees.push(bouchon);
     }
-    colonnesOccupees
-        .sort(() => Math.random() - 0.5)
-        .slice(0, nbAEffacer)
-        .forEach((c) => {
-            deps.creerParticulesExplosion(c, ligneCible, plateau[ligneCible][c]);
-            plateau[ligneCible][c] = 0;
+    colonnesBouchees
+        .sort((a, b) => a.length - b.length)
+        .flat()
+        .slice(0, MAX_CELLULES_VIRUS)
+        .forEach(({ x, y }) => {
+            deps.creerParticulesExplosion(x, y, plateau[y][x]);
+            plateau[y][x] = 0;
         });
 }
 

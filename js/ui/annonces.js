@@ -1,9 +1,8 @@
 import { etat } from '../etat/store-jeu.js';
-import { sansAccentsE } from '../logique/texte-jeu.js';
 
 const NOMS_PIECES = {
     I: 'barre',
-    O: 'carre',
+    O: 'carrée',
     T: 'T',
     S: 'S',
     Z: 'Z',
@@ -13,7 +12,7 @@ const NOMS_PIECES = {
 
 export function annoncer(texte) {
     const el = document.getElementById('annonce-jeu');
-    if (el) el.textContent = sansAccentsE(texte);
+    if (el) el.textContent = texte;
 }
 
 /** @param {{ type: string, x?: number, y?: number } | null | undefined} piece */
@@ -23,10 +22,10 @@ export function annoncerPieceActive(piece) {
     const colonne = typeof piece.x === 'number' ? piece.x + 1 : null;
     const ligne = typeof piece.y === 'number' ? piece.y + 1 : null;
     if (colonne !== null && ligne !== null) {
-        annoncer(`Piece ${nom}, colonne ${colonne}, ligne ${ligne}`);
+        annoncer(`Pièce ${nom}, colonne ${colonne}, ligne ${ligne}`);
         return;
     }
-    annoncer(`Nouvelle piece ${nom}`);
+    annoncer(`Nouvelle pièce ${nom}`);
 }
 
 export function annoncerPieceCourante() {

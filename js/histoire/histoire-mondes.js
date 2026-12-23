@@ -2,6 +2,7 @@
 import { obtenirEtatHistoirePersiste } from './histoire-etat.js';
 import { chargerEtatHistoire, sauvegarderEtatHistoire } from '../io/progression.js';
 import { store } from '../etat/store-jeu.js';
+import { lignesSelonMode } from '../logique/mode-difficulte.js';
 
 export const SEUILS_COMPLETION = {
     classique: 10,
@@ -10,15 +11,21 @@ export const SEUILS_COMPLETION = {
     ocean: 12,
     foret: 12,
     glace: 12,
-    desert: 13,
-    eclipse: 12,
+    desert: 16,
+    eclipse: 14,
     cyber: 14,
     fuochi: 14,
-    cosmos: 14,
-    vide: 11,
+    cosmos: 16,
+    vide: 14,
     miroir: 14,
-    trame: 16,
+    trame: 14,
 };
+
+/** Lignes à effacer pour réussir un monde, dans le mode de difficulté choisi. @param {string} biomeId */
+export function seuilCompletion(biomeId) {
+    const base = SEUILS_COMPLETION[biomeId];
+    return base === undefined ? 10 : lignesSelonMode(base);
+}
 
 /** @returns {import('../histoire/histoire-donnees-exports.js').ETAT_HISTOIRE_VIDE} */
 export function obtenirEtatHistoire() {
@@ -108,6 +115,20 @@ export function obtenirProchainMondeCampagne(mondeId, etatHist) {
         return candidat.id;
     }
     return null;
+}
+
+/**
+ * Premier monde de la campagne jouable et non complété, dans l'ordre de l'histoire.
+ * @returns {(typeof SEQUENCE_HISTOIRE)[number] | null} null quand la campagne est terminée
+ */
+export function obtenirProchainMondeCarte() {
+    const etat = obtenirEtatHistoire();
+    return (
+        SEQUENCE_HISTOIRE.filter((m) => !m.estCache)
+            .sort((a, b) => a.ordreGlobal - b.ordreGlobal)
+            .find((m) => !etat.mondesCompletes.includes(m.id) && mondePeutEtreJoue(m.id, etat)) ??
+        null
+    );
 }
 
 export function masquerPanneauDetails() {

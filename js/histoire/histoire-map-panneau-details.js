@@ -1,9 +1,9 @@
 ﻿import { JOURNAUX_VERA } from '../histoire/histoire-donnees-exports.js';
 import { BIOMES } from '../config/biomes.js';
-import { obtenirEtatMonde, SEUILS_COMPLETION } from './histoire-mondes.js';
+import { obtenirEtatMonde, seuilCompletion } from './histoire-mondes.js';
 import { modeDevActif } from '../logique/mode-dev-etat.js';
 import { obtenirEtoilesPersistees } from '../logique/gestionnaire-difficulte.js';
-import { definirTexteUi, sansAccentsE } from '../logique/texte-jeu.js';
+import { definirTexteUi } from '../logique/texte-jeu.js';
 import { obtenirGuideMondeSecret } from './conditions-secrets.js';
 import { obtenirBriefingMecaniqueBoss } from './histoire-map-briefings-boss.js';
 
@@ -12,7 +12,7 @@ function _mettreAJourGuideEtAvertissement(monde, etatMonde, estBoss) {
     const guideSecret = obtenirGuideMondeSecret(monde.id);
     if (elGuide) {
         if (guideSecret && (etatMonde !== 'complete' || monde.estCache)) {
-            elGuide.textContent = sansAccentsE(guideSecret);
+            elGuide.textContent = guideSecret;
             elGuide.classList.remove('element-masque');
         } else {
             elGuide.textContent = '';
@@ -43,7 +43,7 @@ function _mettreAJourGuideEtAvertissement(monde, etatMonde, estBoss) {
                 'Monde exigeant — prenez le temps de lire les objectifs et les mécaniques du biome.';
         }
         if (texteAvert) {
-            elAvert.textContent = sansAccentsE(texteAvert);
+            elAvert.textContent = texteAvert;
             elAvert.classList.remove('element-masque');
         } else {
             elAvert.textContent = '';
@@ -87,14 +87,14 @@ export function mettreAJourPanneauDetails(etatCarte, monde, etatHist, lancerMond
     );
     if (elStatut) {
         if (etatMonde === 'complete') {
-            elStatut.textContent = '✓ COMPLETE';
+            elStatut.textContent = '✓ COMPLÉTÉ';
             elStatut.classList.add('histoire-detail-statut-complete');
             elStatut.classList.remove('histoire-detail-statut-dim');
         } else if (etatMonde === 'disponible') {
             if (estBoss) {
                 elStatut.textContent = 'OBJECTIF : VAINCRE LE BOSS';
             } else {
-                const seuil = SEUILS_COMPLETION[monde.biomeId] ?? 10;
+                const seuil = seuilCompletion(monde.biomeId);
                 elStatut.textContent = `OBJECTIF : ${seuil} LIGNES`;
             }
             elStatut.classList.remove('histoire-detail-statut-complete');
@@ -117,7 +117,7 @@ export function mettreAJourPanneauDetails(etatCarte, monde, etatHist, lancerMond
             span.className = 'histoire-carte-etoile';
             span.textContent = '★';
             span.classList.toggle('histoire-carte-etoile-active', obtenue);
-            span.setAttribute('aria-label', `Etoile ${i + 1}${obtenue ? ' obtenue' : ''}`);
+            span.setAttribute('aria-label', `Étoile ${i + 1}${obtenue ? ' obtenue' : ''}`);
             elEtoiles.appendChild(span);
         });
     }
@@ -135,7 +135,7 @@ export function mettreAJourPanneauDetails(etatCarte, monde, etatHist, lancerMond
             if (j.condition === 'trouver_laboratoire_vera') return monde.id === 'monde_cyber';
             return true;
         });
-        elJournal.textContent = journalDispo ? '📔 TRANSMISSION CACHEE' : '';
+        elJournal.textContent = journalDispo ? '📔 TRANSMISSION CACHÉE' : '';
     }
 
     const btnJouer = /** @type {HTMLButtonElement | null} */ (

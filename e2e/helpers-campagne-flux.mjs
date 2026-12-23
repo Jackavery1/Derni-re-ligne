@@ -1,6 +1,10 @@
 /** Flux post-victoire campagne (prologue → inferno). */
 import { expect } from '@playwright/test';
 import { avancerCutsceneUneLigne } from './helpers-narratif-core.mjs';
+import { CUTSCENES_ENTREE } from '../js/histoire-textes/cutscenes-entree.js';
+
+/** La transition de chapitre partage le meme decor : seul le nombre de repliques les distingue. */
+const NB_LIGNES_ENTREE_LAVE = CUTSCENES_ENTREE.monde_lave.lignes.length;
 
 /** @param {import('@playwright/test').Page} page @param {number} [max=80] */
 export async function avancerFluxPostVictoire(page, max = 80) {
@@ -43,15 +47,13 @@ export async function avancerFluxPostVictoire(page, max = 80) {
                 .getElementById('overlay-objectifs-pre')
                 ?.classList.contains('objectif-overlay-visible'),
             gameOver: document.getElementById('ecran-game-over')?.classList.contains('actif'),
-            notif: document.getElementById('notif-niveau')?.textContent ?? '',
             mondeNom: document.getElementById('objectif-monde-nom')?.textContent ?? '',
             carteVisible: !document
                 .getElementById('btn-histoire-carte')
                 ?.classList.contains('element-masque'),
-            dialogue:
-                document.getElementById('texte-dialogue-cutscene')?.textContent ??
-                document.getElementById('texte-narration-cutscene')?.textContent ??
-                '',
+            scene: window.__NEO_TEST__?.obtenirSceneCutsceneActive?.() ?? null,
+            progres:
+                document.getElementById('histoire-cutscene-progress')?.textContent?.trim() ?? '',
             partieHistoire:
                 document.body.classList.contains('partie-active') &&
                 document.body.classList.contains('histoire-active'),
@@ -59,9 +61,13 @@ export async function avancerFluxPostVictoire(page, max = 80) {
 
         if (etat.gameOver && etat.carteVisible) return 'game_over_carte';
         if (etat.objectifs && /INFERNO/i.test(etat.mondeNom)) return 'monde_lave';
-        if (/INFERNO|MONDE SUIVANT/i.test(etat.notif)) return 'transition';
-        if (etat.cutscene && /feu|INFERNO|lave/i.test(etat.dialogue)) return 'cutscene_lave';
         if (etat.partieHistoire) return 'monde_lave';
+        if (
+            etat.cutscene &&
+            etat.scene === 'seuil_brasier' &&
+            etat.progres.endsWith(`/ ${NB_LIGNES_ENTREE_LAVE}`)
+        )
+            return 'cutscene_lave';
 
         if (etat.recapVisible) {
             await page.locator('#btn-recap-continuer').click({ force: true });

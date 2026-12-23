@@ -1,4 +1,4 @@
-﻿.objectif-hud-modificateur {
+.objectif-hud-modificateur {
     font-size: var(--typo-ui-compact);
     color: var(--rose-objectif);
     letter-spacing: 1px;
@@ -107,7 +107,6 @@
     color: var(--violet-clair);
 }
 
-.histoire-carte-etoiles,
 .histoire-detail-etoiles {
     display: flex;
     gap: calc(var(--space-1) + 2px);

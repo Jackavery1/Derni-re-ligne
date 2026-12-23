@@ -67,7 +67,7 @@ test('audit B — tutoriel libre avant premiere partie (G3)', async ({ page }) =
     await page.locator('#btn-jouer').click();
     await expect(page.locator('#ecran-selection')).toHaveClass(/actif/);
     await selectionnerBiomeClavier(page);
-    await page.locator('#btn-panneau-detail-jouer').click({ force: true });
+    await page.locator('#btn-panneau-detail-jouer').click();
 
     await expect(page.locator('#overlay-tutoriel')).not.toHaveClass(/element-masque/);
     await expect(page.locator('#tutoriel-titre')).toContainText(/MODE LIBRE/i);

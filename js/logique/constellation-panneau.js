@@ -42,8 +42,8 @@ export function ouvrirPanneauBiomeConstellation(idBiome, deps) {
         ).length;
         recordTexte =
             nbVerrouilles > 0
-                ? `${nbVerrouilles} monde(s) a debloquer en histoire`
-                : 'A debloquer en mode histoire';
+                ? `${nbVerrouilles} monde(s) à débloquer en histoire`
+                : 'A débloquer en mode histoire';
     } else if (modeSprintActif) {
         const ms = obtenirRecordSprintBiome(idBiome);
         recordTexte =
@@ -54,11 +54,11 @@ export function ouvrirPanneauBiomeConstellation(idBiome, deps) {
 
     let statut;
     if (verrouille) {
-        statut = requis ? `Complete ${requis} en mode histoire pour debloquer` : 'Monde verrouille';
+        statut = requis ? `Complète ${requis} en mode histoire pour débloquer` : 'Monde verrouille';
     } else if (idBiome === 'cosmos' || idBiome === 'fuochi') {
-        statut = 'Rythme modere — courbe adoucie en chapitre 4';
+        statut = 'Rythme modéré — courbe adoucie en chapitre 4';
     } else {
-        statut = "Pret pour l'aventure";
+        statut = "Prêt pour l'aventure";
     }
 
     const meta = [recordTexte];

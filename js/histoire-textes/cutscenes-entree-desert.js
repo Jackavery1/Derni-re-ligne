@@ -4,27 +4,25 @@ export const CUTSCENES_ENTREE_DESERT = {
         lignes: [
             {
                 personnage: 'narrateur',
-                texte: "Le Désert. Ici, le temps ne ralentit pas — il s'accumule.",
+                texte: "Des traces de pas dans le sable. Elles tournent en rond, puis elles repartent tout droit, d'un coup.",
             },
             {
                 personnage: 'robo',
-                texte: "Chaque grain de sable est un instant qui n'a pas su où aller.",
+                texte: "Là, elle cherche. Là, elle s'assoit. Et là, elle a trouvé !",
+                humeur: 'content',
+            },
+            { personnage: 'robo', texte: 'Et là, elle court.', humeur: 'triste' },
+            {
+                personnage: 'robo',
+                texte: 'On ne court pas comme ça quand la nouvelle est bonne.',
                 humeur: 'neutre',
             },
             {
-                personnage: 'narrateur',
-                texte: "Des traces de pas, à moitié ensevelies. Elles tournent en rond, longtemps. Puis repartent droit, d'un coup.",
-            },
-            {
-                personnage: 'robo',
-                texte: 'VERA. Elle a cherché ici. Et elle a trouvé.',
-                humeur: 'content',
-            },
-            {
-                personnage: 'robo',
-                texte: "On ne repart pas aussi droit quand on aime ce qu'on a trouvé.",
+                personnage: 'systeme',
+                texte: 'LARGEUR DE LA FOULÉE : 1 M 40. MESURE COMPATIBLE AVEC « OH NON ».',
                 humeur: 'triste',
             },
+            { personnage: 'robo', texte: 'Alors on marche vite, nous aussi.', humeur: 'neutre' },
         ],
     },
 
@@ -33,23 +31,27 @@ export const CUTSCENES_ENTREE_DESERT = {
         lignes: [
             {
                 personnage: 'robo',
-                texte: "Ce monde ne sait pas s'il fait nuit ou jour.",
+                texte: "Moitié jour, moitié nuit. Et la limite n'arrête pas de bouger.",
                 humeur: 'neutre',
             },
             {
                 personnage: 'robo',
-                texte: 'La frontière entre les deux bouge constamment.',
-                humeur: 'neutre',
+                texte: 'Mes capteurs me disent bonjour et bonne nuit en même temps.',
+                humeur: 'alerte',
             },
-            { personnage: 'robo', texte: 'Je comprends cette hésitation.', humeur: 'triste' },
             {
                 personnage: 'narrateur',
-                texte: 'Dans la zone de transition : les pièces tombent différemment selon leur altitude.',
+                texte: 'En haut de la grille, les blocs flottent. Passé la limite, ils tombent comme des pierres.',
             },
             {
                 personnage: 'robo',
-                texte: "Tout dépend d'où on se trouve.",
-                humeur: 'neutre',
+                texte: "D'accord. Je réfléchis en haut, et je panique en bas.",
+                humeur: 'content',
+            },
+            {
+                personnage: 'systeme',
+                texte: "J'AI ESSAYÉ. JE PANIQUE AUSSI EN HAUT.",
+                humeur: 'gene',
             },
         ],
     },
@@ -59,72 +61,95 @@ export const CUTSCENES_ENTREE_DESERT = {
         lignes: [
             {
                 personnage: 'narrateur',
-                texte: 'Le réseau CYBER. La dernière adresse connue de VERA.',
+                texte: "Le réseau Cyber. C'est d'ici que VERA envoyait ses signaux.",
             },
             {
                 personnage: 'robo',
-                texte: 'Son laboratoire est quelque part dans ces données. Compressé. Verrouillé.',
-                humeur: 'neutre',
+                texte: "Son laboratoire ! C'est écrit sur la porte !",
+                humeur: 'excite',
             },
             {
                 personnage: 'robo',
-                texte: "Une serrure algorithmique. Du VERA tout craché : seule la précision l'ouvre.",
+                texte: 'Il y a aussi écrit « fermé », « vraiment fermé », et « sauf Robo ».',
                 humeur: 'neutre',
             },
+            { personnage: 'robo', texte: "Sauf Robo. C'est moi, Robo !", humeur: 'content' },
+            { personnage: 'systeme', texte: 'ET MOI ?', humeur: 'triste' },
+            {
+                personnage: 'robo',
+                texte: "Attends, il y a une petite ligne en dessous. « Et le Terminal, s'il essuie ses pieds. »",
+                humeur: 'excite',
+            },
+            { personnage: 'systeme', texte: '...ILS SONT PROPRES.', humeur: 'content' },
+
             {
                 personnage: 'narrateur',
-                texte: 'Gravée dans le flux, une inscription : « Trois fois trois lignes. Rien de moins. — V »',
-            },
-            {
-                personnage: 'robo',
-                texte: "Un test d'entrée. Elle savait que je viendrais. Elle voulait être sûre que ce soit moi.",
-                humeur: 'content',
+                texte: "Sous le verrou, une petite note : « Quatre lignes d'un coup, trois fois de suite. Comme ça, je saurai que c'est toi. V. »",
             },
         ],
     },
 
     monde_boss_3: [
         {
-            scene: 'seuil_archiviste',
             personnage: 'archiviste',
-            texte: "Tu n'aurais pas dû venir ici.",
+            scene: 'seuil_archiviste',
+            texte: 'Numéro de dossier ?',
             humeur: 'calme',
         },
         {
-            scene: 'seuil_archiviste',
             personnage: 'robo',
-            texte: "J'ai trouvé son laboratoire. Maintenant je cherche ce qu'elle y a laissé. Ses archives.",
+            scene: 'seuil_archiviste',
+            texte: "Je n'en ai pas. Je m'appelle Robo.",
             humeur: 'neutre',
         },
         {
-            scene: 'seuil_archiviste',
             personnage: 'archiviste',
-            texte: 'VERA est partie. Les archives sont à moi maintenant.',
+            scene: 'seuil_archiviste',
+            texte: '« Robo. » Gardien non homologué. Compartiment non déclaré. Post-it emporté sans autorisation.',
             humeur: 'agressif',
         },
         {
-            scene: 'seuil_archiviste',
-            personnage: 'archiviste',
-            texte: 'Les archives ne mentent pas. Toi, si.',
-            humeur: 'agressif',
-        },
-        {
-            scene: 'seuil_archiviste',
             personnage: 'robo',
-            texte: "J'ai menti sur quoi ?",
+            scene: 'seuil_archiviste',
+            texte: 'Il était à mon nom !',
+            humeur: 'alerte',
+        },
+        {
+            personnage: 'archiviste',
+            scene: 'seuil_archiviste',
+            texte: 'Motif de la visite ?',
+            humeur: 'calme',
+        },
+        {
+            personnage: 'robo',
+            scene: 'seuil_archiviste',
+            texte: 'Je voudrais lire les archives de VERA.',
             humeur: 'neutre',
         },
         {
-            scene: 'seuil_archiviste',
             personnage: 'archiviste',
-            texte: 'Tu prétends compléter. Mais tu crées aussi des trous.',
+            scene: 'seuil_archiviste',
+            texte: 'Refusé. Elles contiennent des choses qui feraient de la peine.',
             humeur: 'agressif',
         },
-        { scene: 'seuil_archiviste', personnage: 'robo', texte: '...', humeur: 'neutre' },
         {
+            personnage: 'robo',
             scene: 'seuil_archiviste',
-            personnage: 'narrateur',
-            texte: "L'Archiviste a raison. Robo n'a pas de réponse.",
+            texte: 'De la peine à qui ?',
+            humeur: 'neutre',
+        },
+
+        {
+            personnage: 'archiviste',
+            scene: 'seuil_archiviste',
+            texte: 'À vous, monsieur Robo. Et maintenant, veuillez reculer.',
+            humeur: 'calme',
+        },
+        {
+            personnage: 'systeme',
+            scene: 'seuil_archiviste',
+            texte: "RECULER N'EST PAS DANS SES FONCTIONS. J'AI VÉRIFIÉ. DEUX FOIS.",
+            humeur: 'neutre',
         },
     ],
 };

@@ -1,20 +1,29 @@
-import { TETROMINOS } from '../config/config-jeu.js';
 import { BIOMES } from '../config/biomes.js';
 import { obtenirEffetsReduits } from '../etat/store-jeu.js';
 import { obtenirActions } from '../logique/actions-jeu.js';
 import { obtenirCanvas } from '../logique/dom-utils.js';
+import { dessinerVignetteTitre } from './menu-titre-robo.js';
 
-const INDEX_COULEUR_PIECE_FOND = { I: 0, O: 1, T: 2, S: 3, Z: 4, J: 5, L: 6 };
-
-function couleurPieceFondMenu(type) {
-    const index = INDEX_COULEUR_PIECE_FOND[type];
-    const couleurs = BIOMES.classique.couleursBlocs;
-    return couleurs[index] ?? couleurs[0];
-}
+/**
+ * Lignes incomplètes qui dérivent derrière le menu (x = cellule, . = trou).
+ * Aucune n'est entière : c'est tout le sujet du jeu.
+ */
+const MOTIFS_LIGNES = [
+    'xxxx.xxxxx',
+    'xx.xxx.x',
+    'xxxxxx.x',
+    'x.xxxxx.xx',
+    'xxx..xxxx',
+    'xxxxxxx.xx',
+];
+const NB_LIGNES_FOND = 14;
+const MS_PAR_IMAGE = 16;
 
 let canvasMenuFond = null;
 let ctxMenuFond = null;
-const piecesFond = [];
+const lignesFond = [];
+let graineFond = 7;
+let tempsVignette = 0;
 export let menuAnimActif = false;
 
 function obtenirCanvasMenuFond() {
@@ -34,23 +43,26 @@ function obtenirDimensionsMenuFond() {
     return { w: window.innerWidth, h: window.innerHeight };
 }
 
-function creerPieceFond(posYAleatoire = false) {
-    obtenirCanvasMenuFond();
-    const types = Object.keys(TETROMINOS);
-    const type = types[Math.floor(Math.random() * types.length)];
-    const nbRots = TETROMINOS[type].rotations.length;
-    const rot = Math.floor(Math.random() * nbRots);
-    const taille = Math.random() * 18 + 12;
+/** Tirage pseudo-aléatoire déterministe (pas de Math.random dans la boucle de rendu). */
+function tirageFond() {
+    graineFond = (graineFond * 16807) % 2147483647;
+    return graineFond / 2147483647;
+}
+
+function creerLigneFond(posYAleatoire = false) {
     const { w, h } = obtenirDimensionsMenuFond();
+    const motif = MOTIFS_LIGNES[Math.floor(tirageFond() * MOTIFS_LIGNES.length)];
+    const taille = Math.round(10 + tirageFond() * 12);
+    const largeur = motif.length * taille;
+    const couleurs = BIOMES.classique.couleursBlocs;
     return {
-        type,
-        rot,
+        motif,
         taille,
-        x: Math.random() * (w - taille * 4),
-        y: posYAleatoire ? Math.random() * h - h * 0.3 : -taille * 5,
-        vy: Math.random() * 0.5 + 0.15,
-        couleur: couleurPieceFondMenu(type),
-        opacite: Math.random() * 0.18 + 0.06,
+        x: Math.round(tirageFond() * (w + largeur * 0.6) - largeur * 0.8),
+        y: posYAleatoire ? tirageFond() * h : -taille * 2,
+        vy: 0.1 + tirageFond() * 0.3,
+        couleur: couleurs[Math.floor(tirageFond() * couleurs.length)],
+        opacite: 0.07 + tirageFond() * 0.13,
     };
 }
 
@@ -60,8 +72,8 @@ export function initPiecesFond() {
     const { w, h } = obtenirDimensionsMenuFond();
     canvas.width = w;
     canvas.height = h;
-    piecesFond.length = 0;
-    for (let i = 0; i < 20; i++) piecesFond.push(creerPieceFond(true));
+    lignesFond.length = 0;
+    for (let i = 0; i < NB_LIGNES_FOND; i++) lignesFond.push(creerLigneFond(true));
 }
 
 export function mettreAJourMenuFond(deltaTemps) {
@@ -74,37 +86,33 @@ export function mettreAJourMenuFond(deltaTemps) {
         canvas.height = h;
     }
 
-    ctxMenuFond.clearRect(0, 0, canvas.width, canvas.height);
+    ctxMenuFond.clearRect(0, 0, w, h);
 
-    const facteur = Math.max(0.5, deltaTemps / 16);
-    for (let i = piecesFond.length - 1; i >= 0; i--) {
-        const pf = piecesFond[i];
-        pf.y += pf.vy * facteur;
-
-        if (pf.y > canvas.height + pf.taille * 5) {
-            piecesFond[i] = creerPieceFond(false);
+    const effetsReduits = obtenirEffetsReduits();
+    const facteur = effetsReduits ? 0 : Math.max(0.5, deltaTemps / MS_PAR_IMAGE);
+    for (let i = 0; i < lignesFond.length; i++) {
+        const ligne = lignesFond[i];
+        ligne.y += ligne.vy * facteur;
+        if (ligne.y > h + ligne.taille) {
+            lignesFond[i] = creerLigneFond(false);
             continue;
         }
-
-        const forme = TETROMINOS[pf.type].rotations[pf.rot];
-        ctxMenuFond.save();
-        ctxMenuFond.globalAlpha = pf.opacite;
-        ctxMenuFond.fillStyle = pf.couleur;
-        if (!obtenirEffetsReduits()) {
-            ctxMenuFond.shadowColor = pf.couleur;
-            ctxMenuFond.shadowBlur = 8;
+        ctxMenuFond.globalAlpha = ligne.opacite;
+        ctxMenuFond.fillStyle = ligne.couleur;
+        for (let c = 0; c < ligne.motif.length; c++) {
+            if (ligne.motif[c] !== 'x') continue;
+            ctxMenuFond.fillRect(
+                ligne.x + c * ligne.taille + 1,
+                ligne.y + 1,
+                ligne.taille - 2,
+                ligne.taille - 2
+            );
         }
-
-        for (let l = 0; l < forme.length; l++) {
-            for (let c = 0; c < forme[l].length; c++) {
-                if (!forme[l][c]) continue;
-                const m = 1.5;
-                const t = pf.taille;
-                ctxMenuFond.fillRect(pf.x + c * t + m, pf.y + l * t + m, t - m * 2, t - m * 2);
-            }
-        }
-        ctxMenuFond.restore();
     }
+    ctxMenuFond.globalAlpha = 1;
+
+    if (!effetsReduits) tempsVignette += deltaTemps / 1000;
+    dessinerVignetteTitre(tempsVignette);
 }
 
 export function demarrerAnimationMenu() {
@@ -112,7 +120,7 @@ export function demarrerAnimationMenu() {
     menuAnimActif = true;
     const canvas = obtenirCanvasMenuFond();
     const { w, h } = obtenirDimensionsMenuFond();
-    if (piecesFond.length === 0 || !canvas || canvas.width !== w || canvas.height !== h) {
+    if (lignesFond.length === 0 || !canvas || canvas.width !== w || canvas.height !== h) {
         initPiecesFond();
     }
     obtenirActions().planifierBoucle?.();

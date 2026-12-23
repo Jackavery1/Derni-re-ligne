@@ -1,7 +1,3 @@
-export function pxRobo(cx, refX, E) {
-    return cx + (refX - 60) * E;
-}
-
 export function pyRobo(refY, E, offsetY, h) {
     return refY * E + offsetY + (h - 150 * E) / 2;
 }
@@ -19,10 +15,4 @@ export function rectArrondiRobo(ctx, x, y, w, h, r) {
     ctx.lineTo(x, y + rr);
     ctx.quadraticCurveTo(x, y, x + rr, y);
     ctx.closePath();
-}
-
-export function dessinerSegmentRessortRobo(ctx, x, y, w, h, couleur, E) {
-    ctx.fillStyle = couleur;
-    rectArrondiRobo(ctx, x, y, w, h, 2 * E);
-    ctx.fill();
 }

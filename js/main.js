@@ -8,6 +8,7 @@ import { attendreBoutonsPretes } from './ui/ui-init.js';
 import { logger, afficherErreurUtilisateur } from './io/logger.js';
 import { lireStockage } from './io/progression-stockage.js';
 import { swAutorise, libererSwEnDevLocal } from './io/sw-dev.js';
+import { surveillerMiseAJour } from './io/sw-mise-a-jour.js';
 import { precchargerNavigation } from './ui/navigation-lazy.js';
 import {
     definirProgressionChargement,
@@ -115,9 +116,7 @@ if ('serviceWorker' in navigator && swAutorise()) {
         window.addEventListener('load', enregistrerSw);
     }
 
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-        window.location.reload();
-    });
+    surveillerMiseAJour();
 }
 
 demarrer();

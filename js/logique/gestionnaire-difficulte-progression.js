@@ -1,8 +1,9 @@
 import { PALIERS_VITESSE_MS, VITESSE_PLANCHER_MS } from '../io/difficulte-mondes-chargement.js';
+import { modeDifficulte } from './mode-difficulte.js';
 import { store } from '../etat/store-jeu.js';
 import { logger } from '../io/logger.js';
 import { emettre, ecouter } from '../etat/bus-jeu.js';
-import { obtenirSuiviDifficulte } from './gestionnaire-difficulte-etat.js';
+import { obtenirSuiviDifficulte, palierSelonMode } from './gestionnaire-difficulte-etat.js';
 
 const DUREE_VICTOIRE_OBJECTIF_MS = 2200;
 
@@ -11,7 +12,8 @@ export function vitesseHistoireMs() {
     if (!d?.actif) return PALIERS_VITESSE_MS[5];
     const palierMs = PALIERS_VITESSE_MS[d.palierCourant] ?? PALIERS_VITESSE_MS[5];
     const mult = store.multGraviteMusique || 1;
-    const effective = Math.max(VITESSE_PLANCHER_MS, palierMs / mult);
+    const plancher = Math.min(VITESSE_PLANCHER_MS, modeDifficulte().plancherMs);
+    const effective = Math.max(plancher, palierMs / mult);
     logger.debug('[difficulte] vitesse effective ms', effective, 'palier', d.palierCourant);
     return effective;
 }
@@ -91,7 +93,7 @@ export function enregistrerProgression(params) {
         const vague = vagues[i];
         if (fraction >= vague.a && !d.vaguesAppliquees.includes(i)) {
             d.vaguesAppliquees.push(i);
-            planifierPalier(vague.palier);
+            planifierPalier(palierSelonMode(vague.palier, d.zen));
         }
     }
 
@@ -116,7 +118,7 @@ export function notifierPhaseBoss(bossId, phaseIndex) {
     if (d.phasesBossAppliquees.includes(phaseIndex)) return;
 
     d.phasesBossAppliquees.push(phaseIndex);
-    planifierPalier(paliers[phaseIndex]);
+    planifierPalier(palierSelonMode(paliers[phaseIndex]));
     emettre('boss:phase', { bossId, phase: phaseIndex + 1 });
     logger.debug('[difficulte] boss:phase', bossId, phaseIndex + 1);
 }

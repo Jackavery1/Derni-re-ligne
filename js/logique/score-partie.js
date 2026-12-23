@@ -9,7 +9,7 @@ import {
  * @param {{ score: number, lignes: number, niveau: number, combo: number, dernierEtaitTetris: boolean }} etatPartie
  * @param {number} nbLignes
  * @param {null | 'mini' | 'full'} [tSpin]
- * @param {{ niveauScore?: number, ignorerLevelUp?: boolean }} [options]
+ * @param {{ niveauScore?: number, ignorerLevelUp?: boolean, multiplicateur?: number }} [options]
  */
 export function appliquerScoreLignes(etatPartie, nbLignes, tSpin = null, options = {}) {
     const niveauScore = options.niveauScore ?? etatPartie.niveau;
@@ -43,6 +43,7 @@ export function appliquerScoreLignes(etatPartie, nbLignes, tSpin = null, options
         }
     }
 
+    points *= options.multiplicateur ?? 1;
     etatPartie.score += points;
     etatPartie.lignes += nbLignes;
 

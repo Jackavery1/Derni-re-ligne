@@ -162,25 +162,6 @@
     margin-top: var(--space-2);
 }
 
-.objectif-echec-titre {
-    font-family: var(--font-titre);
-    font-size: var(--typo-ui-caption);
-    color: var(--rose);
-    margin: 0 0 var(--space-5);
-    line-height: 1.8;
-}
-
-.objectif-echec-actions {
-    display: flex;
-    flex-direction: column;
-    gap: calc(var(--space-2) + 2px);
-}
-
-.objectif-btn-secondaire {
-    background: transparent;
-    border-color: var(--rgba-255-255-255-0-2);
-}
-
 #section-objectifs-histoire {
     flex-direction: column;
     gap: calc(var(--space-1) + 2px);
@@ -224,4 +205,36 @@ body.histoire-active.partie-active #bandeau-trame-run {
 
 .hud-flash-vitesse-actif {
     opacity: 1;
+}
+
+.objectif-mission {
+    margin-bottom: var(--space-4);
+    padding: var(--space-3);
+    border: 1px dashed var(--dossier);
+    background: color-mix(in srgb, var(--dossier) 7%, transparent);
+}
+
+.objectif-mission p {
+    margin: 0;
+}
+
+.objectif-mission-titre {
+    font-family: var(--font-stats);
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--dossier);
+}
+
+.objectif-mission-texte {
+    padding: var(--space-1) 0;
+    font-family: var(--font-ui);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--texte);
+}
+
+.objectif-mission-gain {
+    font-family: var(--font-ui);
+    font-size: 14px;
+    color: var(--texte);
 }

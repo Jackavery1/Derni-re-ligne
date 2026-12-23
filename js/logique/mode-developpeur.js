@@ -118,9 +118,9 @@ function _monterInterfaceDev() {
     const poignee = document.createElement('button');
     poignee.type = 'button';
     poignee.id = 'dev-poignee';
-    poignee.title = 'Outils developpeur';
+    poignee.title = 'Outils développeur';
     poignee.textContent = 'DEV';
-    poignee.setAttribute('aria-label', 'Outils developpeur');
+    poignee.setAttribute('aria-label', 'Outils développeur');
     poignee.setAttribute('aria-expanded', 'false');
     poignee.setAttribute('aria-controls', 'dev-corps');
 
@@ -193,9 +193,9 @@ function _monterInterfaceDev() {
         },
         {
             id: 'dev-tous-mondes',
-            label: 'Tout completer',
+            label: 'Tout compléter',
             fn: () => {
-                if (confirm('Marquer tous les mondes comme completes ?')) _debloquerTousMondes();
+                if (confirm('Marquer tous les mondes comme complétés ?')) _debloquerTousMondes();
             },
         },
         {

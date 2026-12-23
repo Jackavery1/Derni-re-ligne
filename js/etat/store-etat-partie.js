@@ -18,17 +18,11 @@ export function obtenirReliqueEnAttente() {
 export function obtenirReliqueActive() {
     return store.reliqueActive;
 }
-export function obtenirEcranActuel() {
-    return store.ecranActuel;
-}
 export function obtenirTransitionAlpha() {
     return store.transitionAlpha;
 }
 export function obtenirTransitionDebut() {
     return store.transitionDebut;
-}
-export function obtenirTempsAmbianceDecor() {
-    return store.tempsAmbianceDecor;
 }
 export function obtenirTouchDepart() {
     return store.touchDepart;
@@ -144,10 +138,4 @@ export function definirAccumulateur(v) {
 }
 export function definirTouchDepart(v) {
     store.touchDepart = v;
-}
-export function reinitialiserTempsAmbianceDecor() {
-    store.tempsAmbianceDecor = 0;
-}
-export function ajouterTempsAmbianceDecor(dt) {
-    store.tempsAmbianceDecor += dt;
 }

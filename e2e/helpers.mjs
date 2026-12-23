@@ -9,11 +9,7 @@ export {
     ETAT_AVANT_BOSS_AVANTGARDE,
     ETAT_FIN_SECRETE_PRET,
     ETAT_AVANT_FIN_SECRETE,
-    ETAT_INFERNO_PRET,
     ETAT_FIN_VRAIE_PRET,
-    ETAT_OCEAN_FRAGMENT_PRET,
-    ETAT_FORET_FRAGMENT_PRET,
-    ETAT_GLACE_FRAGMENT_PRET,
     ETAT_CYBER_LABO_PRET,
     ETAT_AVANT_DESERT,
     ETAT_PARADOXE_DEBLOQUE,
@@ -25,7 +21,6 @@ export {
     ETAT_ENTREE_MIROIR,
     ETAT_ENTREE_TRAME,
     MONDES_CAMPAGNE_PRINCIPALE,
-    MONDES_SECRETS_FIN_SECRETE,
 } from './etats-histoire.mjs';
 
 export {
@@ -39,6 +34,7 @@ export {
     attendreNotificationsInitiales,
     fermerInfobulleContexteSiVisible,
     forcerValeurSelect,
+    choisirDifficulte,
 } from './helpers-page.mjs';
 
 export {

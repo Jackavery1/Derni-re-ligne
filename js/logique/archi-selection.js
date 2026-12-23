@@ -6,7 +6,6 @@ import { statsGlobales } from '../achievements.js';
 import { obtenirTousNiveauxArchi } from './archi-generateur.js';
 import { archi_calculerEtoiles } from './archi-logique.js';
 import { modeDevActif } from './mode-dev-etat.js';
-import { sansAccentsE } from './texte-jeu.js';
 import {
     dessinerApercuCarteArchi,
     dessinerIconeDetailArchi,
@@ -31,7 +30,7 @@ let archiSelectionListenersInitialises = false;
 function obtenirDescriptionObjectifArchi(niv) {
     const inventaire = niv.pieces.map((p) => `${p.type}×${p.qte}`).join(', ');
     return [
-        `Reconstituez la silhouette cible avec un minimum de ${niv.parPieces} pieces.`,
+        `Reconstituez la silhouette cible avec un minimum de ${niv.parPieces} pièces.`,
         `Inventaire : ${inventaire}.`,
     ];
 }
@@ -48,13 +47,13 @@ function obtenirMetaDetailArchi(niv, etat) {
     } else if (etat.fait) {
         lignes.push('Statut : FAIT');
     } else {
-        lignes.push('Statut : A FAIRE');
+        lignes.push('Statut : À FAIRE');
     }
     if (etat.meilleur > 0) {
         lignes.push(`${'★'.repeat(etat.etoiles)}${'☆'.repeat(3 - etat.etoiles)}`);
         lignes.push(`Record : ${etat.meilleur} pts`);
     }
-    lignes.push(`Difficulte : ${diffStr}`);
+    lignes.push(`Difficulté : ${diffStr}`);
     return lignes;
 }
 
@@ -165,14 +164,14 @@ export async function archi_afficherSelection() {
 
         const biomeEl = document.createElement('div');
         biomeEl.className = 'cna-biome';
-        biomeEl.textContent = sansAccentsE(`${biome?.icone ?? ''} ${biome?.nom ?? ''}`.trim());
+        biomeEl.textContent = `${biome?.icone ?? ''} ${biome?.nom ?? ''}`.trim();
 
         const nomEl = document.createElement('div');
         nomEl.className = 'cna-nom';
-        nomEl.textContent = sansAccentsE(niv.nom);
+        nomEl.textContent = niv.nom;
 
         const diffEl = document.createElement('div');
-        diffEl.className = `cna-difficulte cna-difficulte--${niv.difficulte}`;
+        diffEl.className = `cna-difficulté cna-difficulté--${niv.difficulte}`;
         diffEl.textContent = diffStr;
 
         carte.append(apercuEl, biomeEl, nomEl, diffEl);
@@ -194,7 +193,7 @@ export async function archi_afficherSelection() {
             statutEl.textContent = meilleur > 0 ? `FAIT · ${meilleur} pts` : 'FAIT';
         } else {
             statutEl.classList.add('cna-statut--afaire');
-            statutEl.textContent = 'A FAIRE';
+            statutEl.textContent = 'À FAIRE';
         }
         carte.appendChild(statutEl);
 

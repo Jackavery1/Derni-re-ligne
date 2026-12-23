@@ -162,10 +162,6 @@ export function reinitialiserEtatCoop() {
 
 export { coopEstPrefere } from './coop-preference.js';
 
-export function coopPartieEnCours() {
-    return coop.actif;
-}
-
 /** @param {boolean} actif */
 export function definirCoopPartieEnCours(actif) {
     coop.actif = actif;

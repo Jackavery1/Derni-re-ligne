@@ -4,13 +4,14 @@
 
 | Version | Supportée |
 | ------- | --------- |
-| 2.5.x   | Oui       |
-| 2.4.x   | Oui       |
-| < 2.4   | Non       |
+| 2.9.x   | Oui       |
+| < 2.9   | Non       |
 
 ## Signaler une vulnérabilité
 
-Dernière Ligne est une application **100 % client** (Vanilla JS, PWA). Il n'y a pas de backend ni de collecte de données personnelles côté serveur. **RGPD** : aucune donnée personnelle n'est transmise à un serveur ; seul le `localStorage`/`sessionStorage` local stocke la progression de jeu (scores, déblocages).
+Dernière Ligne est une application **100 % client** (Vanilla JS, PWA). Par défaut, rien ne quitte l'appareil : la progression est dans le `localStorage`. Il n'y a ni compte, ni publicité, ni mesure d'audience.
+
+**Exception, désactivée par défaut :** la sauvegarde en ligne (Options → Réglages avancés). Si le joueur l'active et renseigne son propre projet Supabase, le jeu y envoie ses records, un identifiant aléatoire et, s'il en saisit un, son pseudo de classement (`js/io/progression-sync-cloud.js`, `js/io/leaderboard-cloud.js`).
 
 Si vous découvrez une faille de sécurité (XSS, contournement CSP, corruption localStorage, etc.) :
 
@@ -32,7 +33,7 @@ Délai de réponse visé : **7 jours ouvrés**.
 | **Intégrité bundle prod**         | SRI `sha384` sur `js/bundle.js` dans `dist/index.html` (build CI)                                                   | Faible — dev local sans SRI volontairement |
 | **Supply chain npm**              | 0 dépendance runtime, `npm audit` + Dependabot + CodeQL en CI                                                       | Faible                                     |
 | **API test E2E (`__NEO_TEST__`)** | Exposée uniquement sur `localhost` / `127.0.0.1` ou avec `?neoTest=1` (`js/moteur/neo-test-api.js`)                 | Faible sur GitHub Pages sans paramètre     |
-| **CSRF / SQLi**                   | Non applicable (pas de backend)                                                                                     | N/A                                        |
+| **CSRF / SQLi**                   | Non applicable au jeu ; la sauvegarde en ligne repose sur les règles RLS de `docs/supabase-sync.sql`                | N/A                                        |
 
 ## Bonnes pratiques en place
 
@@ -48,7 +49,9 @@ Délai de réponse visé : **7 jours ouvrés**.
 
 ## Données utilisateur
 
-Scores, préférences et progression sont stockés **localement** (`localStorage`). Aucune transmission réseau hors chargement des assets statiques du jeu.
+Version pour les joueurs : [confidentialite.html](confidentialite.html), ouverte depuis les options.
+
+Scores, préférences et progression sont stockés **localement** (`localStorage`). Aucune transmission réseau hors chargement des fichiers du jeu, sauf si le joueur active la sauvegarde en ligne (voir plus haut).
 
 ## Licence et intégrité
 

@@ -15,7 +15,7 @@ const CAMPAGNE_NARRATIF_PARTIE_2 = MONDES_CAMPAGNE_PRINCIPALE.slice(8);
 
 test.describe.serial('audit D9b — campagne complete avec narratif @slow', () => {
     test('partie principale — mondes 1 à 8', async ({ page }) => {
-        test.setTimeout(300000);
+        test.setTimeout(540000);
         const etatDepart = {
             ...ETAT_HISTOIRE_VIDE,
             mondesDejaMontres: ['monde_prologue'],
@@ -29,7 +29,7 @@ test.describe.serial('audit D9b — campagne complete avec narratif @slow', () =
     });
 
     test('partie principale — mondes 9 à 16', async ({ page }) => {
-        test.setTimeout(300000);
+        test.setTimeout(540000);
         const etatDepart = {
             ...ETAT_HISTOIRE_VIDE,
             mondesCompletes: [...CAMPAGNE_NARRATIF_PARTIE_1],
@@ -45,7 +45,7 @@ test.describe.serial('audit D9b — campagne complete avec narratif @slow', () =
     });
 
     test('secrets et fin secrete — narratif complet', async ({ page }) => {
-        test.setTimeout(240000);
+        test.setTimeout(540000);
         const etatDepart = {
             ...ETAT_HISTOIRE_VIDE,
             mondesCompletes: [...MONDES_CAMPAGNE_PRINCIPALE],

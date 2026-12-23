@@ -46,6 +46,22 @@ const ECRANS_AVEC_ICONES_PIXEL = new Set([
     ECRANS.HISTOIRE_MAP,
 ]);
 
+let _ongletsCodexBranches = false;
+
+/** Branché avant le chargement du module : un appui trop rapide n'est plus perdu. */
+function brancherOngletsCodex() {
+    if (_ongletsCodexBranches) return;
+    _ongletsCodexBranches = true;
+    document.querySelectorAll('.codex-onglet').forEach((btn) => {
+        if (!(btn instanceof HTMLElement)) return;
+        btn.addEventListener('click', () => {
+            void import('../codex.js').then((codex) =>
+                codex.changerChapitreCodex(btn.dataset.chapitre, btn)
+            );
+        });
+    });
+}
+
 async function _assurerIconesPixelSiBesoin(idEcran) {
     if (!ECRANS_AVEC_ICONES_PIXEL.has(idEcran)) return;
     await chargerIconesPixel();
@@ -85,6 +101,21 @@ function definirZoneJeuInerte(inerte) {
     }
 }
 
+/** Le titre et la carte partagent la même piste ; sans fichier, le titre reste silencieux. */
+function mettreAJourMusiqueEcran(idEcran) {
+    if (idEcran !== ECRANS.TITRE && idEcran !== ECRANS.HISTOIRE_MAP) return;
+    const jouee = AudioMoteur.demarrerMusiqueMenu();
+    if (!jouee && idEcran === ECRANS.TITRE) AudioMoteur.arreterMusique(500);
+}
+
+/** @param {HTMLElement | null} ecran */
+function focaliserPremierControle(ecran) {
+    const cible =
+        ecran?.querySelector('[data-focus-initial]:not(.element-masque)') ??
+        ecran?.querySelector('button:not(.element-masque), [href], input');
+    if (cible instanceof HTMLElement) cible.focus({ preventScroll: true });
+}
+
 export function afficherEcran(idEcran) {
     void _afficherEcranAvecFragments(idEcran);
 }
@@ -104,15 +135,14 @@ async function _afficherEcranAvecFragments(idEcran) {
     const ecran = document.getElementById(idEcran);
     ecran?.classList.add('actif');
     definirZoneJeuInerte(true);
-    const focusable = ecran?.querySelector('button, [href], input');
-    if (focusable instanceof HTMLElement) focusable.focus({ preventScroll: true });
+    focaliserPremierControle(ecran);
 
     mettreAJourVisibilitePartie(idEcran);
+    mettreAJourMusiqueEcran(idEcran);
 
     await _assurerIconesPixelSiBesoin(idEcran);
 
     if (idEcran === ECRANS.TITRE) {
-        AudioMoteur.arreterMusique(500);
         mettreAJourAffichageRecord();
         demarrerAnimationMenu();
         mettreAJourVisibiliteModesDebloques();
@@ -146,6 +176,7 @@ async function _afficherEcranAvecFragments(idEcran) {
     }
 
     if (idEcran === ECRANS.CODEX) {
+        brancherOngletsCodex();
         const codex = await import('../codex.js');
         codex.rechargerCodex();
         codex.initialiserCodexUI();

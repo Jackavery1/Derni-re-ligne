@@ -1,14 +1,9 @@
 import { etat } from '../etat/store-jeu.js';
 import { obtenirDefiDuJour, lireScoreDefiJour } from './defi-jour.js';
 import { BIOMES } from '../config/biomes.js';
-import { sansAccentsE } from './texte-jeu.js';
 import { obtenirEtatDeblocage } from '../io/progression.js';
 
 export let defiJourActif = false;
-
-export function obtenirDefiCourant() {
-    return obtenirDefiDuJour();
-}
 
 export function basculerDefiJour() {
     if (!obtenirEtatDeblocage().mondeLibre) return;
@@ -20,12 +15,6 @@ export function basculerDefiJour() {
             proposerInfobulleModeJeu('defiJour')
         );
     }
-    mettreAJourToggleDefiJour();
-}
-
-export function desactiverDefiJour() {
-    if (!defiJourActif) return;
-    defiJourActif = false;
     mettreAJourToggleDefiJour();
 }
 
@@ -45,15 +34,9 @@ export function mettreAJourToggleDefiJour() {
 
     if (btn) btn.classList.toggle('actif', defiJourActif);
     if (label) {
-        label.textContent = defiJourActif ? 'DEFI DU JOUR : ON' : 'DEFI DU JOUR : OFF';
+        label.textContent = defiJourActif ? 'DÉFI DU JOUR : ON' : 'DÉFI DU JOUR : OFF';
     }
     if (desc) {
-        desc.textContent = sansAccentsE(
-            `${biome?.icone ?? ''} ${biome?.nom ?? defi.biomeId} — effacer ${defi.objectifLignes} lignes (record du jour : ${record})`
-        );
+        desc.textContent = `${biome?.icone ?? ''} ${biome?.nom ?? defi.biomeId} — effacer ${defi.objectifLignes} lignes (record du jour : ${record})`;
     }
-}
-
-export function reinitialiserDefiJourSession() {
-    defiJourActif = false;
 }

@@ -42,7 +42,7 @@ export function initialiserEffetsVisuelsPartie() {
         if (nbLignes > 0) {
             if (result.tetris) {
                 notifierTetrisRobo();
-                afficherTexteFlottant('TETRIS !', '#ffe600', 16);
+                afficherTexteFlottant('QUADRUPLÉ !', '#ffe600', 16);
                 if (result.backToBack) {
                     afficherTexteFlottant('BACK-TO-BACK !', '#ff006e', 13);
                 }

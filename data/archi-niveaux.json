@@ -556,7 +556,7 @@
     },
     {
         "id": "proc_ligne",
-        "nom": "LIGNE PROC.",
+        "nom": "LA TRAVERSE",
         "biome": "classique",
         "difficulte": 1,
         "parPieces": 2,
@@ -575,7 +575,7 @@
     },
     {
         "id": "proc_escalier",
-        "nom": "ESCALIER PROC.",
+        "nom": "L'ESCALIER",
         "biome": "lave",
         "difficulte": 1,
         "parPieces": 3,
@@ -594,7 +594,7 @@
     },
     {
         "id": "proc_t_proc",
-        "nom": "T PROC.",
+        "nom": "LA BALISE",
         "biome": "ocean",
         "difficulte": 1,
         "parPieces": 2,
@@ -609,7 +609,7 @@
     },
     {
         "id": "proc_zigzag",
-        "nom": "ZIGZAG PROC.",
+        "nom": "L'ÉCLAIR",
         "biome": "foret",
         "difficulte": 2,
         "parPieces": 4,
@@ -628,7 +628,7 @@
     },
     {
         "id": "proc_colonne",
-        "nom": "COLONNE PROC.",
+        "nom": "LA COLONNE",
         "biome": "glace",
         "difficulte": 2,
         "parPieces": 3,
@@ -647,7 +647,7 @@
     },
     {
         "id": "proc_pont",
-        "nom": "PONT PROC.",
+        "nom": "LE PONT",
         "biome": "desert",
         "difficulte": 2,
         "parPieces": 4,
@@ -666,7 +666,7 @@
     },
     {
         "id": "proc_spirale",
-        "nom": "SPIRALE PROC.",
+        "nom": "LA SPIRALE",
         "biome": "cyber",
         "difficulte": 3,
         "parPieces": 5,
@@ -697,7 +697,7 @@
     },
     {
         "id": "proc_etoile",
-        "nom": "ETOILE PROC.",
+        "nom": "L'ÉTOILE",
         "biome": "lave",
         "difficulte": 3,
         "parPieces": 5,
@@ -723,7 +723,7 @@
     },
     {
         "id": "proc_mur",
-        "nom": "MUR PROC.",
+        "nom": "LE REMPART",
         "biome": "ocean",
         "difficulte": 3,
         "parPieces": 6,
@@ -742,7 +742,7 @@
     },
     {
         "id": "proc_couronne",
-        "nom": "COURONNE PROC.",
+        "nom": "LA COURONNE",
         "biome": "classique",
         "difficulte": 3,
         "parPieces": 6,

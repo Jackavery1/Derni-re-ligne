@@ -1,5 +1,6 @@
 ﻿import { describe, it, expect, beforeEach } from 'vitest';
 import { BIOMES } from '../js/config/biomes.js';
+import { definirModeDifficulte } from '../js/logique/mode-difficulte.js';
 import { store } from '../js/etat/store-jeu.js';
 import { etat, definirBiomeActif } from '../js/etat/store-jeu.js';
 import { creerPlateau } from '../js/logique/piece-jeu.js';
@@ -20,6 +21,8 @@ import { ETAT_HISTOIRE_VIDE } from '../js/histoire/histoire-donnees-exports.js';
 
 describe('entrée partie distorsion (monde_finale)', () => {
     beforeEach(() => {
+        // Le mode facile correspond aux réglages de base des données.
+        definirModeDifficulte('facile');
         arreterBoss();
         store.histoire.actif = false;
         store.histoire.mondeActuel = null;

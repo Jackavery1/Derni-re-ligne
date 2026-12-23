@@ -13,6 +13,7 @@ import {
     ETAT_FIN_VRAIE_PRET,
     avancerCutsceneJusquaPivot,
     attendreSceneCutsceneActive,
+    choisirDifficulte,
 } from './helpers.mjs';
 
 test('fin secrete — victoire finale detecte fin_secrete', async ({ page }) => {
@@ -199,15 +200,16 @@ test('intro — changement de scene entre lignes d une cutscene', async ({ page 
     await page.goto('/');
     await attendreApplicationPrete(page);
     await page.locator('#btn-nouvelle-partie').click();
+    await choisirDifficulte(page);
     await expect(page.locator('#ecran-histoire-cutscene')).toHaveClass(/actif/, {
         timeout: 10000,
     });
 
     await attendreSceneCutsceneActive(page, 'observatoire');
-    await avancerCutsceneJusquaPivot(page, /il y a la Trame/i, 'trame');
+    await avancerCutsceneJusquaPivot(page, /tombent ici, dans la Trame/i, 'trame');
     await attendreSceneCutsceneActive(page, 'trame');
     await avancerCutsceneJusquaPivot(page, /JOURNAL DE BORD/i);
-    await attendreSceneCutsceneActive(page, 'observatoire');
+    await attendreSceneCutsceneActive(page, 'fragmentation');
     await avancerCutsceneJusquaPivot(page, /Jour 2 191/i, 'fragmentation');
     await attendreSceneCutsceneActive(page, 'fragmentation');
 });

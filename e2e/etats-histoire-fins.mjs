@@ -63,36 +63,6 @@ export const ETAT_AVANT_FIN_SECRETE = {
     bossVaincus: ETAT_FIN_SECRETE_PRET.bossVaincus.filter((id) => id !== 'distorsion'),
 };
 
-/** État prologue complété, Inferno jouable (enchaînement campagne). */
-export const ETAT_INFERNO_PRET = {
-    chapitreActuel: 'prologue',
-    mondesCompletes: ['monde_prologue'],
-    bossVaincus: [],
-    journauxTrouves: [],
-    mondesCachesDebloques: [],
-    conditionsMiroir: { bossArchivisteVaincu: false, tetrisTriplesCyber: 0 },
-    conditionsTrame: {
-        miroirComplete: false,
-        tousJournauxTrouves: false,
-        tousBossSansContinue: false,
-        actionDistorsionFaite: false,
-    },
-    conditionsParadoxe: { finSecreteObtenue: false, topsVolontairesPrologue: 0 },
-    finObtenue: null,
-    toutesFinObtenues: [],
-    nbContinuesUtilises: 0,
-    enModeHistoire: false,
-    mondesDejaMontres: ['monde_prologue', 'monde_lave'],
-    laboDecouvert: false,
-    prouessesHistoire: {
-        blocksRouillesMax: 0,
-        lignesEclipseBasseMax: 0,
-        lignesVideMax: 0,
-        precisionMiroirMax: 0,
-        meilleurTimerBossMs: Infinity,
-    },
-};
-
 /** État prêt pour déclencher la fin vraie (Miroir complété, sans Trame). */
 export const ETAT_FIN_VRAIE_PRET = {
     chapitreActuel: 'chapitre_2',
@@ -138,49 +108,6 @@ export const ETAT_FIN_VRAIE_PRET = {
         precisionMiroirMax: 0,
         meilleurTimerBossMs: Infinity,
     },
-};
-
-/** État pour tester fragment VERA océan (première complétion). */
-export const ETAT_OCEAN_FRAGMENT_PRET = {
-    ...ETAT_HISTOIRE_BOSS_BRASIER,
-    mondesCompletes: ['monde_prologue', 'monde_lave', 'monde_rouille'],
-    fragmentsVusIds: [],
-};
-
-/** État pour tester fragment VERA forêt (première complétion). */
-export const ETAT_FORET_FRAGMENT_PRET = {
-    ...ETAT_HISTOIRE_BOSS_BRASIER,
-    mondesCompletes: [
-        'monde_prologue',
-        'monde_lave',
-        'monde_rouille',
-        'monde_boss_1',
-        'monde_ocean',
-    ],
-    bossVaincus: ['brasier'],
-    fragmentsVusIds: ['apres_prologue', 'apres_lave', 'apres_rouille', 'apres_ocean'],
-};
-
-/** État pour tester fragment VERA glace (première complétion). */
-export const ETAT_GLACE_FRAGMENT_PRET = {
-    ...ETAT_HISTOIRE_BOSS_BRASIER,
-    mondesCompletes: [
-        'monde_prologue',
-        'monde_lave',
-        'monde_rouille',
-        'monde_boss_1',
-        'monde_ocean',
-        'monde_foret',
-        'monde_boss_2',
-    ],
-    bossVaincus: ['brasier', 'sentinelle'],
-    fragmentsVusIds: [
-        'apres_prologue',
-        'apres_lave',
-        'apres_rouille',
-        'apres_ocean',
-        'apres_foret',
-    ],
 };
 
 /** État juste avant victoire du monde désert (enchaînement vers éclipse). */

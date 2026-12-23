@@ -78,7 +78,7 @@ test('sync cloud — pull fusionne les records distants', async ({ page }) => {
     await expect(page.locator('#panneau-sync-config')).toBeVisible();
 
     await page.locator('#btn-sync-maintenant').click();
-    await expect(page.locator('#options-sync-statut')).toContainText(/a jour/i, {
+    await expect(page.locator('#options-sync-statut')).toContainText(/à jour/i, {
         timeout: 10000,
     });
 
@@ -120,7 +120,7 @@ test('sync cloud — push envoie les records locaux', async ({ page }) => {
     );
     await page.locator('#btn-sync-maintenant').click();
     await pushRequest;
-    await expect(page.locator('#options-sync-statut')).toContainText(/a jour/i, {
+    await expect(page.locator('#options-sync-statut')).toContainText(/à jour/i, {
         timeout: 10000,
     });
 
@@ -138,6 +138,7 @@ test('import progression — fusionne un fichier JSON', async ({ page }) => {
     await page.goto('/');
     await attendreApplicationPrete(page);
     await page.locator('#btn-options').click();
+    await page.locator('#options-avancees summary').click();
     await expect(page.locator('#btn-import-progression')).toBeVisible();
     await page.waitForFunction(() =>
         document.getElementById('input-import-progression')?.hasAttribute('data-neo-import-lie')

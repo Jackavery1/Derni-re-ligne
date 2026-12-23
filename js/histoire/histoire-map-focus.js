@@ -3,6 +3,9 @@ import { obtenirEtatHistoire, mondePeutEtreJoue } from './histoire-mondes.js';
 import { consommerMondeCibleCarte } from './histoire-navigation.js';
 import { logger } from '../io/logger.js';
 
+/** Place occupée à l'écran par ROBO et son monde, au zoom de départ. */
+const HAUTEUR_ROBO_PX = 190;
+
 const SEQUENCE_FOCUS = [
     'monde_prologue',
     'monde_lave',
@@ -47,19 +50,19 @@ export function mettreAJourCameraCarte(etatCarte, traiterSelection) {
     const navCible = consommerMondeCibleCarte();
     let idCible = navCible ?? 'monde_prologue';
     if (!navCible) {
-        for (const id of SEQUENCE_FOCUS) {
-            if (mondePeutEtreJoue(id, etatHist)) {
-                idCible = id;
-                break;
-            }
-        }
+        const reste = SEQUENCE_FOCUS.find(
+            (id) => !etatHist.mondesCompletes.includes(id) && mondePeutEtreJoue(id, etatHist)
+        );
+        idCible = reste ?? 'monde_finale';
     }
 
     const pos = etatCarte.positionsNoeuds[idCible];
     if (!pos) return;
 
     const ZOOM = 1.6;
-    const RATIO_FOCUS_Y = 0.33;
+    // ROBO est dessiné au-dessus du monde visé : il doit rester sous l'en-tête.
+    const hauteurEntete = document.getElementById('histoire-map-header')?.offsetHeight ?? 0;
+    const RATIO_FOCUS_Y = Math.min(0.68, Math.max(0.42, (hauteurEntete + HAUTEUR_ROBO_PX) / h));
 
     const cibleY = pos.y - h / 2 + ((0.5 - RATIO_FOCUS_Y) * h) / ZOOM;
 

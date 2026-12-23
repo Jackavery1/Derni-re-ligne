@@ -51,6 +51,7 @@ function _restaurerStatsHistoire(parsed) {
     statsGlobales.bossHistoireVaincus = parsed.bossHistoireVaincus ?? [];
     statsGlobales.journauxHistoire = parsed.journauxHistoire ?? [];
     statsGlobales.toutesFinHistoire = parsed.toutesFinHistoire ?? [];
+    statsGlobales.dossiersHistoire = parsed.dossiersHistoire ?? [];
     statsGlobales.mondesHistoireCompletes = parsed.mondesHistoireCompletes ?? [];
     statsGlobales.mondesCachesDebloques = parsed.mondesCachesDebloques ?? [];
 }
@@ -141,6 +142,7 @@ export function sauvegarderStats() {
             bossHistoireVaincus: statsGlobales.bossHistoireVaincus,
             journauxHistoire: statsGlobales.journauxHistoire,
             toutesFinHistoire: statsGlobales.toutesFinHistoire,
+            dossiersHistoire: statsGlobales.dossiersHistoire,
             mondesHistoireCompletes: statsGlobales.mondesHistoireCompletes,
             mondesCachesDebloques: statsGlobales.mondesCachesDebloques,
         };

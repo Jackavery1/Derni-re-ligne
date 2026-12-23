@@ -13,7 +13,7 @@ export function finaliserPartieCommune(opts) {
         biomeId,
         victoire = false,
         annonceVictoire = 'Victoire',
-        annonceDefaite = 'Partie terminee',
+        annonceDefaite = 'Partie terminée',
     } = opts;
     const tempsPartie = Math.floor(obtenirTempsEcoule() / 1000);
     finaliserStatsPartie(score, tempsPartie);

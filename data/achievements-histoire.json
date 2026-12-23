@@ -2,7 +2,7 @@
     "premier_monde": {
         "id": "premier_monde",
         "nom": "L'ÉVEIL",
-        "description": "Completer le Prologue du Mode Histoire",
+        "description": "Compléter le Prologue du Mode Histoire",
         "icone": "🤖",
         "categorie": "histoire",
         "decoration": "trainee_simple"
@@ -10,7 +10,7 @@
     "premier_chapitre": {
         "id": "premier_chapitre",
         "nom": "SURVIVANT DU FEU",
-        "description": "Completer le Chapitre I",
+        "description": "Compléter le Chapitre I",
         "icone": "🔥",
         "categorie": "histoire",
         "decoration": "flammes_bords"
@@ -18,7 +18,7 @@
     "tous_chapitres": {
         "id": "tous_chapitres",
         "nom": "TRAVERSÉE",
-        "description": "Completer les quatre chapitres principaux",
+        "description": "Compléter les quatre chapitres principaux",
         "icone": "🗺",
         "categorie": "histoire",
         "decoration": "particules_biome"
@@ -26,7 +26,7 @@
     "premier_boss": {
         "id": "premier_boss",
         "nom": "PREMIER ADVERSAIRE",
-        "description": "Vaincre un boss pour la premiere fois",
+        "description": "Vaincre un boss pour la première fois",
         "icone": "⚔",
         "categorie": "histoire_boss",
         "decoration": "eclairs_bords"
@@ -82,7 +82,7 @@
     "labo_vera": {
         "id": "labo_vera",
         "nom": "ADRESSE TROUVÉE",
-        "description": "Decouvrir le laboratoire de VERA dans CYBER",
+        "description": "Découvrir le laboratoire de VERA dans CYBER",
         "icone": "🔬",
         "categorie": "histoire_vera",
         "decoration": "halo_oracle"
@@ -106,7 +106,7 @@
     "fin_secrete_obtenue": {
         "id": "fin_secrete_obtenue",
         "nom": "LA LIGNE PARFAITE",
-        "description": "Obtenir la Fin Secrete du Mode Histoire",
+        "description": "Obtenir la Fin Secrète du Mode Histoire",
         "icone": "✦",
         "categorie": "histoire_fins",
         "decoration": "aura_doree"
@@ -122,7 +122,7 @@
     "miroir_decouvert": {
         "id": "miroir_decouvert",
         "nom": "REFLET",
-        "description": "Decouvrir LE MIROIR",
+        "description": "Découvrir LE MIROIR",
         "icone": "🪞",
         "categorie": "histoire_secrets",
         "decoration": "bordure_bicolore"
@@ -130,7 +130,7 @@
     "miroir_complete": {
         "id": "miroir_complete",
         "nom": "AU-DELÀ DU REFLET",
-        "description": "Completer LE MIROIR",
+        "description": "Compléter LE MIROIR",
         "icone": "✧",
         "categorie": "histoire_secrets",
         "decoration": "vortex_bords"
@@ -138,7 +138,7 @@
     "trame_decouverte": {
         "id": "trame_decouverte",
         "nom": "FIL INVISIBLE",
-        "description": "Decouvrir LA TRAME PRIMORDIALE",
+        "description": "Découvrir LA TRAME PRIMORDIALE",
         "icone": "✦",
         "categorie": "histoire_secrets",
         "decoration": "aura_cosmos"
@@ -146,7 +146,7 @@
     "trame_complete": {
         "id": "trame_complete",
         "nom": "TISSEUR",
-        "description": "Completer LA TRAME PRIMORDIALE",
+        "description": "Compléter LA TRAME PRIMORDIALE",
         "icone": "🌌",
         "categorie": "histoire_secrets",
         "decoration": "etoiles_trainee"
@@ -186,7 +186,7 @@
     "miroir_sans_erreur": {
         "id": "miroir_sans_erreur",
         "nom": "INVERSÉ PARFAIT",
-        "description": "Completer LE MIROIR pile au seuil, sans ligne superflue",
+        "description": "Compléter LE MIROIR pile au seuil, sans ligne superflue",
         "icone": "💎",
         "categorie": "histoire_prouesses",
         "decoration": "gemmes_orbitales"
@@ -194,7 +194,7 @@
     "patience_distorsion": {
         "id": "patience_distorsion",
         "nom": "L'ART DE L'INACHÈVEMENT",
-        "description": "Maintenir le plateau à moitie plein 30 secondes face à La Distorsion",
+        "description": "Maintenir le plateau à moitié plein 30 secondes face à La Distorsion",
         "icone": "⏳",
         "categorie": "histoire_prouesses",
         "decoration": "halo_oracle"

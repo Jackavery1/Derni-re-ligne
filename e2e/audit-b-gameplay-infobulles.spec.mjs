@@ -30,11 +30,12 @@ async function ouvrirSelectionModes(page, etat = ETAT_DEBLOCAGE_META_RAPIDE) {
     await fermerInfobulleContexteSiVisible(page);
 }
 
-test('audit B — infobulle grace spawn premiere partie (G3)', async ({ page }) => {
+test('audit B — aucune infobulle ne couvre le début de la première partie (G3)', async ({
+    page,
+}) => {
     await preparerPageSansSw(page);
     await page.addInitScript(() => {
         window.__NEO_SILENT_NOTIFS__ = false;
-        localStorage.removeItem('derniereLigne_infobulleGraceSpawn');
     });
     await page.goto('/?neoTest=1');
     await attendreApplicationPrete(page);
@@ -47,9 +48,7 @@ test('audit B — infobulle grace spawn premiere partie (G3)', async ({ page }) 
     });
     await attendrePartieVisible(page);
 
-    await expect(page.locator('#overlay-infobulle-contexte')).not.toHaveClass(/element-masque/);
-    await expect(page.locator('#infobulle-contexte-titre')).toContainText(/RESPIRATION/i);
-    await expect(page.locator('#infobulle-contexte-texte')).toContainText(/premiere piece/i);
+    await expect(page.locator('#overlay-infobulle-contexte')).toHaveClass(/element-masque/);
 });
 
 test('audit B — infobulles modes sprint et sans fin', async ({ page }) => {
@@ -91,5 +90,5 @@ test('audit B — infobulle defi du jour', async ({ page }) => {
 
     await expect(page.locator('#toggle-defi-jour-wrap')).not.toHaveClass(/element-masque/);
     await basculerDefiJourDepuisSelection(page);
-    await attendreInfobulleMode(page, 'DEFI');
+    await attendreInfobulleMode(page, 'DÉFI');
 });

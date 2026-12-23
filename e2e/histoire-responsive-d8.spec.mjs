@@ -322,7 +322,7 @@ test(
         expect(metriques.fermerH).toBeGreaterThanOrEqual(48);
         expect(metriques.illustVisible).toBe(true);
         expect(metriques.paraFontSize).toBeGreaterThanOrEqual(12);
-        expect(metriques.texte).toMatch(/Si tu lis ceci|laboratoire|Trame/i);
+        expect(metriques.texte).toMatch(/Si tu lis ça|laboratoire|Trame/i);
     }
 );
 

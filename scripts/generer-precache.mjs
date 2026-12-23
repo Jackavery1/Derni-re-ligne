@@ -89,6 +89,7 @@ function construireListePrecache() {
     const fichiers = [
         './',
         './index.html',
+        './confidentialite.html',
         './manifest.json',
         './sw-precache.js',
         './sw-precache-list.js',

@@ -59,12 +59,18 @@ function hydraterOptionsDepuisStockage() {
     const vol = lireStockage('derniereLigne_volume', '1');
     const volMus = lireStockage('derniereLigne_volumeMusique', '1');
     const muet = lireStockage('derniereLigne_muet', 'false') === 'true';
-    AudioMoteur.volumeEffets = parseFloat(vol) || 1;
-    AudioMoteur.volumeMusique = parseFloat(volMus) || 1;
+    AudioMoteur.volumeEffets = lireVolume(vol);
+    AudioMoteur.volumeMusique = lireVolume(volMus);
     AudioMoteur.muet = muet;
     appliquerContrasteDepuisStockage();
     appliquerControlesTactilesDepuisStockage();
     chargerAccessibiliteDepuisStockage();
+}
+
+/** @param {string} valeur @returns {number} volume entre 0 et 1 (0 est une valeur valide) */
+function lireVolume(valeur) {
+    const volume = parseFloat(valeur);
+    return Number.isFinite(volume) ? Math.min(1, Math.max(0, volume)) : 1;
 }
 
 function lierEcouteursAudioOptions(slider, sliderMus, btnMute) {
@@ -177,7 +183,10 @@ export function initialiserOptions() {
     if (btnDaltonien) mettreAJourBoutonDaltonien(btnDaltonien);
     if (btnReduireEffets) mettreAJourBoutonReduireEffets(btnReduireEffets);
     if (btnConstellationClic) mettreAJourBoutonConstellationClic(btnConstellationClic);
-    if (btnHaptique) mettreAJourBoutonHaptique(btnHaptique);
+    if (btnHaptique) {
+        btnHaptique.classList.toggle('element-masque', typeof navigator.vibrate !== 'function');
+        mettreAJourBoutonHaptique(btnHaptique);
+    }
     if (btnControlesTactiles) mettreAJourBoutonControlesTactiles(btnControlesTactiles);
     if (btnEnchainementCampagne) mettreAJourBoutonEnchainementCampagne(btnEnchainementCampagne);
     if (inputSupabaseUrl) inputSupabaseUrl.value = obtenirSupabaseUrl();

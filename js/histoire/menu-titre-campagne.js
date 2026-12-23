@@ -1,7 +1,6 @@
 ﻿import { chargerEtatHistoire } from '../io/progression-histoire.js';
 import { lireStockage } from '../io/progression-stockage.js';
 import { SEQUENCE_HISTOIRE } from '../histoire/histoire-donnees-exports.js';
-import { sansAccentsE } from '../logique/texte-jeu.js';
 import { demanderConfirmationDialog } from '../ui/dialog-confirmation.js';
 
 function introHistoireDejaVue() {
@@ -41,25 +40,17 @@ export function nouvellePartieNecessiteConfirmation() {
 export function obtenirResumeCampagne() {
     const etat = chargerEtatHistoire();
     const nbMondes = etat.mondesCompletes?.length ?? 0;
-    const chapitre = etat.chapitreActuel ?? 'prologue';
 
     if (etat.finObtenue) {
-        return 'Campagne terminee — rejouer les mondes';
+        return 'Campagne terminée, tous les mondes sont ouverts';
     }
 
     const mondeCourant = SEQUENCE_HISTOIRE.find(
         (m) => !etat.mondesCompletes.includes(m.id) && !m.estCache
     );
-    if (mondeCourant?.nom) {
-        return `${nbMondes} monde(s) — ${mondeCourant.nom}`;
-    }
-
-    if (nbMondes > 0) {
-        return `${nbMondes} monde(s) complete(s)`;
-    }
-
-    if (introHistoireDejaVue()) {
-        return chapitre === 'prologue' ? 'Prologue — carte histoire' : `Chapitre ${chapitre}`;
+    if (mondeCourant && (nbMondes > 0 || introHistoireDejaVue())) {
+        const total = SEQUENCE_HISTOIRE.filter((m) => !m.estCache).length;
+        return `Monde ${mondeCourant.ordreGlobal} sur ${total}\u00a0: ${mondeCourant.nomAffiche}`;
     }
 
     return 'La Fragmentation';
@@ -75,10 +66,14 @@ export function mettreAJourMenuCampagneTitre() {
         btnContinuer.classList.toggle('element-masque', !peutContinuer);
         btnContinuer.hidden = !peutContinuer;
         btnContinuer.setAttribute('aria-hidden', peutContinuer ? 'false' : 'true');
+        // Entrée doit reprendre la partie, pas en recommencer une.
+        if (peutContinuer && btnNouvelle && document.activeElement === btnNouvelle) {
+            btnContinuer.focus({ preventScroll: true });
+        }
     }
 
     if (sousContinuer && peutContinuer) {
-        sousContinuer.textContent = sansAccentsE(obtenirResumeCampagne());
+        sousContinuer.textContent = obtenirResumeCampagne();
     }
 
     if (btnNouvelle) {
@@ -94,6 +89,6 @@ export function demanderConfirmationNouvellePartie() {
         dialogId: 'dialog-nouvelle-partie',
         btnOuiId: 'btn-confirm-nouvelle-partie',
         btnNonId: 'btn-annuler-nouvelle-partie',
-        fallbackMessage: 'Recommencer toute la campagne ? La progression actuelle sera effacee.',
+        fallbackMessage: 'Recommencer toute la campagne ? La progression actuelle sera effacée.',
     });
 }

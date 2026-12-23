@@ -5,7 +5,7 @@ export const HUMEURS_PERSONNAGES = {
     robo: ['neutre', 'content', 'excite', 'triste', 'alerte'],
     vera: ['neutre', 'douce', 'inquiete', 'determinee', 'glitch'],
     distorsion: ['menacante', 'souffrante', 'curieuse', 'apaisee'],
-    systeme: ['neutre', 'alerte'],
+    systeme: ['neutre', 'alerte', 'content', 'triste', 'gene'],
     brasier: ['calme', 'agressif', 'vacillant'],
     brasier_voix: ['calme', 'agressif', 'vacillant'],
     sentinelle: ['calme', 'agressif', 'vacillant'],

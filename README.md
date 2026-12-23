@@ -1,8 +1,12 @@
 # Dernière Ligne ✦
 
-Tetris narratif en Vanilla JS + Canvas 2D. PWA hors-ligne.
+## [▶ Jouer à Dernière Ligne](https://jackavery1.github.io/Derni-re-ligne/)
 
-**Version : 2.5.34** — détails dans [CHANGELOG.md](CHANGELOG.md).
+Le jeu s'ouvre dans le navigateur, sur ordinateur ou sur téléphone. Rien à installer.
+
+Jeu de blocs narratif en Vanilla JS + Canvas 2D. PWA hors-ligne. [Confidentialité](https://jackavery1.github.io/Derni-re-ligne/confidentialite.html).
+
+**Version : 2.9.0** — détails dans [CHANGELOG.md](CHANGELOG.md).
 
 ## Contenu
 
@@ -30,6 +34,8 @@ npm test
 npm run build      # → dist/
 ```
 
+Équilibrage : `node scripts/simuler-campagne.mjs moyen occasionnel 20` fait jouer un robot dans tous les mondes et affiche son taux de réussite (jeu lancé avec `npm start`).
+
 **Important :** n’ouvrez pas `index.html` via Live Server ou `file://` — les imports ES échouent et l’écran reste sur « Chargement… ». Utilisez **`npm start`** (voir [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 Utile : `npm run lint` · `npm run format:check` · `npm run typecheck` · `npm run verify:versions` · `npm run test:e2e` · `npm run sync:sw`
@@ -49,10 +55,13 @@ Les fichiers bruts (Suno/Udio, Leonardo.ai) ne sont **jamais** commités. Dépos
 | Commande                | Source                                | Sortie                                  |
 | ----------------------- | ------------------------------------- | --------------------------------------- |
 | `npm run media:musique` | `sources-bruts/musique/{mondeId}.wav` | `assets/musique/` (.ogg + .m4a ou .mp3) |
+| `npm run musique:liste` | `assets/musique/*.ogg` ou `.m4a`      | `js/audio/pistes-disponibles.js`        |
 | `npm run media:scenes`  | `sources-bruts/scenes/scene_{id}.png` | `assets/cutscenes/` (960×540, palette)  |
 | `npm run media:polices` | packages `@fontsource/*` (npm)        | `assets/fonts-dist/` (.woff2 latin)     |
 
 **Prérequis audio :** [ffmpeg](https://ffmpeg.org/) (`winget install --id Gyan.FFmpeg -e`). Format cible : constante `FORMAT_CIBLE` dans `scripts/convertir-musique.mjs` (`opus` ou `mp3`).
+
+**Noms des pistes :** le nom du fichier est l'identifiant du biome (`lave`, `ocean`…), du monde (`monde_boss_1`… prioritaire sur le biome), `narratif_cutscene` pour les scènes ou `menu_titre` pour le titre et la carte. Sans fichier, le jeu joue sa version synthétisée et ne fait aucune requête.
 
 **Images :** `sharp` (devDependency). Budgets : `npm run audit:poids`.
 
@@ -99,11 +108,10 @@ Entrée code : `index.html` → `js/main.js` → `js/moteur.js`.
 
 ## Déploiement
 
-GitHub Pages depuis la **branche `main`** (racine du dépôt) : `index.html` → `js/main.js` (modules ES sources).
+Le workflow `deploy.yml` lance les contrôles, construit `dist/` puis publie **`dist/`** sur GitHub
+Pages. Les sources ne sont pas servies telles quelles.
 
-Réglage dépôt : **Settings → Pages → Source : Deploy from branch → `main` / root**.
-
-Le workflow `deploy.yml` exécute la qualité CI puis vérifie le site en ligne (`main.js`, SW). Le build prod `dist/` sert aux **preview PR**, tests perf/Lighthouse et release locale — pas à la prod Pages.
+Réglage dépôt : **Settings → Pages → Source : GitHub Actions**.
 
 Release : `npm run release:publish`.
 

@@ -2,8 +2,11 @@ import { describe, it, expect, vi } from 'vitest';
 import { calculerPositionsNoeuds } from '../js/histoire/histoire-map-layout.js';
 import { mettreAJourCameraCarte } from '../js/histoire/histoire-map-focus.js';
 
+/** @type {string[]} */
+const completes = [];
+
 vi.mock('../js/histoire/histoire-mondes.js', () => ({
-    obtenirEtatHistoire: () => ({}),
+    obtenirEtatHistoire: () => ({ mondesCompletes: completes }),
     mondePeutEtreJoue: () => true,
 }));
 
@@ -12,6 +15,28 @@ vi.mock('../js/histoire/histoire-navigation.js', () => ({
 }));
 
 describe('histoire-map-focus', () => {
+    it('vise le prochain monde à jouer, pas le prologue déjà terminé', () => {
+        const creer = () => ({
+            camera: { y: 0, zoom: 1.6, cibleY: 0, cibleZoom: 1.6, vitesseLerp: 0.07 },
+            canvasCarte: { width: 800, height: 844 },
+            positionsNoeuds: {},
+            noeudSelectionne: null,
+        });
+        const debut = creer();
+        calculerPositionsNoeuds(debut);
+        mettreAJourCameraCarte(debut, () => {});
+
+        completes.push('monde_prologue', 'monde_lave');
+        const plusLoin = creer();
+        calculerPositionsNoeuds(plusLoin);
+        mettreAJourCameraCarte(plusLoin, () => {});
+        completes.length = 0;
+
+        const ecart =
+            plusLoin.positionsNoeuds.monde_rouille.y - debut.positionsNoeuds.monde_prologue.y;
+        expect(plusLoin.camera.cibleY - debut.camera.cibleY).toBeCloseTo(ecart, 0);
+    });
+
     it('scrollMin descend sous le focus initial pour permettre de remonter', () => {
         const etatCarte = {
             camera: {

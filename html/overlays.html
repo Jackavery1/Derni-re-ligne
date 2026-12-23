@@ -12,8 +12,8 @@
             NOUVELLE PARTIE ?
         </p>
         <p id="dialog-nouvelle-partie-texte" class="dialog-nouvelle-partie-texte">
-            Toute la progression sera effacee : campagne, cutscenes, modes debloques, codex,
-            achievements et records. Vos reglages (volume, touches, accessibilite) seront conserves.
+            Toute la progression sera effacée : campagne, cutscenes, modes débloqués, codex,
+            achievements et records. Vos réglages (volume, touches, accessibilité) seront conservés.
         </p>
         <div class="dialog-nouvelle-partie-actions">
             <button
@@ -31,6 +31,28 @@
                 aria-label="Confirmer la nouvelle partie"
             >
                 OUI, RECOMMENCER
+            </button>
+        </div>
+    </div>
+</div>
+
+<div
+    id="dialog-difficulte"
+    class="dialog-nouvelle-partie element-masque"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="dialog-difficulte-titre"
+    aria-hidden="true"
+>
+    <div class="dialog-nouvelle-partie-corps dialog-difficulte-corps">
+        <p id="dialog-difficulte-titre" class="dialog-nouvelle-partie-titre">DIFFICULTÉ</p>
+        <p class="dialog-nouvelle-partie-texte">
+            Modifiable à tout moment depuis la carte, sans perdre la progression.
+        </p>
+        <div id="dialog-difficulte-choix" class="dialog-difficulte-choix"></div>
+        <div class="dialog-nouvelle-partie-actions">
+            <button type="button" id="btn-annuler-difficulte" class="bouton discret">
+                ANNULER
             </button>
         </div>
     </div>
@@ -82,10 +104,15 @@
             <canvas id="ach-notif-icone" width="32" height="32" aria-hidden="true"></canvas>
         </div>
         <div class="ach-texte">
-            <div class="ach-entete">ACHIEVEMENT DEBLOQUE</div>
+            <div class="ach-entete">SUCCÈS DÉBLOQUÉ</div>
             <div id="ach-nom"></div>
             <div id="ach-description"></div>
         </div>
+    </div>
+
+    <div id="notif-replique" class="notif-replique" aria-live="off">
+        <span id="notif-replique-qui" class="notif-replique-qui"></span>
+        <span id="notif-replique-texte" class="notif-replique-texte"></span>
     </div>
 
     <div id="notif-oracle" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -115,6 +142,23 @@
         </div>
         <div id="vivant-compte-rebours"></div>
     </div>
+
+    <div
+        id="overlay-infobulle-contexte"
+        class="overlay-infobulle-contexte element-masque"
+        role="dialog"
+        aria-modal="false"
+        aria-labelledby="infobulle-contexte-titre"
+        aria-hidden="true"
+    >
+        <div class="overlay-infobulle-contenu">
+            <h3 id="infobulle-contexte-titre" class="infobulle-contexte-titre"></h3>
+            <p id="infobulle-contexte-texte" class="infobulle-contexte-texte"></p>
+            <button class="bouton discret" type="button" id="btn-infobulle-contexte-fermer">
+                COMPRIS
+            </button>
+        </div>
+    </div>
 </div>
 
 <div
@@ -126,7 +170,7 @@
     aria-hidden="true"
 >
     <div class="overlay-tutoriel-contenu">
-        <h2 id="tutoriel-titre" class="tutoriel-titre">BIENVENUE DANS DERNIERE LIGNE</h2>
+        <h2 id="tutoriel-titre" class="tutoriel-titre">BIENVENUE DANS DERNIÈRE LIGNE</h2>
         <p id="tutoriel-indicateur" class="tutoriel-indicateur" aria-hidden="true"></p>
         <div id="tutoriel-corps"></div>
         <div id="tutoriel-controles" class="tutoriel-controles element-masque"></div>
@@ -144,23 +188,6 @@
 </div>
 
 <div
-    id="overlay-infobulle-contexte"
-    class="overlay-infobulle-contexte element-masque"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="infobulle-contexte-titre"
-    aria-hidden="true"
->
-    <div class="overlay-infobulle-contenu">
-        <h3 id="infobulle-contexte-titre" class="infobulle-contexte-titre"></h3>
-        <p id="infobulle-contexte-texte" class="infobulle-contexte-texte"></p>
-        <button class="bouton discret" type="button" id="btn-infobulle-contexte-fermer">
-            COMPRIS
-        </button>
-    </div>
-</div>
-
-<div
     id="panneau-detail"
     class="panneau-detail element-masque"
     role="dialog"
@@ -174,7 +201,7 @@
             type="button"
             id="btn-panneau-detail-fermer"
             class="bouton discret panneau-detail-fermer"
-            aria-label="Fermer le panneau de detail"
+            aria-label="Fermer le panneau de détail"
         >
             ✕
         </button>

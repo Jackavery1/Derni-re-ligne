@@ -1,42 +1,32 @@
 import { describe, it, expect, vi } from 'vitest';
 import { dessinerPortraitDistorsion } from '../js/rendu/portrait-distorsion-rendu.js';
 
+/** Contexte 2D factice : toute méthode est espionnée, les dégradés acceptent addColorStop. */
 function creerCtxMock() {
-    const gradient = { addColorStop: vi.fn() };
-    return {
-        clearRect: vi.fn(),
-        fillRect: vi.fn(),
-        save: vi.fn(),
-        restore: vi.fn(),
-        translate: vi.fn(),
-        rotate: vi.fn(),
-        beginPath: vi.fn(),
-        fill: vi.fn(),
-        stroke: vi.fn(),
-        moveTo: vi.fn(),
-        lineTo: vi.fn(),
-        arc: vi.fn(),
-        fillText: vi.fn(),
-        createRadialGradient: vi.fn(() => gradient),
-        fillStyle: '',
-        strokeStyle: '',
-        lineWidth: 1,
-        globalAlpha: 1,
-        globalCompositeOperation: 'source-over',
-        shadowBlur: 0,
-        shadowColor: '',
-        font: '',
-        textAlign: 'left',
-        textBaseline: 'alphabetic',
-    };
+    const methodes = new Map();
+    return new Proxy(
+        {},
+        {
+            get(cible, nom) {
+                if (nom in cible) return cible[nom];
+                if (!methodes.has(nom)) {
+                    methodes.set(
+                        nom,
+                        vi.fn(() => ({ addColorStop() {} }))
+                    );
+                }
+                return methodes.get(nom);
+            },
+        }
+    );
 }
 
 describe('portrait-distorsion', () => {
     it('dessine sans erreur en cutscene (fond transparent + halo)', () => {
         const ctx = creerCtxMock();
         dessinerPortraitDistorsion(ctx, 180, 260, 1.2, { fondTransparent: true });
-        expect(ctx.createRadialGradient).toHaveBeenCalled();
-        expect(ctx.fillText).toHaveBeenCalled();
+        expect(ctx.fill).toHaveBeenCalled();
+        expect(ctx.stroke).toHaveBeenCalled();
     });
 
     it('dessine chaque humeur preset sans erreur', () => {
@@ -52,7 +42,7 @@ describe('portrait-distorsion', () => {
                 fondTransparent: true,
                 ...params,
             });
-            expect(ctx.fillText).toHaveBeenCalled();
+            expect(ctx.fill).toHaveBeenCalled();
         }
     });
 });

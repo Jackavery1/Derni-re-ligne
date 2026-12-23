@@ -189,7 +189,7 @@ body.effets-reduits .panneau-detail-progression-fill {
         left: 0;
         bottom: 0;
         width: 100%;
-        max-height: min(55dvh, calc(100dvh - var(--safe-top) - var(--safe-bottom)));
+        max-height: min(72dvh, calc(100dvh - var(--safe-top) - var(--safe-bottom)));
         padding-bottom: max(24px, var(--safe-bottom));
         overflow-y: auto;
         overscroll-behavior: contain;
@@ -200,9 +200,9 @@ body.effets-reduits .panneau-detail-progression-fill {
         transform: translateY(0);
     }
     .panneau-detail-description {
-        flex: 1 1 auto;
-        min-height: 0;
-        max-height: min(24dvh, 160px);
+        flex-shrink: 0;
+        max-height: none;
+        overflow-y: visible;
     }
     .panneau-detail-meta,
     .panneau-detail-condition,
@@ -217,12 +217,29 @@ body.effets-reduits .panneau-detail-progression-fill {
     }
 }
 
-@media (max-width: 768px) and (max-height: 640px) {
+@media (max-width: 768px), (max-height: 640px) {
+    .panneau-detail-corps {
+        gap: var(--space-2);
+        padding-top: 8px;
+    }
+    .panneau-detail-corps > * {
+        flex-shrink: 0;
+    }
+    .panneau-detail-fermer {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background: var(--rgba-8-8-26-0-92);
+    }
+    .panneau-detail-icone-wrap {
+        margin-top: -48px;
+    }
     .panneau-detail-icone-wrap canvas {
-        width: 96px;
-        height: 96px;
+        width: 80px;
+        height: 80px;
     }
     .panneau-detail-description {
-        max-height: min(20dvh, 120px);
+        max-height: none;
+        overflow-y: visible;
     }
 }

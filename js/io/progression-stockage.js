@@ -140,7 +140,7 @@ export function ecrireStockageJson(cle, valeur) {
     try {
         return ecrireStockage(cle, JSON.stringify(valeur));
     } catch (err) {
-        logger.warn('Serialisation localStorage impossible:', cle, err);
+        logger.warn('Sérialisation localStorage impossible:', cle, err);
         return false;
     }
 }
@@ -162,7 +162,7 @@ export function existeStockage(cle) {
 /** @param {string} cle @param {string} defaut @returns {string} */
 export function lireStockage(cle, defaut) {
     if (!estCleValide(cle)) {
-        logger.warn('Cle localStorage inconnue:', cle);
+        logger.warn('Clé localStorage inconnue:', cle);
         return defaut;
     }
     const cleN = cleCanonique(cle);
@@ -192,7 +192,7 @@ export function enregistrerPlanificateurPushCloud(fn) {
 /** @param {string} cle @param {string} valeur @returns {boolean} */
 export function ecrireStockage(cle, valeur) {
     if (!estCleValide(cle)) {
-        logger.warn('Écriture localStorage refusee, cle inconnue:', cle);
+        logger.warn('Écriture localStorage refusée, clé inconnue:', cle);
         return false;
     }
     try {

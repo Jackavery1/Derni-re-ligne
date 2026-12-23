@@ -63,6 +63,65 @@
         inset 0 0 20px color-mix(in srgb, var(--theme-canvas, var(--cyan)) 4%, transparent);
 }
 
+/* ─── Section musicale : jauge posée sur le bord haut du plateau ─── */
+.section-musique {
+    --couleur-section: var(--cyan);
+    --section-progression: 0%;
+
+    display: none;
+    position: absolute;
+    z-index: 3;
+    top: 2px;
+    left: 2px;
+    right: 2px;
+    height: 20px;
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--couleur-section) 34%, transparent) var(--section-progression),
+        var(--rgba-4-4-18-0-9) var(--section-progression)
+    );
+    border-bottom: 1px solid color-mix(in srgb, var(--couleur-section) 60%, transparent);
+}
+
+#zone-jeu[data-section] .section-musique {
+    display: grid;
+    place-items: center;
+}
+
+.section-musique-libelle {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    color: var(--texte-inverse);
+}
+
+#zone-jeu[data-section='montee'] .section-musique {
+    --couleur-section: var(--orange);
+}
+#zone-jeu[data-section='refrain'] .section-musique {
+    --couleur-section: var(--rose);
+}
+#zone-jeu[data-section='pont'] .section-musique {
+    --couleur-section: var(--violet);
+}
+
+/* Le plateau s'embrase pendant la surtension */
+#zone-jeu[data-section='montee']::after,
+#zone-jeu[data-section='refrain']::after {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: inset 0 0 26px color-mix(in srgb, var(--orange) 45%, transparent);
+}
+#zone-jeu[data-section='refrain']::after {
+    box-shadow: inset 0 0 44px color-mix(in srgb, var(--rose) 75%, transparent);
+}
+
 #canvas-fond-biome {
     position: absolute;
     inset: 0;
@@ -75,7 +134,6 @@
 
 /* Mascotte canvas ROBO — palette et panneau fixes, indépendants du biome */
 #section-mascotte {
-    --mascotte-lueur: var(--cyan-mascotte);
     flex-shrink: 0;
     background: var(--fond) !important;
     border-color: color-mix(in srgb, var(--cyan-mascotte) 22%, transparent) !important;
@@ -156,4 +214,29 @@
 #btn-mute:hover {
     border-color: var(--cyan);
     color: var(--cyan);
+}
+
+/* Mission du monde : la partie abandonnée à finir */
+.hud-mission {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 var(--space-1);
+    padding-top: var(--space-1);
+}
+
+.hud-mission .stat-label {
+    color: var(--dossier);
+}
+
+.hud-mission-valeur {
+    font-family: var(--font-stats);
+    font-size: var(--typo-hud-micro);
+    color: var(--dossier);
+    white-space: nowrap;
+}
+
+.hud-mission-accomplie .hud-mission-valeur {
+    color: var(--vert);
 }

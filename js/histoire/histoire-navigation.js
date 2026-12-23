@@ -11,7 +11,3 @@ export function consommerMondeCibleCarte() {
     mondeCibleCarte = null;
     return id;
 }
-
-export function obtenirMondeCibleCarte() {
-    return mondeCibleCarte;
-}

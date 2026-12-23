@@ -3,7 +3,6 @@ import { RELIQUES } from '../config/contenu-jeu.js';
 import { INFOBULLES_MODES_JEU } from '../config/contenu-jeu.js';
 import { obtenirInfobulleAttaqueBoss } from '../histoire/histoire-map-briefings-boss.js';
 import { lireStockage, ecrireStockage } from '../io/progression.js';
-import { sansAccentsE } from '../logique/texte-jeu.js';
 import { activerFocusTrap, estFocusable } from './focus-trap.js';
 
 const CLE_STOCKAGE = 'derniereLigne_infobullesBiome';
@@ -44,7 +43,7 @@ let _retirerFocusTrapInfobulle = null;
 /** @type {(() => void) | null} */
 let _retirerEchapInfobulle = null;
 
-function fermerInfobulleContexte() {
+export function fermerInfobulleContexte() {
     const overlay = document.getElementById('overlay-infobulle-contexte');
     if (!overlay) return;
     overlay.classList.add('element-masque');
@@ -69,8 +68,8 @@ function afficherInfobulle(contenu) {
     const titre = document.getElementById('infobulle-contexte-titre');
     const texte = document.getElementById('infobulle-contexte-texte');
     const btn = document.getElementById('btn-infobulle-contexte-fermer');
-    if (titre) titre.textContent = sansAccentsE(contenu.titre);
-    if (texte) texte.textContent = sansAccentsE(contenu.texte);
+    if (titre) titre.textContent = contenu.titre;
+    if (texte) texte.textContent = contenu.texte;
 
     overlay.classList.remove('element-masque');
     overlay.setAttribute('aria-hidden', 'false');
@@ -83,7 +82,9 @@ function afficherInfobulle(contenu) {
     overlay.addEventListener('keydown', surEchap);
     _retirerEchapInfobulle = () => overlay.removeEventListener('keydown', surEchap);
 
-    if (estFocusable(btn)) {
+    // En partie, l'infobulle reste dans le rail des notifications et ne capture pas le clavier.
+    const enPartie = document.body?.classList?.contains?.('partie-active') === true;
+    if (!enPartie && estFocusable(btn)) {
         _retirerFocusTrapInfobulle = activerFocusTrap(overlay, {
             elements: [/** @type {HTMLElement} */ (btn)],
             focusInitial: /** @type {HTMLElement} */ (btn),
@@ -106,7 +107,7 @@ export function proposerInfobulleVivant(biomeId, config) {
         titre: `${config.icone ?? '⚡'} ${config.nom ?? 'PLATEAU VIVANT'} — ${biome}`,
         texte:
             config.description ??
-            'Ce biome possede un comportement vivant : observez l’alerte avant l’effet.',
+            'Ce biome possède un comportement vivant : observez l’alerte avant l’effet.',
     });
 }
 
@@ -119,10 +120,10 @@ export function proposerInfobulleMeteo(biomeId, evenement) {
     marquerVu(biomeId, 'meteo');
     const biome = BIOMES[biomeId]?.nom ?? biomeId.toUpperCase();
     afficherInfobulle({
-        titre: `${evenement.icone ?? '🌦'} ${evenement.nom ?? 'METEO'} — ${biome}`,
+        titre: `${evenement.icone ?? '🌦'} ${evenement.nom ?? 'MÉTÉO'} — ${biome}`,
         texte:
             evenement.description ??
-            'La meteo modifie temporairement les regles : adaptez votre strategie.',
+            'La météo modifie temporairement les règles : adaptez votre stratégie.',
     });
 }
 
@@ -137,28 +138,13 @@ export function proposerInfobulleRelique(biomeId, relique) {
         titre: `${data.icone ?? '✦'} ${data.nom ?? 'RELIQUE'} — ${biome}`,
         texte:
             data.description ??
-            'Declenchee au niveau 5 : effet unique a ce biome, une fois par partie.',
+            'Déclenchée au niveau 5 : effet unique a ce biome, une fois par partie.',
     });
 }
 
 const CLE_ORACLE_COOP = 'derniereLigne_infobulleOracleCoop';
 const CLE_MODES_JEU = 'derniereLigne_infobullesModesJeu';
 const CLE_ATTAQUES_BOSS = 'derniereLigne_infobullesBoss';
-const CLE_GRACE_SPAWN = 'derniereLigne_infobulleGraceSpawn';
-
-export function proposerInfobulleGraceSpawn() {
-    if (typeof window !== 'undefined' && window.__NEO_SILENT_NOTIFS__) return;
-    if (lireStockage(CLE_GRACE_SPAWN, '0') === '1') return;
-    if (
-        !afficherInfobulle({
-            titre: 'RESPIRATION AU SPAWN',
-            texte: 'Quelques instants sans game over : placez votre premiere piece avant que le plateau ne durcisse.',
-        })
-    ) {
-        return;
-    }
-    ecrireStockage(CLE_GRACE_SPAWN, '1');
-}
 
 /** @param {'sansFin' | 'sprint' | 'oracle' | 'coop' | 'defiJour'} modeId */
 export function proposerInfobulleModeJeu(modeId) {
@@ -187,7 +173,7 @@ export function proposerInfobulleOracleCoopExclusif() {
         !afficherInfobulle({
             titre: 'ORACLE ET COOP',
             texte:
-                "L'Oracle (solo) et le mode Coop ne peuvent pas etre actifs en meme temps. " +
+                "L'Oracle (solo) et le mode Coop ne peuvent pas être actifs en même temps. " +
                 'Choisissez l’un des deux avant de lancer la partie.',
         })
     ) {
@@ -219,5 +205,4 @@ export function _reinitialiserInfobullesContexte() {
     ecrireStockage(CLE_ORACLE_COOP, '0');
     ecrireStockage(CLE_MODES_JEU, '{}');
     ecrireStockage(CLE_ATTAQUES_BOSS, '{}');
-    ecrireStockage(CLE_GRACE_SPAWN, '0');
 }

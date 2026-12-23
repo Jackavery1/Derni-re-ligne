@@ -1,3 +1,4 @@
+import { SEQUENCE_HISTOIRE } from './histoire-donnees-exports.js';
 import { obtenirCanvas } from '../logique/dom-utils.js';
 import { dessinerCarteHistoire, invaliderDonneesEtoilesHistoire } from './histoire-map-rendu.js';
 import {
@@ -10,7 +11,7 @@ import {
     initialiserModalTrameCarte,
 } from './histoire-map-ui.js';
 import { configurerActionsHistoire } from './histoire-actions.js';
-import { rafraichirEtatHistoire } from './histoire-mondes.js';
+import { obtenirProchainMondeCarte, rafraichirEtatHistoire } from './histoire-mondes.js';
 import {
     annulerPrechargementMedias,
     demarrerPrechargementCarte,
@@ -53,6 +54,27 @@ function traiterSelectionCarte(noeud, doubleTap) {
     traiterSelectionNoeud(etatCarte, noeud, doubleTap, lancerMondeDepuisCarte);
 }
 
+function lierBoutonJouerSuivant() {
+    const btn = document.getElementById('btn-histoire-jouer-suivant');
+    if (!btn) return;
+    btn.onclick = () => {
+        const monde = obtenirProchainMondeCarte();
+        if (monde) lancerMondeDepuisCarte(monde);
+    };
+}
+
+function lierBoutonDifficulte() {
+    const btn = document.getElementById('btn-histoire-difficulte');
+    if (!btn) return;
+    btn.onclick = async () => {
+        const { demanderChoixDifficulte } = await import('../ui/choix-difficulte.js');
+        if (!(await demanderChoixDifficulte())) return;
+        mettreAJourEnteteHistoire();
+        const monde = SEQUENCE_HISTOIRE.find((m) => m.id === etatCarte.noeudSelectionne);
+        if (monde) traiterSelectionCarte({ id: monde.id, monde }, false);
+    };
+}
+
 export function initialiserCarteMonde() {
     etatCarte.canvasCarte = obtenirCanvas('canvas-histoire-map');
     if (!etatCarte.canvasCarte) return false;
@@ -69,6 +91,8 @@ export function initialiserCarteMonde() {
         );
         etatCarte.evenementsCarteAttaches = true;
     }
+    lierBoutonJouerSuivant();
+    lierBoutonDifficulte();
     mettreAJourEnteteHistoire();
     initialiserModalTrameCarte();
     mettreAJourSelectMondesClavier(etatCarte, traiterSelectionCarte);
@@ -139,7 +163,6 @@ export function redimensionnerCarteHistoire() {
     redimensionnerCanvas();
     calculerPositionsNoeuds(etatCarte);
     etatCarte.camera.initialise = false;
-    etatCarte.scrollOk = false;
     invaliderDonneesEtoilesHistoire();
 }
 

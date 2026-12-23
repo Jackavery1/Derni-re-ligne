@@ -123,7 +123,7 @@ export function dessinerTextesFlottants() {
         if (t.opacite <= 0) continue;
         obtenirCtx().save();
         obtenirCtx().globalAlpha = Math.max(0, t.opacite);
-        obtenirCtx().font = `${t.taille}px 'Press Start 2P', monospace`;
+        obtenirCtx().font = `800 ${Math.max(12, t.taille)}px Orbitron, sans-serif`;
         obtenirCtx().textAlign = 'center';
         if (t.arcEnCiel) {
             const teinte = (performance.now() / 15 + t.x) % 360;

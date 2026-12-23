@@ -1,3 +1,4 @@
+import { fermerInfobulleContexte } from '../ui/infobulles-contexte.js';
 import { obtenirCtxReserve, obtenirCanvasReserve, definirAccumulateur } from '../etat/store-jeu.js';
 import {
     oracle,
@@ -48,7 +49,7 @@ export function initialiserUIPartie() {
     const ctxReserve = obtenirCtxReserve();
     const canvasReserve = obtenirCanvasReserve();
     if (!ctxReserve || !canvasReserve) {
-        throw new Error('Canvas reserve indisponible');
+        throw new Error('Canvas réserve indisponible');
     }
     ctxReserve.clearRect(0, 0, canvasReserve.width, canvasReserve.height);
     mettreAJourIndicateurRelique();
@@ -60,6 +61,8 @@ export function initialiserUIPartie() {
     cacherEcrans();
     arreterMecaniquesHistoire();
     initialiserMecaniquesHistoire();
+    // Une infobulle ouverte sur l'écran de sélection ne suit pas le joueur en partie.
+    fermerInfobulleContexte();
     document.body.classList.add('partie-active');
     reinitialiserMascottePartie();
 

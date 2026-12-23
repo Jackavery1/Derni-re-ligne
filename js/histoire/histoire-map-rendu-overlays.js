@@ -1,6 +1,5 @@
 import { obtenirEtatHistoire } from './histoire-mondes.js';
 import { mondeVersEcran } from './histoire-map-camera.js';
-import { sansAccentsE } from '../logique/texte-jeu.js';
 
 /** @param {string[]} ids @param {object} etatCarte */
 function chapitreEstRevele(ids, etatCarte) {
@@ -30,7 +29,7 @@ export function dessinerEtiquettesChapitres(etatCarte, w, h) {
         prologue: 'PROLOGUE',
         chapitre_1: '— CHAPITRE I — LE FEU',
         chapitre_2: '— CHAPITRE II — LES PROFONDEURS',
-        chapitre_3: '— CHAPITRE III — LA MEMOIRE',
+        chapitre_3: '— CHAPITRE III — LA MÉMOIRE',
         chapitre_4: '— CHAPITRE IV — LA FRACTURE',
         finale: '— FINALE —',
     };
@@ -62,13 +61,13 @@ export function dessinerEtiquettesChapitres(etatCarte, w, h) {
         const label = chapitresLabels[chapId] ?? '';
 
         ctx.save();
-        ctx.font = '8px "Press Start 2P", monospace';
+        ctx.font = '600 13px Orbitron, sans-serif';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
         ctx.fillStyle = couleur + 'cc';
         ctx.shadowColor = couleur;
         ctx.shadowBlur = 8;
-        ctx.fillText(sansAccentsE(label), margeGauche, sy - 10);
+        ctx.fillText(label, margeGauche, sy - 10);
         ctx.shadowBlur = 0;
         ctx.strokeStyle = couleur + '35';
         ctx.lineWidth = 1;

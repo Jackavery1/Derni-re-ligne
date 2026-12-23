@@ -20,8 +20,17 @@ import { extraireLignesCutscene } from './histoire-cutscene-moteur.js';
 import { SCENE_DEFAUT_INTERLUDE, SCENE_DEFAUT_POST_MONDE } from './histoire-narratif-scenes.js';
 import { JOURNAUX_VERA } from '../histoire/histoire-donnees-exports.js';
 const INTERLUDES_PAR_MONDE = {
+    monde_prologue: 'interlude_terminal',
+    monde_lave: 'interlude_dossiers',
     monde_rouille: 'interlude_gardiens',
+    monde_ocean: 'interlude_chanson',
+    monde_foret: 'interlude_coquillettes',
+    monde_glace: 'interlude_ailleurs',
+    monde_desert: 'interlude_desert',
     monde_eclipse: 'interlude_elle',
+    monde_cyber: 'interlude_tasse',
+    monde_fuochi: 'interlude_canal',
+    monde_cosmos: 'interlude_regle_quatre',
     monde_vide: 'interlude_veille',
 };
 
@@ -245,15 +254,6 @@ export function declencherNarratifPostMonde(monde, etatHist, premiereCompletion,
     });
 
     file.ajouter({
-        id: 'transition_chapitre',
-        condition: () => Boolean(obtenirTransitionApresVictoire(monde.id)),
-        executer: (suivant) => {
-            const cleTrans = obtenirTransitionApresVictoire(monde.id);
-            afficherTransitionChapitre(cleTrans, suivant);
-        },
-    });
-
-    file.ajouter({
         id: 'fragment',
         condition: () => _conditionFragment(monde.id),
         executer: (suivant) => _executerFragmentVera(monde.id, suivant),
@@ -263,6 +263,15 @@ export function declencherNarratifPostMonde(monde, etatHist, premiereCompletion,
         id: 'interlude',
         condition: () => _conditionInterlude(monde.id, premiereCompletion),
         executer: (suivant) => _executerInterlude(monde.id, suivant),
+    });
+
+    file.ajouter({
+        id: 'transition_chapitre',
+        condition: () => Boolean(obtenirTransitionApresVictoire(monde.id)),
+        executer: (suivant) => {
+            const cleTrans = obtenirTransitionApresVictoire(monde.id);
+            afficherTransitionChapitre(cleTrans, suivant);
+        },
     });
 
     file.ajouter({

@@ -1,4 +1,3 @@
-import { sansAccentsE } from '../logique/texte-jeu.js';
 import { modeHistoireEnCours } from '../etat/mode-histoire.js';
 
 /** @param {string} id */
@@ -19,7 +18,7 @@ export function afficherObjectif(id) {
 /** @param {string} id @param {string} txt */
 export function texteObjectif(id, txt) {
     const node = elObjectif(id);
-    if (node) node.textContent = sansAccentsE(txt);
+    if (node) node.textContent = txt;
 }
 
 export function partieHistoireEnCours() {

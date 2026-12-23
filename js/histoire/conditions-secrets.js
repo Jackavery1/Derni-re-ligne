@@ -2,7 +2,6 @@
 import { etat } from '../etat/store-jeu.js';
 import { CONFIG } from '../config/config-jeu.js';
 import { ETAT_HISTOIRE_VIDE } from '../histoire/histoire-donnees-exports.js';
-import { sansAccentsE } from '../logique/texte-jeu.js';
 import { obtenirEtatHistoirePersiste, persisterEtatHistoire } from './histoire-etat.js';
 import { modeHistoireEnCours } from '../etat/mode-histoire.js';
 import { logger } from '../io/logger.js';
@@ -176,7 +175,7 @@ function _afficherNotifDeblocageMonde(mondeId) {
 
     const MESSAGES = {
         monde_miroir: "✦ UN NOUVEAU CHEMIN S'EST OUVERT",
-        monde_trame: '✦ LA TRAME PRIMORDIALE REVELEE',
+        monde_trame: '✦ LA TRAME PRIMORDIALE RÉVÉLÉE',
         monde_paradoxe: '✦ AU-DELÀ DE TOUTE LOGIQUE',
     };
     const msg = MESSAGES[mondeId];
@@ -184,7 +183,7 @@ function _afficherNotifDeblocageMonde(mondeId) {
 
     const notif = document.createElement('div');
     notif.className = 'notif-deblocage-monde';
-    notif.textContent = sansAccentsE(msg);
+    notif.textContent = msg;
     document.body.appendChild(notif);
     setTimeout(() => notif.remove(), 4200);
 }
@@ -208,11 +207,11 @@ export function obtenirSecondesRestantesAttenteTrame() {
 export function obtenirGuideMondeSecret(mondeId) {
     const guides = {
         monde_miroir:
-            'Apres le boss Archiviste : enchaîner 3 Tetris d’affilee dans le biome Cyber.',
+            'Après le boss Archiviste : enchaîner 3 quadruplés d’affilée dans le biome Cyber.',
         monde_trame:
-            'Completez le Miroir, trouvez les 9 transmissions, battez tous les boss sans continue, puis l’action secrete dans Distorsion.',
+            'Complétez le Miroir, trouvez les 9 transmissions, battez tous les boss sans continue, puis l’action secrète dans Distorsion.',
         monde_paradoxe:
-            'Obtenez la fin secrete de la campagne et realisez 3 tops volontaires au Prologue.',
+            'Obtenez la fin secrète de la campagne et réalisez 3 tops volontaires au Prologue.',
     };
     return guides[mondeId] ?? null;
 }
@@ -220,10 +219,10 @@ export function obtenirGuideMondeSecret(mondeId) {
 export function obtenirResumeConditionsTrame(etatHist) {
     const ct = etatHist?.conditionsTrame ?? ETAT_HISTOIRE_VIDE.conditionsTrame;
     const details = [
-        { cle: 'miroirComplete', libelle: 'Monde Miroir complete', ok: !!ct.miroirComplete },
+        { cle: 'miroirComplete', libelle: 'Monde Miroir complété', ok: !!ct.miroirComplete },
         {
             cle: 'tousJournauxTrouves',
-            libelle: '9 transmissions trouvees',
+            libelle: '9 transmissions trouvées',
             ok: !!ct.tousJournauxTrouves,
         },
         {
@@ -233,7 +232,7 @@ export function obtenirResumeConditionsTrame(etatHist) {
         },
         {
             cle: 'actionDistorsionFaite',
-            libelle: 'Action secrete Distorsion',
+            libelle: 'Action secrète Distorsion',
             ok: !!ct.actionDistorsionFaite,
         },
     ];

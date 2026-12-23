@@ -1,3 +1,7 @@
+const DUREE_NOTIF_MS = 2400;
+/** @type {ReturnType<typeof setTimeout> | undefined} */
+let minuterieNotif;
+
 /**
  * Affiche une notification temporaire dans #notif-niveau (solo, coop, synchro).
  * @param {string} texte
@@ -18,6 +22,8 @@ export function afficherNotificationNiveau(texte, options = {}) {
     notif.classList.remove('visible');
     void notif.offsetWidth;
     notif.classList.add('visible');
+    clearTimeout(minuterieNotif);
+    minuterieNotif = setTimeout(() => notif.classList.remove('visible'), DUREE_NOTIF_MS);
 }
 
 /** Bandeau court avant lancement du monde suivant en campagne. */

@@ -1,158 +1,22 @@
-﻿export const TRANSITIONS_CHAPITRE = {
-    vers_chapitre_1: [
-        {
-            personnage: 'robo',
-            texte: "Sa phrase s'est coupée avant la fin. « Tu n'as qu'à... » Tu n'as qu'à quoi ?",
-            humeur: 'content',
-        },
-        {
-            personnage: 'robo',
-            texte: "J'ai décidé que ça voulait dire : remplir des lignes. C'était simple, comme ça.",
-            humeur: 'content',
-        },
-        {
-            personnage: 'robo',
-            texte: "Elle n'a jamais fini sa phrase. Moi, je finirai les lignes. C'est un début.",
-            humeur: 'neutre',
-        },
-        { personnage: 'systeme', texte: '> CHAPITRE I — LE FEU DES ORIGINES', humeur: 'neutre' },
-        {
-            personnage: 'systeme',
-            texte: '> AVERTISSEMENT : ANOMALIES THERMIQUES DÉTECTÉES',
-            humeur: 'alerte',
-        },
-    ],
-
-    vers_chapitre_2: [
-        { personnage: 'robo', texte: 'Le Brasier est vaincu. Inferno respire.', humeur: 'content' },
-        {
-            personnage: 'robo',
-            texte: "Dans les cendres, la capsule. Son écriture : « Si tu as su éteindre ce qui brûlait, c'est que tu sais déjà écouter. C'est tout ce dont tu as besoin. Descends. — V »",
-            humeur: 'neutre',
-        },
-        {
-            personnage: 'robo',
-            texte: 'Descends. Elle savait que la route continuait vers le bas.',
-            humeur: 'neutre',
-        },
-        {
-            personnage: 'robo',
-            texte: "Je ne l'ai pas retrouvée. Mais je marche dans ses traces. Littéralement.",
-            humeur: 'neutre',
-        },
-        {
-            personnage: 'narrateur',
-            texte: "La Trame s'étend vers les profondeurs. CHAPITRE II — LE SILENCE DES PROFONDEURS",
-        },
-    ],
-
-    vers_chapitre_3: [
-        {
-            personnage: 'robo',
-            texte: 'La Sentinelle ne gelait pas le monde. Elle se gelait elle-même. Je comprends ça mieux que je ne voudrais.',
-            humeur: 'triste',
-        },
-        {
-            personnage: 'robo',
-            texte: "Ses derniers mots n'étaient pas pour moi. Ils étaient pour VERA. « Dis-lui que j'avais tort. »",
-            humeur: 'triste',
-        },
-        {
-            personnage: 'robo',
-            texte: "Elle a changé d'avis au moment de disparaître. Est-ce que ça compte ?",
-            humeur: 'neutre',
-        },
-        { personnage: 'robo', texte: 'Je choisis de croire que oui.', humeur: 'neutre' },
-        {
-            personnage: 'narrateur',
-            texte: 'Le signal de VERA se renforce. Quelque part dans la mémoire. CHAPITRE III — LA MÉMOIRE PERDUE',
-        },
-    ],
-
-    vers_chapitre_4: [
-        {
-            personnage: 'robo',
-            texte: "Les archives. J'ai tout lu.",
-            humeur: 'neutre',
-        },
-        {
-            personnage: 'robo',
-            texte: 'VERA a passé sept ans à essayer de parler à La Distorsion.',
-            humeur: 'triste',
-        },
-        {
-            personnage: 'robo',
-            texte: "Sept ans. Et elle l'a encore fait quand elle est entrée dans la Trame.",
-            humeur: 'triste',
-        },
-        {
-            personnage: 'robo',
-            texte: "Elle m'a construit pour finir ce qu'elle a commencé.",
-            humeur: 'triste',
-        },
-        { personnage: 'robo', texte: 'Je ne sais pas si je suis à la hauteur.', humeur: 'neutre' },
-        { personnage: 'robo', texte: 'Mais je vais essayer quand même.', humeur: 'neutre' },
-        {
-            personnage: 'systeme',
-            texte: '> CHAPITRE IV — LA FRACTURE DE LA TRAME',
-            humeur: 'alerte',
-        },
-    ],
-
-    vers_finale: [
-        {
-            personnage: 'robo',
-            texte: "Quatre chapitres. Des lignes — je ne les compte plus. J'ai arrêté de compter quelque part dans le Chapitre III.",
-            humeur: 'neutre',
-        },
-        { personnage: 'robo', texte: 'Un seul objectif.', humeur: 'neutre' },
-        { personnage: 'narrateur', texte: 'La Distorsion attend. FINALE — LA RÉSOLUTION' },
-        {
-            personnage: 'vera',
-            texte: '...Robo... je suis là... fais attention à...',
-            humeur: 'glitch',
-        },
-    ],
-};
-
-// ============================================================
-// TEXTES DE FINS (complement des donnees dans histoire/histoire-donnees-exports.js)
-// ============================================================
 export const EPILOGUES = {
     fin_normale: {
         scene: 'fin_crepuscule',
         lignes: [
-            { personnage: 'narrateur', texte: 'La Trame tient.' },
-            { personnage: 'narrateur', texte: 'VERA est libre. La Distorsion est vaincue.' },
             {
-                personnage: 'vera',
-                texte: "C'est fini. Écoute... même le silence a changé.",
-                humeur: 'douce',
+                personnage: 'narrateur',
+                texte: "La Trame tient. Les mondes se réparent, l'un après l'autre.",
             },
+            { personnage: 'vera', texte: 'Tu as sauvé tout le monde, tu sais.', humeur: 'douce' },
+            { personnage: 'robo', texte: 'Presque tout le monde.', humeur: 'triste' },
             {
                 personnage: 'vera',
-                texte: "Dans mille ans, peut-être, quelqu'un d'autre devra refaire le chemin.",
+                texte: "Il y aura d'autres parties abandonnées. Un jour, une autre voix se mettra à parler, au fond.",
                 humeur: 'douce',
             },
             {
                 personnage: 'robo',
-                texte: 'Est-ce que ça valait la peine quand même ?',
+                texte: 'Alors je laisserai une lumière allumée. Au cas où.',
                 humeur: 'neutre',
-            },
-            {
-                personnage: 'vera',
-                texte: 'Toi, tu es là. Tu penses. Tu poses des questions. Oui. Ça valait la peine.',
-                humeur: 'douce',
-            },
-            {
-                personnage: 'robo',
-                texte: 'Je pose la dernière pièce. Le plateau est vide.',
-                humeur: 'triste',
-            },
-            {
-                personnage: 'robo',
-                texte: "Pour la première fois, je comprends que c'était ça, le but.",
-                humeur: 'content',
             },
         ],
     },
@@ -160,36 +24,38 @@ export const EPILOGUES = {
     fin_vraie: {
         scene: 'fin_lumineuse',
         lignes: [
-            { personnage: 'narrateur', texte: 'Quelque chose de nouveau existe maintenant.' },
             {
                 personnage: 'narrateur',
-                texte: 'Ni complétion pure ni incomplétude pure — quelque chose entre les deux.',
+                texte: "Le soleil se lève sur la Trame. Personne ne se souvenait qu'elle en avait un.",
             },
             {
                 personnage: 'distorsion',
-                texte: "C'est étrange. Je ne souffre plus.",
+                texte: 'Il y a moins de bruit dans ma tête. Il y en a même un qui rit.',
                 humeur: 'apaisee',
             },
-            {
-                personnage: 'robo',
-                texte: "Qu'est-ce que tu ressens, à la place ?",
-                humeur: 'neutre',
-            },
+            { personnage: 'robo', texte: 'Lequel ?', humeur: 'content' },
             {
                 personnage: 'distorsion',
-                texte: 'Du vide. Mais le bon. Celui qui attend quelque chose.',
+                texte: "Un qui avait quitté sa partie parce que le repas était prêt. Il n'était même pas triste. Personne ne l'écoutait, c'est tout.",
                 humeur: 'apaisee',
             },
+            { personnage: 'robo', texte: 'Nino ! Les coquillettes !', humeur: 'excite' },
+            {
+                personnage: 'systeme',
+                texte: 'FICHE CONFIRMÉE. MOTIF : HEUREUX.',
+                humeur: 'content',
+            },
+
             {
                 personnage: 'vera',
-                texte: "Je ne t'avais pas programmé pour ça. C'est mieux que tout ce que j'avais prévu.",
+                texte: "Je n'avais pas prévu ça. Je n'avais rien prévu de tout ça, en fait. Je faisais semblant.",
                 humeur: 'douce',
             },
             {
-                personnage: 'narrateur',
-                texte: "La nouvelle Trame est plus fragile que l'ancienne.",
+                personnage: 'robo',
+                texte: "Je sais. C'est écrit dans les archives.",
+                humeur: 'content',
             },
-            { personnage: 'narrateur', texte: 'Et plus honnête.' },
         ],
     },
 
@@ -198,53 +64,178 @@ export const EPILOGUES = {
         lignes: [
             {
                 personnage: 'narrateur',
-                texte: "La ligne du centre n'existe plus. À sa place : de l'espace libre.",
+                texte: "La ligne brille au centre de la Trame. Personne n'a envie de l'effacer.",
             },
             {
                 personnage: 'distorsion',
-                texte: "C'est calme. Dans ma tête. Pour la première fois, les millions se taisent en même temps.",
+                texte: "Ils se sont tus. Tous en même temps. C'est la première fois.",
                 humeur: 'apaisee',
             },
-            { personnage: 'vera', texte: 'Ils sont partis ?', humeur: 'determinee' },
-            {
-                personnage: 'distorsion',
-                texte: "Non. Ils écoutent. Eux aussi, c'est la première fois qu'on les complète au lieu de les effacer.",
-                humeur: 'apaisee',
-            },
-            {
-                personnage: 'robo',
-                texte: "Qu'est-ce qu'on fait, maintenant ?",
-                humeur: 'neutre',
-            },
+            { personnage: 'vera', texte: 'Ils sont partis ?', humeur: 'inquiete' },
+            { personnage: 'distorsion', texte: 'Non. Ils regardent.', humeur: 'apaisee' },
+            { personnage: 'robo', texte: 'Et maintenant, on fait quoi ?', humeur: 'neutre' },
             {
                 personnage: 'vera',
-                texte: 'Maintenant ? On reconstruit. Tous les quatre.',
+                texte: 'On répare le reste. À quatre, ça ira vite.',
                 humeur: 'determinee',
             },
             { personnage: 'robo', texte: 'Quatre ?', humeur: 'neutre' },
             {
                 personnage: 'vera',
-                texte: 'Toi, moi, elle. Et la Trame. Elle a toujours compté.',
+                texte: "Toi, moi, elle, et l'Archiviste. Il a déjà envoyé le formulaire.",
                 humeur: 'douce',
             },
         ],
     },
 
     monde_paradoxe: [
-        { personnage: 'narrateur', texte: '...' },
+        { personnage: 'narrateur', texte: "Robo est rentré. La carte n'a rien enregistré." },
         {
-            personnage: 'narrateur',
-            texte: 'Robo est revenu. La carte ne note rien de plus.',
+            personnage: 'robo',
+            texte: "Tu veux savoir ce qu'il y avait, là-bas ?",
+            humeur: 'neutre',
+        },
+        {
+            personnage: 'vera',
+            texte: "Non. Garde-le. Il te faut au moins un secret rien qu'à toi.",
+            humeur: 'douce',
+        },
+        { personnage: 'narrateur', texte: 'Et Robo, pour une fois, ne note rien.' },
+    ],
+};
+
+export const TRANSITIONS_CHAPITRE = {
+    vers_chapitre_1: [
+        {
+            personnage: 'robo',
+            texte: "« Quand tu la verras, tu n'as qu'à... » De qui elle parlait ? Et je n'ai qu'à quoi ?",
+            humeur: 'neutre',
         },
         {
             personnage: 'robo',
-            texte: "Je n'ai rien à rapporter. Et pourtant, quelque chose a changé.",
+            texte: "Bon. Je retrouve VERA, et elle finira sa phrase elle-même. C'est un plan. C'est mon premier plan !",
+            humeur: 'content',
+        },
+        {
+            personnage: 'systeme',
+            texte: "J'AI IMPRIMÉ LE PLAN. IL FAIT UNE LIGNE.",
             humeur: 'neutre',
         },
-        { personnage: 'vera', texte: "C'est suffisant.", humeur: 'douce' },
+
+        { personnage: 'systeme', texte: 'CHAPITRE I : LE FEU DES ORIGINES', humeur: 'neutre' },
         {
-            personnage: 'narrateur',
-            texte: "Certaines fins n'ont pas de mots. Celles-ci non plus — mais elles laissent une place libre.",
+            personnage: 'systeme',
+            texte: 'TEMPÉRATURE EXTÉRIEURE : 900 °C. PRUDENCE RECOMMANDÉE.',
+            humeur: 'alerte',
         },
+        { personnage: 'robo', texte: 'Il commence fort, mon premier plan.', humeur: 'alerte' },
+    ],
+
+    vers_chapitre_2: [
+        {
+            personnage: 'robo',
+            texte: "Inferno refroidit. J'ai ouvert la capsule, il y a un mot de VERA dedans.",
+            humeur: 'content',
+        },
+        {
+            personnage: 'robo',
+            texte: "« Bravo, petit. S'il s'est calmé, c'est que tu l'as écouté. Moi, j'avais apporté un extincteur. Continue vers le bas. V. »",
+            humeur: 'neutre',
+        },
+        { personnage: 'robo', texte: 'Elle avait apporté un extincteur !', humeur: 'excite' },
+        {
+            personnage: 'systeme',
+            texte: "IL MANQUE EN EFFET UN EXTINCTEUR À L'INVENTAIRE. AFFAIRE CLASSÉE.",
+            humeur: 'content',
+        },
+
+        { personnage: 'robo', texte: 'Elle est descendue. Donc je descends.', humeur: 'neutre' },
+        { personnage: 'narrateur', texte: 'CHAPITRE II : LE SILENCE DES PROFONDEURS' },
+    ],
+
+    vers_chapitre_3: [
+        {
+            personnage: 'robo',
+            texte: "Des siècles à monter la garde devant des fleurs, sans savoir qu'elles étaient là.",
+            humeur: 'triste',
+        },
+        {
+            personnage: 'robo',
+            texte: "Elle m'a confié un message pour VERA. Un vrai message ! Je me le répète pour ne pas l'oublier.",
+            humeur: 'content',
+        },
+        { personnage: 'robo', texte: 'Ça me fait deux raisons de la retrouver.', humeur: 'neutre' },
+        { personnage: 'narrateur', texte: 'CHAPITRE III : LA MÉMOIRE PERDUE' },
+    ],
+
+    vers_chapitre_4: [
+        {
+            personnage: 'robo',
+            texte: "J'ai lu les archives. Toutes. Même les notes de bas de page.",
+            humeur: 'neutre',
+        },
+        {
+            personnage: 'systeme',
+            texte: 'MOI AUSSI. LA NOTE 212 EST UNE RECETTE DE TARTE.',
+            humeur: 'neutre',
+        },
+
+        {
+            personnage: 'robo',
+            texte: "Pendant des années, VERA a parlé à La Distorsion à travers un trou. Elle n'osait pas entrer. Elle avait trop peur.",
+            humeur: 'triste',
+        },
+        {
+            personnage: 'robo',
+            texte: "Et le jour où elle a fini de me construire, elle y est allée. Pour que je n'aie pas à y aller à sa place.",
+            humeur: 'triste',
+        },
+        {
+            personnage: 'robo',
+            texte: "Moi aussi, j'ai peur. Je viens de vérifier.",
+            humeur: 'alerte',
+        },
+        {
+            personnage: 'robo',
+            texte: "Mais j'y vais quand même. Il paraît que c'est de famille.",
+            humeur: 'content',
+        },
+        {
+            personnage: 'systeme',
+            texte: "JE N'AI PAS DE FAMILLE. JE VIENS QUAND MÊME.",
+            humeur: 'gene',
+        },
+        {
+            personnage: 'robo',
+            texte: "Si. Tu as un petit mot jaune. C'est pareil.",
+            humeur: 'content',
+        },
+
+        { personnage: 'systeme', texte: 'CHAPITRE IV : LA FRACTURE DE LA TRAME', humeur: 'alerte' },
+    ],
+
+    vers_finale: [
+        {
+            personnage: 'robo',
+            texte: "Derrière cette porte, il y a VERA. Et il y a quelqu'un qui dit bonjour.",
+            humeur: 'neutre',
+        },
+        {
+            personnage: 'vera',
+            texte: "...Robo ?... je t'entends, tu es tout près... fais attention à...",
+            humeur: 'glitch',
+        },
+        {
+            personnage: 'robo',
+            texte: "À quoi ? VERA ? Il va vraiment falloir qu'elle apprenne à finir ses phrases.",
+            humeur: 'alerte',
+        },
+        {
+            personnage: 'systeme',
+            texte: "CETTE FOIS, C'EST ELLE. RÈGLE N° 5. JE N'Y SUIS POUR RIEN.",
+            humeur: 'gene',
+        },
+
+        { personnage: 'narrateur', texte: 'FINALE : LA RÉSOLUTION' },
     ],
 };

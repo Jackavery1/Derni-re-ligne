@@ -12,7 +12,9 @@ import {
     assertAudioNarratifCutscene,
 } from './helpers-narratif.mjs';
 import { preparerEtatPremiereCompletionFragment } from './helpers-narratif-fragments.mjs';
+import { FRAGMENTS_VERA_SIGNAL } from '../js/histoire-textes/journaux.js';
 import { CUTSCENES_POST_MONDE } from '../js/histoire-textes/cutscenes-post-monde.js';
+import { pivotReplique } from './helpers-narratif-donnees.mjs';
 
 const MONDES_POST_MONDE = Object.keys(CUTSCENES_POST_MONDE);
 
@@ -112,7 +114,10 @@ test('post-monde — prologue humeur ROBO content (audit D)', async ({ page }) =
             { timeout: 10000 }
         )
         .toBe('labo');
-    await avancerCutsceneJusquaPivot(page, /Sa phrase s'est coupée/i);
+    await avancerCutsceneJusquaPivot(
+        page,
+        pivotReplique(CUTSCENES_POST_MONDE.monde_prologue, 'robo', 'content')
+    );
     await assertHumeurPortraitCutscene(page, 'robo', 'content');
     await viderOverlaysHistoireRapide(page, 16);
 });
@@ -121,7 +126,10 @@ test('post-monde — paradoxe humeur VERA douce (audit D)', async ({ page }) => 
     test.setTimeout(120000);
     await ouvrirCarteHistoire(page, etatPourPostMonde('monde_paradoxe'));
     await declencherPostMonde(page, 'monde_paradoxe');
-    await avancerCutsceneJusquaPivot(page, /lire entre les blocs/i);
+    await avancerCutsceneJusquaPivot(
+        page,
+        pivotReplique(CUTSCENES_POST_MONDE.monde_paradoxe, 'vera', 'douce')
+    );
     await assertHumeurPortraitCutscene(page, 'vera', 'douce');
     await viderOverlaysHistoireRapide(page, 16);
 });
@@ -174,7 +182,7 @@ test('post-monde — re-completion prologue sans cutscene post-monde (audit D)',
                 '';
             const cutsceneVisible = cutscene?.classList.contains('actif');
             const carteVisible = carte?.classList.contains('actif');
-            return carteVisible || (cutsceneVisible && !/satisfaction/i.test(texte));
+            return carteVisible || (cutsceneVisible && texte.length > 0);
         },
         null,
         { timeout: 10000 }
@@ -185,7 +193,8 @@ test('post-monde — re-completion prologue sans cutscene post-monde (audit D)',
             document.getElementById('texte-dialogue-cutscene')?.textContent ??
             ''
     );
-    expect(texteCutscene).not.toMatch(/satisfaction/i);
+    const fragmentDejaVu = FRAGMENTS_VERA_SIGNAL.apres_prologue[0].texte.slice(0, 20);
+    expect(texteCutscene).not.toContain(fragmentDejaVu);
     await viderOverlaysHistoireRapide(page, 8);
 });
 

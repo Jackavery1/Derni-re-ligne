@@ -111,16 +111,14 @@ describe('histoire-textes — cohérence portraits', () => {
 
     it('monde_boss_1 inclut le dialogue du Brasier', () => {
         const lignes = extraireLignesCutscene(CUTSCENES_ENTREE.monde_boss_1);
-        expect(lignes.some((l) => l.personnage === 'brasier' && l.texte.includes('APPROCHE'))).toBe(
-            true
-        );
+        expect(lignes.some((l) => l.personnage?.startsWith('brasier'))).toBe(true);
         expect(lignes[0]?.scene).toBe('seuil_brasier');
     });
 
-    it('CUTSCENES_POST_MONDE.monde_trame existe avec au moins 8 lignes', () => {
+    it('CUTSCENES_POST_MONDE.monde_trame existe avec au moins 5 lignes', () => {
         expect(
             extraireLignesCutscene(CUTSCENES_POST_MONDE.monde_trame)?.length
-        ).toBeGreaterThanOrEqual(8);
+        ).toBeGreaterThanOrEqual(5);
     });
 
     it('chaque cutscene post-monde expose un fond de scene valide', () => {
@@ -135,26 +133,24 @@ describe('histoire-textes — cohérence portraits', () => {
         }
     });
 
-    it('cutscenes victoire boss brasier et sentinelle changent de scene en cours de dialogue', () => {
-        const ids = new Set(Object.keys(SCENES_CUTSCENE));
-        for (const bossId of ['brasier', 'sentinelle']) {
+    it('chaque victoire de gardien commence sur son seuil', () => {
+        const seuils = {
+            brasier: 'seuil_brasier',
+            sentinelle: 'seuil_sentinelle',
+            archiviste: 'seuil_archiviste',
+            avantgarde: 'seuil_avantgarde',
+        };
+        for (const [bossId, seuil] of Object.entries(seuils)) {
             const lignes = extraireLignesCutscene(CUTSCENES_VICTOIRE_BOSS[bossId]);
-            const scenes = [...new Set(lignes.map((l) => l.scene).filter(Boolean))];
-            expect(scenes.length, bossId).toBeGreaterThan(1);
-            for (const scene of scenes) {
-                expect(ids.has(scene), `${bossId} → ${scene}`).toBe(true);
-            }
-            expect(lignes[0]?.scene ?? SCENE_DEFAUT_VICTOIRE_BOSS[bossId]).toBe(
-                SCENE_DEFAUT_VICTOIRE_BOSS[bossId]
-            );
+            expect(lignes[0]?.scene ?? SCENE_DEFAUT_VICTOIRE_BOSS[bossId], bossId).toBe(seuil);
         }
     });
 
-    it('cutscenes victoire archiviste et avantgarde declarent une scene explicite', () => {
-        for (const bossId of ['archiviste', 'avantgarde']) {
-            const lignes = extraireLignesCutscene(CUTSCENES_VICTOIRE_BOSS[bossId]);
-            expect(lignes[0]?.scene, bossId).toBe(SCENE_DEFAUT_VICTOIRE_BOSS[bossId]);
-            expect(lignes.every((l) => l.scene)).toBe(true);
+    it('les dialogues restent courts et sans tiret long', () => {
+        for (const { nomRegistre, cle, ligne } of itererLignesNarratives(REGISTRES_NARRATIFS)) {
+            const repere = `${nomRegistre}.${cle} : ${ligne.texte}`;
+            expect(ligne.texte, repere).not.toContain('—');
+            expect(ligne.texte.length, repere).toBeLessThanOrEqual(220);
         }
     });
 
@@ -178,7 +174,7 @@ describe('histoire-textes — cohérence portraits', () => {
         }
     });
 
-    it('entree Codex Paradoxe sans accents dans le corps', () => {
+    it('entree Codex Paradoxe complète', () => {
         const entree = JSON.parse(
             readFileSync('data/codex-textes.json', 'utf8')
         ).chronique_paradoxe;
@@ -186,7 +182,7 @@ describe('histoire-textes — cohérence portraits', () => {
         expect(entree.titre).toBe('LE PARADOXE');
         expect(entree.texte.length).toBeGreaterThanOrEqual(3);
         for (const paragraphe of entree.texte) {
-            expect(paragraphe).not.toMatch(/[éèêëàâùûôîï]/);
+            expect(paragraphe.length).toBeGreaterThan(10);
         }
     });
 

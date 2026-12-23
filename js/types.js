@@ -37,6 +37,7 @@
  * @property {string[]} bossHistoireVaincus
  * @property {string[]} journauxHistoire
  * @property {string[]} toutesFinHistoire
+ * @property {string[]} dossiersHistoire
  * @property {string[]} mondesHistoireCompletes
  * @property {string[]} mondesCachesDebloques
  */

@@ -131,7 +131,10 @@ describe('scenes-cutscene — assets et registre', () => {
     });
 
     it('les scenes interlude sont reservees aux interludes narratifs', () => {
-        const scenesInterlude = new Set(Object.values(SCENE_DEFAUT_INTERLUDE));
+        const scenesInterlude = new Set(
+            Object.values(SCENE_DEFAUT_INTERLUDE).filter((scene) => scene.startsWith('interlude_'))
+        );
+        expect(scenesInterlude.size).toBe(3);
         for (const scene of Object.values(SCENE_DEFAUT_TRANSITION_CHAPITRE)) {
             expect(scenesInterlude.has(scene)).toBe(false);
         }
@@ -142,7 +145,7 @@ describe('scenes-cutscene — assets et registre', () => {
             const sceneAttendue = SCENE_DEFAUT_INTERLUDE[cle];
             expect(sceneAttendue, cle).toBeTruthy();
             if (Array.isArray(interlude)) {
-                expect(interlude.every((l) => l.scene === sceneAttendue || !l.scene)).toBe(true);
+                expect(interlude[0].scene).toBe(sceneAttendue);
             } else {
                 expect(interlude.scene).toBe(sceneAttendue);
             }

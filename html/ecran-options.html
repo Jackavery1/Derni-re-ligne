@@ -55,34 +55,6 @@
                     aria-label="Volume de la musique"
                 />
             </div>
-            <div class="option-ligne">
-                <label class="option-label" for="slider-mix-musique-biome"
-                    >MIX MUSIQUE (BIOME ACTIF)</label
-                >
-                <input
-                    class="option-slider"
-                    type="range"
-                    id="slider-mix-musique-biome"
-                    min="50"
-                    max="150"
-                    value="100"
-                    aria-label="Mix musique du biome actif en pourcentage"
-                />
-            </div>
-            <div class="option-ligne">
-                <label class="option-label" for="slider-mix-effets-biome"
-                    >MIX EFFETS (BIOME ACTIF)</label
-                >
-                <input
-                    class="option-slider"
-                    type="range"
-                    id="slider-mix-effets-biome"
-                    min="50"
-                    max="150"
-                    value="100"
-                    aria-label="Mix effets du biome actif en pourcentage"
-                />
-            </div>
             <div class="option-boutons">
                 <button
                     class="bouton discret opt-toggle"
@@ -119,22 +91,6 @@
                 <button
                     class="bouton discret opt-toggle"
                     type="button"
-                    id="btn-toggle-constellation-clic"
-                    aria-pressed="false"
-                >
-                    ◎ CONSTELLATION AU CLIC
-                </button>
-                <button
-                    class="bouton discret opt-toggle"
-                    type="button"
-                    id="btn-toggle-controles-tactiles"
-                    aria-pressed="false"
-                >
-                    👆 TOUCHES TACTILES
-                </button>
-                <button
-                    class="bouton discret opt-toggle"
-                    type="button"
                     id="btn-toggle-haptique"
                     aria-pressed="true"
                 >
@@ -152,131 +108,213 @@
             <button type="button" class="options-hint-controles" id="btn-aller-controles">
                 Personnaliser les touches → onglet <strong>CONTRÔLES</strong>
             </button>
-            <div class="options-boutons options-boutons-sauvegarde">
-                <button
-                    class="bouton discret opt-toggle"
-                    type="button"
-                    id="btn-toggle-sync-cloud"
-                    aria-pressed="false"
-                >
-                    ☁ SYNC CLOUD AUTO
-                </button>
-                <button class="bouton discret opt-action" type="button" id="btn-sync-maintenant">
-                    ↻ SYNC MAINTENANT
-                </button>
-            </div>
-            <div class="options-sync-config element-masque" id="panneau-sync-config">
-                <p class="options-sync-aide">
-                    1. Exécuter <strong>docs/supabase-sync.sql</strong> dans le SQL Editor
-                    Supabase.<br />
-                    2. Coller l’URL du projet (<code>https://xxx.supabase.co</code>) et la clé anon
-                    (Settings → API).
-                </p>
-                <label class="option-label" for="input-supabase-url">URL SUPABASE</label>
-                <input
-                    class="option-texte"
-                    type="url"
-                    id="input-supabase-url"
-                    placeholder="https://xxx.supabase.co"
-                    autocomplete="off"
-                    inputmode="url"
-                />
-                <label class="option-label" for="input-supabase-key">CLÉ ANON</label>
-                <input
-                    class="option-texte"
-                    type="password"
-                    id="input-supabase-key"
-                    placeholder="eyJ..."
-                    autocomplete="off"
-                />
-                <div class="options-sync-id-ligne">
-                    <label class="option-label" for="input-sync-id">ID SYNC (appareil)</label>
-                    <div class="options-sync-id-champ">
+            <details class="options-avancees" id="options-avancees">
+                <summary>RÉGLAGES AVANCÉS</summary>
+                <div class="options-avancees-contenu">
+                    <div class="option-ligne">
+                        <label class="option-label" for="slider-mix-musique-biome"
+                            >MUSIQUE DU MONDE EN COURS</label
+                        >
                         <input
-                            class="option-texte"
-                            type="text"
-                            id="input-sync-id"
-                            readonly
-                            aria-readonly="true"
-                            tabindex="-1"
+                            class="option-slider"
+                            type="range"
+                            id="slider-mix-musique-biome"
+                            min="50"
+                            max="150"
+                            value="100"
+                            aria-label="Mix musique du biome actif en pourcentage"
                         />
-                        <button class="bouton discret" type="button" id="btn-copier-sync-id">
-                            COPIER ID
+                    </div>
+                    <div class="option-ligne">
+                        <label class="option-label" for="slider-mix-effets-biome"
+                            >EFFETS DU MONDE EN COURS</label
+                        >
+                        <input
+                            class="option-slider"
+                            type="range"
+                            id="slider-mix-effets-biome"
+                            min="50"
+                            max="150"
+                            value="100"
+                            aria-label="Mix effets du biome actif en pourcentage"
+                        />
+                    </div>
+                    <div class="option-boutons">
+                        <button
+                            class="bouton discret opt-toggle"
+                            type="button"
+                            id="btn-toggle-constellation-clic"
+                            aria-pressed="false"
+                        >
+                            ◎ CONSTELLATION AU CLIC
+                        </button>
+                        <button
+                            class="bouton discret opt-toggle"
+                            type="button"
+                            id="btn-toggle-controles-tactiles"
+                            aria-pressed="false"
+                        >
+                            👆 TOUCHES TACTILES
                         </button>
                     </div>
-                </div>
-                <div class="options-leaderboard-ligne" id="panneau-leaderboard-options">
-                    <label class="option-label" for="input-leaderboard-pseudo"
-                        >PSEUDO CLASSEMENT</label
-                    >
-                    <input
-                        class="option-texte"
-                        type="text"
-                        id="input-leaderboard-pseudo"
-                        maxlength="16"
-                        placeholder="Votre pseudo"
-                        autocomplete="nickname"
-                    />
-                    <div class="options-leaderboard-filtres">
-                        <label class="option-label" for="select-leaderboard-mode"
-                            >MODE CLASSEMENT</label
+                    <div class="options-boutons options-boutons-sauvegarde">
+                        <button
+                            class="bouton discret opt-toggle"
+                            type="button"
+                            id="btn-toggle-sync-cloud"
+                            aria-pressed="false"
                         >
-                        <select
-                            class="option-texte"
-                            id="select-leaderboard-mode"
-                            aria-label="Mode du classement"
+                            ☁ SAUVEGARDE EN LIGNE
+                        </button>
+                        <button
+                            class="bouton discret opt-action element-masque"
+                            type="button"
+                            id="btn-sync-maintenant"
                         >
-                            <option value="marathon">SANS FIN</option>
-                            <option value="sprint">SPRINT</option>
-                            <option value="coop">COOP</option>
-                        </select>
-                        <label class="option-label" for="select-leaderboard-biome">BIOME</label>
-                        <select
-                            class="option-texte"
-                            id="select-leaderboard-biome"
-                            aria-label="Biome du classement"
-                        ></select>
+                            ↻ SYNC MAINTENANT
+                        </button>
                     </div>
-                    <div class="options-leaderboard-entete">
-                        <span class="option-label" id="leaderboard-options-titre"
-                            >TOP SANS FIN</span
-                        >
+                    <div class="options-sync-config element-masque" id="panneau-sync-config">
+                        <p class="options-sync-aide">
+                            1. Exécuter <strong>docs/supabase-sync.sql</strong> dans le SQL Editor
+                            Supabase.<br />
+                            2. Coller l’URL du projet (<code>https://xxx.supabase.co</code>) et la
+                            clé anon (Settings → API).
+                        </p>
+                        <label class="option-label" for="input-supabase-url">URL SUPABASE</label>
+                        <input
+                            class="option-texte"
+                            type="url"
+                            id="input-supabase-url"
+                            placeholder="https://xxx.supabase.co"
+                            autocomplete="off"
+                            inputmode="url"
+                        />
+                        <label class="option-label" for="input-supabase-key">CLÉ ANON</label>
+                        <input
+                            class="option-texte"
+                            type="password"
+                            id="input-supabase-key"
+                            placeholder="eyJ..."
+                            autocomplete="off"
+                        />
+                        <div class="options-sync-id-ligne">
+                            <label class="option-label" for="input-sync-id"
+                                >ID SYNC (appareil)</label
+                            >
+                            <div class="options-sync-id-champ">
+                                <input
+                                    class="option-texte"
+                                    type="text"
+                                    id="input-sync-id"
+                                    readonly
+                                    aria-readonly="true"
+                                    tabindex="-1"
+                                />
+                                <button
+                                    class="bouton discret"
+                                    type="button"
+                                    id="btn-copier-sync-id"
+                                >
+                                    COPIER ID
+                                </button>
+                            </div>
+                        </div>
+                        <div class="options-leaderboard-ligne" id="panneau-leaderboard-options">
+                            <label class="option-label" for="input-leaderboard-pseudo"
+                                >PSEUDO CLASSEMENT</label
+                            >
+                            <input
+                                class="option-texte"
+                                type="text"
+                                id="input-leaderboard-pseudo"
+                                maxlength="16"
+                                placeholder="Votre pseudo"
+                                autocomplete="nickname"
+                            />
+                            <div class="options-leaderboard-filtres">
+                                <label class="option-label" for="select-leaderboard-mode"
+                                    >MODE CLASSEMENT</label
+                                >
+                                <select
+                                    class="option-texte"
+                                    id="select-leaderboard-mode"
+                                    aria-label="Mode du classement"
+                                >
+                                    <option value="marathon">SANS FIN</option>
+                                    <option value="sprint">SPRINT</option>
+                                    <option value="coop">COOP</option>
+                                </select>
+                                <label class="option-label" for="select-leaderboard-biome"
+                                    >BIOME</label
+                                >
+                                <select
+                                    class="option-texte"
+                                    id="select-leaderboard-biome"
+                                    aria-label="Biome du classement"
+                                ></select>
+                            </div>
+                            <div class="options-leaderboard-entete">
+                                <span class="option-label" id="leaderboard-options-titre"
+                                    >TOP SANS FIN</span
+                                >
+                                <button
+                                    class="bouton discret opt-action"
+                                    type="button"
+                                    id="btn-rafraichir-leaderboard"
+                                >
+                                    ↻ ACTUALISER
+                                </button>
+                            </div>
+                            <ol
+                                id="liste-leaderboard-options"
+                                class="liste-leaderboard-options"
+                            ></ol>
+                        </div>
+                    </div>
+                    <p
+                        class="options-controles-mobile element-masque"
+                        id="options-sync-statut"
+                        aria-live="polite"
+                    ></p>
+                    <div class="options-boutons options-boutons-sauvegarde">
                         <button
                             class="bouton discret opt-action"
                             type="button"
-                            id="btn-rafraichir-leaderboard"
+                            id="btn-export-progression"
                         >
-                            ↻ ACTUALISER
+                            ↓ EXPORTER RECORDS
                         </button>
+                        <button
+                            class="bouton discret opt-action"
+                            type="button"
+                            id="btn-import-progression"
+                        >
+                            ↑ IMPORTER RECORDS
+                        </button>
+                        <input
+                            type="file"
+                            id="input-import-progression"
+                            accept="application/json,.json"
+                            class="element-masque"
+                            aria-hidden="true"
+                            tabindex="-1"
+                        />
                     </div>
-                    <ol id="liste-leaderboard-options" class="liste-leaderboard-options"></ol>
                 </div>
-            </div>
-            <p
-                class="options-controles-mobile element-masque"
-                id="options-sync-statut"
-                aria-live="polite"
-            ></p>
-            <div class="options-boutons options-boutons-sauvegarde">
-                <button class="bouton discret opt-action" type="button" id="btn-export-progression">
-                    ↓ EXPORTER RECORDS
-                </button>
-                <button class="bouton discret opt-action" type="button" id="btn-import-progression">
-                    ↑ IMPORTER RECORDS
-                </button>
-                <input
-                    type="file"
-                    id="input-import-progression"
-                    accept="application/json,.json"
-                    class="element-masque"
-                    aria-hidden="true"
-                    tabindex="-1"
-                />
-            </div>
+            </details>
             <p class="options-confidentialite">
-                Scores et profil en localStorage. Export manuel ou sync cloud opt-in (records
-                uniquement, Supabase). Retour haptique sur mobile si disponible.
+                Votre progression reste sur cet appareil. Aucun compte, aucune publicité, aucun
+                suivi. Rien n’est envoyé en ligne, sauf si vous activez vous-même la sauvegarde en
+                ligne.
             </p>
+            <a
+                class="options-lien-confidentialite"
+                href="confidentialite.html"
+                target="_blank"
+                rel="noopener"
+                >Lire la page de confidentialité</a
+            >
         </div>
 
         <div
@@ -287,7 +325,7 @@
             hidden
         >
             <p class="options-controles-intro">
-                Reassignez chaque action — cliquez sur une touche puis appuyez sur la nouvelle.
+                Pour changer une touche, cliquez dessus, puis appuyez sur la nouvelle.
             </p>
             <div id="liste-controles-rebind" class="liste-controles-rebind"></div>
             <div class="options-boutons">
@@ -299,25 +337,9 @@
                 Manette : croix directionnelle ou stick gauche, A = chute, B = réserve, X/Y =
                 rotation, Start = pause.
             </p>
-            <dl class="guide guide-options options-controles-ref">
-                <dt>← →</dt>
-                <dd>Déplacer</dd>
-                <dt>↑ / Z</dt>
-                <dd>Tourner (horaire)</dd>
-                <dt>X</dt>
-                <dd>Tourner (anti-horaire)</dd>
-                <dt>↓</dt>
-                <dd>Chute lente</dd>
-                <dt>ESPACE</dt>
-                <dd>Chute rapide</dd>
-                <dt>C / ⇧</dt>
-                <dd>Réserve (hold)</dd>
-                <dt>P / Échap</dt>
-                <dd>Pause</dd>
-            </dl>
             <p class="options-controles-mobile">
-                Boutons tactiles à l'écran (mobile ou option activée) : hold à gauche, déplacement à
-                droite en paysage. Désactivés par défaut sur desktop.
+                Sur téléphone, des boutons apparaissent à l'écran pendant la partie. Sur ordinateur,
+                activez-les dans Réglages, puis Réglages avancés.
             </p>
         </div>
 

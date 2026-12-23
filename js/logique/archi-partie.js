@@ -164,7 +164,7 @@ function archi_mettreAJourInfosNiveau() {
                   ? 'var(--jaune)'
                   : 'var(--vert)';
     }
-    if (elPar) elPar.textContent = `${niv.parPieces} pieces min`;
+    if (elPar) elPar.textContent = `${niv.parPieces} pièces min`;
 }
 
 export function archi_terminerNiveau() {

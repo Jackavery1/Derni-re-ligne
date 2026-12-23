@@ -112,6 +112,22 @@ export function decalerMatricesRouille(lignesEffacees) {
     if (rustEffaces > 0) ajouterBlocksRouillesEffaces(rustEffaces);
 }
 
+/** Le plateau vient de monter d'une rangée : la rouille suit ses blocs. */
+export function monterMatricesRouille() {
+    const TS = store.histoire.mecaniques.plateauTimestamps;
+    const RO = store.histoire.mecaniques.plateauRouille;
+    if (!TS || !RO) return;
+    const debutDerniereLigne = TS.length - CONFIG.colonnes;
+    TS.copyWithin(0, CONFIG.colonnes);
+    RO.copyWithin(0, CONFIG.colonnes);
+    TS.fill(0, debutDerniereLigne);
+    RO.fill(0, debutDerniereLigne);
+    _celluleActivesRouille.clear();
+    for (let i = 0; i < TS.length; i++) {
+        if (TS[i] !== 0 && !RO[i]) _celluleActivesRouille.add(i);
+    }
+}
+
 export function celluleEstRouillee(x, y) {
     if (!modeHistoireEnCours() || !store.histoire.mecaniques.plateauRouille) return false;
     if (y < 0 || y >= CONFIG.lignes || x < 0 || x >= CONFIG.colonnes) return false;
