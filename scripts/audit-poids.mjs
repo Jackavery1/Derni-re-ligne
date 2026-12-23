@@ -97,10 +97,12 @@ function mesurerPrecache(cheminsPrecache, racine = '.') {
 function mesurerCssDeploye() {
     const dossier = 'dist/styles';
     if (!existsSync(dossier)) return null;
+    // `variables.css` est déjà dans `main.css` : sa copie ne sert qu'aux pages de confidentialité.
+    const horsBudget = new Set(['dev.css', 'variables.css']);
     /** @type {{ cheminRelatif: string, octets: number }[]} */
     const fichiers = [];
     for (const entree of readdirSync(dossier, { withFileTypes: true })) {
-        if (!entree.isFile() || !entree.name.endsWith('.css') || entree.name === 'dev.css') {
+        if (!entree.isFile() || !entree.name.endsWith('.css') || horsBudget.has(entree.name)) {
             continue;
         }
         const cheminAbsolu = join(dossier, entree.name);
