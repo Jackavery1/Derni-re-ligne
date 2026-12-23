@@ -203,7 +203,7 @@ describe('audit 2 — gameplay UX', () => {
 
         it('oriente vers le mode histoire pour exploits verrouilles', () => {
             expect(obtenirTexteVerrouillePanneau('histoire_boss', 'Spoiler')).toContain(
-                'MODE HISTOIRE'
+                'mode Histoire'
             );
             expect(obtenirTexteVerrouille('histoire_boss', 'Spoiler')).toContain('Histoire');
         });

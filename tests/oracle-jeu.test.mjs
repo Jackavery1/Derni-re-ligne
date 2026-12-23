@@ -171,6 +171,6 @@ describe('oracle-jeu', () => {
         afficherFeedbackOracle(true, 2.4);
         expect(notif.textContent).toContain('DÉVIATION');
         afficherFeedbackOracle(false, 1.1);
-        expect(notif.textContent).toContain('RESET');
+        expect(notif.textContent).toContain('RETOUR');
     });
 });

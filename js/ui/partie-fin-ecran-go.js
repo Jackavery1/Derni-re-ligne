@@ -64,7 +64,7 @@ function afficherContinuesCampagneGameOver() {
         return;
     }
 
-    el.textContent = `Continues campagne utilises : ${nb} — peut affecter la fin Trame.`;
+    el.textContent = `Continues utilisés dans la campagne : ${nb}. Ils comptent pour ouvrir la Trame.`;
     el.classList.remove('element-masque');
 }
 
@@ -73,8 +73,7 @@ function afficherAvertissementTrameGameOver(continueGratuit) {
     if (!el) return;
 
     if (continueGratuit) {
-        el.textContent =
-            'Continue gratuit disponible — sans impact sur la fin Trame (condition 3/4).';
+        el.textContent = 'Ce Continue est offert : il ne ferme pas la Trame.';
         el.classList.remove('element-masque');
         return;
     }
@@ -82,7 +81,7 @@ function afficherAvertissementTrameGameOver(continueGratuit) {
     const etatHist = obtenirEtatHistoire();
     if (etatHist.conditionsTrame?.tousBossSansContinue === false) {
         el.textContent =
-            "Un Continue empêche la fin Trame. La condition « Tous les boss sans continue » n'est plus remplie.";
+            'Un Continue ferme le chemin de la Trame : il faut vaincre tous les boss sans en utiliser.';
         el.classList.remove('element-masque');
         return;
     }

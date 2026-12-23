@@ -18,7 +18,7 @@
     "centenaire": {
         "id": "centenaire",
         "nom": "CENTENAIRE",
-        "description": "100 lignes effacées au total (toutes parties)",
+        "description": "100 lignes effacées au total",
         "icone": "💯",
         "decoration": "bordure_pulse",
         "categorie": "lignes"
@@ -74,7 +74,7 @@
     "explorateur": {
         "id": "explorateur",
         "nom": "EXPLORATEUR",
-        "description": "Jouer une partie dans 3 biomes différents",
+        "description": "Jouer une partie dans 3 mondes différents",
         "icone": "🗺",
         "decoration": "particules_biome",
         "categorie": "biomes"
@@ -82,7 +82,7 @@
     "globe_trotter": {
         "id": "globe_trotter",
         "nom": "GLOBE-TROTTEUR",
-        "description": "Jouer une partie dans tous les biomes",
+        "description": "Jouer une partie dans tous les mondes du mode libre",
         "icone": "🌍",
         "decoration": "aura_cosmos",
         "categorie": "biomes"
@@ -90,7 +90,7 @@
     "inferno_survivor": {
         "id": "inferno_survivor",
         "nom": "LAVE-RÉSISTANT",
-        "description": "Survivre 5 minutes en biome Inferno",
+        "description": "Survivre 5 minutes dans Inferno",
         "icone": "🌋",
         "decoration": "flammes_intenses",
         "categorie": "biomes"
@@ -98,7 +98,7 @@
     "cosmos_master": {
         "id": "cosmos_master",
         "nom": "COSMONAUTE",
-        "description": "Effacer 50 lignes en biome Cosmos",
+        "description": "Effacer 50 lignes dans Cosmos",
         "icone": "🌌",
         "decoration": "etoiles_trainee",
         "categorie": "biomes"
@@ -130,7 +130,7 @@
     "chaos_maitrise": {
         "id": "chaos_maitrise",
         "nom": "MAÎTRE DU CHAOS",
-        "description": "Survivre à un blizzard (Glace) et une inversion (Cyber)",
+        "description": "Survivre à un blizzard (Arctique) et à une inversion (Cyber)",
         "icone": "🌀",
         "decoration": "vortex_bords",
         "categorie": "meteo"
@@ -162,7 +162,7 @@
     "grand_maitre": {
         "id": "grand_maitre",
         "nom": "GRAND MAÎTRE",
-        "description": "Débloquer 10 achievements",
+        "description": "Débloquer 10 succès",
         "icone": "🎖",
         "decoration": "couronne_lumineuse",
         "categorie": "maitrise"
@@ -250,7 +250,7 @@
     "vivant_tous_biomes": {
         "id": "vivant_tous_biomes",
         "nom": "NATURALISTE",
-        "description": "Subir un événement du Vivant dans 7 biomes différents",
+        "description": "Subir un événement du Vivant dans 7 mondes différents",
         "icone": "🌍",
         "decoration": "aura_cosmos",
         "categorie": "vivant"
@@ -426,7 +426,7 @@
     "rouille_maitrise": {
         "id": "rouille_maitrise",
         "nom": "FORGERON",
-        "description": "Effacer 20 blocs rouilles dans LA ROUILLE",
+        "description": "Effacer 20 blocs rouillés dans LA ROUILLE",
         "icone": "⚙",
         "categorie": "histoire_prouesses",
         "decoration": "halo_relique"
@@ -434,7 +434,7 @@
     "eclipse_equilibre": {
         "id": "eclipse_equilibre",
         "nom": "ÉQUILIBRISTE",
-        "description": "Effacer 10 lignes dans la zone basse de L'ÉCLIPSE sans game over",
+        "description": "Effacer 10 lignes dans la zone basse de L'ÉCLIPSE sans perdre",
         "icone": "🌗",
         "categorie": "histoire_prouesses",
         "decoration": "flash_cyan"

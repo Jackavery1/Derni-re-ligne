@@ -162,7 +162,7 @@
     "rouille_maitrise": {
         "id": "rouille_maitrise",
         "nom": "FORGERON",
-        "description": "Effacer 20 blocs rouilles dans LA ROUILLE",
+        "description": "Effacer 20 blocs rouillés dans LA ROUILLE",
         "icone": "⚙",
         "categorie": "histoire_prouesses",
         "decoration": "halo_relique"
@@ -170,7 +170,7 @@
     "eclipse_equilibre": {
         "id": "eclipse_equilibre",
         "nom": "ÉQUILIBRISTE",
-        "description": "Effacer 10 lignes dans la zone basse de L'ÉCLIPSE sans game over",
+        "description": "Effacer 10 lignes dans la zone basse de L'ÉCLIPSE sans perdre",
         "icone": "🌗",
         "categorie": "histoire_prouesses",
         "decoration": "flash_cyan"

@@ -3,7 +3,7 @@ export const DECOUVERTE_LABO = [
     {
         personnage: 'vera',
         scene: 'labo',
-        texte: "Quatre lignes d'un coup, trois fois de suite. Je savais que tu y arriverais. Bon. J'espérais.",
+        texte: "Quatre lignes d'un coup, trois fois. Je savais que tu y arriverais. Bon. J'espérais.",
         humeur: 'douce',
     },
     {

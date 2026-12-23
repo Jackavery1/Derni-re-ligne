@@ -21,12 +21,6 @@ export function premierBufferInput(file) {
     return file ?? null;
 }
 
-/** @param {ActionBufferisee[] | ActionBufferisee | null | undefined} file */
-export function bufferInputEstVide(file) {
-    if (Array.isArray(file)) return file.length === 0;
-    return file == null;
-}
-
 /** @param {ActionBufferisee[] | ActionBufferisee | null | undefined} file @param {ActionBufferisee} action */
 export function ajouterBufferInput(file, action) {
     const max = obtenirInputBufferMax();

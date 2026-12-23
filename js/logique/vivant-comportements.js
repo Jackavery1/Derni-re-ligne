@@ -57,7 +57,7 @@ export const COMPORTEMENTS_VIVANT = {
     cyber: {
         nom: 'CORRUPTION',
         icone: '⚠',
-        description: 'Le virus efface des blocs aleatoirement',
+        description: 'Le virus efface des blocs au hasard',
         couleurAlerte: '#ff00ff',
         intervalle: 18500,
         delaiMinimum: 24000,

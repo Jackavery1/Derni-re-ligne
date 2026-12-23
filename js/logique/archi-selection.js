@@ -43,7 +43,7 @@ function obtenirMetaDetailArchi(niv, etat) {
     const diffStr = '●'.repeat(niv.difficulte) + '○'.repeat(3 - niv.difficulte);
     const lignes = [];
     if (!etat.debloque) {
-        lignes.push(`Verrouille — ${niv.deblocage} pts cumules`);
+        lignes.push(`Verrouillé : ${niv.deblocage} points au total pour l’ouvrir`);
     } else if (etat.fait) {
         lignes.push('Statut : FAIT');
     } else {
@@ -82,7 +82,7 @@ export function ouvrirDetailNiveauArchi(niv) {
         description: obtenirDescriptionObjectifArchi(niv),
         typoDescription: 'ui',
         lignesMeta: obtenirMetaDetailArchi(niv, { debloque, fait, meilleur, etoiles }),
-        conditionTexte: debloque ? '' : `${niv.deblocage} pts cumules requis`,
+        conditionTexte: debloque ? '' : `${niv.deblocage} points au total pour l’ouvrir`,
         actionPrincipale: debloque
             ? {
                   libelle: '▶ JOUER',

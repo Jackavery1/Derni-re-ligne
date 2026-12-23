@@ -470,7 +470,7 @@
                 },
                 {
                     "personnage": "narrateur",
-                    "texte": "Sous le verrou, une petite note : « Quatre lignes d'un coup, trois fois de suite. Comme ça, je saurai que c'est toi. V. »"
+                    "texte": "Sous le verrou, une petite note : « Quatre lignes d'un coup, trois fois. Comme ça, je saurai que c'est toi. V. »"
                 }
             ]
         },
@@ -1995,7 +1995,7 @@
         {
             "personnage": "vera",
             "scene": "labo",
-            "texte": "Quatre lignes d'un coup, trois fois de suite. Je savais que tu y arriverais. Bon. J'espérais.",
+            "texte": "Quatre lignes d'un coup, trois fois. Je savais que tu y arriverais. Bon. J'espérais.",
             "humeur": "douce"
         },
         {

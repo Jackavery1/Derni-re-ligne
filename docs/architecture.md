@@ -47,7 +47,7 @@ Exclusions d’audit volontaires : [`AUDIT-EXCLUSIONS.md`](../AUDIT-EXCLUSIONS.m
 | `coop-logique-piece.js`     | Spawn, validation, verrouillage           |
 | `coop-logique-mouvement.js` | Déplacements, rotation, hold, passerelle  |
 
-**Rotation coop vs solo** — le coop et le solo utilisent la même table SRS via `tenterRotationSrs()` dans `actions-piece-communes.js` (`coop-logique-mouvement.js` et `logique-partie-mouvement.js`). `tenterRotationSimple` (5 essais horizontaux) existe pour les tests unitaires uniquement.
+**Rotation coop vs solo** — le coop et le solo utilisent la même table SRS via `tenterRotationSrs()` dans `actions-piece-communes.js` (`coop-logique-mouvement.js` et `logique-partie-mouvement.js`).
 
 ## Partie solo (résumé)
 

@@ -89,9 +89,9 @@ export function terminerPartie(victoire = false, options = {}) {
     annulerMeteo();
 
     const annonceVictoire = modeHistoireEnCours()
-        ? 'Monde termine ! Victoire'
+        ? 'Monde terminé ! Victoire'
         : etat.modeJeu === 'sprint'
-          ? 'Sprint termine ! Victoire'
+          ? 'Sprint terminé ! Victoire'
           : 'Partie terminée ! Victoire';
 
     const textes = BIOMES[obtenirBiomeActif()]?.textes ?? BIOMES.classique.textes;

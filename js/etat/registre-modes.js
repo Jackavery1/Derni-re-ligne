@@ -28,16 +28,8 @@ export function modeCoopEnCours() {
     return coop.actif;
 }
 
-export function modeSoloEnCours() {
-    return obtenirModeActif() === MODES_JEU.SOLO;
-}
-
 export function partieSpecialiseeActive() {
     return archi.actif || coop.actif;
-}
-
-export function boucleSoloActive() {
-    return !partieSpecialiseeActive();
 }
 
 export { modeArchiActif, archi, modeCoopActif, coop };

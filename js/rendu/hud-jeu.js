@@ -52,7 +52,7 @@ export function rafraichirStats() {
         if (!el) continue;
         el.textContent = valeur;
         if (id === 'affichage-niveau' && suiviHistoire?.actif) {
-            el.title = 'Palier de vitesse de chute (1 = lent, 14 = rapide)';
+            el.title = 'Palier de vitesse de chute (1 = lent, 20 = très rapide)';
         }
         el.classList.remove('anime');
         void el.offsetWidth;

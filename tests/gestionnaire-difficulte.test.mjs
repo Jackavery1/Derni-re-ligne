@@ -75,7 +75,7 @@ describe('gestionnaire-difficulte', () => {
     });
 
     it('libelleEtoile couvre les types principaux', () => {
-        expect(libelleEtoile({ type: 'sans_topout' })).toContain('top-out');
+        expect(libelleEtoile({ type: 'sans_topout' })).toContain('plafond');
         expect(libelleEtoile({ type: 'tetris_triple', valeur: 3 })).toContain('3');
         expect(libelleEtoile(null)).toBe('');
     });

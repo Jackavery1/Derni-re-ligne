@@ -39,8 +39,7 @@ function _mettreAJourGuideEtAvertissement(monde, etatMonde, estBoss) {
             texteAvert =
                 'Courbe en vagues — après les pics de vitesse, des ACCALMIES offrent une respiration.';
         } else if (etatMonde === 'disponible' && mondesDifficiles.includes(monde.id) && !estBoss) {
-            texteAvert =
-                'Monde exigeant — prenez le temps de lire les objectifs et les mécaniques du biome.';
+            texteAvert = 'Monde exigeant : prenez le temps de lire les objectifs et les règles.';
         }
         if (texteAvert) {
             elAvert.textContent = texteAvert;

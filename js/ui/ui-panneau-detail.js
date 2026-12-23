@@ -141,10 +141,6 @@ function surKeydown(e) {
     }
 }
 
-export function panneauDetailEstOuvert() {
-    return configOuverte !== null;
-}
-
 export function obtenirPanneauDetailId() {
     return configOuverte?.id ?? null;
 }

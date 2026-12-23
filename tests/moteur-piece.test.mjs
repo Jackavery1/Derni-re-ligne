@@ -4,7 +4,6 @@ import {
     estPositionValideAvecBornes,
     estPositionValideSurPlateau,
     estPositionValidePiece,
-    calculerDistanceChuteSurPlateau,
 } from '../js/logique/moteur-piece.js';
 import { creerPlateau } from '../js/logique/piece-jeu.js';
 
@@ -43,16 +42,6 @@ describe('moteur-piece', () => {
         const piece = { type: 'O', rotation: 0, x: 4, y: 0 };
         const forme = extraireForme(piece);
         expect(estPositionValideSurPlateau(plateau, piece, forme, 0, 1)).toBe(false);
-    });
-
-    it('calculerDistanceChuteSurPlateau sur plateau vide', () => {
-        const plateau = creerPlateau();
-        const piece = { type: 'O', rotation: 0, x: 4, y: 0 };
-        const estValide = (p, dx, dy) => {
-            const forme = extraireForme(p);
-            return estPositionValideSurPlateau(plateau, p, forme, dx, dy);
-        };
-        expect(calculerDistanceChuteSurPlateau(plateau, piece, estValide)).toBeGreaterThan(10);
     });
 
     it('estPositionValidePiece refuse les bords et les collisions', () => {

@@ -84,7 +84,7 @@ export const CUTSCENES_ENTREE_DESERT = {
 
             {
                 personnage: 'narrateur',
-                texte: "Sous le verrou, une petite note : « Quatre lignes d'un coup, trois fois de suite. Comme ça, je saurai que c'est toi. V. »",
+                texte: "Sous le verrou, une petite note : « Quatre lignes d'un coup, trois fois. Comme ça, je saurai que c'est toi. V. »",
             },
         ],
     },

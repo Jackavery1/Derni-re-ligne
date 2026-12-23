@@ -30,21 +30,6 @@ export const ECRANS_CHARGEMENT_IMMEDIAT = [
 /** Fragments requis avant le premier lancement de partie solo. */
 export const FRAGMENTS_PARTIE = ['interface-jeu', ECRANS.PAUSE, ECRANS.GAME_OVER, 'controles'];
 
-/** Fragments chargés à la première ouverture du mode ou écran associé. */
-export const ECRANS_CHARGEMENT_DIFFERE = [
-    ...FRAGMENTS_PARTIE,
-    ECRANS.ACHIEVEMENTS,
-    ECRANS.PROFIL,
-    ECRANS.CODEX,
-    'interface-jeu-coop',
-    ECRANS.PAUSE_COOP,
-    ECRANS.GAME_OVER_COOP,
-    ECRANS.ARCHI_SELECTION,
-    ECRANS.ARCHI_RESULTAT,
-    'interface-jeu-archi',
-    ECRANS.HISTOIRE_MAP,
-];
-
 /** @type {Partial<Record<IdEcran, string[]>>} */
 export const FRAGMENTS_REQUIS_PAR_ECRAN = {
     [ECRANS.ACHIEVEMENTS]: [ECRANS.ACHIEVEMENTS],

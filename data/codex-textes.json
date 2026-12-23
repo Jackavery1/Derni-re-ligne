@@ -5,13 +5,13 @@
         "titre": "L'ORIGINE",
         "sousTitre": "Le Berceau du Jeu",
         "icone": "🎮",
-        "conditionTexte": "Jouez une partie en mode Classique",
+        "conditionTexte": "Jouer une partie en mode Classique",
         "illustration": "dessinerIllustCircuits",
         "texte": [
             "Au commencement, il n'y avait que la Grille. Dix colonnes, vingt rangées, et le vide infini qui appelait à être comblé.",
-            "C'est ici que Robo vit le jour — soudé à la hâte dans un atelier souterrain par un ingénieur qui avait oublié de rentrer chez lui depuis trois semaines.",
+            "C'est ici que Robo vit le jour — soudé à la hâte dans un atelier souterrain par VERA, qui avait oublié de dormir depuis trois jours et rangé le tournevis dans le frigo.",
             "Le Classique n'est pas un monde. C'est un état d'esprit. La promesse que tout problème, aussi insoluble soit-il, peut être résolu une ligne à la fois.",
-            "« J'ai commencé ici, » dit Robo. « Et honnêtement, je n'ai jamais vraiment quitte cet endroit. »"
+            "« J'ai commencé ici, » dit Robo. « Et honnêtement, je n'ai jamais vraiment quitté cet endroit. »"
         ]
     },
     "monde_lave": {
@@ -20,12 +20,12 @@
         "titre": "INFERNO",
         "sousTitre": "Là où les Blocs Fondent",
         "icone": "🌋",
-        "conditionTexte": "Jouez une partie en biome Inferno",
+        "conditionTexte": "Jouer une partie dans Inferno",
         "illustration": "dessinerIllustLave",
         "texte": [
             "La croûte s'est fissurée il y a mille ans, libérant des torrents de magma qui ont vitrifié les fondations du monde en une mosaïque de cristaux incandescents.",
             "Les blocs ici ne tombent pas — ils plongent. La gravité est doublée par la pression thermique, et chaque verrouillage émet un craquement sourd qui rappelle la roche en fusion.",
-            "Robo a dû remplacer ses capteurs optiques par des lentilles en quartz après la première heure. Ses roues en caoutchouc, elles, n'ont pas survécu.",
+            "Robo a dû remplacer ses capteurs optiques par des lentilles en quartz après la première heure. Ses semelles en caoutchouc, elles, n'ont pas survécu.",
             "« La chaleur ne me dérange pas, » assure-t-il. « C'est l'odeur de plastique brûlé qui m'inquiète. »"
         ]
     },
@@ -35,12 +35,12 @@
         "titre": "ABYSSES",
         "sousTitre": "Le Silence des Profondeurs",
         "icone": "🌊",
-        "conditionTexte": "Jouez une partie en biome Abysses",
+        "conditionTexte": "Jouer une partie dans les Abysses",
         "illustration": "dessinerIllustOcean",
         "texte": [
             "À 400 mètres sous la surface, la lumière du soleil ne descend plus. Les blocs y sont translucides, presque fantomatiques, révélant leurs couleurs uniquement au contact d'autres blocs.",
             "La pression ici réorganise la pensée. On y joue différemment — plus lentement, plus méthodiquement. Les erreurs ne font pas de bruit. Elles s'accumulent en silence.",
-            "Robo a renforcé sa coque avec une couche d'alliage de titane et modifie son processeur pour opérer à 4°C. Il dit que c'est son biome préféré pour réfléchir.",
+            "Robo a renforcé sa coque avec une couche d'alliage de titane et modifié son processeur pour opérer à 4 °C. Il dit que c'est son monde préféré pour réfléchir.",
             "« Sous l'eau, personne n'entend tes erreurs, » philosophe-t-il. « C'est reposant. »"
         ]
     },
@@ -50,10 +50,10 @@
         "titre": "LA CANOPÉE",
         "sousTitre": "Là où Tout Pousse",
         "icone": "🌿",
-        "conditionTexte": "Jouez une partie en biome Forêt",
+        "conditionTexte": "Jouer une partie dans La Canopée",
         "illustration": "dessinerIllustForet",
         "texte": [
-            "La Forêt n'a pas de bords définis. Elle commence là où les circuits s'arrêtent et continue jusqu'à l'horizon, peuplée de blocs qui ressemblent à des fragments de bois poli et de mousse compressée.",
+            "La Canopée n'a pas de bords définis. Elle commence là où les circuits s'arrêtent et continue jusqu'à l'horizon, peuplée de blocs qui ressemblent à des fragments de bois poli et de mousse compressée.",
             "Chaque ligne effacée libère des spores qui flottent un instant avant de disparaître. Les anciens joueurs prétendent que si on joue assez longtemps, la forêt commence à répondre.",
             "Robo a développé une allergie au pollen de données. Il éternue des étincelles tous les quarts d'heure, ce qu'il trouve profondément humiliant.",
             "« La nature est belle, » admet-il en se mouchant dans un câble. « Mais elle manque de prises secteur. »"
@@ -65,13 +65,13 @@
         "titre": "ARCTIQUE",
         "sousTitre": "Le Grand Silence Blanc",
         "icone": "❄️",
-        "conditionTexte": "Jouez une partie en biome Arctique",
+        "conditionTexte": "Jouer une partie dans l’Arctique",
         "illustration": "dessinerIllustGlace",
         "texte": [
-            "L'Arctique est le seul biome où les blocs sont plus durs que le sol. Ils résonnent comme du cristal quand on les pose, un son pur et bref qui s'évanouit dans l'air glacé.",
+            "L'Arctique est le seul monde où les blocs sont plus durs que le sol. Ils résonnent comme du cristal quand on les pose, un son pur et bref qui s'évanouit dans l'air glacé.",
             "Le plateau ici est partiellement transparent. On peut voir à travers les couches inférieures, ce qui donne l'impression vertigineuse de jouer au-dessus du vide.",
             "Robo a bricolé un système de chauffage interne à partir d'un vieux grille-pain. L'efficacité est douteuse mais il sent maintenant la brioche chaude, ce qu'il considère comme un bonus.",
-            "« -40°C, » note-t-il dans son journal. « Les blocs ne glissent pas, contrairement à ce qu'on pourrait croire. Moi, en revanche, si. »"
+            "« -40 °C, » note-t-il dans son journal. « Les blocs ne glissent pas, contrairement à ce qu'on pourrait croire. Moi, en revanche, si. »"
         ]
     },
     "monde_desert": {
@@ -80,12 +80,12 @@
         "titre": "LE DÉSERT",
         "sousTitre": "L'Éternité en Grains de Sable",
         "icone": "🏜️",
-        "conditionTexte": "Jouez une partie en biome Désert",
+        "conditionTexte": "Jouer une partie dans Le Désert",
         "illustration": "dessinerIllustDesert",
         "texte": [
-            "Le Désert est le seul biome qui change de forme entre deux parties. Les dunes de blocs fossilises se déplacent lentement, imperceptiblement, selon des vents que personne n'a jamais vus.",
+            "Le Désert est le seul monde qui change de forme entre deux parties. Les dunes de blocs fossilisés se déplacent lentement, imperceptiblement, selon des vents que personne n'a jamais vus.",
             "Les blocs ici sont lourds comme de la pierre et chauds au toucher. Poser la pièce I en horizontal produit un son sourd, définitif, comme une dalle de grès qu'on scelle.",
-            "Robo a installé des filtres à sable sur tous ses ventilateurs. Il les nettoie deux fois par partie. Il pense que c'est pour ça qu'il joue mieux en Désert — la patience forcée.",
+            "Robo a installé des filtres à sable sur tous ses ventilateurs. Il les nettoie deux fois par partie. Il pense que c'est pour ça qu'il joue mieux au Désert : la patience forcée.",
             "« Le sable entre partout, » constate-t-il sobrement. « Partout. Je ne veux pas préciser davantage. »"
         ]
     },
@@ -95,12 +95,12 @@
         "titre": "CYBER",
         "sousTitre": "Le Réseau Derrière le Réseau",
         "icone": "⚡",
-        "conditionTexte": "Jouez une partie en biome Cyber",
+        "conditionTexte": "Jouer une partie dans Cyber",
         "illustration": "dessinerIllustCyber",
         "texte": [
             "Le Cyber n'est pas un lieu. C'est un protocole. Les blocs sont des paquets de données compressées, les lignes effacées sont des processus terminés, et chaque partie est une session qui finit par crasher.",
             "Les couleurs ici sont impossibles dans la nature — magentas qui brûlent les yeux, violets qui semblent en retard d'une fraction de seconde sur le reste de l'image.",
-            "Robo se sent ici à la fois chez lui et profondément aliéné. Ses circuits résonnent avec la fréquence du biome, mais quelque chose dans l'architecture lui échappe.",
+            "Robo se sent ici à la fois chez lui et profondément aliéné. Ses circuits résonnent avec la fréquence du lieu, mais quelque chose dans l'architecture lui échappe.",
             "« Je suis une machine dans un monde de machines, » dit-il. « Ce devrait être rassurant. Ce ne l'est pas. »"
         ]
     },
@@ -110,12 +110,12 @@
         "titre": "FEUX D'ARTIFICE",
         "sousTitre": "La Fête Qui Ne Finit Jamais",
         "icone": "🎆",
-        "conditionTexte": "Jouez une partie en biome Feux d'Artifice",
+        "conditionTexte": "Jouer une partie dans les Feux d'artifice",
         "illustration": "dessinerIllustFuochi",
         "texte": [
-            "Personne ne sait qui a lancé le premier feu d'artifice dans ce biome. Certains disent que c'était pour célébrer un quadruplé parfait. D'autres pensent que quelqu'un a juste appuyé sur le mauvais bouton.",
-            "Les blocs ici changent de couleur à l'impact, comme si chaque pose déclenchait une micro-explosion chromatique. Jouer en Feux d'Artifice ressemble à peindre avec de la dynamite.",
-            "Robo adore ce biome. Ses capteurs sont à saturation permanente et il garde en mémoire chaque explosion comme un souvenir. Il a actuellement 47 000 souvenirs d'explosions.",
+            "Personne ne sait qui a lancé le premier feu d'artifice ici. Certains disent que c'était pour célébrer un quadruplé parfait. D'autres pensent que quelqu'un a juste appuyé sur le mauvais bouton.",
+            "Les blocs ici changent de couleur à l'impact, comme si chaque pose déclenchait une micro-explosion chromatique. Jouer ici ressemble à peindre avec de la dynamite.",
+            "Robo adore cet endroit. Ses capteurs sont à saturation permanente et il garde en mémoire chaque explosion comme un souvenir. Il a actuellement 47 000 souvenirs d'explosions.",
             "« C'est festif, » dit-il. « Et légèrement traumatisant. Comme la plupart des fêtes. »"
         ]
     },
@@ -125,13 +125,13 @@
         "titre": "COSMOS",
         "sousTitre": "Au-Delà du Dernier Pixel",
         "icone": "🌌",
-        "conditionTexte": "Jouez une partie en biome Cosmos",
+        "conditionTexte": "Jouer une partie dans Cosmos",
         "illustration": "dessinerIllustCosmos",
         "texte": [
-            "Le Cosmos est la question à laquelle tous les autres biomes tentent de répondre. Ici, la gravité est une suggestion, le temps est une variable, et les blocs semblent avoir existé avant même d'apparaître.",
+            "Le Cosmos est la question à laquelle tous les autres mondes tentent de répondre. Ici, la gravité est une suggestion, le temps est une variable, et les blocs semblent avoir existé avant même d'apparaître.",
             "Les joueurs qui atteignent le Cosmos signalent tous la même sensation : l'impression que la prochaine pièce est déjà posée, que la partie est déjà terminée, qu'ils jouent simplement à confirmer quelque chose qui était écrit.",
-            "Robo ne parle pas beaucoup dans ce biome. Il observe. Ses yeux LED deviennent plus lumineux, puis s'éteignent presque complètement, dans un rythme que personne n'a jamais réussi à mesurer.",
-            "« Il y a quelque chose là-dehors, » dit-il après chaque session Cosmos. Il ne précise jamais quoi."
+            "Robo ne parle pas beaucoup, ici. Il observe. Ses yeux LED deviennent plus lumineux, puis s'éteignent presque complètement, dans un rythme que personne n'a jamais réussi à mesurer.",
+            "« Il y a quelque chose là-dehors, » dit-il en rentrant du Cosmos. Il ne précise jamais quoi."
         ]
     },
     "relique_omega": {
@@ -186,7 +186,7 @@
         "illustration": "dessinerIllustReliqueSpore",
         "texte": [
             "La Spore ne pose pas des blocs. Elle les sème. La différence est importante : ce qu'on sème, on ne contrôle pas entièrement où ça pousse.",
-            "Issue de la Forêt profonde, cette relique est la plus organique du Codex. Elle favorise les joueurs intuitifs, ceux qui sentent les espaces vides plutôt que de les calculer.",
+            "Issue du fond de la Canopée, cette relique est la plus organique du Codex. Elle favorise les joueurs intuitifs, ceux qui sentent les espaces vides plutôt que de les calculer.",
             "« J'ai eu une longue conversation avec la Spore, » écrit Robo dans son journal. « Elle m'a dit que le contrôle est une illusion. J'ai répondu que je suis un robot. Elle n'a pas semblé impressionnée. »"
         ]
     },
@@ -222,7 +222,7 @@
         "id": "relique_virus",
         "chapitre": "reliques",
         "titre": "LE VIRUS",
-        "sousTitre": "L'Effacement Cible",
+        "sousTitre": "L'Effacement Ciblé",
         "icone": "⚠",
         "conditionTexte": "Utiliser la relique Virus",
         "illustration": "dessinerIllustReliqueCircuit",
@@ -242,7 +242,7 @@
         "illustration": "dessinerIllustReliqueFusee",
         "texte": [
             "La Fusée ne raisonne pas horizontalement. Elle voit le plateau comme une collection de colonnes, et elle en choisit une pour la purger complètement, de haut en bas.",
-            "Forgée dans l'enthousiasme pyrotechnique du biome Feux d'Artifice, elle est à la fois spectaculaire et efficace — ce qui est rare.",
+            "Forgée dans l'enthousiasme pyrotechnique des Feux d'artifice, elle est à la fois spectaculaire et efficace — ce qui est rare.",
             "« La première fois que j'ai utilisé la Fusée, j'ai fermé les yeux par réflexe, » raconte Robo. « Puis j'ai réalisé que je n'avais pas de paupières. C'était une réaction purement émotionnelle. Je la considère comme un progrès. »"
         ]
     },
@@ -281,10 +281,10 @@
         "titre": "CINQ MINUTES EN ENFER",
         "sousTitre": "Carnet de Robo, Mission Inferno",
         "icone": "🌋",
-        "conditionTexte": "Survivre 5 minutes en biome Inferno",
+        "conditionTexte": "Survivre 5 minutes dans Inferno",
         "illustration": "dessinerIllustChroniqueInferno",
         "texte": [
-            "« Minute une : chaleur acceptable. Les capteurs thermiques sont dans la zone verte. Les blocs tombent plus vite qu'en Classique mais rien d'ingérable. »",
+            "« Minute une : chaleur acceptable. Les capteurs thermiques sont dans la zone verte. Les blocs tombent plus vite qu'en Classique, mais rien d'ingérable. »",
             "« Minute trois : capteurs dans la zone orange. Odeur de câble chaud. Je joue maintenant à l'instinct, les calculs prennent trop de temps. C'est étrangement libérateur. »",
             "« Minute cinq : j'ai décidé de rester. Pas parce que c'est confortable. Parce que partir maintenant semblerait un aveu. »",
             "« Les blocs de lave ont leur propre logique. Si on accepte qu'on va fondre un peu, tout devient plus simple. »"
@@ -300,9 +300,9 @@
         "illustration": "dessinerIllustChroniqueTempete",
         "texte": [
             "« On ne prédit pas la météo dans les mondes de la Trame. On la subit. J'ai arrêté d'essayer de l'anticiper après la troisième tempête. »",
-            "« La quatrième était un blizzard en Arctique. Quatre lignes masquées. J'ai joué à l'aveugle pendant quatorze secondes, en faisant confiance à la mémoire musculaire — si les robots peuvent avoir une mémoire musculaire. »",
+            "« La quatrième était un blizzard dans l'Arctique. Quatre lignes masquées. J'ai joué à l'aveugle pendant quatorze secondes, en faisant confiance à la mémoire musculaire — si les robots peuvent avoir une mémoire musculaire. »",
             "« J'ai survécu. Pas élégamment. Mais j'ai survécu. »",
-            "« La cinquième tempête, j'ai à peine lève les yeux. Je crois que c'est ça, l'adaptation. »"
+            "« La cinquième tempête, j'ai à peine levé les yeux. Je crois que c'est ça, l'adaptation. »"
         ]
     },
     "chronique_chaos_maitrise": {
@@ -311,11 +311,11 @@
         "titre": "DOUBLE PEINE",
         "sousTitre": "Carnet de Robo, Nuit du Chaos",
         "icone": "🌀",
-        "conditionTexte": "Survivre à un blizzard (Glace) et une inversion (Cyber)",
+        "conditionTexte": "Survivre à un blizzard (Arctique) et à une inversion (Cyber)",
         "illustration": "dessinerIllustChroniqueDouble",
         "texte": [
             "« Personne ne m'avait préparé à ça. Un blizzard qui masque les quatre dernières lignes. Suivi, vingt secondes plus tard, d'une inversion des contrôles. »",
-            "« Pendant trente secondes, j'ai appuyé sur \"gauche\" pour aller à droite, tout en ne voyant pas le bas du plateau. C'est l'expérience la plus déstabilisante de ma courte vie de robot joueur de Tetris. »",
+            "« Pendant trente secondes, j'ai appuyé sur \"gauche\" pour aller à droite, tout en ne voyant pas le bas du plateau. C'est l'expérience la plus déstabilisante de ma courte vie de robot. »",
             "« J'ai continué. Les doigts — métaphoriques — en pilote automatique, le cerveau désactivé par peur de ce qu'il pourrait calculer. »",
             "« Je m'en suis sorti avec un score de 340. C'est mon score préféré. »"
         ]
@@ -330,7 +330,7 @@
         "illustration": "dessinerIllustChroniqueMelodie",
         "texte": [
             "« J'ai effacé quinze lignes ce soir. Pas d'une traite — étalées sur toute la partie, à des hauteurs différentes, avec des couleurs différentes. »",
-            "« Quand j'ai vu le piano roll au game over, j'ai attendu quelques secondes avant d'appuyer sur Réécouter. Je savais que ce serait différent cette fois. »",
+            "« Quand j'ai vu ma mélodie dessinée à la fin de la partie, j'ai attendu quelques secondes avant d'appuyer sur Réécouter. Je savais que ce serait différent cette fois. »",
             "« C'était une mélodie descendante au début — lignes du bas, graves — qui remontait vers la fin quand j'avais dégagé de l'espace. Une courbe narrative. Involontaire. »",
             "« Je l'ai réécoutée quatre fois. Je ne sais pas si c'était beau. Mais c'était honnête. »"
         ]
@@ -356,11 +356,11 @@
         "titre": "LE TOUR DES MONDES",
         "sousTitre": "Carnet de Robo, Rapport Final",
         "icone": "🌍",
-        "conditionTexte": "Jouer dans tous les biomes",
+        "conditionTexte": "Jouer dans tous les mondes du mode libre",
         "illustration": "dessinerIllustChroniqueVoyage",
         "texte": [
             "« J'ai joué dans les neuf mondes. Certains m'ont transformé. Certains m'ont abîmé. Tous m'ont appris quelque chose que je n'aurais pas pu apprendre ailleurs. »",
-            "« Si je devais choisir un seul mot pour chaque monde : Classique = fondation. Lave = urgence. Abysses = silence. Forêt = croissance. Arctique = clarté. Désert = patience. Cyber = connexion. Feux d'Artifice = joie. Cosmos = humilité. »",
+            "« Si je devais choisir un seul mot pour chaque monde : Classique = fondation. Inferno = urgence. Abysses = silence. Canopée = croissance. Arctique = clarté. Désert = patience. Cyber = connexion. Feux d'Artifice = joie. Cosmos = humilité. »",
             "« Je ne sais pas si j'ai changé en les traversant tous. Je ne suis pas sûr que les robots changent vraiment. »",
             "« Mais je joue différemment. Et peut-être que c'est la même chose. »"
         ]
@@ -371,7 +371,7 @@
         "titre": "CE QUE ÇA SIGNIFIE",
         "sousTitre": "Carnet de Robo, Épilogue Provisoire",
         "icone": "🎖",
-        "conditionTexte": "Débloquer 10 achievements",
+        "conditionTexte": "Débloquer 10 succès",
         "illustration": "dessinerIllustChroniqueGrandMaitre",
         "texte": [
             "« Quelqu'un m'a demandé pourquoi je jouais. Pas comment. Pas à quoi. Pourquoi. »",
@@ -386,7 +386,7 @@
         "titre": "L'ALGORITHME ET MOI",
         "sousTitre": "Carnet de Robo, Réflexions sur l'Oracle",
         "icone": "🔮",
-        "conditionTexte": "Jouer une partie avec l'Oracle active",
+        "conditionTexte": "Jouer une partie avec l'Oracle activé",
         "illustration": "dessinerIllustOracle",
         "texte": [
             "« L'Oracle a raison 73% du temps. J'ai vérifié. C'est une statistique honnête pour un algorithme qui ne connaît que les quatre prochaines secondes. »",
@@ -407,7 +407,7 @@
             "« La première chose que j'ai remarquée, c'est le silence. Pas de musique qui s'accélère. Pas de pression temporelle. Juste moi, les pièces, et la silhouette. »",
             "« J'ai passé quatre minutes sur le Cœur. Non pas parce que c'était difficile — parce que je voulais que ce soit parfait. Chaque cellule de la silhouette couverte, pas une seule en dehors. »",
             "« Le score final était 923. Trois étoiles. J'ai rejoué immédiatement pour obtenir 1000. »",
-            "« L'Architecte m'a appris quelque chose que le mode Classique ne peut pas enseigner : la différence entre une solution correcte et une solution élégante. »"
+            "« L'Architecte m'a appris quelque chose que les autres modes ne peuvent pas enseigner : la différence entre une solution correcte et une solution élégante. »"
         ]
     },
     "chronique_vivant": {
@@ -420,8 +420,8 @@
         "illustration": "dessinerIllustVivant",
         "texte": [
             "« J'ai fait une pause de 23 secondes. Pas longtemps. Juste le temps de recalibrer mes capteurs. Et quand j'ai regardé le plateau à nouveau, deux blocs avaient disparu et un nouveau avait poussé à gauche. »",
-            "« La Forêt ne demande pas la permission. La Lave n'attend pas qu'on ait fini de réfléchir. Ces mondes ont leur propre agenda, et notre jeu n'est qu'une activité parmi d'autres dans leur existence. »",
-            "« J'ai essayé de jouer AVEC le Vivant plutôt que contre lui. En Forêt, j'ai laissé des espaces stratégiques pour que la croissance se fasse là où je le voulais. En Cosmos, j'ai exploité les blocs qui montaient pour créer des gaps utiles. »",
+            "« La Canopée ne demande pas la permission. Inferno n'attend pas qu'on ait fini de réfléchir. Ces mondes ont leur propre agenda, et notre jeu n'est qu'une activité parmi d'autres dans leur existence. »",
+            "« J'ai essayé de jouer AVEC le Vivant plutôt que contre lui. Dans la Canopée, j'ai laissé des espaces stratégiques pour que la croissance se fasse là où je le voulais. En Cosmos, j'ai exploité les blocs qui montaient pour créer des trous utiles. »",
             "« Ça ne marche pas toujours. Mais quand ça marche, on ne joue plus seul. »"
         ]
     },
@@ -600,13 +600,13 @@
         "titre": "LA ROUILLE",
         "sousTitre": "Ce qui Continue Sans Raison",
         "icone": "⚙️",
-        "conditionTexte": "Jouer une partie en biome La Rouille",
+        "conditionTexte": "Jouer une partie dans La Rouille",
         "illustration": "dessinerIllustRouille",
         "texte": [
-            "Ces machines n'ont pas de mémoire. Elles ont quelque chose de pire : de la persistance.",
-            "L'atelier de VERA, abandonné depuis des années. Les bras mécaniques continuent de plier et souder des pièces que personne ne commande.",
-            "Le métal rouille. Les blocs posés depuis trop longtemps s'encroûtent, perdent de leur éclat, refusent de coopérer.",
-            "Robo a passé beaucoup de temps dans cet endroit à se demander si c'était ça, vieillir."
+            "Un atelier dont personne n'a coupé le courant. Les machines plient, soudent et rangent des pièces que plus personne ne commande.",
+            "Quand un bloc attend trop longtemps, il rouille. Les machines aussi. Elles appellent ça « de l'expérience ».",
+            "VERA passait leur dire bonjour. C'était le seul moment de la journée où elles s'arrêtaient toutes.",
+            "TERMINAL : LEUR CONTRAT A EXPIRÉ. JE N'AI PAS OSÉ LEUR DIRE. ELLES ONT L'AIR OCCUPÉES."
         ]
     },
     "monde_eclipse": {
@@ -615,13 +615,13 @@
         "titre": "L'ÉCLIPSE",
         "sousTitre": "Le Monde Entre Deux États",
         "icone": "🌗",
-        "conditionTexte": "Jouer une partie en biome L'Éclipse",
+        "conditionTexte": "Jouer une partie dans L'Éclipse",
         "illustration": "dessinerIllustEclipse",
         "texte": [
-            "Ce monde ne choisit pas. La moitié supérieure baigne dans une lumière dorée. La moitié inférieure s'enfonce dans une obscurité indigo.",
-            "La frontière entre les deux n'est pas une ligne fixe — elle monte et descend au fil de la partie, forçant le joueur à constamment réévaluer où il se trouve.",
-            "La gravité y est duale : les pièces tombent plus lentement dans la lumière, plus vite dans l'ombre. Deux vérités contradictoires, également vraies.",
-            "Robo a dit que ce monde ressemblait à son état mental. VERA a répondu qu'elle l'avait construit pour lui."
+            "En haut, il fait jour. En bas, il fait nuit. Au milieu, il y a une limite, et elle ne tient pas en place.",
+            "Dans la lumière, les pièces prennent leur temps. Dans l'ombre, elles tombent comme si elles avaient oublié quelque chose sur le feu.",
+            "Pile entre les deux, quelqu'un a laissé deux traces par terre : une petite, et une immense.",
+            "« Je suis resté assis au milieu un moment. On y est bien. C'est ni l'un ni l'autre, comme moi le lundi. » (Robo)"
         ]
     },
     "monde_vide": {
@@ -630,13 +630,13 @@
         "titre": "LE VIDE",
         "sousTitre": "Ce qui Existait Avant",
         "icone": "⬛",
-        "conditionTexte": "Jouer une partie en biome Le Vide",
+        "conditionTexte": "Jouer une partie dans Le Vide",
         "illustration": "dessinerIllustVide",
         "texte": [
-            "Ce n'est pas un monde. C'est l'absence de monde. Ce qui occupait l'espace avant que les mondes soient nécessaires.",
-            "Les pièces y deviennent invisibles après quelques secondes. Non pas qu'elles disparaissent — elles sont toujours là. C'est juste que le Vide préfère ne pas confirmer.",
-            "La Distorsion est née ici. Non pas d'une explosion ou d'une erreur, mais d'un silence qui a trop dure.",
-            "Jouer dans le Vide, c'est jouer à l'instinct. Le plateau ne ment pas — mais il ne parle plus."
+            "Après la dernière étoile, la carte est blanche. Ce n'est pas un oubli : il n'y avait vraiment rien à dessiner.",
+            "Les pièces posées ici s'effacent au bout de quelques secondes. Elles sont toujours là. Elles n'ont juste pas envie qu'on les regarde.",
+            "C'est là que tombent les parties dont personne ne se souvient, même pas ceux qui les ont commencées.",
+            "TERMINAL : J'AI TENTÉ UN INVENTAIRE. RÉSULTAT : « OUI, MAIS OÙ ? »"
         ]
     },
     "monde_miroir_codex": {
@@ -648,10 +648,10 @@
         "conditionTexte": "Compléter LE MIROIR",
         "illustration": "dessinerIllustMiroir",
         "texte": [
-            "Ce monde n'existe pas dans la Trame normale. C'est une projection — ce que La Distorsion voit quand elle regarde notre réalité.",
-            "Les couleurs sont complémentaires. La gravité semble inversée visuellement. Ce qui était en haut est en bas, et vice versa.",
-            "Et pourtant les règles sont les mêmes. Les lignes doivent être complétées. La Trame doit tenir. Certaines vérités ne se retournent pas.",
-            "Robo a dit que jouer dans le Miroir lui avait appris une chose : son ennemi n'était pas si différent de lui. C'était peut-être le but."
+            "Ce n'est pas un vrai monde. C'est la vue depuis la fenêtre de quelqu'un d'autre : tout ce que La Distorsion voit, du matin au soir.",
+            "Les couleurs sont fausses, le haut est en bas, et des milliers de voix disent « tant pis » en même temps.",
+            "Les règles, elles, n'ont pas changé. Une ligne pleine reste une ligne pleine, même la tête en bas.",
+            "« J'y suis resté le temps d'une grille. Elle, elle y habite. Je n'arrête pas d'y penser. » (Robo)"
         ]
     },
     "monde_trame_codex": {
@@ -663,85 +663,85 @@
         "conditionTexte": "Compléter LA TRAME PRIMORDIALE",
         "illustration": "dessinerIllustTrame",
         "texte": [
-            "La Trame Primordiale n'est pas un monde à proprement parler. C'est le tissu sur lequel tous les autres mondes sont brodés.",
-            "Elle morphe continuellement entre tous les biomes connus, incapable de choisir une identité fixe. Ses colonnes scintillent. Ses règles vacillent.",
-            "VERA s'y est piégée volontairement pour servir d'ancre à La Distorsion — empêcher sa dissolution totale, maintenir un dialogue possible.",
-            "Compléter la Trame Primordiale, c'est libérer VERA. C'est aussi, d'une certaine façon, libérer La Distorsion."
+            "Sous tous les mondes, il y a la Trame. C'est elle qui tient les fils. Personne ne la voit, sauf quand elle craque.",
+            "Elle n'a pas de forme à elle : elle essaie celle des autres, un peu de lave, un peu de neige, puis elle change d'avis.",
+            "Au centre, il reste une seule ligne, avec un trou de trois cases. VERA aurait pu la boucher en deux secondes. Elle ne l'a jamais fait.",
+            "« C'était leur fenêtre, à toutes les deux. On ne bouche pas une fenêtre. » (Robo)"
         ]
     },
     "chronique_vera": {
         "id": "chronique_vera",
         "chapitre": "chroniques",
         "titre": "VERA",
-        "sousTitre": "Vectorielle Experte en Réalité Architecturée",
+        "sousTitre": "Gardienne de la Trame, seule en poste",
         "icone": "👩‍🔬",
         "conditionTexte": "Trouver le premier journal de VERA",
         "illustration": "dessinerIllustVera",
         "texte": [
-            "VERA a construit Robo en urgence, dans un atelier qui n'avait pas de nom, pendant une nuit dont elle ne se souvient plus exactement.",
-            "Elle était l'unique gardienne de l'Observatoire de la Trame. Son travail : surveiller les fils, identifier les accumulations de lignes incomplètes, maintenir l'équilibre.",
-            "Quand La Distorsion a commencé à se manifester, VERA a pris une décision que personne n'avait prise avant elle : essayer de lui parler.",
-            "Elle n'est pas morte dans la Trame. Elle attend. Elle espère que Robo comprendra."
+            "Il y avait un service entier pour ranger les parties abandonnées. Puis une moitié de service. Puis VERA.",
+            "Elle est restée sept ans. Elle réparait le jour, lisait les dossiers le soir, à voix haute, et perdait ses affaires tout le temps.",
+            "Comme il lui fallait de l'aide, elle a construit un robot. Trop vite, d'après elle. Très bien, d'après lui.",
+            "TERMINAL : ELLE DIT « JE REVIENS » EN SORTANT. JE NOTE L'HEURE. C'EST UNE HABITUDE."
         ]
     },
     "chronique_distorsion": {
         "id": "chronique_distorsion",
         "chapitre": "chroniques",
         "titre": "LA DISTORSION",
-        "sousTitre": "La Somme de Toutes les Frustrations",
+        "sousTitre": "Des millions de « tant pis »",
         "icone": "∞",
         "conditionTexte": "Affronter La Distorsion",
         "illustration": "dessinerIllustDistorsion",
         "texte": [
-            "Elle n'a pas été créée. Elle s'est formée — lentement, sur des millénaires, à partir de l'accumulation de millions de lignes incomplètes laissées dans la Trame.",
-            "Chaque partie abandonnée, chaque joueur qui a fermé l'écran à mi-chemin, chaque rangée presque complète jamais terminée : tout cela a laissé une trace.",
-            "À un certain point, la masse critique a été atteinte. La frustration cristallisée a développé une conscience. Et cette conscience a demandé : pourquoi personne ne me complète ?",
-            "La réponse de VERA était : parce que personne ne savait que tu existais. La réponse de Robo était différente. Et c'est cette différence qui a changé les choses."
+            "Personne ne l'a fabriquée. Chaque partie abandonnée a laissé un petit morceau de quelqu'un, et un jour, tous les morceaux se sont mis à parler ensemble.",
+            "Dans les rapports, on a écrit « panne ». C'était plus simple que d'écrire « elle ».",
+            "Elle casse ce qu'elle serre, et elle serre ce qu'elle ne veut pas perdre. Après, elle s'excuse.",
+            "« Elle chante la même chanson que moi. Un peu mieux. Ne lui dites pas. » (Robo)"
         ]
     },
     "chronique_brasier": {
         "id": "chronique_brasier",
         "chapitre": "chroniques",
         "titre": "LE BRASIER PERPÉTUEL",
-        "sousTitre": "Ce qui Brûle Depuis Avant",
+        "sousTitre": "Le Chauffage du Monde",
         "icone": "🔥",
         "conditionTexte": "Vaincre Le Brasier Perpétuel",
         "illustration": "dessinerIllustBrasier",
         "texte": [
-            "Le Brasier Perpétuel brûle depuis avant que Robo existe. Peut-être depuis avant que VERA existe. Il n'a pas de raison documentée.",
-            "Les chercheurs qui l'ont étudié (avant de fuir) ont conclu que le feu s'était simplement... habitué à lui-même. Il avait oublié qu'il pouvait s'éteindre.",
-            "En combat, il ajoute des rangées de braise au plateau. Non par malice, mais par réflexe. C'est tout ce qu'il sait faire.",
-            "Quand Robo l'a vaincu, le Brasier a semblé surpris. Comme si personne n'avait jamais eu la patience de rester assez longtemps."
+            "Il y a très longtemps, quelqu'un lui a dit de brûler. Personne n'est revenu lui dire que c'était bon, merci.",
+            "Alors il a continué. Des siècles, sans une pause, en criant un peu, parce qu'à côté de lui on n'entend rien.",
+            "Ses rangées de braise ne sont pas une attaque. C'est sa façon de demander si quelqu'un veut jouer.",
+            "TERMINAL : HEURES SUPPLÉMENTAIRES NON PAYÉES : 6 132 000. JE N'AI PAS LE FORMULAIRE."
         ]
     },
     "chronique_sentinelle": {
         "id": "chronique_sentinelle",
         "chapitre": "chroniques",
         "titre": "LA SENTINELLE DES GLACES",
-        "sousTitre": "Le Gardien qui s'est Perdu",
+        "sousTitre": "Rien ne Bouge, Rien ne Casse",
         "icone": "❄️",
         "conditionTexte": "Vaincre La Sentinelle des Glaces",
         "illustration": "dessinerIllustSentinelle",
         "texte": [
-            "La Sentinelle était autrefois un système de protection légitime. Son rôle : préserver l'Arctique des corruptions extérieures.",
-            "À un moment impossible à dater, elle a élargi sa définition de 'corruption' pour inclure le mouvement lui-même. Puis le changement. Puis tout ce qui n'était pas déjà là.",
-            "Elle gèle les colonnes pour empêcher les pièces d'y tomber. Dans sa logique : si rien ne bouge, rien ne peut se dégrader.",
-            "Robo lui a dit que l'immobilité n'était pas la sécurité — c'était juste une mort plus lente. Elle a répondu que c'était peut-être suffisant."
+            "Son travail, c'était de protéger l'Arctique. Elle a commencé par les accidents. Puis les courants d'air. Puis les gens qui marchent.",
+            "Elle gèle les colonnes pour éviter qu'une pièce y tombe. Zéro incident en plusieurs siècles, et zéro visiteur aussi.",
+            "Sous sa glace, il y avait des fleurs. Elles attendaient, bien rangées, que quelqu'un ose faire fondre le règlement.",
+            "« Elle en est à quarante et une. Elle leur a donné des matricules. Je crois que c'est de l'affection. » (Robo)"
         ]
     },
     "chronique_archiviste": {
         "id": "chronique_archiviste",
         "chapitre": "chroniques",
         "titre": "L'ARCHIVISTE CORROMPU",
-        "sousTitre": "La Mémoire qui Refuse d'Oublier",
+        "sousTitre": "Celui qui Garde Tout",
         "icone": "⚠",
         "conditionTexte": "Vaincre L'Archiviste Corrompu",
         "illustration": "dessinerIllustArchiviste",
         "texte": [
-            "L'Archiviste gardait les archives de CYBER. Son rôle était noble : préserver l'information, maintenir l'accès, garantir la fiabilité des données.",
-            "La corruption de La Distorsion l'a atteint différemment des autres. Elle n'a pas brûlé ni gelé ses circuits. Elle les a... réinterprétés.",
-            "L'Archiviste croit maintenant que toutes les archives lui appartiennent. Que la connaissance est une propriété, pas un commun. Il inverse les contrôles des intrus.",
-            "Il avait raison sur une chose : Robo crée des trous autant qu'il les comble. La différence, c'est que Robo le sait."
+            "Il range tout, par ordre alphabétique, puis par ordre de tristesse. C'est à cause du deuxième classement qu'il ne laisse entrer personne.",
+            "Il inverse vos commandes pour vous décourager gentiment. Il appelle ça « réorienter l'usager ».",
+            "Dans ses rayons, il manque un seul dossier. Le numéro un. Il en parle très calmement, donc c'est grave.",
+            "TERMINAL : NOUS AVONS CORRESPONDU PENDANT SEPT ANS. IL A CORRIGÉ CHAQUE LETTRE. J'EN AI GARDÉ UNE COPIE."
         ]
     },
     "chemins_caches": {
@@ -753,41 +753,41 @@
         "conditionTexte": "Vaincre L'Archiviste Corrompu",
         "illustration": "dessinerIllustTroisFins",
         "texte": [
-            "Trois mondes n'apparaissent pas sur la carte principale. Voici comment les retrouver — indices progressifs, du plus accessible au plus exigeant.",
-            "INDICE 1 — LE MIROIR : en biome CYBER, réalisez 3 quadruplés (4 lignes d'un coup) au total après avoir vaincu l'Archiviste. Un nouveau chemin s'ouvrira sur la carte.",
-            "INDICE 2 — LA TRAME PRIMORDIALE : quatre conditions cumulées — compléter le Miroir, trouver les 9 transmissions VERA, vaincre tous les boss sans Continue (sauf le premier gratuit face a La Distorsion), puis accomplir l'action secrète lors du combat final.",
-            "INDICE 3 — LE PARADOXE : obtenez la fin secrète, puis imposez-vous 3 T-Spins volontaires au Prologue. La logique cèdera.",
-            "Suivez le compteur TRAME (0/4) en haut de la carte histoire pour mesurer votre progression vers la Trame."
+            "Trois mondes ne sont pas sur la carte. Le Terminal jure qu'il n'est au courant de rien. Voici ce qu'il a laissé traîner.",
+            "INDICE 1, LE MIROIR : dans CYBER, effacez 3 fois quatre lignes d'un coup, au total. Il faut aussi avoir vaincu l'Archiviste, avant ou après.",
+            "INDICE 2, LA TRAME PRIMORDIALE : finissez le Miroir, trouvez les 9 transmissions, et battez tous les boss sans Continue (le premier, offert face à La Distorsion, ne compte pas). Puis, face à elle, remplissez la moitié du plateau et attendez 30 secondes sans rien effacer.",
+            "INDICE 3, LE PARADOXE : une fois la fin secrète obtenue, retournez au Prologue et perdez. Exprès. Trois fois.",
+            "Le compteur TRAME, en haut de la carte, dit où vous en êtes. TERMINAL : JE N'AI RIEN DIT."
         ]
     },
     "chronique_avantgarde": {
         "id": "chronique_avantgarde",
         "chapitre": "chroniques",
         "titre": "L'AVANT-GARDE",
-        "sousTitre": "Le Messager de la Fin",
+        "sousTitre": "La Portière",
         "icone": "🌀",
         "conditionTexte": "Vaincre L'Avant-Garde",
         "illustration": "dessinerIllustAvantgarde",
         "texte": [
-            "L'Avant-Garde n'est pas une entité indépendante. C'est une émanation de La Distorsion — sa volonté de tester, une dernière fois, si Robo est vraiment prêt.",
-            "Elle combine les attaques de tous les boss précédents, non par cruauté, mais par logique : si tu as survécu à tout ça séparément, peux-tu survivre à tout en même temps ?",
-            "Quand Robo l'a vaincue, l'Avant-Garde a dit trois mots : 'Elle dit bonjour.' Robo a mis un moment à comprendre que 'elle' désignait VERA.",
-            "Ce n'était pas une menace. C'était une invitation."
+            "L'Avant-Garde est le morceau de La Distorsion qui garde la porte. C'est aussi celui qui s'inquiète.",
+            "Elle reprend les attaques de tous les autres, mais au ralenti, pour qu'on ait le temps d'apprendre. Elle dit que c'est une épreuve. C'est un cours particulier.",
+            "Elle dit à tout le monde qu'il est en retard. Elle attend depuis si longtemps que c'est toujours vrai.",
+            "« Elle m'a transmis un message : \"Elle dit bonjour.\" Je l'ai rangé dans ma poche, à côté du post-it. » (Robo)"
         ]
     },
     "chronique_fins": {
         "id": "chronique_fins",
         "chapitre": "chroniques",
         "titre": "LES TROIS RÉSOLUTIONS",
-        "sousTitre": "Toutes les Façons de Terminer",
+        "sousTitre": "Trois Façons de Ranger",
         "icone": "◻",
         "conditionTexte": "Obtenir au moins deux fins différentes",
         "illustration": "dessinerIllustTroisFins",
         "texte": [
-            "Il existe trois façons de terminer l'histoire de Robo et de La Distorsion. Chacune est vraie. Aucune n'est la seule vraie.",
-            "La première résolution est la plus directe : vaincre, libérer, repartir. Propre, efficace, insuffisant.",
-            "La deuxième résolution demande d'avoir regardé dans le Miroir : reconnaître son ennemi dans son reflet, et choisir la coexistence plutôt que la victoire.",
-            "La troisième résolution ne peut être décrite ici. Certaines choses doivent être découvertes, pas lues."
+            "Le Terminal a prévu trois fiches pour la fin. Il les a toutes remplies au crayon, au cas où.",
+            "Dans la première, on gagne. C'est une vraie victoire, et elle laisse un drôle de silence.",
+            "Dans la deuxième, on pose une question au lieu de poser la dernière pièce.",
+            "Dans la troisième, il manque trois cases, et on est trois. TERMINAL : JE N'EN DIRAI PAS PLUS. J'AI DÉJÀ TROP CLIGNOTÉ."
         ]
     },
     "chronique_paradoxe": {
@@ -799,10 +799,10 @@
         "conditionTexte": "Atteindre LE PARADOXE",
         "illustration": "dessinerIllustVide",
         "texte": [
-            "Il existe des fins qui ne laissent pas de transcript. La Trame les connaît malgré tout — elle les sent comme des trous dans le récit, des espaces ou le langage refuse d entrer.",
-            "Le Paradoxe n est pas un monde. C est un contretemps : le moment ou le joueur choisit de ne pas compléter pour compléter autrement. Trois pièces volontaires la ou d autres auraient force la ligne.",
-            "VERA n y a rien écrit. Robo non plus. Pourtant quelqu un est passé, et la Trame a noté : « présent, malgré l absence de mots ».",
-            "Les chroniques s arrêtent ici non par manque de curiosité, mais par respect. Certaines vérités ne se décrivent pas. Elles se vivent — puis se taisent."
+            "Cet endroit n'est sur aucune carte, et le Terminal refuse d'en discuter. Il dit que ça lui donne le vertige.",
+            "On y arrive en perdant trois fois de suite, exprès, à l'endroit où tout a commencé. Personne n'avait prévu qu'on ferait ça.",
+            "VERA avait construit Robo pour tout terminer. Il a choisi de ne pas finir, pour voir. Elle n'a jamais été aussi fière.",
+            "« J'ai laissé la ligne ouverte. Ça fait un courant d'air. C'est agréable. » (Robo)"
         ]
     }
 }

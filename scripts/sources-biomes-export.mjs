@@ -13,7 +13,7 @@ const TEXTES_CLASSIQUE = {
     niveau: 'NIVEAU',
     hold: 'RÉSERVE',
     next: 'SUIVANT',
-    gameOver: 'GAME OVER',
+    gameOver: 'PARTIE FINIE',
     pause: 'PAUSE',
     robo: 'ROBO',
     record: 'RECORD',

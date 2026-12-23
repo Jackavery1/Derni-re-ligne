@@ -84,20 +84,6 @@ export function tenterRotationSrs(piece, sens, estValide) {
     return false;
 }
 
-export function tenterRotationSimple(piece, sens, estValide) {
-    const nbRots = TETROMINOS[piece.type].rotations.length;
-    const rotationCible = (((piece.rotation + sens) % nbRots) + nbRots) % nbRots;
-
-    for (const dx of [0, 1, -1, 2, -2]) {
-        if (estValide(piece, dx, 0, rotationCible)) {
-            piece.rotation = rotationCible;
-            piece.x += dx;
-            return true;
-        }
-    }
-    return false;
-}
-
 /**
  * @param {'j1' | 'j2'} joueur
  * @param {number} largeurForme
