@@ -96,8 +96,10 @@ function dessinerNoeudVerrouille(ctx, noeud, rayon) {
     dessinerIconeNoeud(ctx, noeud, rayon * 0.85);
     ctx.globalAlpha = 1;
     ctx.font = '600 12px Orbitron, sans-serif';
-    ctx.fillStyle = 'rgba(80,70,100,0.55)';
-    ctx.fillText(noeud.biome.nom, noeud.x, noeud.y + rayon + 13);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(170,160,195,0.85)';
+    if (noeud.nomVisible) ctx.fillText(noeud.biome.nom, noeud.x, noeud.y + rayon + 13);
     ctx.restore();
 }
 
@@ -113,23 +115,18 @@ function dessinerHaloNoeud(ctx, noeud, rayon, couleur) {
     ctx.restore();
 }
 
+/** Relie les mondes dans l'ordre : le chemin que ROBO suit dans l'histoire. */
 export function dessinerLignesConstellation(ctx, noeuds) {
-    for (let i = 0; i < noeuds.length; i++) {
-        for (let j = i + 1; j < noeuds.length; j++) {
-            const a = noeuds[i];
-            const b = noeuds[j];
-            const dx = a.x - b.x;
-            const dy = a.y - b.y;
-            const dist = Math.hypot(dx, dy);
-            if (dist >= 220) continue;
-            const debloque = !a.verrouille && !b.verrouille;
-            ctx.strokeStyle = debloque ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.06)';
-            ctx.lineWidth = 0.8;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
-        }
+    ctx.lineWidth = 1;
+    for (let i = 1; i < noeuds.length; i++) {
+        const a = noeuds[i - 1];
+        const b = noeuds[i];
+        const debloque = !a.verrouille && !b.verrouille;
+        ctx.strokeStyle = debloque ? 'rgba(255,255,255,0.2)' : 'rgba(255,255,255,0.08)';
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
     }
 }
 
@@ -221,8 +218,10 @@ export function dessinerNoeudBiome(ctx, noeud, timestamp, biomeHover, biomeChois
     dessinerIconeNoeud(ctx, noeud, rayon);
 
     ctx.font = '600 12px Orbitron, sans-serif';
-    ctx.fillStyle = couleur + '99';
-    ctx.fillText(noeud.biome.nom, noeud.x, noeud.y + rayon + 14);
+    ctx.fillStyle = eclaircir(couleur, 1.35);
+    if (noeud.nomVisible || estChoisi || estHover) {
+        ctx.fillText(noeud.biome.nom, noeud.x, noeud.y + rayon + 14);
+    }
 
     ctx.restore();
 }

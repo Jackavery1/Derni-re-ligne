@@ -33,7 +33,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    -webkit-user-select: none;
     user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: none;
     -webkit-tap-highlight-color: transparent;
     transition: background 0.08s;
 }
@@ -68,4 +71,34 @@
     width: 90px;
     font-size: var(--typo-ui-caption);
     letter-spacing: 1px;
+}
+
+/* `data-controles` est posé par js/logique/controles-tactiles.js : une seule règle pour tous les écrans. */
+body.partie-active[data-controles='bas'] #controles-mobile,
+body.archi-active[data-controles='bas'] #controles-archi {
+    display: flex;
+}
+body.partie-active[data-controles='cotes'] #controles-paysage,
+body.archi-active[data-controles='cotes'] #controles-archi-paysage {
+    display: block;
+}
+
+/* Tablette : des boutons à la taille du pouce, l'appareil se tient par les bords. */
+@media (min-width: 769px) and (min-height: 601px) {
+    body :is(#controles-mobile, #controles-archi) .btn-tactile {
+        width: 104px;
+        height: 72px;
+        font-size: var(--typo-ui-moyen);
+    }
+    body :is(#controles-mobile, #controles-archi) .btn-tactile.large {
+        width: 136px;
+    }
+    body :is(#controles-paysage, #controles-archi-paysage) .btn-tactile {
+        width: 92px;
+        height: 84px;
+        font-size: var(--typo-ui-moyen);
+    }
+    :is(#controles-paysage, #controles-archi-paysage) .ctrl-col {
+        gap: 12px;
+    }
 }

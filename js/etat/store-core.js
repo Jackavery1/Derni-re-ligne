@@ -81,7 +81,6 @@ export const store = {
     ctxPreview: null,
     canvasReserve: null,
     ctxReserve: null,
-    touchDepart: null,
     dernierTimestamp: 0,
     accumulateur: 0,
     etat: creerEtatPartieInitial(),

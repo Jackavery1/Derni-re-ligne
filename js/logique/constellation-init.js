@@ -15,14 +15,13 @@ import {
     definirCanvasConstellation,
     marquerSelectBiomesClavierOk,
     obtenirBiomeChoisi,
-    reinitialiserPanConstellation,
     selectBiomesClavierEstOk,
 } from './constellation-etat.js';
 import {
-    centrerSurNoeud,
-    parametresSpiraleConstellation,
-    repositionnerNoeudsConstellation,
-} from './constellation-spirale.js';
+    calculerZoneConstellation,
+    disposerConstellation,
+    ficheOuverteDEmblee,
+} from './constellation-zone.js';
 
 let deps = {};
 /** Fiche affichée : elle peut être celle d'un monde verrouillé, donc différente du biome choisi. */
@@ -53,7 +52,27 @@ export function masquerInfoBiome() {
     deps.fermerPanneauBiome?.();
     deps.masquerBarreModesBiome?.();
     const canvas = obtenirCanvas('canvas-constellation');
-    if (canvas) repositionnerNoeudsConstellation(canvas, panneauBiomeEstOuvert);
+    if (canvas) placerMondes(canvas);
+}
+
+/** @param {HTMLCanvasElement} canvas */
+function placerMondes(canvas) {
+    const entete = document.getElementById('selection-header')?.getBoundingClientRect();
+    const retour = document.getElementById('btn-selection-retour')?.getBoundingClientRect();
+    const zone = calculerZoneConstellation({
+        largeur: canvas.width,
+        hauteur: canvas.height,
+        haut: entete?.bottom ?? 0,
+        bas: retour?.height ? canvas.height - retour.top : 0,
+        panneauOuvert: panneauBiomeEstOuvert(),
+    });
+    const { rayon, nomsVisibles, positions } = disposerConstellation(
+        constellationNoeuds.length,
+        zone
+    );
+    constellationNoeuds.forEach((noeud, i) =>
+        Object.assign(noeud, positions[i], { rayon, nomVisible: nomsVisibles })
+    );
 }
 
 /** @param {string} idBiome */
@@ -61,7 +80,7 @@ export function mettreAJourInfoBiome(idBiome) {
     biomeAffiche = idBiome;
     deps.ouvrirPanneauBiome?.(idBiome, depsPanneauBiome(deps.lancerBiome));
     const canvas = obtenirCanvas('canvas-constellation');
-    if (canvas) repositionnerNoeudsConstellation(canvas, panneauBiomeEstOuvert);
+    if (canvas) placerMondes(canvas);
 }
 
 function compterBiomesDebloques() {
@@ -92,13 +111,13 @@ function mettreAJourSelectBiomesClavier(traiterSelectionNoeud) {
     select.replaceChildren();
     const placeholder = document.createElement('option');
     placeholder.value = '';
-    placeholder.textContent = 'Choisir un biome';
+    placeholder.textContent = 'Choisir un monde';
     select.appendChild(placeholder);
 
     for (const noeud of constellationNoeuds) {
         const opt = document.createElement('option');
         opt.value = noeud.id;
-        opt.textContent = noeud.verrouille ? `${noeud.biome.nom} (verrouille)` : noeud.biome.nom;
+        opt.textContent = noeud.verrouille ? `${noeud.biome.nom} (verrouillé)` : noeud.biome.nom;
         opt.disabled = noeud.verrouille;
         if (noeud.id === obtenirBiomeChoisi()) opt.selected = true;
         select.appendChild(opt);
@@ -128,7 +147,6 @@ export function initConstellation(traiterSelectionNoeud) {
     constellationNoeuds.length = 0;
     definirBiomeHover(null);
     definirBiomeChoisi(deps.obtenirBiomeActif());
-    reinitialiserPanConstellation();
 
     for (let i = 0; i < 200; i++) {
         constellationEtoiles.push({
@@ -141,33 +159,24 @@ export function initConstellation(traiterSelectionNoeud) {
         });
     }
 
-    const centreX = w / 2 + deps.obtenirDecalageZone(panneauBiomeEstOuvert);
-    const centreY = h / 2;
-    const base = Math.min(w, h);
-    const { rayonInit, croissance, angleIncr, compact } = parametresSpiraleConstellation(base);
-
-    ORDRE_BIOMES_LIBRE.forEach((id, index) => {
-        const biome = BIOMES[id];
-        const angle = index * angleIncr;
-        const rayonSpirale = rayonInit + index * croissance;
+    for (const id of ORDRE_BIOMES_LIBRE) {
         constellationNoeuds.push({
             id,
-            biome,
-            x: centreX + Math.cos(angle) * rayonSpirale,
-            y: centreY + Math.sin(angle) * rayonSpirale,
-            rayon: (compact ? 22 : 28) + index * (compact ? 1.5 : 2),
+            biome: BIOMES[id],
+            x: 0,
+            y: 0,
+            rayon: 0,
             pulsation: Math.random() * Math.PI * 2,
             vitessePuls: 0.02 + Math.random() * 0.01,
             verrouille: !biomeEstDebloqueParHistoire(id),
             flashRejet: 0,
         });
-    });
+    }
 
     mettreAJourEnteteSelection();
     const biomeChoisi = obtenirBiomeChoisi();
-    if (biomeChoisi && BIOMES[biomeChoisi]) {
+    if (biomeChoisi && BIOMES[biomeChoisi] && ficheOuverteDEmblee(w, h)) {
         mettreAJourInfoBiome(biomeChoisi);
-        centrerSurNoeud(biomeChoisi, canvasConst, panneauBiomeEstOuvert);
     } else {
         masquerInfoBiome();
     }

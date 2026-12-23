@@ -72,7 +72,7 @@ function remplirContenu(contenu, avecControles = false) {
             const mobile = document.createElement('p');
             mobile.className = 'tutoriel-controles-mobile';
             mobile.textContent =
-                'Sur mobile : boutons tactiles en bas de l’écran et swipe sur le plateau.';
+                'Au doigt : des boutons entourent le plateau. Vous pouvez aussi glisser sur le plateau pour déplacer, toucher pour tourner, et lancer vers le haut pour lâcher.';
             blocControles.appendChild(mobile);
         } else {
             blocControles.classList.add('element-masque');

@@ -75,7 +75,11 @@ export function initialiserInput() {
             reinitialiserDas(e.code);
         }
     });
+}
 
+/** Les boutons arrivent avec l'écran de partie, bien après le démarrage : on les branche à ce moment-là. */
+export function attacherBoutonsTactiles() {
+    const actions = () => obtenirActions();
     const tournerCw = () => {
         if (!etat.pieceActuelle?.reliqueForme) actions().tourner?.(1);
     };

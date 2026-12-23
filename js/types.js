@@ -147,7 +147,6 @@
  * @property {CanvasRenderingContext2D | null} ctxPreview
  * @property {HTMLCanvasElement | null} canvasReserve
  * @property {CanvasRenderingContext2D | null} ctxReserve
- * @property {{ x: number, y: number } | null} touchDepart
  * @property {number} dernierTimestamp
  * @property {number} accumulateur
  * @property {EtatPartie} etat

@@ -9,14 +9,18 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: var(--space-5);
+    padding: calc(var(--space-3) + var(--safe-top)) var(--space-3)
+        calc(var(--space-3) + var(--safe-bottom));
     background: var(--rgba-0-0-8-0-82);
     backdrop-filter: blur(4px);
 }
 
 .overlay-tutoriel-contenu {
     max-width: 560px;
-    padding: var(--space-5) calc(var(--space-5) + var(--space-1));
+    max-height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--space-5) calc(var(--space-5) + var(--space-1)) 0;
     border: 2px solid var(--cyan-mascotte);
     background: var(--rgba-6-8-24-0-95);
     box-shadow: 0 0 24px var(--rgba-0-245-255-0-25);
@@ -40,6 +44,10 @@
 }
 
 .tutoriel-actions {
+    position: sticky;
+    bottom: 0;
+    padding-block: var(--space-3);
+    background: var(--rgba-6-8-24-0-95);
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
@@ -67,6 +75,13 @@
 .tutoriel-guide {
     margin: 0 auto calc(var(--space-2) + 2px);
     max-width: 320px;
+}
+
+/* Une aide à la fois : le clavier, ou les doigts. */
+body:is([data-controles='bas'], [data-controles='cotes'])
+    :is(.tutoriel-guide, .tutoriel-controles-intro),
+body[data-controles='aucun'] .tutoriel-controles-mobile {
+    display: none;
 }
 
 .tutoriel-controles-mobile {

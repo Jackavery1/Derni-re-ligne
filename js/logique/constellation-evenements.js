@@ -39,8 +39,8 @@ function noeudDepuisPointer(clientX, clientY) {
     const w = canvas.width;
     const h = canvas.height;
     const parallax = window.innerWidth <= 768 ? 36 : 18;
-    const offX = (x / w - 0.5) * parallax + ctx.obtenirPanX();
-    const offY = (y / h - 0.5) * parallax + ctx.obtenirPanY();
+    const offX = (x / w - 0.5) * parallax;
+    const offY = (y / h - 0.5) * parallax;
     return noeudSousCurseur(x - offX, y - offY);
 }
 
@@ -100,8 +100,6 @@ export function attacherEvenementsConstellation() {
             ctx.definirGlissadeConstellation({
                 x: touch.clientX,
                 y: touch.clientY,
-                panX: ctx.obtenirPanX(),
-                panY: ctx.obtenirPanY(),
             });
             ctx.definirSouris(touch.clientX, touch.clientY);
         },
@@ -118,8 +116,6 @@ export function attacherEvenementsConstellation() {
             const dy = touch.clientY - glissade.y;
             if (Math.abs(dx) > 10 || Math.abs(dy) > 10) {
                 ctx.definirGlissadeEnCours(true);
-                ctx.definirPan(glissade.panX + dx * 0.85, glissade.panY + dy * 0.85);
-                ctx.bornesPan();
             }
             ctx.definirSouris(touch.clientX, touch.clientY);
             if (ctx.obtenirGlissadeEnCours()) e.preventDefault();

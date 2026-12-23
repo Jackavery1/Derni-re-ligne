@@ -49,27 +49,18 @@
 }
 
 #ecran-selection .bouton,
-#ecran-selection .toggle-oracle {
+#sel-barre-modes .toggle-oracle {
     min-height: 48px;
     min-width: 48px;
 }
 
 #sel-barre-modes {
-    position: fixed;
-    z-index: 8750;
-    right: 0;
-    bottom: 0;
-    width: min(380px, 100%);
-    max-height: 50dvh;
-    overflow-y: auto;
-    padding: var(--space-3) var(--space-4) calc(var(--space-4) + 4px + var(--safe-bottom));
-    pointer-events: auto;
+    width: 100%;
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
-    background: var(--rgba-8-8-26-0-92);
+    padding-top: var(--space-3);
     border-top: 1px solid var(--bordure);
-    border-left: 1px solid var(--bordure);
 }
 
 .sel-barre-modes-titre {
@@ -110,10 +101,6 @@
     touch-action: manipulation;
 }
 
-body:has(#sel-barre-modes:not(.element-masque)) .panneau-detail-corps {
-    padding-bottom: min(42dvh, 280px);
-}
-
 #sel-barre-modes.element-masque {
     display: none !important;
 }
@@ -123,45 +110,12 @@ body:has(#sel-barre-modes:not(.element-masque)) .panneau-detail-corps {
     margin-bottom: 8px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px) and (orientation: portrait) {
     .sel-biome-picker {
         display: block;
     }
 
-    #sel-barre-modes {
-        left: 0;
-        right: 0;
-        width: 100%;
-        max-height: min(42dvh, 320px);
-        border-left: none;
-        box-shadow: 0 -8px 32px var(--rgba-0-0-0-0-45);
-    }
-
-    body:has(#sel-barre-modes:not(.element-masque)) .panneau-detail-corps {
-        max-height: min(38dvh, 300px);
-        padding-bottom: 8px;
-    }
-
     #selection-overlay {
         padding-bottom: 12px;
-    }
-
-    .panneau-detail-backdrop {
-        display: block;
-    }
-    .panneau-detail-corps {
-        top: auto;
-        right: 0;
-        left: 0;
-        bottom: 0;
-        width: 100%;
-        max-height: 55dvh;
-        overflow-y: auto;
-        overscroll-behavior: contain;
-        border-radius: 12px 12px 0 0;
-        transform: translateY(105%);
-    }
-    .panneau-detail-corps--ouvert {
-        transform: translateY(0);
     }
 }

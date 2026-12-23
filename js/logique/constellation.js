@@ -1,7 +1,6 @@
 import { BIOMES } from '../config/biomes.js';
 import { mettreAJourVisibiliteModesDebloques } from '../ui/deblocage-ui.js';
 import { biomeEstDebloqueParHistoire } from '../io/progression.js';
-export { obtenirDecalageCentreConstellation } from './constellation-zone.js';
 import { emettre } from '../etat/bus-jeu.js';
 import {
     ouvrirPanneauBiomeConstellation,
@@ -16,23 +15,13 @@ import {
 import { afficherTutorielLibreAvantPartie } from '../ui/tutoriel.js';
 import { initialiserConfigurationEvenementsConstellation } from './constellation-etat.js';
 import {
-    bornesPanConstellation,
-    centrerSurNoeud,
-    obtenirDecalageZoneActuel,
-} from './constellation-spirale.js';
-import {
     configurerConstellationInit,
     initConstellation,
     masquerInfoBiome,
     mettreAJourInfoBiome,
     redimensionnerConstellationInit,
 } from './constellation-init.js';
-import {
-    definirBiomeChoisi,
-    definirBiomeHover,
-    obtenirBiomeChoisi,
-    obtenirCanvasConstellation,
-} from './constellation-etat.js';
+import { definirBiomeChoisi, definirBiomeHover, obtenirBiomeChoisi } from './constellation-etat.js';
 
 let abonnementFermeturePanneauOk = false;
 let deps = {};
@@ -45,8 +34,7 @@ initialiserConfigurationEvenementsConstellation(
     panneauBiomeEstOuvert,
     masquerInfoBiome,
     mettreAJourInfoBiome,
-    traiterSelectionNoeud,
-    bornesPanConstellation
+    traiterSelectionNoeud
 );
 
 configurerConstellationInit({
@@ -62,7 +50,6 @@ configurerConstellationInit({
     ouvrirPanneauBiome: ouvrirPanneauBiomeConstellation,
     fermerPanneauBiome: fermerPanneauBiomeConstellation,
     masquerBarreModesBiome,
-    obtenirDecalageZone: obtenirDecalageZoneActuel,
 });
 
 function traiterSelectionNoeud(noeud, _doubleTap = false) {
@@ -82,8 +69,6 @@ function traiterSelectionNoeud(noeud, _doubleTap = false) {
     definirBiomeChoisi(noeud.id);
     deps.definirBiomeActif(noeud.id);
     deps.sauvegarderBiomeActif(noeud.id);
-    const canvas = obtenirCanvasConstellation();
-    if (canvas) centrerSurNoeud(noeud.id, canvas, panneauBiomeEstOuvert);
     mettreAJourInfoBiome(noeud.id);
     const select = /** @type {HTMLSelectElement | null} */ (
         document.getElementById('sel-biome-clavier')
@@ -107,7 +92,6 @@ export function configurerConstellation(configuration) {
         ouvrirPanneauBiome: ouvrirPanneauBiomeConstellation,
         fermerPanneauBiome: fermerPanneauBiomeConstellation,
         masquerBarreModesBiome,
-        obtenirDecalageZone: obtenirDecalageZoneActuel,
     });
 }
 

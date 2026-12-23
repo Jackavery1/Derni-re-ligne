@@ -168,6 +168,15 @@ body.effets-reduits .panneau-detail-progression-fill {
         inset 0 0 10px color-mix(in srgb, var(--accent-carte) 10%, transparent);
 }
 
+/* Fiche d'un monde : le bouton reste visible pendant qu'on fait défiler les modes. */
+#sel-barre-modes:not(.element-masque) ~ .panneau-detail-jouer {
+    position: sticky;
+    bottom: 0;
+    margin-top: 0;
+    background: var(--fond);
+    z-index: 1;
+}
+
 .panneau-detail-condition {
     width: 100%;
     font-family: 'Rajdhani', var(--font-ui);
@@ -179,7 +188,7 @@ body.effets-reduits .panneau-detail-progression-fill {
     margin: 0;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px) and (orientation: portrait) {
     .panneau-detail-backdrop {
         display: block;
     }
@@ -241,5 +250,19 @@ body.effets-reduits .panneau-detail-progression-fill {
     .panneau-detail-description {
         max-height: none;
         overflow-y: visible;
+    }
+}
+
+/* Petit écran : la fiche d'un monde montre d'abord les modes, pas la grande icône. */
+@media (max-width: 768px), (max-height: 640px) {
+    .panneau-detail-corps:has(#sel-barre-modes:not(.element-masque)) {
+        max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 40px);
+        padding-bottom: 0;
+    }
+    .panneau-detail-corps:has(#sel-barre-modes:not(.element-masque)) .panneau-detail-icone-wrap {
+        display: none;
+    }
+    .panneau-detail-corps:has(#sel-barre-modes:not(.element-masque)) .panneau-detail-titre {
+        margin-top: -48px;
     }
 }

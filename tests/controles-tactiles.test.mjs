@@ -1,13 +1,16 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import {
     controlesTactilesActifs,
     definirControlesTactilesActifs,
     appliquerControlesTactilesDepuisStockage,
+    encombrementControles,
 } from '../js/logique/controles-tactiles.js';
 
 describe('controles-tactiles', () => {
     beforeEach(() => {
         localStorage.clear();
+        vi.stubGlobal('getComputedStyle', () => ({ getPropertyValue: () => '0px' }));
+        document.body.dataset ??= {};
         document.body.className = '';
         document.body.classList.add = (cls) => {
             if (!document.body.className.includes(cls)) {
@@ -49,5 +52,35 @@ describe('controles-tactiles', () => {
         document.body.classList.remove('controles-tactiles-actifs');
         appliquerControlesTactilesDepuisStockage();
         expect(document.body.classList.contains('controles-tactiles-actifs')).toBe(true);
+    });
+
+    describe('emplacement des boutons', () => {
+        const taille = { l: window.innerWidth, h: window.innerHeight };
+        afterEach(() => {
+            window.innerWidth = taille.l;
+            window.innerHeight = taille.h;
+        });
+
+        it.each([
+            ['téléphone', 390, 664, 'bas'],
+            ['téléphone couché', 844, 390, 'cotes'],
+            ['grand téléphone couché', 932, 430, 'cotes'],
+            ['tablette', 820, 1106, 'bas'],
+            ['tablette couchée', 1180, 746, 'cotes'],
+        ])('%s : les boutons ont leur place', (_nom, largeur, hauteur, attendu) => {
+            window.innerWidth = largeur;
+            window.innerHeight = hauteur;
+            definirControlesTactilesActifs(true);
+            expect(document.body.dataset.controles).toBe(attendu);
+            const { hauteurBas, largeurCote } = encombrementControles();
+            expect(hauteurBas > 0).toBe(attendu === 'bas');
+            expect(largeurCote > 0).toBe(attendu === 'cotes');
+        });
+
+        it('rien à l’écran quand le joueur les a désactivés', () => {
+            definirControlesTactilesActifs(false);
+            expect(document.body.dataset.controles).toBe('aucun');
+            expect(encombrementControles()).toEqual({ hauteurBas: 0, largeurCote: 0 });
+        });
     });
 });

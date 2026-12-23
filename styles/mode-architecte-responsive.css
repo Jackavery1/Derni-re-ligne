@@ -1,20 +1,4 @@
-@media (max-width: 768px), (max-height: 768px), (pointer: coarse) {
-    body.archi-active #controles-archi {
-        display: flex;
-    }
-}
-
 @media (max-height: 768px) and (max-width: 1024px) and (orientation: landscape) {
-    body.archi-active #controles-archi,
-    body.archi-active.controles-tactiles-actifs #controles-archi {
-        display: none !important;
-    }
-
-    body.archi-active #controles-archi-paysage,
-    body.archi-active.controles-tactiles-actifs #controles-archi-paysage {
-        display: block;
-    }
-
     body.archi-active #interface-jeu-archi .panneau-archi {
         width: 112px;
         max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 16px);
@@ -37,10 +21,6 @@
         font-size: var(--typo-ui-caption);
         line-height: 1.15;
     }
-
-    body.archi-active #interface-jeu-archi .archi-guide {
-        display: none;
-    }
 }
 
 #controles-archi-paysage .btn-tactile {
@@ -51,8 +31,26 @@
     font-size: 0.9rem;
 }
 
-#btn-reinit-archi {
-    min-height: 48px;
+/* L'interface est réduite d'un bloc : --hud-touch-min et la division gardent la taille lue à l'écran. */
+#interface-jeu-archi :is(#btn-pause-archi, #btn-reinit-archi) {
+    min-height: var(--hud-touch-min, 48px);
+    font-size: calc(12px / min(1, var(--iface-scale, 1)));
+    letter-spacing: 0;
+    padding: 4px 2px;
+}
+#interface-jeu-archi :is(.archi-inv-item, .archi-guide, #archi-niveau-nom, .section-titre) {
+    font-size: calc(12px / min(1, var(--iface-scale, 1)));
+    letter-spacing: 0;
+}
+#interface-jeu-archi .archi-guide {
+    line-height: 1.6;
+}
+
+/* Au doigt, l'aide du clavier ne sert à rien et prend la place des boutons. */
+body.archi-active:is([data-controles='bas'], [data-controles='cotes'])
+    #interface-jeu-archi
+    .section:has(.archi-guide) {
+    display: none;
 }
 
 @media (max-width: 768px) {

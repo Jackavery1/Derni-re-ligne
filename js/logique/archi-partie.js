@@ -121,7 +121,7 @@ export function archi_mettreAJourInventaireUI() {
         }${item.qteDispo === 0 ? ' epuise' : ''}`;
 
         const label = document.createElement('span');
-        label.textContent = `${item.type}-piece`;
+        label.textContent = `Pièce ${item.type}`;
         const qte = document.createElement('span');
         qte.className = 'archi-inv-qte';
         qte.textContent = String(item.qteDispo);
@@ -164,7 +164,7 @@ function archi_mettreAJourInfosNiveau() {
                   ? 'var(--jaune)'
                   : 'var(--vert)';
     }
-    if (elPar) elPar.textContent = `${niv.parPieces} pièces min`;
+    if (elPar) elPar.textContent = `${niv.parPieces} pièces`;
 }
 
 export function archi_terminerNiveau() {

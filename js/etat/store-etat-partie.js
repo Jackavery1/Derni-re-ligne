@@ -24,9 +24,6 @@ export function obtenirTransitionAlpha() {
 export function obtenirTransitionDebut() {
     return store.transitionDebut;
 }
-export function obtenirTouchDepart() {
-    return store.touchDepart;
-}
 export function obtenirLockDelayRestant() {
     return store.lockDelayRestant;
 }
@@ -135,7 +132,4 @@ export function definirDernierTimestamp(v) {
 }
 export function definirAccumulateur(v) {
     store.accumulateur = v;
-}
-export function definirTouchDepart(v) {
-    store.touchDepart = v;
 }

@@ -15,10 +15,12 @@
 body.partie-active #conteneur-principal {
     display: flex;
     box-sizing: border-box;
-    padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+    padding: var(--safe-top) var(--safe-right) calc(var(--safe-bottom) + var(--controles-bas, 0px))
+        var(--safe-left);
 }
 
 #interface-echelle,
+#interface-echelle-coop,
 #interface-echelle-archi {
     width: var(--iface-echelle-w, auto);
     height: var(--iface-echelle-h, auto);
@@ -32,6 +34,7 @@ body.partie-active #conteneur-principal {
 }
 
 #interface-jeu,
+#interface-jeu-coop,
 #interface-jeu-archi {
     width: var(--iface-w, auto);
     transform: scale(var(--iface-scale, 1));

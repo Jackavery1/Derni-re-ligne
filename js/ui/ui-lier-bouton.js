@@ -2,49 +2,23 @@ const MARQUEUR = 'data-neo-btn-lie';
 
 /**
  * Attache un handler click une seule fois (sûr après lazy-load de fragments HTML).
+ * Seulement `click` : agir dès le lever du doigt changeait d'écran avant le clic, qui tombait
+ * alors sur le bouton du nouvel écran placé au même endroit (par exemple RETOUR).
+ * @param {Element | null} el
+ * @param {EventListener} handler
+ */
+export function lierBoutonElement(el, handler) {
+    if (!el || typeof el.addEventListener !== 'function' || el.hasAttribute(MARQUEUR)) return;
+    el.setAttribute(MARQUEUR, '1');
+    el.addEventListener('click', handler);
+}
+
+/**
  * @param {string} id
  * @param {EventListener} handler
  */
 export function lierBouton(id, handler) {
-    const el = document.getElementById(id);
-    if (!el || el.hasAttribute(MARQUEUR) || typeof el.addEventListener !== 'function') return;
-    el.setAttribute(MARQUEUR, '1');
-    let viaPointer = false;
-    el.addEventListener('pointerup', (ev) => {
-        if (ev.pointerType === 'mouse' && ev.button !== 0) return;
-        viaPointer = true;
-        handler(ev);
-    });
-    el.addEventListener('click', (ev) => {
-        if (viaPointer) {
-            viaPointer = false;
-            return;
-        }
-        handler(ev);
-    });
-}
-
-/**
- * @param {Element} el
- * @param {EventListener} handler
- */
-export function lierBoutonElement(el, handler) {
-    if (!(el instanceof HTMLElement)) return;
-    if (el.hasAttribute(MARQUEUR) || typeof el.addEventListener !== 'function') return;
-    el.setAttribute(MARQUEUR, '1');
-    let viaPointer = false;
-    el.addEventListener('pointerup', (ev) => {
-        if (ev.pointerType === 'mouse' && ev.button !== 0) return;
-        viaPointer = true;
-        handler(ev);
-    });
-    el.addEventListener('click', (ev) => {
-        if (viaPointer) {
-            viaPointer = false;
-            return;
-        }
-        handler(ev);
-    });
+    lierBoutonElement(document.getElementById(id), handler);
 }
 
 /**
