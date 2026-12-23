@@ -19,16 +19,16 @@
         "nom": "LA CROIX",
         "biome": "classique",
         "difficulte": 1,
-        "parPieces": 3,
+        "parPieces": 4,
         "deblocage": 0,
-        "silhouette": ["....##....", "....##....", "..######..", "....##....", "....##...."],
+        "silhouette": ["....##....", "....##....", ".########.", "....##....", "....##...."],
         "pieces": [
             {
                 "type": "I",
                 "qte": 2
             },
             {
-                "type": "T",
+                "type": "O",
                 "qte": 2
             }
         ]
@@ -38,10 +38,10 @@
         "nom": "LE CŒUR",
         "biome": "classique",
         "difficulte": 2,
-        "parPieces": 5,
+        "parPieces": 8,
         "deblocage": 400,
         "silhouette": [
-            ".###.###..",
+            "..##..##..",
             ".########.",
             ".########.",
             "..######..",
@@ -50,20 +50,32 @@
         ],
         "pieces": [
             {
-                "type": "O",
-                "qte": 2
-            },
-            {
-                "type": "S",
-                "qte": 2
-            },
-            {
-                "type": "Z",
-                "qte": 2
+                "type": "I",
+                "qte": 1
             },
             {
                 "type": "T",
                 "qte": 2
+            },
+            {
+                "type": "S",
+                "qte": 1
+            },
+            {
+                "type": "L",
+                "qte": 1
+            },
+            {
+                "type": "O",
+                "qte": 2
+            },
+            {
+                "type": "Z",
+                "qte": 1
+            },
+            {
+                "type": "J",
+                "qte": 1
             }
         ]
     },
@@ -72,11 +84,11 @@
         "nom": "LA FLAMME",
         "biome": "lave",
         "difficulte": 2,
-        "parPieces": 4,
+        "parPieces": 7,
         "deblocage": 500,
         "silhouette": [
             "....##....",
-            "...####...",
+            "..######..",
             "..######..",
             "..######..",
             "...####...",
@@ -86,18 +98,30 @@
         "pieces": [
             {
                 "type": "I",
+                "qte": 1
+            },
+            {
+                "type": "O",
                 "qte": 2
             },
             {
-                "type": "T",
-                "qte": 3
+                "type": "Z",
+                "qte": 1
             },
             {
                 "type": "S",
                 "qte": 1
             },
             {
-                "type": "Z",
+                "type": "J",
+                "qte": 1
+            },
+            {
+                "type": "L",
+                "qte": 1
+            },
+            {
+                "type": "T",
                 "qte": 1
             }
         ]
@@ -107,7 +131,7 @@
         "nom": "LE VOLCAN",
         "biome": "lave",
         "difficulte": 3,
-        "parPieces": 6,
+        "parPieces": 8,
         "deblocage": 700,
         "silhouette": [
             "....##....",
@@ -120,15 +144,7 @@
         "pieces": [
             {
                 "type": "I",
-                "qte": 2
-            },
-            {
-                "type": "L",
-                "qte": 2
-            },
-            {
-                "type": "J",
-                "qte": 2
+                "qte": 1
             },
             {
                 "type": "T",
@@ -136,6 +152,22 @@
             },
             {
                 "type": "O",
+                "qte": 3
+            },
+            {
+                "type": "S",
+                "qte": 1
+            },
+            {
+                "type": "Z",
+                "qte": 1
+            },
+            {
+                "type": "J",
+                "qte": 1
+            },
+            {
+                "type": "L",
                 "qte": 1
             }
         ]
@@ -147,23 +179,27 @@
         "difficulte": 2,
         "parPieces": 5,
         "deblocage": 600,
-        "silhouette": ["##......##", "###....###", ".###..###.", "..######..", "...####..."],
+        "silhouette": ["#.........", "#.........", "####..####", "..######..", "...####..."],
         "pieces": [
             {
-                "type": "S",
+                "type": "L",
+                "qte": 1
+            },
+            {
+                "type": "O",
+                "qte": 1
+            },
+            {
+                "type": "I",
+                "qte": 1
+            },
+            {
+                "type": "T",
                 "qte": 2
             },
             {
                 "type": "Z",
-                "qte": 2
-            },
-            {
-                "type": "J",
-                "qte": 2
-            },
-            {
-                "type": "L",
-                "qte": 2
+                "qte": 1
             }
         ]
     },
@@ -172,24 +208,36 @@
         "nom": "LE POISSON",
         "biome": "ocean",
         "difficulte": 3,
-        "parPieces": 7,
+        "parPieces": 8,
         "deblocage": 800,
-        "silhouette": ["##..###...", "##.#####..", "##.######.", "##.#####..", "##..###..."],
+        "silhouette": ["#...###...", "##.#####..", "##########", "##.#####..", "#...###..."],
         "pieces": [
             {
-                "type": "O",
+                "type": "I",
+                "qte": 1
+            },
+            {
+                "type": "T",
                 "qte": 3
+            },
+            {
+                "type": "J",
+                "qte": 1
+            },
+            {
+                "type": "S",
+                "qte": 1
             },
             {
                 "type": "L",
                 "qte": 2
             },
             {
-                "type": "J",
-                "qte": 2
+                "type": "Z",
+                "qte": 1
             },
             {
-                "type": "I",
+                "type": "O",
                 "qte": 1
             }
         ]
@@ -199,7 +247,7 @@
         "nom": "L'ARBRE",
         "biome": "foret",
         "difficulte": 2,
-        "parPieces": 5,
+        "parPieces": 6,
         "deblocage": 700,
         "silhouette": [
             "....##....",
@@ -211,20 +259,24 @@
         ],
         "pieces": [
             {
-                "type": "T",
-                "qte": 3
+                "type": "I",
+                "qte": 2
             },
             {
-                "type": "I",
+                "type": "T",
+                "qte": 2
+            },
+            {
+                "type": "S",
                 "qte": 1
             },
             {
-                "type": "L",
-                "qte": 2
+                "type": "Z",
+                "qte": 1
             },
             {
-                "type": "J",
-                "qte": 2
+                "type": "O",
+                "qte": 1
             }
         ]
     },
@@ -233,33 +285,45 @@
         "nom": "LA FEUILLE",
         "biome": "foret",
         "difficulte": 3,
-        "parPieces": 6,
+        "parPieces": 9,
         "deblocage": 900,
         "silhouette": [
-            ".....#....",
-            "....###...",
-            "...#####..",
-            "..#######.",
-            "...#####..",
-            "....###...",
+            "...####...",
+            "..######..",
+            ".########.",
+            ".########.",
+            "..######..",
+            "....##....",
             "....##...."
         ],
         "pieces": [
             {
-                "type": "S",
-                "qte": 2
-            },
-            {
-                "type": "Z",
+                "type": "I",
                 "qte": 2
             },
             {
                 "type": "T",
-                "qte": 3
+                "qte": 2
             },
             {
-                "type": "I",
+                "type": "Z",
+                "qte": 1
+            },
+            {
+                "type": "J",
                 "qte": 2
+            },
+            {
+                "type": "L",
+                "qte": 2
+            },
+            {
+                "type": "O",
+                "qte": 1
+            },
+            {
+                "type": "S",
+                "qte": 1
             }
         ]
     },
@@ -268,7 +332,7 @@
         "nom": "LE FLOCON",
         "biome": "glace",
         "difficulte": 3,
-        "parPieces": 6,
+        "parPieces": 7,
         "deblocage": 1000,
         "silhouette": [
             "....##....",
@@ -281,22 +345,30 @@
         "pieces": [
             {
                 "type": "I",
-                "qte": 2
-            },
-            {
-                "type": "O",
-                "qte": 2
-            },
-            {
-                "type": "T",
-                "qte": 2
-            },
-            {
-                "type": "S",
                 "qte": 1
             },
             {
                 "type": "Z",
+                "qte": 2
+            },
+            {
+                "type": "S",
+                "qte": 2
+            },
+            {
+                "type": "J",
+                "qte": 1
+            },
+            {
+                "type": "L",
+                "qte": 1
+            },
+            {
+                "type": "T",
+                "qte": 1
+            },
+            {
+                "type": "O",
                 "qte": 1
             }
         ]
@@ -306,25 +378,29 @@
         "nom": "LA PYRAMIDE",
         "biome": "desert",
         "difficulte": 2,
-        "parPieces": 5,
+        "parPieces": 7,
         "deblocage": 800,
-        "silhouette": ["....##....", "...####...", "..######..", ".########.", "##########"],
+        "silhouette": ["....##....", "...####...", "..######..", ".########.", ".########."],
         "pieces": [
             {
                 "type": "I",
-                "qte": 2
+                "qte": 1
             },
             {
                 "type": "T",
-                "qte": 2
+                "qte": 3
             },
             {
                 "type": "L",
-                "qte": 2
+                "qte": 1
+            },
+            {
+                "type": "Z",
+                "qte": 1
             },
             {
                 "type": "J",
-                "qte": 2
+                "qte": 1
             },
             {
                 "type": "O",
@@ -337,20 +413,21 @@
         "nom": "LA DUNE",
         "biome": "desert",
         "difficulte": 3,
-        "parPieces": 7,
+        "parPieces": 9,
         "deblocage": 1100,
-        "silhouette": [
-            ".....#....",
-            "....###...",
-            "...######.",
-            "..########",
-            ".#########",
-            "##########"
-        ],
+        "silhouette": ["....###...", "...######.", "..########", ".#########", "##########"],
         "pieces": [
             {
-                "type": "L",
-                "qte": 3
+                "type": "I",
+                "qte": 2
+            },
+            {
+                "type": "T",
+                "qte": 1
+            },
+            {
+                "type": "Z",
+                "qte": 1
             },
             {
                 "type": "J",
@@ -358,11 +435,15 @@
             },
             {
                 "type": "S",
+                "qte": 1
+            },
+            {
+                "type": "L",
                 "qte": 2
             },
             {
-                "type": "Z",
-                "qte": 2
+                "type": "O",
+                "qte": 1
             }
         ]
     },
@@ -371,28 +452,40 @@
         "nom": "L'ÉCLAIR",
         "biome": "cyber",
         "difficulte": 2,
-        "parPieces": 4,
+        "parPieces": 6,
         "deblocage": 900,
         "silhouette": [
-            "...####...",
+            "..#####...",
             "....####..",
             ".....##...",
             "....####..",
-            "...####...",
+            "..#####...",
             "..####...."
         ],
         "pieces": [
             {
-                "type": "S",
-                "qte": 3
+                "type": "I",
+                "qte": 2
             },
             {
-                "type": "Z",
-                "qte": 3
+                "type": "L",
+                "qte": 1
             },
             {
                 "type": "T",
-                "qte": 2
+                "qte": 1
+            },
+            {
+                "type": "S",
+                "qte": 1
+            },
+            {
+                "type": "J",
+                "qte": 1
+            },
+            {
+                "type": "O",
+                "qte": 1
             }
         ]
     },
@@ -401,7 +494,7 @@
         "nom": "LE ROBOT",
         "biome": "cyber",
         "difficulte": 3,
-        "parPieces": 8,
+        "parPieces": 10,
         "deblocage": 1200,
         "silhouette": [
             "..######..",
@@ -415,15 +508,19 @@
         ],
         "pieces": [
             {
-                "type": "O",
-                "qte": 4
-            },
-            {
                 "type": "I",
                 "qte": 2
             },
             {
+                "type": "O",
+                "qte": 1
+            },
+            {
                 "type": "T",
+                "qte": 2
+            },
+            {
+                "type": "S",
                 "qte": 2
             },
             {
@@ -432,6 +529,10 @@
             },
             {
                 "type": "J",
+                "qte": 3
+            },
+            {
+                "type": "Z",
                 "qte": 1
             }
         ]
@@ -441,10 +542,10 @@
         "nom": "L'ÉTOILE",
         "biome": "fuochi",
         "difficulte": 3,
-        "parPieces": 6,
+        "parPieces": 10,
         "deblocage": 1000,
         "silhouette": [
-            "....##....",
+            "..#.##.#..",
             ".##.##.##.",
             "..######..",
             "##########",
@@ -455,19 +556,27 @@
         "pieces": [
             {
                 "type": "I",
-                "qte": 3
+                "qte": 2
+            },
+            {
+                "type": "T",
+                "qte": 2
+            },
+            {
+                "type": "J",
+                "qte": 2
+            },
+            {
+                "type": "L",
+                "qte": 1
             },
             {
                 "type": "O",
                 "qte": 2
             },
             {
-                "type": "T",
-                "qte": 3
-            },
-            {
                 "type": "S",
-                "qte": 1
+                "qte": 2
             },
             {
                 "type": "Z",
@@ -480,7 +589,7 @@
         "nom": "LA FUSÉE",
         "biome": "cosmos",
         "difficulte": 3,
-        "parPieces": 7,
+        "parPieces": 10,
         "deblocage": 1300,
         "silhouette": [
             "....##....",
@@ -500,19 +609,27 @@
             },
             {
                 "type": "O",
-                "qte": 3
+                "qte": 1
             },
             {
                 "type": "T",
                 "qte": 2
             },
             {
-                "type": "L",
-                "qte": 2
+                "type": "Z",
+                "qte": 1
             },
             {
                 "type": "J",
                 "qte": 2
+            },
+            {
+                "type": "S",
+                "qte": 3
+            },
+            {
+                "type": "L",
+                "qte": 1
             }
         ]
     },
@@ -521,7 +638,7 @@
         "nom": "LA LUNE",
         "biome": "cosmos",
         "difficulte": 3,
-        "parPieces": 6,
+        "parPieces": 9,
         "deblocage": 1500,
         "silhouette": [
             "..####....",
@@ -533,23 +650,31 @@
         ],
         "pieces": [
             {
-                "type": "O",
-                "qte": 3
+                "type": "I",
+                "qte": 2
             },
             {
-                "type": "L",
+                "type": "T",
                 "qte": 2
+            },
+            {
+                "type": "Z",
+                "qte": 1
             },
             {
                 "type": "J",
                 "qte": 2
             },
             {
-                "type": "S",
+                "type": "L",
+                "qte": 2
+            },
+            {
+                "type": "O",
                 "qte": 1
             },
             {
-                "type": "Z",
+                "type": "S",
                 "qte": 1
             }
         ]
@@ -565,11 +690,7 @@
         "pieces": [
             {
                 "type": "I",
-                "qte": 1
-            },
-            {
-                "type": "O",
-                "qte": 1
+                "qte": 2
             }
         ]
     },
@@ -580,14 +701,18 @@
         "difficulte": 1,
         "parPieces": 3,
         "deblocage": 250,
-        "silhouette": ["......##..", "....##....", "..##......"],
+        "silhouette": ["......##..", "....####..", "..######.."],
         "pieces": [
             {
-                "type": "L",
-                "qte": 2
+                "type": "O",
+                "qte": 1
             },
             {
                 "type": "J",
+                "qte": 1
+            },
+            {
+                "type": "L",
                 "qte": 1
             }
         ]
@@ -597,13 +722,21 @@
         "nom": "LA BALISE",
         "biome": "ocean",
         "difficulte": 1,
-        "parPieces": 2,
+        "parPieces": 3,
         "deblocage": 350,
-        "silhouette": ["....##....", "..######..", "....##...."],
+        "silhouette": ["....##....", "..######..", "...####..."],
         "pieces": [
             {
-                "type": "T",
-                "qte": 2
+                "type": "O",
+                "qte": 1
+            },
+            {
+                "type": "Z",
+                "qte": 1
+            },
+            {
+                "type": "S",
+                "qte": 1
             }
         ]
     },
@@ -612,17 +745,17 @@
         "nom": "L'ÉCLAIR",
         "biome": "foret",
         "difficulte": 2,
-        "parPieces": 4,
+        "parPieces": 3,
         "deblocage": 450,
-        "silhouette": ["..##......", "....##....", "......##..", "........##"],
+        "silhouette": ["..##......", "..####....", "....####..", "......##.."],
         "pieces": [
             {
-                "type": "S",
-                "qte": 2
+                "type": "O",
+                "qte": 3
             },
             {
-                "type": "Z",
-                "qte": 2
+                "type": "J",
+                "qte": 1
             }
         ]
     },
@@ -631,16 +764,31 @@
         "nom": "LA COLONNE",
         "biome": "glace",
         "difficulte": 2,
-        "parPieces": 3,
+        "parPieces": 5,
         "deblocage": 550,
-        "silhouette": ["....##....", "....##....", "....##....", "....##...."],
+        "silhouette": [
+            "..######..",
+            "....##....",
+            "....##....",
+            "....##....",
+            "....##....",
+            "..######.."
+        ],
         "pieces": [
             {
-                "type": "I",
+                "type": "J",
+                "qte": 2
+            },
+            {
+                "type": "L",
                 "qte": 2
             },
             {
                 "type": "O",
+                "qte": 1
+            },
+            {
+                "type": "Z",
                 "qte": 1
             }
         ]
@@ -650,17 +798,29 @@
         "nom": "LE PONT",
         "biome": "desert",
         "difficulte": 2,
-        "parPieces": 4,
+        "parPieces": 6,
         "deblocage": 650,
-        "silhouette": ["##......##", "..######..", "..######..", "##......##"],
+        "silhouette": ["..######..", "##########", "##......##", "##......##"],
         "pieces": [
             {
                 "type": "I",
-                "qte": 2
+                "qte": 3
             },
             {
-                "type": "T",
-                "qte": 2
+                "type": "O",
+                "qte": 1
+            },
+            {
+                "type": "S",
+                "qte": 1
+            },
+            {
+                "type": "J",
+                "qte": 1
+            },
+            {
+                "type": "L",
+                "qte": 1
             }
         ]
     },
@@ -669,28 +829,36 @@
         "nom": "LA SPIRALE",
         "biome": "cyber",
         "difficulte": 3,
-        "parPieces": 5,
+        "parPieces": 7,
         "deblocage": 750,
         "silhouette": [
             "########..",
             "#......#..",
             "#.####.#..",
-            "#.#..#.#..",
-            "#.####.#..",
-            "#......#..",
-            "########.."
+            "#.#....#..",
+            "#.######..",
+            "#.........",
+            "#........."
         ],
         "pieces": [
             {
-                "type": "O",
-                "qte": 2
+                "type": "I",
+                "qte": 3
             },
             {
-                "type": "I",
+                "type": "J",
                 "qte": 2
             },
             {
                 "type": "L",
+                "qte": 2
+            },
+            {
+                "type": "T",
+                "qte": 1
+            },
+            {
+                "type": "O",
                 "qte": 1
             }
         ]
@@ -700,23 +868,36 @@
         "nom": "L'ÉTOILE",
         "biome": "lave",
         "difficulte": 3,
-        "parPieces": 5,
+        "parPieces": 7,
         "deblocage": 850,
-        "silhouette": [
-            "....##....",
-            "....##....",
-            "..######..",
-            "....##....",
-            "....##....",
-            "..##..##.."
-        ],
+        "silhouette": ["....##....", "..######..", "##########", "..######..", ".##....##."],
         "pieces": [
             {
-                "type": "T",
-                "qte": 3
+                "type": "I",
+                "qte": 1
             },
             {
-                "type": "I",
+                "type": "O",
+                "qte": 2
+            },
+            {
+                "type": "S",
+                "qte": 1
+            },
+            {
+                "type": "Z",
+                "qte": 2
+            },
+            {
+                "type": "J",
+                "qte": 1
+            },
+            {
+                "type": "L",
+                "qte": 1
+            },
+            {
+                "type": "T",
                 "qte": 1
             }
         ]
@@ -726,29 +907,14 @@
         "nom": "LE REMPART",
         "biome": "ocean",
         "difficulte": 3,
-        "parPieces": 6,
+        "parPieces": 8,
         "deblocage": 950,
         "silhouette": ["########..", "########..", "########..", "########.."],
         "pieces": [
             {
                 "type": "I",
-                "qte": 3
+                "qte": 1
             },
-            {
-                "type": "O",
-                "qte": 2
-            }
-        ]
-    },
-    {
-        "id": "proc_couronne",
-        "nom": "LA COURONNE",
-        "biome": "classique",
-        "difficulte": 3,
-        "parPieces": 6,
-        "deblocage": 1100,
-        "silhouette": ["..######..", ".########.", "########..", ".########.", "..######.."],
-        "pieces": [
             {
                 "type": "O",
                 "qte": 2
@@ -758,8 +924,59 @@
                 "qte": 2
             },
             {
+                "type": "Z",
+                "qte": 1
+            },
+            {
+                "type": "J",
+                "qte": 1
+            },
+            {
+                "type": "S",
+                "qte": 1
+            },
+            {
+                "type": "L",
+                "qte": 2
+            }
+        ]
+    },
+    {
+        "id": "proc_couronne",
+        "nom": "LA COURONNE",
+        "biome": "classique",
+        "difficulte": 3,
+        "parPieces": 9,
+        "deblocage": 1100,
+        "silhouette": ["..######..", ".########.", "########..", ".########.", "..######.."],
+        "pieces": [
+            {
                 "type": "I",
                 "qte": 2
+            },
+            {
+                "type": "T",
+                "qte": 2
+            },
+            {
+                "type": "Z",
+                "qte": 1
+            },
+            {
+                "type": "J",
+                "qte": 2
+            },
+            {
+                "type": "L",
+                "qte": 2
+            },
+            {
+                "type": "O",
+                "qte": 1
+            },
+            {
+                "type": "S",
+                "qte": 1
             }
         ]
     }

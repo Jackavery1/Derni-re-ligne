@@ -23,6 +23,9 @@ export const archi = {
 
 export const historiqueArchi = [];
 
+/** Assez pour revenir au début du plus grand modèle. */
+const ANNULATIONS_MAX = 20;
+
 export function modeArchiActif() {
     return archi.actif;
 }
@@ -95,9 +98,16 @@ export function archi_calculerScoreTempsReel() {
     );
 }
 
+/** Le modèle est entièrement rempli : le niveau s'arrête, même s'il reste des pièces en trop. */
+function archi_silhouetteCouverte() {
+    return archi.silhouetteParsee.every((ligne, l) =>
+        ligne.every((attendue, c) => !attendue || archi.plateau[l][c] !== 0)
+    );
+}
+
 export function archi_sauvegarderSnapshot() {
     if (!archi.pieceActuelle) return;
-    if (historiqueArchi.length >= 5) historiqueArchi.shift();
+    if (historiqueArchi.length >= ANNULATIONS_MAX) historiqueArchi.shift();
     historiqueArchi.push({
         plateau: archi.plateau.map((l) => [...l]),
         inventaire: archi.inventaire.map((p) => ({ ...p })),
@@ -146,7 +156,8 @@ export function archi_verrouillerPiece() {
     emettre('piece:son', { type: 'verrou' });
 
     const restantes = archi.inventaire.reduce((s, p) => s + p.qteDispo, 0);
-    if (restantes === 0) {
+    if (restantes === 0 || archi_silhouetteCouverte()) {
+        archi.pieceActuelle = null;
         return 'termine';
     }
 
@@ -186,12 +197,15 @@ export function archi_changerPiece() {
     const nextType = typesDispos[nextIdx];
     const forme = TETROMINOS[nextType].rotations[0];
 
-    archi.pieceActuelle = {
+    const piece = {
         type: nextType,
         rotation: 0,
         x: Math.floor(CONFIG.colonnes / 2) - Math.floor(forme[0].length / 2),
         y: archi.pieceActuelle?.y ?? 0,
     };
+    // La nouvelle pièce remonte si la place est déjà prise à cette hauteur.
+    while (piece.y > 0 && !archi_estPositionValide(piece)) piece.y--;
+    archi.pieceActuelle = piece;
 }
 
 export function archi_annuler() {

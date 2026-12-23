@@ -6,7 +6,7 @@ Le jeu s'ouvre dans le navigateur, sur ordinateur ou sur téléphone. Rien à in
 
 Jeu de blocs narratif en Vanilla JS + Canvas 2D. PWA hors-ligne. [Confidentialité](https://jackavery1.github.io/Derni-re-ligne/confidentialite.html).
 
-**Version : 2.9.1** — détails dans [CHANGELOG.md](CHANGELOG.md).
+**Version : 2.10.0** — détails dans [CHANGELOG.md](CHANGELOG.md).
 
 ## Contenu
 

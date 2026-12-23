@@ -6,6 +6,7 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 
 | Version    | Date       | En bref                                                                                                 |
 | ---------- | ---------- | ------------------------------------------------------------------------------------------------------- |
+| **2.10.0** | 2026-12-23 | Architecte entièrement réalisable, Défi du jour gagnable, Codex réécrit, bandeau Coop, textes lisibles  |
 | **2.9.1**  | 2026-12-23 | Jeu au doigt réparé (téléphone et tablette), Monde libre jouable, Coop et Architecte à la bonne taille  |
 | **2.9.0**  | 2026-12-23 | Mondes rééquilibrés, trois reliques et le courant corrigés, « Recommencer » réparé, confidentialité     |
 | **2.8.0**  | 2026-12-23 | ROBO réagit en jeu, parties abandonnées à finir, dossiers du Codex, image à partager, VERA redessinée   |
@@ -54,6 +55,24 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 | **2.0.0**  | 2026-06-04 | Jeu complet : 7-bag, SRS, hold, FX, Web Audio                                                           |
 
 ---
+
+## [2.10.0] — 2026-12-23
+
+### Corrigé
+
+- **Architecte** : la plupart des 27 modèles ne pouvaient pas être remplis exactement avec les pièces fournies. Ils ont tous une solution à 3 étoiles, vérifiée par un test. Le niveau s'arrête dès que le modèle est rempli, et changer de pièce ne la pose plus dans une case occupée.
+- **Défi du jour** : il ne pouvait jamais être gagné. Il impose maintenant son monde, affiche son objectif et enregistre la victoire.
+- **Sprint** : laissé activé, il terminait un monde de l'histoire au bout de 40 lignes.
+- **Oracle** : suivre son conseil donne enfin le bonus annoncé (10 points par pièce).
+- **Codex** : les 14 fiches des mondes suivent l'histoire du jeu ; les indices des mondes secrets sont exacts.
+- **Coop au doigt** : bandeau avec la pièce suivante, la réserve, le score et la pause.
+- Pièces centrées dans les cases Réserve et Suivant.
+- Textes : mots anglais traduits, accents oubliés, vouvoiement unifié, tutoriels plus clairs.
+- Lisibilité et accessibilité : aucun texte sous 12 pixels, contrastes, titres et noms de zones, étoiles du fond écartées des textes.
+
+### Retiré
+
+- Fonctions inutilisées et leurs tests.
 
 ## [2.9.1] — 2026-12-23
 

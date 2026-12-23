@@ -95,8 +95,9 @@ export const CONTENUS = {
     architecte: {
         titre: 'MODE ARCHITECTE',
         lignes: [
-            'Placez les pièces sans gravité automatique pour remplir l’objectif du puzzle.',
-            'La touche Retour arrière (ou le bouton ↩) annule le dernier placement. Visez la précision et le nombre minimal de pièces pour les étoiles.',
+            'Remplissez exactement le modèle bleu. Les pièces ne tombent pas toutes seules : placez-les, puis validez avec Entrée (ou le bouton OK).',
+            'La touche C change de pièce. Une pièce ne remonte jamais : commencez par le bas. Aux niveaux moyens et experts, il y a des pièces en trop.',
+            'La touche Retour arrière (ou le bouton ↩) annule le dernier placement. Un modèle rempli sans déborder ni gaspiller de pièce vaut 3 étoiles.',
         ],
     },
     oracle: {

@@ -70,7 +70,7 @@ body.coop-active #conteneur-principal {
     text-shadow: 0 0 8px var(--cyan);
 }
 .j2-badge {
-    color: var(--rose-ui);
+    color: color-mix(in srgb, var(--rose-ui) 80%, white);
     text-shadow: 0 0 8px var(--rose-ui);
 }
 
