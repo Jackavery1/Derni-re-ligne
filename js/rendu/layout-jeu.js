@@ -132,8 +132,8 @@ export function adapterNotifsJeu() {
         const sl = br.left - ins.left - bord;
         const sr = window.innerWidth - br.right - ins.right - bord;
         const railMin = estPaysageCompact() ? RAIL_MIN_PAYSAGE_COMPACT : RAIL_MIN;
-        top = br.top;
-        height = br.height;
+        top = Math.max(br.top, ins.top + 8);
+        height = br.bottom - top;
         if (sl >= railMin && sl >= sr) {
             left = ins.left + bord + 4;
             width = sl - 10;

@@ -38,7 +38,7 @@ function messageVide(ctx2d, w, h, texte) {
     ctx2d.fillStyle = 'rgba(8,8,26,0.55)';
     ctx2d.fillRect(0, 0, w, h);
     ctx2d.fillStyle = 'rgba(255,153,255,0.75)';
-    ctx2d.font = 'italic 13px "Crimson Pro", Georgia, serif';
+    ctx2d.font = 'italic 16px "Crimson Pro", Georgia, serif';
     ctx2d.textAlign = 'center';
     const mots = texte.split(' ');
     const lignes = [];
@@ -53,22 +53,14 @@ function messageVide(ctx2d, w, h, texte) {
         }
     }
     if (ligne) lignes.push(ligne);
-    const debutY = h / 2 - (lignes.length - 1) * 8;
+    const debutY = h / 2 - (lignes.length - 1) * 10;
     lignes.forEach((l, i) => {
-        ctx2d.fillText(l, w / 2, debutY + i * 16);
+        ctx2d.fillText(l, w / 2, debutY + i * 20);
     });
 }
 
 export function dessinerHeatmap(ctx2d, w, h, donnees) {
-    if (donnees.timestampsVerrou.length === 0) {
-        messageVide(
-            ctx2d,
-            w,
-            h,
-            'Données insuffisantes. Jouez, et la Trame apprendra qui vous êtes.'
-        );
-        return;
-    }
+    if (donnees.timestampsVerrou.length === 0) return;
 
     const data = donnees.atterrissagesColonne;
     const maxVal = Math.max(...data, 1);
@@ -114,17 +106,9 @@ export function dessinerHeatmap(ctx2d, w, h, donnees) {
 
 export function dessinerGrapheRythme(ctx2d, w, h, donnees) {
     const ts = donnees.timestampsVerrou;
-    if (ts.length === 0) {
-        messageVide(
-            ctx2d,
-            w,
-            h,
-            'Données insuffisantes. Jouez, et la Trame apprendra qui vous êtes.'
-        );
-        return;
-    }
+    if (ts.length === 0) return;
     if (ts.length < 2) {
-        messageVide(ctx2d, w, h, 'Données insuffisantes pour tracer le rythme.');
+        messageVide(ctx2d, w, h, 'Encore quelques pièces, et le rythme apparaîtra ici.');
         return;
     }
 
@@ -223,15 +207,7 @@ export function dessinerGrapheRythme(ctx2d, w, h, donnees) {
 }
 
 export function dessinerRadar(ctx2d, w, h, profil) {
-    if (!profil) {
-        messageVide(
-            ctx2d,
-            w,
-            h,
-            'Données insuffisantes. Jouez, et la Trame apprendra qui vous êtes.'
-        );
-        return;
-    }
+    if (!profil) return;
 
     const cx = w / 2;
     const cy = h / 2;

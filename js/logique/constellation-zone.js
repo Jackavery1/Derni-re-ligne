@@ -3,7 +3,9 @@ export const LARGEUR_PANNEAU_SEL_DESKTOP = 380;
 export const SEUIL_PANNEAU_SEL_MOBILE = 768;
 
 const MARGE_BORD = 22;
-const HAUTEUR_NOM = 20;
+/** Deux lignes de texte sous le monde. */
+const HAUTEUR_NOM = 30;
+export const TAILLE_NOM = 12;
 /** En dessous, les noms se chevauchent : seul celui du monde choisi s'affiche. */
 const LARGEUR_NOM = 84;
 const RAYON_MAX = 44;
@@ -47,7 +49,7 @@ function ecart(index, sel) {
  * Répartit les mondes sur la zone, dans l'ordre de lecture, sans chevauchement ni débordement.
  * @param {number} nombre
  * @param {{ x: number, y: number, largeur: number, hauteur: number }} zone
- * @returns {{ rayon: number, nomsVisibles: boolean, positions: { x: number, y: number }[] }}
+ * @returns {{ rayon: number, nomsVisibles: boolean, largeurNom: number, positions: { x: number, y: number }[] }}
  */
 export function disposerConstellation(nombre, zone) {
     let meilleur = { rayon: 0, lignes: 1, colonnes: nombre };
@@ -60,7 +62,9 @@ export function disposerConstellation(nombre, zone) {
     const rayon = Math.max(RAYON_MIN, Math.min(RAYON_MAX, meilleur.rayon));
     const caseL = zone.largeur / colonnes;
     const caseH = zone.hauteur / lignes;
-    const jeuX = Math.max(0, caseL / 2 - rayon - 4);
+    const nomsVisibles = caseL >= LARGEUR_NOM;
+    const jeuLibre = Math.max(0, caseL / 2 - rayon - 4);
+    const jeuX = nomsVisibles ? jeuLibre / 2 : jeuLibre;
     const jeuY = Math.max(0, (caseH - HAUTEUR_NOM) / 2 - rayon - 4);
     const positions = [];
     for (let i = 0; i < nombre; i++) {
@@ -72,5 +76,28 @@ export function disposerConstellation(nombre, zone) {
             y: zone.y + (ligne + 0.5) * caseH - HAUTEUR_NOM / 2 + ecart(i, 1.3) * jeuY * 1.6,
         });
     }
-    return { rayon, nomsVisibles: caseL >= LARGEUR_NOM, positions };
+    // Un nom plus étroit que sa case, décalage compris, ne touche ni son voisin ni le bord.
+    // Affiché seul, il peut déborder de sa case jusqu'aux bords de l'écran.
+    const largeurNom = caseL - jeuX + (nomsVisibles ? -6 : MARGE_BORD);
+    return { rayon, nomsVisibles, largeurNom, positions };
+}
+
+/**
+ * Coupe un nom en deux lignes si besoin, puis réduit la police si un mot reste trop long.
+ * @param {string} nom
+ * @param {number} largeurMax
+ * @param {(texte: string) => number} mesurer largeur du texte à TAILLE_NOM
+ * @returns {{ lignes: string[], taille: number }}
+ */
+export function mettreEnPageNom(nom, largeurMax, mesurer) {
+    const mots = nom.split(' ');
+    const largeur = (lignes) => Math.max(...lignes.map(mesurer));
+    let lignes = [nom];
+    if (mesurer(nom) > largeurMax) {
+        for (let i = 1; i < mots.length; i++) {
+            const essai = [mots.slice(0, i).join(' '), mots.slice(i).join(' ')];
+            if (largeur(essai) < largeur(lignes)) lignes = essai;
+        }
+    }
+    return { lignes, taille: Math.min(1, largeurMax / largeur(lignes)) * TAILLE_NOM };
 }

@@ -128,7 +128,7 @@ function ajusterOmbres(ctx, densite) {
  */
 export function affinerCanvasJeu(canvas) {
     if (densites.has(canvas)) return;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext?.('2d');
     if (!ctx?.setTransform) return;
     const { width, height } = canvas;
     canvas.width = width * densiteJeu;

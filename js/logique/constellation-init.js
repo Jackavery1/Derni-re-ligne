@@ -21,6 +21,7 @@ import {
 import {
     calculerZoneConstellation,
     disposerConstellation,
+    ficheEnBas,
     ficheOuverteDEmblee,
 } from './constellation-zone.js';
 
@@ -58,6 +59,10 @@ export function masquerInfoBiome() {
 
 /** @param {HTMLCanvasElement} canvas */
 function placerMondes(canvas) {
+    // Avant la mesure : l'en-tête se recentre à côté de la fiche.
+    const ficheACote =
+        panneauBiomeEstOuvert() && !ficheEnBas(largeurCss(canvas), hauteurCss(canvas));
+    document.getElementById('selection-overlay')?.classList.toggle('a-cote-fiche', ficheACote);
     const entete = document.getElementById('selection-header')?.getBoundingClientRect();
     const retour = document.getElementById('btn-selection-retour')?.getBoundingClientRect();
     const zone = calculerZoneConstellation({
@@ -67,12 +72,12 @@ function placerMondes(canvas) {
         bas: retour?.height ? hauteurCss(canvas) - retour.top : 0,
         panneauOuvert: panneauBiomeEstOuvert(),
     });
-    const { rayon, nomsVisibles, positions } = disposerConstellation(
+    const { rayon, nomsVisibles, largeurNom, positions } = disposerConstellation(
         constellationNoeuds.length,
         zone
     );
     constellationNoeuds.forEach((noeud, i) =>
-        Object.assign(noeud, positions[i], { rayon, nomVisible: nomsVisibles })
+        Object.assign(noeud, positions[i], { rayon, nomVisible: nomsVisibles, largeurNom })
     );
 }
 

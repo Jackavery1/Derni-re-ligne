@@ -170,9 +170,9 @@ test('options — toggle haptique persiste', async ({ page }) => {
     await attendreApplicationPrete(page);
     await page.locator('#btn-options').click();
 
-    await expect(page.locator('#btn-toggle-haptique')).toContainText(/ON/i);
+    await expect(page.locator('#btn-toggle-haptique')).toContainText(/OUI/);
     await page.locator('#btn-toggle-haptique').click();
-    await expect(page.locator('#btn-toggle-haptique')).toContainText(/OFF/i);
+    await expect(page.locator('#btn-toggle-haptique')).toContainText(/NON/);
 
     const valeur = await page.evaluate(() => localStorage.getItem('derniereLigne_haptique'));
     expect(valeur).toBe('false');
@@ -264,9 +264,9 @@ test('options — toggle enchainement campagne persiste', async ({ page }) => {
     await attendreApplicationPrete(page);
     await page.locator('#btn-options').click();
 
-    await expect(page.locator('#btn-toggle-enchainement-campagne')).toContainText(/ON/i);
+    await expect(page.locator('#btn-toggle-enchainement-campagne')).toContainText(/OUI/);
     await page.locator('#btn-toggle-enchainement-campagne').click();
-    await expect(page.locator('#btn-toggle-enchainement-campagne')).toContainText(/RETOUR CARTE/i);
+    await expect(page.locator('#btn-toggle-enchainement-campagne')).toContainText(/NON/);
 
     const valeur = await page.evaluate(() =>
         localStorage.getItem('derniereLigne_enchainementCampagne')

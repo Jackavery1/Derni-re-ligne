@@ -1,3 +1,4 @@
+import { mettreEnPageNom, TAILLE_NOM } from '../logique/constellation-zone.js';
 import { eclaircir, assombrir } from './rendu-blocs-utils.js';
 import { dessinerSprite } from './sprites-cache.js';
 import { rendreIconeSurCanvas } from './icones-pixel.js';
@@ -90,18 +91,27 @@ function remplirDisque(ctx, rayon, remplissage) {
     ctx.fill();
 }
 
-function dessinerNom(ctx, noeud, decalage, couleur) {
+/** @param {number} haut distance entre le centre du monde et la première ligne */
+function dessinerNom(ctx, noeud, haut, couleur) {
     const { nom } = noeud.biome;
+    const demiHauteur = 20;
     dessinerSprite(
         ctx,
-        `nom-monde|${nom}|${couleur}`,
-        { x: noeud.x, y: noeud.y + decalage, demiLargeur: 100, demiHauteur: 10 },
+        `nom-monde|${nom}|${couleur}|${Math.round(noeud.largeurNom)}`,
+        { x: noeud.x, y: noeud.y + haut + demiHauteur - 7, demiLargeur: 100, demiHauteur },
         (c) => {
-            c.font = '600 12px Orbitron, sans-serif';
+            const police = (taille) => `600 ${taille}px Orbitron, sans-serif`;
+            c.font = police(TAILLE_NOM);
+            const { lignes, taille } = mettreEnPageNom(
+                nom,
+                noeud.largeurNom,
+                (texte) => c.measureText(texte).width
+            );
+            c.font = police(taille);
             c.textAlign = 'center';
             c.textBaseline = 'middle';
             c.fillStyle = couleur;
-            c.fillText(nom, 0, 0);
+            lignes.forEach((ligne, i) => c.fillText(ligne, 0, 7 - demiHauteur + i * 14));
         }
     );
 }
@@ -233,7 +243,9 @@ export function dessinerNoeudBiome(ctx, noeud, timestamp, biomeHover, biomeChois
     dessinerSphereNoeud(ctx, noeud, rayon, couleur, estHover || estChoisi);
     dessinerIconeNoeud(ctx, noeud, rayon);
     if (noeud.nomVisible || estChoisi || estHover) {
-        dessinerNom(ctx, noeud, rayon + 14, eclaircir(couleur, 1.35));
+        // L'anneau du monde choisi passe plus bas que les autres : le nom lui laisse la place.
+        const haut = rayon + (estChoisi ? 20 : 14);
+        dessinerNom(ctx, noeud, haut, eclaircir(couleur, 1.35));
     }
 
     ctx.restore();

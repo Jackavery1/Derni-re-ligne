@@ -156,9 +156,9 @@ describe('oracle-jeu', () => {
         oracle.actif = false;
         basculerOracle();
         expect(oracle.actif).toBe(true);
-        expect(label.textContent).toBe('ORACLE : ON');
+        expect(label.textContent).toBe('ORACLE : OUI');
         basculerOracle();
-        expect(label.textContent).toBe('ORACLE : OFF');
+        expect(label.textContent).toBe('ORACLE : NON');
     });
 
     it('afficherFeedbackOracle affiche succès ou reset', () => {

@@ -4,58 +4,67 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 
 ## Résumé par version
 
-| Version    | Date       | En bref                                                                                                 |
-| ---------- | ---------- | ------------------------------------------------------------------------------------------------------- |
-| **2.11.0** | 2026-12-23 | Carte et choix des mondes nets et plus fluides sur téléphone, corrections pour Safari, captures du jeu  |
-| **2.10.0** | 2026-12-23 | Architecte entièrement réalisable, Défi du jour gagnable, Codex réécrit, bandeau Coop, textes lisibles  |
-| **2.9.1**  | 2026-12-23 | Jeu au doigt réparé (téléphone et tablette), Monde libre jouable, Coop et Architecte à la bonne taille  |
-| **2.9.0**  | 2026-12-23 | Mondes rééquilibrés, trois reliques et le courant corrigés, « Recommencer » réparé, confidentialité     |
-| **2.8.0**  | 2026-12-23 | ROBO réagit en jeu, parties abandonnées à finir, dossiers du Codex, image à partager, VERA redessinée   |
-| **2.7.0**  | 2026-12-23 | Terminal retrouvé, quatre modes de difficulté, niveaux qui suivent la musique, histoire allongée        |
-| **2.6.0**  | 2026-12-22 | Dialogues réécrits, vrais visages pour les gardiens, écran titre ROBO, lisibilité, options allégées     |
-| **2.5.34** | 2026-06-27 | Audits B/C/D E2E, portrait VERA sprite, presets cutscene, mute UI, pipeline esbuild/CSS prod            |
-| **2.5.33** | 2026-06-23 | Audit A/D : bundle test hors budget, E2E post-monde texte+scène, campagne secrets narratif, docs 560 Ko |
-| **2.5.32** | 2026-06-18 | Compléments audit : yeux VERA, haptique leaderboard, E2E entrées/fin vraie, ESLint 0 warn               |
-| **2.5.31** | 2026-06-18 | Remédiation audit D : E2E post-monde 15 mondes, paradoxe, audio cutscene, VERA expressif                |
-| **2.5.30** | 2026-06-18 | Remédiation audit C : cutscenes &lt;320px, archi/pause/game over paysage, safe-area harmonisée          |
-| **2.5.29** | 2026-06-18 | Remédiation audit B : infobulles modes, haptique, briefing Distorsion carte, ROBO HUD                   |
-| **2.5.28** | 2026-06-18 | Remédiation audit A : bundle, hotspots, ESLint, images UI, SW v53                                       |
-| **2.5.27** | 2026-06-17 | Notifs hors canvas, modes Sans fin/Sprint, sélection mobile constellation, infobulles modes             |
-| **2.5.25** | 2026-06-17 | Mobile accueil, precache textes histoire, cutscene découpée, bundle −1 Ko, SW v51                       |
-| **2.5.24** | 2026-06-17 | Données jeu en JSON async, portraits VERA découpés, ROBO menu image, achievements conditions split      |
-| **2.5.23** | 2026-06-16 | Fix boutons lazy-load (codex/coop/archi/profil), haptique meta, export profil, responsive audit         |
-| **2.5.22** | 2026-06-16 | Remédiations audits A/B/C/D : lazy-load, precache −47 %, icônes, leaderboard filtres, E2E campagne      |
-| **2.5.21** | 2026-06-16 | Remédiations audits A/B/C/D : splits modules, leaderboard, safe-area, narration post-monde              |
-| **2.5.20** | 2026-06-15 | Timer niveau marathon, enchaînement campagne, contrôles tactiles, UI jeu & équilibrage difficulté       |
-| **2.5.19** | 2026-06-15 | Remédiations audits A/B/C/D : sync cloud, haptique, swipe, narration, bundle/CSS                        |
-| **2.5.18** | 2026-06-13 | Audits B/D, E2E dist coop/archi/histoire, teaser biomes, refactor ROBO/cutscenes, responsive 48px       |
-| **2.5.17** | 2026-06-13 | ROBO arc neon, audits A/C/D, pont scènes cutscene, SW v33, responsive 768, bundle 605 Ko                |
-| **2.5.16** | 2026-06-11 | Menu Continuer / Nouvelle partie, remediations G6–G15, mix audio, reset campagne unifie                 |
-| **2.5.15** | 2026-06-11 | Découpage CSS modulaire, HUD Trame en run, constellation au clic, liens histoire                        |
-| **2.5.14** | 2026-06-11 | Remédiation audits : UX histoire, défi du jour, ESLint 0 warn, E2E contraste, doc OPT                   |
-| **2.5.13** | 2026-06-11 | OPT poids : audit CI, pipeline médias, cache SW deux étages, polices woff2                              |
-| **2.5.12** | 2026-06-11 | Audit gameplay UX dims 1–10 : Sprint 40L, tutoriel étendu, records locaux, fallback audio               |
-| **2.5.11** | 2026-06-11 | Remédiation audit technique 12 dimensions (qualité, perf, sécurité, a11y, versioning)                   |
-| **2.5.10** | 2026-06-11 | Memorial Trame, profil VERA synthwave, codex icônes pixel, socle visuel meta                            |
-| **2.5.9**  | 2026-06-10 | Expressions cutscene, réactions ROBO/boss, scènes fond PNG, mode narrateur cinématique                  |
-| **2.5.8**  | 2026-06-10 | Accessibilité (daltonien, effets réduits), UI mobile histoire, file narrative                           |
-| **2.5.7**  | 2026-06-10 | Narration enrichie, dialogues boss, cutscenes narration, UI sans accents                                |
-| **2.5.6**  | 2026-06-10 | Audit gameplay, refactor archi, docs simplifiées                                                        |
-| **2.5.5**  | 2026-06-10 | Correctifs audit : intro Jour 2 554, cutscenes, dev, objectifs, rendu, E2E                              |
-| **2.5.4**  | 2026-06-09 | Carte histoire verticale : visibilité, mondes secrets, découpage modules, tests                         |
-| **2.5.3**  | 2026-06-09 | ROBO restauré, modes masqués, carte histoire, CI factorisée, a11y overlays                              |
-| **2.5.2**  | 2026-06-08 | Audit v2.5.2 : SW sync, E2E offline/gameplay, focus trap tutoriel                                       |
-| **2.5.1**  | 2026-06-07 | Corrections audit : ROBO canvas, portraits cutscene, CSP fonts, versions alignées                       |
-| **2.5.0**  | 2026-06-05 | Mode Architecte, coop, bundle prod, rendu découpé, CI renforcée, couverture étendue                     |
-| **2.4.2**  | 2026-06-05 | Docs minimalistes + tableau d'évolution, tests, debug `?debug=1`, versions SW alignées                  |
-| **2.4.1**  | 2026-06-05 | `moteur.js` découpé en 14 modules, E2E pause/options, ESLint propre                                     |
-| **2.4.0**  | 2026-06-05 | CSS externalisé, CSP, Vitest/ESLint/Prettier, CI deploy, modules météo/reliques                         |
-| **2.3.0**  | 2026-06-04 | Audio, progression, étoiles par biome, E2E Playwright                                                   |
-| **2.2.0**  | 2026-06-04 | `main.js` + `moteur.js`, logique pure, CI, perf particules                                              |
-| **2.1.0**  | 2026-06-04 | Sprint, musique, PWA offline, tests logique, accessibilité                                              |
-| **2.0.0**  | 2026-06-04 | Jeu complet : 7-bag, SRS, hold, FX, Web Audio                                                           |
+| Version    | Date       | En bref                                                                                                  |
+| ---------- | ---------- | -------------------------------------------------------------------------------------------------------- |
+| **2.12.0** | 2026-12-23 | Plateau net, noms des mondes lisibles, profil vide allégé, options en français, fin de partie en paysage |
+| **2.11.0** | 2026-12-23 | Carte et choix des mondes nets et plus fluides sur téléphone, corrections pour Safari, captures du jeu   |
+| **2.10.0** | 2026-12-23 | Architecte entièrement réalisable, Défi du jour gagnable, Codex réécrit, bandeau Coop, textes lisibles   |
+| **2.9.1**  | 2026-12-23 | Jeu au doigt réparé (téléphone et tablette), Monde libre jouable, Coop et Architecte à la bonne taille   |
+| **2.9.0**  | 2026-12-23 | Mondes rééquilibrés, trois reliques et le courant corrigés, « Recommencer » réparé, confidentialité      |
+| **2.8.0**  | 2026-12-23 | ROBO réagit en jeu, parties abandonnées à finir, dossiers du Codex, image à partager, VERA redessinée    |
+| **2.7.0**  | 2026-12-23 | Terminal retrouvé, quatre modes de difficulté, niveaux qui suivent la musique, histoire allongée         |
+| **2.6.0**  | 2026-12-22 | Dialogues réécrits, vrais visages pour les gardiens, écran titre ROBO, lisibilité, options allégées      |
+| **2.5.34** | 2026-06-27 | Audits B/C/D E2E, portrait VERA sprite, presets cutscene, mute UI, pipeline esbuild/CSS prod             |
+| **2.5.33** | 2026-06-23 | Audit A/D : bundle test hors budget, E2E post-monde texte+scène, campagne secrets narratif, docs 560 Ko  |
+| **2.5.32** | 2026-06-18 | Compléments audit : yeux VERA, haptique leaderboard, E2E entrées/fin vraie, ESLint 0 warn                |
+| **2.5.31** | 2026-06-18 | Remédiation audit D : E2E post-monde 15 mondes, paradoxe, audio cutscene, VERA expressif                 |
+| **2.5.30** | 2026-06-18 | Remédiation audit C : cutscenes &lt;320px, archi/pause/game over paysage, safe-area harmonisée           |
+| **2.5.29** | 2026-06-18 | Remédiation audit B : infobulles modes, haptique, briefing Distorsion carte, ROBO HUD                    |
+| **2.5.28** | 2026-06-18 | Remédiation audit A : bundle, hotspots, ESLint, images UI, SW v53                                        |
+| **2.5.27** | 2026-06-17 | Notifs hors canvas, modes Sans fin/Sprint, sélection mobile constellation, infobulles modes              |
+| **2.5.25** | 2026-06-17 | Mobile accueil, precache textes histoire, cutscene découpée, bundle −1 Ko, SW v51                        |
+| **2.5.24** | 2026-06-17 | Données jeu en JSON async, portraits VERA découpés, ROBO menu image, achievements conditions split       |
+| **2.5.23** | 2026-06-16 | Fix boutons lazy-load (codex/coop/archi/profil), haptique meta, export profil, responsive audit          |
+| **2.5.22** | 2026-06-16 | Remédiations audits A/B/C/D : lazy-load, precache −47 %, icônes, leaderboard filtres, E2E campagne       |
+| **2.5.21** | 2026-06-16 | Remédiations audits A/B/C/D : splits modules, leaderboard, safe-area, narration post-monde               |
+| **2.5.20** | 2026-06-15 | Timer niveau marathon, enchaînement campagne, contrôles tactiles, UI jeu & équilibrage difficulté        |
+| **2.5.19** | 2026-06-15 | Remédiations audits A/B/C/D : sync cloud, haptique, swipe, narration, bundle/CSS                         |
+| **2.5.18** | 2026-06-13 | Audits B/D, E2E dist coop/archi/histoire, teaser biomes, refactor ROBO/cutscenes, responsive 48px        |
+| **2.5.17** | 2026-06-13 | ROBO arc neon, audits A/C/D, pont scènes cutscene, SW v33, responsive 768, bundle 605 Ko                 |
+| **2.5.16** | 2026-06-11 | Menu Continuer / Nouvelle partie, remediations G6–G15, mix audio, reset campagne unifie                  |
+| **2.5.15** | 2026-06-11 | Découpage CSS modulaire, HUD Trame en run, constellation au clic, liens histoire                         |
+| **2.5.14** | 2026-06-11 | Remédiation audits : UX histoire, défi du jour, ESLint 0 warn, E2E contraste, doc OPT                    |
+| **2.5.13** | 2026-06-11 | OPT poids : audit CI, pipeline médias, cache SW deux étages, polices woff2                               |
+| **2.5.12** | 2026-06-11 | Audit gameplay UX dims 1–10 : Sprint 40L, tutoriel étendu, records locaux, fallback audio                |
+| **2.5.11** | 2026-06-11 | Remédiation audit technique 12 dimensions (qualité, perf, sécurité, a11y, versioning)                    |
+| **2.5.10** | 2026-06-11 | Memorial Trame, profil VERA synthwave, codex icônes pixel, socle visuel meta                             |
+| **2.5.9**  | 2026-06-10 | Expressions cutscene, réactions ROBO/boss, scènes fond PNG, mode narrateur cinématique                   |
+| **2.5.8**  | 2026-06-10 | Accessibilité (daltonien, effets réduits), UI mobile histoire, file narrative                            |
+| **2.5.7**  | 2026-06-10 | Narration enrichie, dialogues boss, cutscenes narration, UI sans accents                                 |
+| **2.5.6**  | 2026-06-10 | Audit gameplay, refactor archi, docs simplifiées                                                         |
+| **2.5.5**  | 2026-06-10 | Correctifs audit : intro Jour 2 554, cutscenes, dev, objectifs, rendu, E2E                               |
+| **2.5.4**  | 2026-06-09 | Carte histoire verticale : visibilité, mondes secrets, découpage modules, tests                          |
+| **2.5.3**  | 2026-06-09 | ROBO restauré, modes masqués, carte histoire, CI factorisée, a11y overlays                               |
+| **2.5.2**  | 2026-06-08 | Audit v2.5.2 : SW sync, E2E offline/gameplay, focus trap tutoriel                                        |
+| **2.5.1**  | 2026-06-07 | Corrections audit : ROBO canvas, portraits cutscene, CSP fonts, versions alignées                        |
+| **2.5.0**  | 2026-06-05 | Mode Architecte, coop, bundle prod, rendu découpé, CI renforcée, couverture étendue                      |
+| **2.4.2**  | 2026-06-05 | Docs minimalistes + tableau d'évolution, tests, debug `?debug=1`, versions SW alignées                   |
+| **2.4.1**  | 2026-06-05 | `moteur.js` découpé en 14 modules, E2E pause/options, ESLint propre                                      |
+| **2.4.0**  | 2026-06-05 | CSS externalisé, CSP, Vitest/ESLint/Prettier, CI deploy, modules météo/reliques                          |
+| **2.3.0**  | 2026-06-04 | Audio, progression, étoiles par biome, E2E Playwright                                                    |
+| **2.2.0**  | 2026-06-04 | `main.js` + `moteur.js`, logique pure, CI, perf particules                                               |
+| **2.1.0**  | 2026-06-04 | Sprint, musique, PWA offline, tests logique, accessibilité                                               |
+| **2.0.0**  | 2026-06-04 | Jeu complet : 7-bag, SRS, hold, FX, Web Audio                                                            |
 
 ---
+
+## [2.12.0] — 2026-12-23
+
+- **Plateau** : le plateau, la réserve et les pièces suivantes étaient flous sur tous les écrans, ordinateur compris. Ils sont dessinés deux fois plus finement. Sous 50 images par seconde, le plateau repasse de lui-même en définition simple.
+- **Choix du monde** : les noms longs passent sur deux lignes et ne se chevauchent plus. L'anneau du monde choisi ne coupe plus son nom. Sur tablette et ordinateur, la fiche ne recouvre plus le titre.
+- **Profil** : tant qu'aucune partie n'est jouée, une seule phrase remplace les graphes vides et les zéros. Les graphes sont nets.
+- **Options** : « ON / OFF » devient « OUI / NON », et « Haptique » devient « Vibrations ». Les boutons ne débordent plus sur petit téléphone.
+- **Fin de partie** : sur téléphone couché, tous les boutons tiennent à l'écran.
 
 ## [2.11.0] — 2026-12-23
 

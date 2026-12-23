@@ -153,7 +153,7 @@ export function basculerOracle() {
 
     if (oracle.actif) {
         btn.classList.add('actif');
-        label.textContent = 'ORACLE : ON';
+        label.textContent = 'ORACLE : OUI';
         afficherTutorielContextuel('oracle');
         import('../ui/infobulles-contexte.js').then(({ proposerInfobulleModeJeu }) =>
             proposerInfobulleModeJeu('oracle')
@@ -167,7 +167,7 @@ export function basculerOracle() {
         }
     } else {
         btn.classList.remove('actif');
-        label.textContent = 'ORACLE : OFF';
+        label.textContent = 'ORACLE : NON';
         if (coopBtn && !modeCoopActif) coopBtn.disabled = false;
         if (desc) {
             desc.textContent =

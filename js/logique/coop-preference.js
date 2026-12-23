@@ -12,11 +12,11 @@ export function appliquerUiPreferenceCoop(actif) {
 
     if (actif) {
         btn?.classList.add('actif');
-        if (label) label.textContent = 'COOP : ON';
+        if (label) label.textContent = 'COOP : OUI';
         if (oracleBtn) oracleBtn.disabled = true;
     } else {
         btn?.classList.remove('actif');
-        if (label) label.textContent = 'COOP : OFF';
+        if (label) label.textContent = 'COOP : NON';
         if (oracleBtn) oracleBtn.disabled = false;
     }
 }

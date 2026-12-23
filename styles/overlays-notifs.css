@@ -184,6 +184,10 @@
     max-width: 28rem;
     line-height: 1.6;
 }
+/* Sans partie jouée, les graphes et les zéros n'apprennent rien. */
+.profil-vide :is(.profil-grille, .profil-stats-chiffrees) {
+    display: none;
+}
 .profil-biome-badge {
     font-family: 'Orbitron', var(--font-stats);
     font-size: var(--typo-stat);

@@ -46,7 +46,7 @@ export async function demarrerPartieCoop(page) {
     await fermerInfobulleContexteSiVisible(page);
     await fermerPanneauDetailSiOuvert(page);
     await basculerCoopDepuisSelection(page);
-    await expect(page.locator('#coop-toggle-label')).toHaveText('COOP : ON');
+    await expect(page.locator('#coop-toggle-label')).toHaveText('COOP : OUI');
     await expect(page.locator('#conteneur-principal-coop')).toBeAttached({ timeout: 10000 });
     await selectionnerBiomeClavier(page);
     await page.evaluate(() => document.getElementById('btn-panneau-detail-jouer')?.click());

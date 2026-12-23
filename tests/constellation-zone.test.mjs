@@ -4,6 +4,7 @@ import {
     calculerZoneConstellation,
     disposerConstellation,
     ficheEnBas,
+    mettreEnPageNom,
 } from '../js/logique/constellation-zone.js';
 
 const NOMBRE_MONDES = 15;
@@ -57,5 +58,47 @@ describe('constellation : disposition des mondes', () => {
                 expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(rayon * 2);
             }
         }
+    });
+});
+
+describe('constellation : noms des mondes', () => {
+    const mesurer = (texte) => texte.length * 9;
+
+    it('garde un nom court sur une ligne', () => {
+        expect(mettreEnPageNom('LE VIDE', 80, mesurer)).toEqual({
+            lignes: ['LE VIDE'],
+            taille: 12,
+        });
+    });
+
+    it('coupe un nom long au meilleur endroit', () => {
+        const { lignes, taille } = mettreEnPageNom('LA TRAME PRIMORDIALE', 100, mesurer);
+        expect(lignes).toEqual(['LA TRAME', 'PRIMORDIALE']);
+        expect(taille).toBe(12);
+    });
+
+    it('rétrécit un mot plus long que sa case', () => {
+        expect(mettreEnPageNom('PRIMORDIALE', 66, mesurer).taille).toBe(8);
+    });
+
+    it.each([
+        [360, 640],
+        [390, 844],
+        [844, 390],
+    ])('en %s × %s, les noms ne se touchent pas et restent à l’écran', (largeur, hauteur) => {
+        const zone = calculerZoneConstellation({
+            largeur,
+            hauteur,
+            haut: 80,
+            bas: 80,
+            panneauOuvert: false,
+        });
+        const { largeurNom, nomsVisibles, positions } = disposerConstellation(NOMBRE_MONDES, zone);
+        for (let i = 1; i < positions.length; i++) {
+            const [a, b] = [positions[i - 1], positions[i]];
+            if (!nomsVisibles || b.x < a.x) continue;
+            expect(b.x - a.x).toBeGreaterThanOrEqual(largeurNom);
+        }
+        for (const { x } of positions) expect(x - largeurNom / 2).toBeGreaterThanOrEqual(0);
     });
 });

@@ -1,3 +1,4 @@
+import { dimensionnerCanvasNet } from '../logique/canvas-net.js';
 import { BIOMES } from '../config/biomes.js';
 import { etat } from '../etat/store-jeu.js';
 import { obtenirCanvas } from '../logique/dom-utils.js';
@@ -15,19 +16,18 @@ import {
     obtenirNoteVera,
 } from './profil-donnees.js';
 
-function dimensionnerCanvasProfil(canvas) {
-    if (!(canvas instanceof HTMLCanvasElement)) return;
-    const parent = canvas.parentElement;
-    if (!parent) return;
+/** Adapte le graphe à sa colonne, puis donne de quoi le dessiner en pixels CSS. */
+function dessinerGraphe(idCanvas, dessiner, contenu) {
+    const canvas = obtenirCanvas(idCanvas);
+    const ctx = canvas?.getContext('2d');
+    const parent = canvas?.parentElement;
+    if (!canvas || !ctx || !parent) return;
     const style = getComputedStyle(parent);
     const paddingX = parseFloat(style.paddingLeft || '0') + parseFloat(style.paddingRight || '0');
     const w = Math.max(200, Math.floor(parent.clientWidth - paddingX));
-    const ratio = canvas.height / canvas.width;
-    const h = Math.max(80, Math.floor(w * ratio));
-    if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w;
-        canvas.height = h;
-    }
+    const h = Math.max(80, Math.floor((w * canvas.height) / canvas.width));
+    dimensionnerCanvasNet(canvas, w, h);
+    dessiner(ctx, w, h, contenu);
 }
 
 function afficherTableauRecordsLocaux() {
@@ -152,28 +152,12 @@ export function afficherProfil() {
 
     afficherTableauRecordsLocaux();
 
-    requestAnimationFrame(() => {
-        const cHeat = obtenirCanvas('canvas-heatmap');
-        const cRythm = obtenirCanvas('canvas-rythme');
-        const cRad = obtenirCanvas('canvas-radar');
-        if (cHeat) dimensionnerCanvasProfil(cHeat);
-        if (cRythm) dimensionnerCanvasProfil(cRythm);
-        if (cRad) dimensionnerCanvasProfil(cRad);
-        const ctxHeat = cHeat?.getContext('2d');
-        const ctxRythm = cRythm?.getContext('2d');
-        const ctxRad = cRad?.getContext('2d');
+    document.querySelector('.profil-contenu')?.classList.toggle('profil-vide', profilVide);
+    if (profilVide) return;
 
-        if (ctxHeat && cHeat) {
-            ctxHeat.clearRect(0, 0, cHeat.width, cHeat.height);
-            dessinerHeatmap(ctxHeat, cHeat.width, cHeat.height, donnees);
-        }
-        if (ctxRythm && cRythm) {
-            ctxRythm.clearRect(0, 0, cRythm.width, cRythm.height);
-            dessinerGrapheRythme(ctxRythm, cRythm.width, cRythm.height, donnees);
-        }
-        if (ctxRad && cRad) {
-            ctxRad.clearRect(0, 0, cRad.width, cRad.height);
-            dessinerRadar(ctxRad, cRad.width, cRad.height, profil);
-        }
+    requestAnimationFrame(() => {
+        dessinerGraphe('canvas-heatmap', dessinerHeatmap, donnees);
+        dessinerGraphe('canvas-rythme', dessinerGrapheRythme, donnees);
+        dessinerGraphe('canvas-radar', dessinerRadar, profil);
     });
 }
