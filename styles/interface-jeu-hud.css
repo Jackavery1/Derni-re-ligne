@@ -134,7 +134,6 @@
 
 /* Mascotte canvas ROBO — palette et panneau fixes, indépendants du biome */
 #section-mascotte {
-    --mascotte-lueur: var(--cyan-mascotte);
     flex-shrink: 0;
     background: var(--fond) !important;
     border-color: color-mix(in srgb, var(--cyan-mascotte) 22%, transparent) !important;

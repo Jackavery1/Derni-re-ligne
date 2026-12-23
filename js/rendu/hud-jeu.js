@@ -1,9 +1,4 @@
-import {
-    chargerNiveauGlobal,
-    chargerBiomeActif,
-    obtenirRecordBiome,
-    sauvegarderRecordBiome,
-} from '../io/progression.js';
+import { chargerNiveauGlobal, chargerBiomeActif, obtenirRecordBiome } from '../io/progression.js';
 import {
     etat,
     obtenirBiomeActif,
@@ -26,10 +21,6 @@ export { obtenirTempsEcoule, formaterTemps };
 export function chargerProgression() {
     definirNiveauGlobal(chargerNiveauGlobal());
     definirBiomeActif(chargerBiomeActif());
-}
-
-export function sauvegarderRecord(score) {
-    return sauvegarderRecordBiome(obtenirBiomeActif(), score, etat.niveau);
 }
 
 export function mettreAJourAffichageRecord() {

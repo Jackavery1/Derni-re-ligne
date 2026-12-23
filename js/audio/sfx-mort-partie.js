@@ -13,8 +13,3 @@ export function jouerSfxMortPartie() {
 export function reinitialiserSfxMortPartie() {
     _sfxMortJoue = false;
 }
-
-/** @internal tests */
-export function _sfxMortPartieDejaJouePourTests() {
-    return _sfxMortJoue;
-}

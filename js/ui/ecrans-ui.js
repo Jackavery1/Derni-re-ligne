@@ -27,7 +27,6 @@ export {
 } from '../rendu/themes-biome.js';
 export {
     chargerProgression,
-    sauvegarderRecord,
     mettreAJourAffichageRecord,
     formaterTemps,
     obtenirTempsEcoule,

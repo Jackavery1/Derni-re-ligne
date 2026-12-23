@@ -22,32 +22,16 @@
 }
 
 /* S'assurer que le contenu existant (portrait + texte) passe au-dessus */
-.cutscene-contenu,
-.cutscene-nom,
-#canvas-cutscene-portrait,
-.histoire-cutscene-lignes,
 .cutscene-controles,
-.cutscene-portrait-zone,
-.cutscene-texte-zone,
-.cutscene-lignes,
 .cutscene-progress {
     position: relative;
     z-index: 2;
-}
-
-.cutscene-fond-overlay {
-    z-index: 1;
 }
 
 #ecran-histoire-cutscene:has(.cutscene-bg-canvas),
 #ecran-histoire-cutscene.cutscene-scene-image {
     background: transparent !important;
     animation: none;
-}
-
-#ecran-histoire-cutscene:has(.cutscene-bg-canvas) .cutscene-fond-overlay,
-#ecran-histoire-cutscene.cutscene-scene-image .cutscene-fond-overlay {
-    background: transparent !important;
 }
 
 #ecran-histoire-cutscene.ecran.actif {

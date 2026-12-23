@@ -140,14 +140,6 @@
     animation-delay: 1.05s;
 }
 
-.menu-titre-2 {
-    font-size: clamp(2.2rem, 11vw, 4.5rem);
-    color: var(--rose);
-    letter-spacing: 4px;
-    line-height: 1;
-    animation: pulseLueur 2.5s ease-in-out infinite 0.6s;
-}
-
 .menu-titre-dl {
     font-family: var(--font-logo);
     display: flex;
@@ -164,10 +156,6 @@
         0 0 14px var(--cyan),
         0 0 35px var(--rgba-0-245-255-0-4);
     animation: pulseLueur 2.5s ease-in-out infinite 0.4s;
-}
-
-.menu-titre-sous {
-    display: none;
 }
 
 /* Affichage du record */
@@ -188,11 +176,6 @@
     color: var(--texte-dim);
     letter-spacing: 3px;
 }
-.menu-record-valeur {
-    font-size: var(--taille-titre-md);
-    color: var(--jaune);
-    text-shadow: 0 0 10px var(--jaune);
-}
 
 /* Bouton JOUER — plus proéminent */
 .bouton-jouer {
@@ -200,13 +183,6 @@
     padding: 18px 48px !important;
     letter-spacing: 5px;
     animation: pulseBordureJouer 3s ease-in-out infinite;
-}
-
-.menu-modes {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    justify-content: center;
 }
 
 .bouton-mode {

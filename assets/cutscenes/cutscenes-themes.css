@@ -6,15 +6,6 @@
         var(--contraste-fond) 100%
     );
 }
-#ecran-histoire-cutscene[data-personnage='robo'] .cutscene-fond-overlay {
-    background: repeating-linear-gradient(
-        0deg,
-        transparent 0px,
-        transparent 3px,
-        var(--rgba-0-245-255-0-015) 3px,
-        var(--rgba-0-245-255-0-015) 4px
-    );
-}
 
 #ecran-histoire-cutscene[data-personnage='vera'] {
     background: radial-gradient(
@@ -24,54 +15,13 @@
         var(--contraste-fond) 100%
     );
 }
-#ecran-histoire-cutscene[data-personnage='vera'] .cutscene-fond-overlay {
-    background: radial-gradient(ellipse at 80% 20%, var(--rgba-255-0-110-0-08) 0%, transparent 60%);
-}
 
 #ecran-histoire-cutscene[data-personnage='distorsion'] {
     background: var(--contraste-fond);
 }
-#ecran-histoire-cutscene[data-personnage='distorsion'] .cutscene-fond-overlay {
-    background: radial-gradient(
-        ellipse at 50% 50%,
-        var(--rgba-180-0-255-0-1) 0%,
-        var(--rgba-255-0-110-0-05) 50%,
-        transparent 80%
-    );
-    animation: distorsion-fond-cycle 5s linear infinite;
-}
-
-@keyframes distorsion-fond-cycle {
-    0%,
-    88%,
-    100% {
-        filter: none;
-    }
-    89% {
-        filter: hue-rotate(120deg) brightness(1.2);
-    }
-    90% {
-        filter: hue-rotate(0deg);
-    }
-    91% {
-        filter: hue-rotate(240deg);
-    }
-    92% {
-        filter: none;
-    }
-}
 
 #ecran-histoire-cutscene[data-personnage='systeme'] {
     background: var(--cutscene-fond-systeme);
-}
-#ecran-histoire-cutscene[data-personnage='systeme'] .cutscene-fond-overlay {
-    background: repeating-linear-gradient(
-        0deg,
-        transparent 0px,
-        transparent 2px,
-        var(--rgba-0-255-68-0-02) 2px,
-        var(--rgba-0-255-68-0-02) 3px
-    );
 }
 
 #ecran-histoire-cutscene[data-personnage='narrateur'],
@@ -79,62 +29,4 @@
 #ecran-histoire-cutscene[data-personnage='archiviste'],
 #ecran-histoire-cutscene[data-personnage='avantgarde'] {
     background: var(--cutscene-fond-narrateur);
-}
-
-.cutscene-portrait-zone {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    min-height: 120px;
-}
-
-.cutscene-canvas-portrait {
-    width: 96px;
-    height: 96px;
-    border: 1px solid var(--portrait-couleur, var(--rgba-255-255-255-0-2));
-    border-radius: 4px;
-    box-shadow: 0 0 12px var(--portrait-couleur, var(--rgba-255-255-255-0-1));
-    transition:
-        border-color 0.4s ease,
-        box-shadow 0.4s ease;
-}
-
-.cutscene-nom {
-    font-family: var(--font-stats);
-    font-size: var(--typo-ui-mini);
-    letter-spacing: 3px;
-    color: var(--portrait-couleur, var(--rgba-255-255-255-0-6));
-    text-shadow: 0 0 8px var(--portrait-couleur, transparent);
-    text-transform: uppercase;
-    min-height: 16px;
-    transition: color 0.4s ease;
-}
-
-.cutscene-nom-italic {
-    font-style: italic;
-}
-
-.cutscene-nom-glitch {
-    animation: glitch-nom 4s infinite;
-}
-@keyframes glitch-nom {
-    0%,
-    90%,
-    100% {
-        text-shadow: 0 0 8px var(--violet);
-        transform: translateX(0);
-    }
-    91% {
-        transform: translateX(3px);
-        text-shadow:
-            2px 0 var(--cyan),
-            -2px 0 var(--rose);
-    }
-    92% {
-        transform: translateX(-2px);
-    }
-    93% {
-        transform: translateX(0);
-    }
 }

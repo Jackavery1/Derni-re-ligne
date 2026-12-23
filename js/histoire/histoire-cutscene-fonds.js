@@ -162,10 +162,6 @@ export function stopFondCutscene() {
     }
 }
 
-export function estFondCutsceneActif() {
-    return _rafBg != null;
-}
-
 export function obtenirSceneCutsceneActive() {
     return _sceneIdCourante;
 }

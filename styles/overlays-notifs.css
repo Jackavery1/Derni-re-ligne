@@ -92,16 +92,6 @@
     letter-spacing: 1px;
 }
 
-.bouton-achievements {
-    font-size: var(--typo-ui-caption);
-    padding: calc(var(--space-2) + 2px) calc(var(--space-4) + 4px);
-}
-
-.bouton-profil {
-    font-size: var(--typo-ui-compact);
-    padding: var(--space-2) var(--space-4);
-}
-
 .profil-contenu {
     display: grid;
     grid-template-columns: 1fr;

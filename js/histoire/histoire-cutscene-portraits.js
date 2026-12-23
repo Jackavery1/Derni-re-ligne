@@ -26,22 +26,12 @@ const GARDIENS_EN_FACE = new Set(['brasier', 'sentinelle', 'archiviste', 'avantg
 
 let _personnageGauche = null;
 let _personnageDroite = null;
-let _personnageParlant = 'narrateur';
 let _rafPortraits = null;
 let _dernierIndexLigne = -1;
-
-export function obtenirPersonnageParlantCutscene() {
-    return _personnageParlant;
-}
-
-export function definirPersonnageParlantCutscene(personnageId) {
-    _personnageParlant = personnageId;
-}
 
 export function reinitPortraitsCutscene() {
     _personnageGauche = null;
     _personnageDroite = null;
-    _personnageParlant = 'narrateur';
     _dernierIndexLigne = -1;
     reinitExpressionsCutscene();
 }

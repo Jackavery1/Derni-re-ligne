@@ -52,18 +52,6 @@
         0 0 18px var(--rgba-0-221-200-0-16),
         inset 0 0 24px var(--rgba-0-0-0-0-45);
 }
-.panneau-meta--accent-magenta {
-    border-color: var(--rgba-255-45-120-0-5);
-    box-shadow:
-        0 0 18px var(--rgba-255-45-120-0-16),
-        inset 0 0 24px var(--rgba-0-0-0-0-45);
-}
-.panneau-meta--accent-or {
-    border-color: var(--rgba-255-187-68-0-5);
-    box-shadow:
-        0 0 18px var(--rgba-255-187-68-0-16),
-        inset 0 0 24px var(--rgba-0-0-0-0-45);
-}
 
 /* Boutons UI globaux */
 .bouton {

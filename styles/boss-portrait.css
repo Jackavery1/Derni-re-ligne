@@ -32,7 +32,6 @@
         font-size: clamp(11px, 2.8vw, 0.7rem);
     }
 
-    .sel-biome-nom,
     .histoire-detail-nom {
         font-size: var(--typo-ui-mini);
     }
@@ -256,14 +255,4 @@
     margin: var(--space-2) auto 0;
     line-height: 1.5;
     letter-spacing: 0.5px;
-}
-
-#indicateur-boss-attaque {
-    padding: 5px 3px;
-    text-align: center;
-    border: 1px solid var(--rgba-255-0-110-0-3);
-    font-size: var(--typo-hud-micro);
-    letter-spacing: 1px;
-    color: var(--rose);
-    background: var(--rgba-255-0-110-0-04);
 }

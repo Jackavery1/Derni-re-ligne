@@ -45,12 +45,6 @@ export const ECRANS_CHARGEMENT_DIFFERE = [
     ECRANS.HISTOIRE_MAP,
 ];
 
-/** Ordre de chargement des fragments HTML (source unique pour charger-ecrans et SW). */
-export const LISTE_ECRANS_CHARGEMENT = [
-    ...ECRANS_CHARGEMENT_IMMEDIAT,
-    ...ECRANS_CHARGEMENT_DIFFERE,
-];
-
 /** @type {Partial<Record<IdEcran, string[]>>} */
 export const FRAGMENTS_REQUIS_PAR_ECRAN = {
     [ECRANS.ACHIEVEMENTS]: [ECRANS.ACHIEVEMENTS],

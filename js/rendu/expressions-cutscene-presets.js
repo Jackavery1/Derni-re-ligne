@@ -99,10 +99,3 @@ export const PRESETS_SYSTEME = {
     triste: { alerte: false, clignotement: 0.6 },
     gene: { alerte: false, clignotement: 1.6 },
 };
-
-export const PRESETS_FALLBACK = {
-    veraNeutre: PRESETS_VERA.neutre,
-    distorsionMenacante: PRESETS_DISTORSION.menacante,
-    bossCalme: PRESETS_BOSS.calme,
-    systemeNeutre: PRESETS_SYSTEME.neutre,
-};

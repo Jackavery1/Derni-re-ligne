@@ -162,25 +162,6 @@
     margin-top: var(--space-2);
 }
 
-.objectif-echec-titre {
-    font-family: var(--font-titre);
-    font-size: var(--typo-ui-caption);
-    color: var(--rose);
-    margin: 0 0 var(--space-5);
-    line-height: 1.8;
-}
-
-.objectif-echec-actions {
-    display: flex;
-    flex-direction: column;
-    gap: calc(var(--space-2) + 2px);
-}
-
-.objectif-btn-secondaire {
-    background: transparent;
-    border-color: var(--rgba-255-255-255-0-2);
-}
-
 #section-objectifs-histoire {
     flex-direction: column;
     gap: calc(var(--space-1) + 2px);

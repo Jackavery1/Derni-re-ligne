@@ -67,12 +67,6 @@ function reconstruireCacheBlocs(w, h) {
     cacheBlocsCle = calculerClePlateauVerrouille();
 }
 
-/** Visible en tests uniquement. */
-export function _invaliderCacheBlocsVerrouilles() {
-    cacheBlocs = null;
-    cacheBlocsCle = '';
-}
-
 export function dessinerBlocsVerrouilles() {
     const ctx = obtenirCtx();
     const canvas = obtenirCanvasPlateau();

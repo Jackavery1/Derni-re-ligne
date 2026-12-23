@@ -2,9 +2,7 @@
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { MONDES_CAMPAGNE_PRINCIPALE } from './etats-histoire.mjs';
 import { ETAT_D9_PARTIE1, ETAT_D9_PARTIE2 } from './etats-histoire-campagne-d9.mjs';
-import { ouvrirCarteHistoire } from './helpers-histoire.mjs';
 import { parcourirFluxPostVictoireAvecAssertions } from './helpers-narratif-flux-post.mjs';
 
 const BASE_OPTIONS_CAMPAGNE = {
@@ -138,21 +136,4 @@ export async function parcourirMondesCampagneNarratif(
     for (const mondeId of mondes) {
         await victoireMondeAvecNarratif(page, mondeId, options);
     }
-}
-
-/**
- * Campagne principale + secrets avec narratif post-victoire (audit D9).
- * @param {import('@playwright/test').Page} page
- * @param {object} etatDepart
- */
-export async function parcourirCampagneFinSecreteNarratif(page, etatDepart) {
-    await ouvrirCarteHistoire(page, etatDepart);
-    await parcourirMondesCampagneNarratif(page, MONDES_CAMPAGNE_PRINCIPALE, OPTIONS_CAMPAGNE_D9);
-    await victoireMondeAvecNarratif(page, 'monde_miroir', OPTIONS_CAMPAGNE_JALON);
-    await preparerConditionsTrameOrganiques(page);
-    await parcourirMondesCampagneNarratif(
-        page,
-        ['monde_trame', 'monde_finale'],
-        OPTIONS_CAMPAGNE_JALON
-    );
 }

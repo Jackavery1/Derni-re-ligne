@@ -18,9 +18,6 @@ export const MONDES_CAMPAGNE_PRINCIPALE = [
     'monde_boss_4',
 ];
 
-/** Mondes secrets menant à la fin secrète (après campagne principale). */
-export const MONDES_SECRETS_FIN_SECRETE = ['monde_miroir', 'monde_trame', 'monde_finale'];
-
 /** État histoire minimal pour débloquer le mode libre (Chapitre I complété). */
 export const ETAT_DEBLOCAGE_MONDE_LIBRE = {
     chapitreActuel: 'chapitre_2',

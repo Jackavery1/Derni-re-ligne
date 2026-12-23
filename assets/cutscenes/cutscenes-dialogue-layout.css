@@ -135,7 +135,6 @@
     display: none;
 }
 
-#ecran-histoire-cutscene.mode-narrateur .cutscene-texte-narrateur-cinematique,
 #ecran-histoire-cutscene.mode-narrateur #texte-dialogue-cutscene {
     font-family: var(--font-ui, 'Rajdhani', sans-serif);
     font-size: clamp(1.15rem, var(--typo-narratif, 1.4rem), 1.85rem);
@@ -183,11 +182,4 @@ body.effets-reduits #ecran-histoire-cutscene.mode-narrateur .letterbox-bas {
 #ecran-histoire-cutscene .cutscene-controles {
     justify-self: center;
     grid-column: 2;
-}
-
-.cutscene-fond-overlay {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    transition: opacity 0.6s ease;
 }

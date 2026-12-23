@@ -44,82 +44,6 @@
     letter-spacing: 3px;
     margin-top: 6px;
 }
-.sel-panneau-backdrop {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 3;
-    pointer-events: auto;
-    background: var(--rgba-0-0-12-0-45);
-}
-.sel-panneau-backdrop:not(.element-masque) {
-    display: block;
-}
-#sel-info-biome {
-    --accent-carte: var(--cyan);
-    position: fixed;
-    z-index: 4;
-    pointer-events: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: var(--space-3);
-    padding: calc(var(--space-4) + 4px) calc(var(--space-4) + 2px) var(--space-5);
-    text-align: left;
-    overflow-y: auto;
-    scrollbar-width: thin;
-    transition: transform 250ms ease;
-}
-#sel-info-biome.element-masque {
-    display: none !important;
-}
-.sel-biome-entete {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    width: 100%;
-}
-.sel-biome-icone {
-    display: block;
-    width: 48px;
-    height: 48px;
-    flex-shrink: 0;
-    image-rendering: pixelated;
-}
-.sel-biome-nom,
-#sel-biome-nom {
-    font-family: var(--font-titre);
-    font-size: var(--typo-nom-carte);
-    color: var(--accent-carte);
-    letter-spacing: 2px;
-    line-height: 1.35;
-    text-align: left;
-}
-.sel-biome-record,
-#sel-biome-record {
-    font-family: 'Orbitron', var(--font-stats);
-    font-size: var(--typo-stat);
-    color: var(--texte-dim);
-    letter-spacing: 1px;
-    width: 100%;
-}
-.sel-biome-statut,
-#sel-biome-statut {
-    font-family: 'Rajdhani', var(--font-ui);
-    font-size: var(--typo-corps);
-    color: var(--texte-dim);
-    letter-spacing: 0.5px;
-    width: 100%;
-}
-.sel-btn-histoire {
-    width: 100%;
-    margin-bottom: 8px;
-}
-
-.sel-btn-jouer {
-    width: 100%;
-    margin-top: 4px;
-}
 .sel-retour {
     align-self: flex-start;
 }
@@ -199,24 +123,6 @@ body:has(#sel-barre-modes:not(.element-masque)) .panneau-detail-corps {
     margin-bottom: 8px;
 }
 
-@media (min-width: 769px) {
-    #sel-info-biome {
-        top: 0;
-        right: 0;
-        bottom: 0;
-        width: min(380px, 92vw);
-        max-height: none;
-        transform: translateX(100%);
-        border-radius: 0;
-    }
-    #sel-info-biome.sel-panneau--visible {
-        transform: translateX(0);
-    }
-    .sel-panneau-backdrop {
-        display: none !important;
-    }
-}
-
 @media (max-width: 768px) {
     .sel-biome-picker {
         display: block;
@@ -258,8 +164,4 @@ body:has(#sel-barre-modes:not(.element-masque)) .panneau-detail-corps {
     .panneau-detail-corps--ouvert {
         transform: translateY(0);
     }
-}
-
-body.effets-reduits #sel-info-biome {
-    transition: none;
 }

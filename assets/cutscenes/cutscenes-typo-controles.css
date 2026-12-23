@@ -1,34 +1,3 @@
-.cutscene-texte-zone {
-    max-width: min(700px, 88vw);
-    width: 100%;
-    min-height: 120px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-}
-
-.cutscene-lignes {
-    width: 100%;
-    text-align: center;
-}
-
-.histoire-cutscene-ligne {
-    animation: cutscene-ligne-in 0.3s ease forwards;
-    line-height: 1.8;
-}
-@keyframes cutscene-ligne-in {
-    from {
-        opacity: 0;
-        transform: translateY(6px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
 .cutscene-police-pixel {
     font-family: var(--font-titre);
     font-size: var(--typo-ui-compact);

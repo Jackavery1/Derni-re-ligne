@@ -218,15 +218,6 @@ export function demarrerBoucleRobo() {
     _synchroniserAbonnementBoucle();
 }
 
-export function arreterBoucleRobo() {
-    if (_boucleAbonnee) {
-        desabonnerBoucleMenuUnifiee(_boucle);
-        _boucleAbonnee = false;
-    }
-    _observateurVisibilite?.disconnect();
-    _observateurVisibilite = null;
-}
-
 function _boucle(timestamp) {
     if (!_canvas) return;
     if (!_mascotteVisible()) {

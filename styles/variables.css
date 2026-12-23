@@ -33,7 +33,6 @@
     --gris-moyen: #aaa;
     --gris-texte-dim: #999;
     --gris-bordure: #444444;
-    --gris-bordure-sombre: #aaaaaa;
     --orange-clair: #ffaa44;
     --biome-vide-bordure: #4a3848;
     --biome-lave-bordure: #cd6839;
@@ -144,7 +143,6 @@
     --menu-danger-ombre: color-mix(in srgb, var(--rose-ui) 25%, transparent);
 
     --police: var(--font-ui);
-    --police-ui: var(--font-ui);
 
     /* ===== FONTS ===== */
     /* Pixel : logo uniquement (la police rétrécit les capitales accentuées) */
@@ -155,12 +153,9 @@
     --font-narratif: 'Crimson Pro', Georgia, 'Times New Roman', serif;
 
     /* ===== TAILLES TYPOGRAPHIQUES ===== */
-    --taille-titre-xl: clamp(16px, 2.5vw, 28px);
-    --taille-titre-lg: clamp(15px, 1.8vw, 22px);
     --taille-titre-md: clamp(14px, 1.2vw, 17px);
     --taille-stats-lg: clamp(15px, 1.5vw, 20px);
     --taille-stats-md: clamp(13px, 1.2vw, 16px);
-    --taille-ui-lg: clamp(17px, 1.6vw, 21px);
     --taille-ui-md: clamp(15px, 1.3vw, 18px);
     --taille-narratif: clamp(17px, 1.5vw, 21px);
     --typo-titre-ecran: clamp(1.6rem, 3.5vw, 2.6rem);

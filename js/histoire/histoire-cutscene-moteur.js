@@ -9,10 +9,7 @@ import {
     estLigneNarration,
     obtenirElTexteLigneCourante,
 } from './histoire-cutscene-ui.js';
-import {
-    mettreAJourPortraitsCutscene,
-    definirPersonnageParlantCutscene,
-} from './histoire-cutscene-portraits.js';
+import { mettreAJourPortraitsCutscene } from './histoire-cutscene-portraits.js';
 import {
     typewriterEstActif,
     arreterMachineAEcrire,
@@ -212,7 +209,6 @@ export function afficherProchaineLigneCutscene(session) {
     });
     if (!prep) return;
 
-    definirPersonnageParlantCutscene(personnageId);
     appliquerFondPersonnageEcran(personnageId);
     session.appliquerFondPourLigne(personnageId);
 

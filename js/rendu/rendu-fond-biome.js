@@ -64,11 +64,6 @@ export function initialiserFondBiomeBus() {
     ecouter('fond-biome:arreter', () => arreterFondBiome());
 }
 
-/** @internal tests */
-export function _reinitialiserFondBiomeBusPourTests() {
-    _busInitialise = false;
-}
-
 export function invaliderCacheFond() {
     _couche = null;
     _biomeCourant = null;
