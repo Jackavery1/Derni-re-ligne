@@ -76,6 +76,13 @@ describe('cadence', () => {
         expect(canvas.width).toBe(600);
     });
 
+    it('repart de zéro après une pause', () => {
+        animer(50, 45);
+        temps += 2000;
+        animer(50, 45);
+        expect(canvas.width).toBe(600);
+    });
+
     it('ignore un second appel dans la même image', () => {
         for (let i = 0; i < 100; i++) {
             temps += 50;

@@ -60,6 +60,7 @@ export function surveillerCadence(canvas, timestamp) {
     if (ecart < 0 || ecart > PAUSE_MS) {
         duree = 0;
         images = 0;
+        seriesLentes = 0;
         return;
     }
     duree += ecart;
