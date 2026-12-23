@@ -69,6 +69,11 @@ vi.mock('../js/achievements.js', () => ({
     verifierAchievements: vi.fn(),
 }));
 
+// Chargé en différé après une défaite : hors sujet ici, et l'import finissait après les tests.
+vi.mock('../js/histoire/histoire-manager-ui.js', () => ({
+    afficherBoutonCarteGameOver: vi.fn(),
+}));
+
 vi.mock('../js/histoire/histoire-etat.js', () => ({
     obtenirEtatHistoirePersiste: vi.fn(),
     persisterEtatHistoire: vi.fn(),

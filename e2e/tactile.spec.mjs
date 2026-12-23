@@ -3,6 +3,9 @@ import { test, expect } from '@playwright/test';
 import { ETAT_DEBLOCAGE_META_RAPIDE } from './helpers.mjs';
 import { preparerPageSansSw, attendreApplicationPrete } from './helpers-page.mjs';
 
+/** Entièrement visible, à l'arrondi du navigateur près (0,9999999 sur un plateau mis à l'échelle). */
+const VISIBLE = 0.999;
+
 test.describe.configure({ mode: 'parallel' });
 
 const APPAREILS = [
@@ -70,7 +73,9 @@ for (const { nom, viewport, cotes } of APPAREILS) {
             const suffixe = cotes ? '-p' : '';
 
             for (const action of ['gauche', 'droite', 'bas', 'rotation', 'rotation-ccw']) {
-                await expect(page.locator(`#btn-${action}${suffixe}`)).toBeInViewport({ ratio: 1 });
+                await expect(page.locator(`#btn-${action}${suffixe}`)).toBeInViewport({
+                    ratio: VISIBLE,
+                });
             }
 
             const depart = await colonne(page);
@@ -135,9 +140,9 @@ for (const { nom, viewport, cotes } of APPAREILS) {
             const avantJ2 = await colonneCoop(page, 'j2');
             await toucher(page, '#ccj2-droite');
             expect(await colonneCoop(page, 'j2')).toBe(avantJ2 + 1);
-            await expect(page.locator('#canvas-plateau')).toBeInViewport({ ratio: 1 });
+            await expect(page.locator('#canvas-plateau')).toBeInViewport({ ratio: VISIBLE });
             for (const id of ['ccj1-gauche', 'ccj1-pass', 'ccj2-gauche', 'ccj2-pass']) {
-                await expect(page.locator(`#${id}`)).toBeInViewport({ ratio: 1 });
+                await expect(page.locator(`#${id}`)).toBeInViewport({ ratio: VISIBLE });
             }
             await toucher(page, '#btn-pause-coop-mobile');
             await expect(page.locator('#ecran-pause-coop')).toHaveClass(/actif/);
