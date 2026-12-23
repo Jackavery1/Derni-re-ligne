@@ -61,7 +61,12 @@ function messageVide(ctx2d, w, h, texte) {
 
 export function dessinerHeatmap(ctx2d, w, h, donnees) {
     if (donnees.timestampsVerrou.length === 0) {
-        messageVide(ctx2d, w, h, 'Données insuffisantes. Joue, et la Trame apprendra qui tu es.');
+        messageVide(
+            ctx2d,
+            w,
+            h,
+            'Données insuffisantes. Jouez, et la Trame apprendra qui vous êtes.'
+        );
         return;
     }
 
@@ -110,7 +115,12 @@ export function dessinerHeatmap(ctx2d, w, h, donnees) {
 export function dessinerGrapheRythme(ctx2d, w, h, donnees) {
     const ts = donnees.timestampsVerrou;
     if (ts.length === 0) {
-        messageVide(ctx2d, w, h, 'Données insuffisantes. Joue, et la Trame apprendra qui tu es.');
+        messageVide(
+            ctx2d,
+            w,
+            h,
+            'Données insuffisantes. Jouez, et la Trame apprendra qui vous êtes.'
+        );
         return;
     }
     if (ts.length < 2) {
@@ -214,7 +224,12 @@ export function dessinerGrapheRythme(ctx2d, w, h, donnees) {
 
 export function dessinerRadar(ctx2d, w, h, profil) {
     if (!profil) {
-        messageVide(ctx2d, w, h, 'Données insuffisantes. Joue, et la Trame apprendra qui tu es.');
+        messageVide(
+            ctx2d,
+            w,
+            h,
+            'Données insuffisantes. Jouez, et la Trame apprendra qui vous êtes.'
+        );
         return;
     }
 

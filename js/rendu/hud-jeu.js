@@ -15,6 +15,7 @@ import { obtenirSuiviDifficulte } from '../logique/gestionnaire-difficulte.js';
 import { obtenirScoreAffiche } from '../logique/oracle-jeu.js';
 import { obtenirTempsEcoule } from '../logique/temps-partie.js';
 import { formaterTemps } from '../logique/formatage.js';
+import { objectifLignesLibre } from '../logique/objectif-libre.js';
 
 export { obtenirTempsEcoule, formaterTemps };
 
@@ -52,7 +53,7 @@ export function rafraichirStats() {
         if (!el) continue;
         el.textContent = valeur;
         if (id === 'affichage-niveau' && suiviHistoire?.actif) {
-            el.title = 'Palier de vitesse de chute (1 = lent, 14 = rapide)';
+            el.title = 'Palier de vitesse de chute (1 = lent, 20 = très rapide)';
         }
         el.classList.remove('anime');
         void el.offsetWidth;
@@ -71,12 +72,15 @@ export function rafraichirStats() {
     const lignesRestantes = modNiveau === 0 ? lignesParNiveau : lignesParNiveau - modNiveau;
     const suiviLignes =
         suiviHistoire?.actif && !suiviHistoire.boss && !suiviHistoire.zen ? suiviHistoire : null;
+    const objectifLibre = objectifLignesLibre();
     const elRestant = document.getElementById('affichage-restant');
     if (elRestant) {
         if (modeHistoireEnCours()) {
             elRestant.textContent = suiviLignes
                 ? `${suiviLignes.lignesEffacees} / ${suiviLignes.lignesObjectif} LIGNES`
                 : '';
+        } else if (objectifLibre > 0) {
+            elRestant.textContent = `${Math.min(etat.lignes, objectifLibre)} / ${objectifLibre} LIGNES`;
         } else {
             elRestant.textContent = `${lignesRestantes} ▸ NIV.${etat.niveau + 1}`;
         }
@@ -89,6 +93,9 @@ export function rafraichirStats() {
                 ? suiviLignes.lignesEffacees / Math.max(1, suiviLignes.lignesObjectif)
                 : 0;
             elBarre.style.setProperty('--barre-progression-pct', `${Math.min(100, part * 100)}%`);
+        } else if (objectifLibre > 0) {
+            const part = Math.min(1, etat.lignes / objectifLibre);
+            elBarre.style.setProperty('--barre-progression-pct', `${part * 100}%`);
         } else {
             elBarre.style.setProperty(
                 '--barre-progression-pct',

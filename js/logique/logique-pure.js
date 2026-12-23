@@ -9,12 +9,6 @@ export function remplirSac() {
     return sac;
 }
 
-export function verifierSacValide(sac) {
-    if (sac.length !== 7) return false;
-    const types = new Set(sac);
-    return types.size === 7;
-}
-
 export function obtenirEssaisKick(type, rotationActuelle, rotationCible) {
     if (type === 'O') return [[0, 0]];
     const table = type === 'I' ? TABLE_KICK_I : TABLE_KICK_STANDARD;
@@ -36,14 +30,6 @@ export function estPositionValidePlateau(plateau, piece, forme, dx = 0, dy = 0) 
         }
     }
     return true;
-}
-
-export function compterLignesCompletes(plateau) {
-    let n = 0;
-    for (let l = 0; l < CONFIG.lignes; l++) {
-        if (plateau[l].every((c) => c !== 0)) n++;
-    }
-    return n;
 }
 
 /**
@@ -161,15 +147,4 @@ export function calculerPointsLignes(nbLignes, niveau) {
 /** @param {number} lignes @returns {number} */
 export function calculerNiveauDepuisLignes(lignes) {
     return Math.floor(lignes / CONFIG.lignesParNiveau) + 1;
-}
-
-/**
- * @param {(number | string)[][]} plateau
- * @param {{ x: number, y: number }} piece
- * @param {number[][]} forme
- * @param {number} [dx]
- * @param {number} [dy]
- */
-export function estPositionValideAvecForme(plateau, piece, forme, dx = 0, dy = 0) {
-    return estPositionValidePlateau(plateau, piece, forme, dx, dy);
 }

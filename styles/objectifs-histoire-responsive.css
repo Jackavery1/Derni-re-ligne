@@ -16,7 +16,7 @@
     }
 
     .objectif-chapitre {
-        font-size: clamp(11px, 2.8vw, 0.75rem);
+        font-size: clamp(12px, 2.8vw, 0.75rem);
         letter-spacing: 2px;
     }
 

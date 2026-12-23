@@ -18,7 +18,7 @@ import { definirActionsGestes } from './gestes-plateau.js';
 import { attacherRepetitionBouton } from './input-repetition.js';
 
 function archiPeutRecevoirInput() {
-    return archi.actif && archi.estEnCours && !archi.estEnPause;
+    return archi.actif && archi.estEnCours && !archi.estEnPause && !!archi.pieceActuelle;
 }
 
 function archiDeplacerGauche() {

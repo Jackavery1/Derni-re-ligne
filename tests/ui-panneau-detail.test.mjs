@@ -144,10 +144,10 @@ describe('ui-panneau-detail', () => {
     });
 
     it('ouvre et ferme le panneau', () => {
-        const { ouvrirPanneauDetail, fermerPanneauDetail, panneauDetailEstOuvert } =
+        const { ouvrirPanneauDetail, fermerPanneauDetail, obtenirPanneauDetailId } =
             globalThis.__panneauDetail;
 
-        expect(panneauDetailEstOuvert()).toBe(false);
+        expect(obtenirPanneauDetailId()).toBeNull();
         ouvrirPanneauDetail({
             id: 'test_a',
             accent: '#ff6a00',
@@ -156,20 +156,20 @@ describe('ui-panneau-detail', () => {
             description: 'Lore de test.',
             typoDescription: 'ui',
         });
-        expect(panneauDetailEstOuvert()).toBe(true);
+        expect(obtenirPanneauDetailId()).not.toBeNull();
         expect(noeuds.get('panneau-detail-titre')?.textContent).toContain('INFERNO');
 
         fermerPanneauDetail();
-        expect(panneauDetailEstOuvert()).toBe(false);
+        expect(obtenirPanneauDetailId()).toBeNull();
         expect(noeuds.get('panneau-detail')?.classList.contains('element-masque')).toBe(true);
     });
 
     it('toggle sur le meme id', () => {
-        const { ouvrirPanneauDetail, panneauDetailEstOuvert } = globalThis.__panneauDetail;
+        const { ouvrirPanneauDetail, obtenirPanneauDetailId } = globalThis.__panneauDetail;
         ouvrirPanneauDetail({ id: 'test_b', accent: '#00ddc8', titre: 'ABYSSES' });
-        expect(panneauDetailEstOuvert()).toBe(true);
+        expect(obtenirPanneauDetailId()).not.toBeNull();
         ouvrirPanneauDetail({ id: 'test_b', accent: '#00ddc8', titre: 'ABYSSES' });
-        expect(panneauDetailEstOuvert()).toBe(false);
+        expect(obtenirPanneauDetailId()).toBeNull();
     });
 
     it('masque le lore si verrouille', () => {

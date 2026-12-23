@@ -1,15 +1,44 @@
 <div id="conteneur-principal-coop" class="element-masque">
-    <button
-        id="btn-pause-coop-mobile"
-        class="btn-pause-coop-mobile"
-        type="button"
-        aria-label="Mettre la partie coop en pause"
-    >
-        ⏸ PAUSE
-    </button>
+    <div class="coop-bandeau">
+        <div class="coop-bandeau-joueur j1-badge" aria-hidden="true">
+            <div class="coop-bandeau-piece">
+                <span>RÉS.</span>
+                <canvas data-coop-apercu="reserve-j1" width="104" height="72"></canvas>
+            </div>
+            <div class="coop-bandeau-piece">
+                <span>SUIV.</span>
+                <canvas data-coop-apercu="suivante-j1" width="104" height="72"></canvas>
+            </div>
+        </div>
+        <div class="coop-bandeau-centre">
+            <button
+                id="btn-pause-coop-mobile"
+                class="btn-pause-coop-mobile"
+                type="button"
+                aria-label="PAUSE : mettre la partie coop en pause"
+            >
+                ⏸ PAUSE
+            </button>
+            <span class="coop-bandeau-score">
+                <strong id="coop-bandeau-score">0</strong>
+                <span id="coop-bandeau-niveau">NIV. 1</span>
+            </span>
+        </div>
+        <div class="coop-bandeau-joueur j2-badge" aria-hidden="true">
+            <div class="coop-bandeau-piece">
+                <span>SUIV.</span>
+                <canvas data-coop-apercu="suivante-j2" width="104" height="72"></canvas>
+            </div>
+            <div class="coop-bandeau-piece">
+                <span>RÉS.</span>
+                <canvas data-coop-apercu="reserve-j2" width="104" height="72"></canvas>
+            </div>
+        </div>
+    </div>
     <div id="interface-echelle-coop">
+        <h1 class="sr-only">Partie en coop</h1>
         <div id="interface-jeu-coop">
-            <aside class="panneau panneau-coop panneau-j1">
+            <aside class="panneau panneau-coop panneau-j1" aria-label="Joueur 1">
                 <div class="section coop-joueur-badge j1-badge">
                     <span>◀ J1</span>
                 </div>
@@ -23,7 +52,7 @@
                     ></canvas>
                 </div>
                 <div class="section">
-                    <div class="section-titre">NEXT</div>
+                    <div class="section-titre">SUIVANT</div>
                     <canvas
                         id="canvas-coop-preview-j1"
                         class="canvas-preview"
@@ -52,7 +81,7 @@
                 </div>
             </aside>
 
-            <main id="zone-jeu-coop">
+            <div id="zone-jeu-coop">
                 <div
                     id="coop-synchro-hud"
                     class="coop-synchro-hud element-masque"
@@ -66,9 +95,9 @@
                         >J2 <strong id="coop-attente-j2">—</strong></span
                     >
                 </div>
-            </main>
+            </div>
 
-            <aside class="panneau panneau-coop panneau-j2">
+            <aside class="panneau panneau-coop panneau-j2" aria-label="Joueur 2">
                 <div class="section coop-joueur-badge j2-badge">
                     <span>J2 ▶</span>
                 </div>
@@ -82,7 +111,7 @@
                     ></canvas>
                 </div>
                 <div class="section">
-                    <div class="section-titre">NEXT</div>
+                    <div class="section-titre">SUIVANT</div>
                     <canvas
                         id="canvas-coop-preview-j2"
                         class="canvas-preview"

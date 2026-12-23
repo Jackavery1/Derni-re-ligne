@@ -3,7 +3,6 @@ import { CONFIG } from '../js/config/config-jeu.js';
 import { etat } from '../js/etat/store-jeu.js';
 import {
     ajouterBufferInput,
-    bufferInputEstVide,
     creerBufferInputVide,
     obtenirInputBufferMax,
     premierBufferInput,
@@ -49,7 +48,6 @@ describe('buffer-input-jeu', () => {
 
     it('migre un buffer legacy mono-action', () => {
         expect(premierBufferInput('hold')).toBe('hold');
-        expect(bufferInputEstVide('hold')).toBe(false);
         const suivant = retirerPremierBufferInput('hold');
         expect(suivant.action).toBe('hold');
         expect(suivant.file).toEqual([]);

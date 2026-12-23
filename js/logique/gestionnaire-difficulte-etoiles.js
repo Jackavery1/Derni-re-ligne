@@ -77,7 +77,7 @@ export function libelleEtoile(def) {
     if (!def) return '';
     switch (def.type) {
         case 'sans_topout':
-            return 'Terminez sans top-out';
+            return 'Terminez sans toucher le plafond';
         case 'sans_continue':
             return 'Vainquez sans échec';
         case 'tetris':
@@ -91,7 +91,7 @@ export function libelleEtoile(def) {
         case 'attente_sans_effacer':
             return `Remplissez ≥50 % du plateau puis attendez ${def.valeur ?? 30} s sans effacer`;
         case 'tops_volontaires':
-            return `Top-out volontaire ×${def.valeur ?? 3}`;
+            return `Perdez exprès ${def.valeur ?? 3} fois`;
         default:
             return '';
     }

@@ -228,8 +228,8 @@ export function adapterInterfaceArchi() {
     adapterNotifsJeu();
 }
 
-/** Bouton PAUSE posé au-dessus du plateau partagé. */
-const HAUTEUR_PAUSE_COOP = 56;
+/** Bandeau posé au-dessus du plateau partagé : pièces, score et PAUSE. */
+const HAUTEUR_BANDEAU_COOP = 60;
 
 /** Deux colonnes de boutons (mêmes seuils que `interface-coop.css`). */
 function largeurCotesCoop(largeur, hauteur) {
@@ -257,7 +257,7 @@ export function adapterInterfaceCoop() {
 
     const scale = calculerEchelleInterface(largeur - cotes, hauteur, largeurTotale, hauteurTotale, {
         margeScale: LAYOUT.margeScale,
-        hauteurControles: auDoigt ? HAUTEUR_PAUSE_COOP : 0,
+        hauteurControles: auDoigt ? HAUTEUR_BANDEAU_COOP : 0,
         scaleMin: auDoigt ? 0.3 : undefined,
         scaleMax: 2.2,
     });

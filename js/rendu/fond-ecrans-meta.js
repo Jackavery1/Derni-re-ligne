@@ -6,7 +6,7 @@ import {
 
 /** @typedef {{ x: number, y: number, rx: number, ry: number, c1: string, c2: string }} NebuleuseMeta */
 /** @typedef {{ x: number, y: number, taille: number, couleur: string }} EtoileLointaine */
-/** @typedef {{ x: number, y: number, type: 'plus' | 'croix', taille: number, couleur: string, vitesse: number, dephasage: number, derivePxMin: number }} EtoileAnimee */
+/** @typedef {{ x: number, y: number, type: 'plus' | 'croix', taille: number, couleur: string, vitesse: number, dephasage: number, derivePxMin: number, eclat: number }} EtoileAnimee */
 
 let etatActif = null;
 let resizeEcouteurActif = false;
@@ -20,6 +20,10 @@ function arretRafMeta() {
         callbackRafMeta = null;
     }
 }
+
+/** Largeur occupée par les cartes et les titres des écrans Codex, Profil, Succès et Architecte. */
+const LARGEUR_CONTENU_META = 960;
+const MARGE_MIN_ETOILES = 40;
 
 const COULEURS_ANIM_FALLBACK = ['#00ddc8', '#6644cc', '#ffffff', '#ffffff', '#00ddc8', '#6644cc'];
 
@@ -120,14 +124,19 @@ function genererDonnees(w, h, teinte) {
         });
     }
 
+    // Les étoiles animées restent dans les marges : elles brouillaient les titres et les textes.
+    const marge = (w - LARGEUR_CONTENU_META) / 2;
+    const marges = marge >= MARGE_MIN_ETOILES;
     const etoilesAnimees = [];
     for (let i = 0; i < 25; i++) {
         const rare = rng() < 0.12;
+        const x = marges ? rng() * marge : rng() * w;
         etoilesAnimees.push({
-            x: rng() * w,
+            x: marges && i % 2 ? w - x : x,
             y: rng() * h,
             type: rng() < 0.5 ? 'plus' : 'croix',
-            taille: 5,
+            taille: marges ? 5 : 1,
+            eclat: marges ? 1 : 0.4,
             couleur: rare ? rose : palette[Math.floor(rng() * palette.length)],
             vitesse: 0.8 + rng() * 1.6,
             dephasage: rng() * Math.PI * 2,
@@ -223,7 +232,7 @@ function dessinerEtoilesAnimees(ctx, donnees, t, statique) {
             y = (et.y + (t / 60) * et.derivePxMin) % ctx.canvas.height;
             alpha = 0.35 + 0.65 * Math.abs(Math.sin(t * et.vitesse + et.dephasage));
         }
-        dessinerEtoilePixel(ctx, et.x, y, et.taille, et.couleur, alpha, et.type);
+        dessinerEtoilePixel(ctx, et.x, y, et.taille, et.couleur, alpha * et.eclat, et.type);
     }
 }
 

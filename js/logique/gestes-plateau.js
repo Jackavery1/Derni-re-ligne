@@ -12,7 +12,6 @@ import { modeArchiEnCours, modeCoopEnCours } from '../etat/registre-modes.js';
 
 const COLONNES = 10;
 const PAS_MIN = 16;
-const PAS_MAX = 36;
 const SEUIL_AXE = 12;
 const SEUIL_CHUTE = 40;
 
@@ -54,7 +53,7 @@ export function attacherGestesPlateau(plateau) {
         aGlisse = false;
         const { clientX: x, clientY: y } = e.touches[0];
         const caseLargeur = plateau.getBoundingClientRect().width / COLONNES;
-        const pas = Math.max(PAS_MIN, Math.min(PAS_MAX, caseLargeur));
+        const pas = Math.max(PAS_MIN, caseLargeur);
         geste = { x, y, ancre: x, axe: null, pas };
     };
 

@@ -13,28 +13,37 @@ function calculerTailleCell(forme, canvasEl, hauteurSlotPx) {
     return Math.max(1, Math.min(maxCellW, maxCellH, 23));
 }
 
+/** Premier et dernier indice occupés d'une forme, pour ignorer ses lignes et colonnes vides. */
+function bornesOccupees(cellules) {
+    const occupees = cellules.map((rang) => rang.some(Boolean));
+    return { debut: occupees.indexOf(true), fin: occupees.lastIndexOf(true) + 1 };
+}
+
 function dessinerPieceDansPreview(ctx2d, canvasEl, piece, slotY, slotHauteurPx) {
     const forme = obtenirForme(piece);
     const couleur = obtenirCouleurPiece(piece);
-    const largeur = forme[0].length;
-    const hauteur = forme.length;
     const tailleCell = calculerTailleCell(forme, canvasEl, slotHauteurPx);
-    const offsetX = Math.floor((canvasEl.width / tailleCell - largeur) / 2);
-    const offsetY =
-        Math.floor(slotY / tailleCell) + Math.floor((slotHauteurPx / tailleCell - hauteur) / 2);
+    const lignes = bornesOccupees(forme);
+    const colonnes = bornesOccupees(forme[0].map((_, c) => forme.map((rang) => rang[c])));
+    const centreX = ((colonnes.debut + colonnes.fin) * tailleCell) / 2;
+    const centreY = ((lignes.debut + lignes.fin) * tailleCell) / 2;
 
     ctx2d.save();
     ctx2d.beginPath();
     ctx2d.rect(0, slotY, canvasEl.width, slotHauteurPx);
     ctx2d.clip();
+    ctx2d.translate(
+        Math.round(canvasEl.width / 2 - centreX),
+        Math.round(slotY + slotHauteurPx / 2 - centreY)
+    );
 
     for (let l = 0; l < forme.length; l++) {
         for (let c = 0; c < forme[l].length; c++) {
             if (!forme[l][c]) continue;
-            dessinerCellule(ctx2d, offsetX + c, offsetY + l, couleur, tailleCell);
+            dessinerCellule(ctx2d, c, l, couleur, tailleCell);
         }
     }
-    dessinerMotifsPreview(ctx2d, piece, offsetX, offsetY, tailleCell);
+    dessinerMotifsPreview(ctx2d, piece, 0, 0, tailleCell);
     ctx2d.restore();
 }
 

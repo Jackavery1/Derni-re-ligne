@@ -1,7 +1,7 @@
 import { BIOMES } from '../config/biomes.js';
 import { mettreAJourVisibiliteModesDebloques } from '../ui/deblocage-ui.js';
 import { biomeEstDebloqueParHistoire } from '../io/progression.js';
-import { emettre } from '../etat/bus-jeu.js';
+import { ecouter, emettre } from '../etat/bus-jeu.js';
 import {
     ouvrirPanneauBiomeConstellation,
     fermerPanneauBiomeConstellation,
@@ -21,7 +21,14 @@ import {
     mettreAJourInfoBiome,
     redimensionnerConstellationInit,
 } from './constellation-init.js';
-import { definirBiomeChoisi, definirBiomeHover, obtenirBiomeChoisi } from './constellation-etat.js';
+import {
+    constellationNoeuds,
+    definirBiomeChoisi,
+    definirBiomeHover,
+    obtenirBiomeChoisi,
+} from './constellation-etat.js';
+import { defiPourMonde } from './mode-defi-jour.js';
+import { etat } from '../etat/store-jeu.js';
 
 let abonnementFermeturePanneauOk = false;
 let deps = {};
@@ -123,6 +130,12 @@ export function redimensionnerConstellation() {
     redimensionnerConstellationInit(traiterSelectionNoeud);
 }
 
+/** Le défi du jour impose son monde : on le montre dès que le défi est choisi. */
+ecouter('defi:choisi', ({ biomeId }) => {
+    const noeud = constellationNoeuds.find((n) => n.id === biomeId);
+    if (noeud) traiterSelectionNoeud(noeud);
+});
+
 export function lancerBiomeSelectionne() {
     const biomeChoisi = obtenirBiomeChoisi();
     if (!biomeChoisi || !BIOMES[biomeChoisi]) return;
@@ -132,6 +145,7 @@ export function lancerBiomeSelectionne() {
     if (deps.modeCoopEstActif?.()) {
         deps.demarrerCooperatif?.();
     } else {
+        etat.defiJour = defiPourMonde(biomeChoisi);
         afficherTutorielLibreAvantPartie(() => deps.demarrerJeu());
     }
 }

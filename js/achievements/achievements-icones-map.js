@@ -125,7 +125,7 @@ const CATEGORIES_INDICE_MASQUE = new Set([
 const FRAGMENT_NON_GRAVE = 'Fragment non gravé';
 const FRAGMENT_PANNEAU = 'Fragment non gravé. La Trame ne révèle pas encore ce souvenir.';
 const FRAGMENT_PANNEAU_HISTOIRE =
-    'Fragment non gravé. Progressez en MODE HISTOIRE pour révéler cet exploit.';
+    'Fragment non gravé. Avancez dans le mode Histoire pour révéler cet exploit.';
 
 /** @type {Record<string, string>} */
 const LIBELLE_CATEGORIE_FILTRE = {
@@ -135,9 +135,9 @@ const LIBELLE_CATEGORIE_FILTRE = {
     meteo: 'SCORE',
     coop: 'SCORE',
     oracle: 'SCORE',
-    biomes: 'BIOMES',
-    reliques: 'BIOMES',
-    vivant: 'BIOMES',
+    biomes: 'MONDES',
+    reliques: 'MONDES',
+    vivant: 'MONDES',
     histoire: 'HISTOIRE',
     histoire_boss: 'BOSS',
     histoire_vera: 'VERA',

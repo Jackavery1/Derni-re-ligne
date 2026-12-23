@@ -37,6 +37,7 @@ describe('rendu-previews', () => {
             beginPath: vi.fn(),
             rect: vi.fn(),
             clip: vi.fn(),
+            translate: vi.fn(),
         };
         dessinerPreview(ctx, canvas, { type: 'I', rotation: 0 });
         expect(dessinerCellule).toHaveBeenCalled();

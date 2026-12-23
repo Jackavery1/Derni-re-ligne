@@ -1,7 +1,9 @@
 import { etat } from '../etat/store-jeu.js';
+import { emettre } from '../etat/bus-jeu.js';
 import { obtenirDefiDuJour, lireScoreDefiJour } from './defi-jour.js';
 import { BIOMES } from '../config/biomes.js';
 import { obtenirEtatDeblocage } from '../io/progression.js';
+import { desactiverPreferenceCoop } from './coop-preference.js';
 
 export let defiJourActif = false;
 
@@ -10,12 +12,32 @@ export function basculerDefiJour() {
     defiJourActif = !defiJourActif;
     if (defiJourActif) {
         etat.modeJeu = 'marathon';
-        import('./mode-sprint.js').then(({ desactiverModeSprint }) => desactiverModeSprint());
+        const { biomeId } = obtenirDefiDuJour();
+        desactiverPreferenceCoop();
+        import('./mode-sprint.js').then(({ desactiverModeSprint, mettreAJourToggleSprint }) => {
+            desactiverModeSprint();
+            mettreAJourToggleSprint();
+        });
+        emettre('defi:choisi', { biomeId });
         import('../ui/infobulles-contexte.js').then(({ proposerInfobulleModeJeu }) =>
             proposerInfobulleModeJeu('defiJour')
         );
     }
     mettreAJourToggleDefiJour();
+}
+
+/** Coop, Sprint ou un autre monde choisi : le défi ne tient plus. */
+export function desactiverDefiJour() {
+    if (!defiJourActif) return;
+    defiJourActif = false;
+    mettreAJourToggleDefiJour();
+}
+
+/** Défi à jouer si le monde lancé est bien celui du jour. @param {string} idBiome */
+export function defiPourMonde(idBiome) {
+    if (!defiJourActif) return null;
+    const defi = obtenirDefiDuJour();
+    return defi.biomeId === idBiome ? defi : null;
 }
 
 export function mettreAJourToggleDefiJour() {
@@ -37,6 +59,6 @@ export function mettreAJourToggleDefiJour() {
         label.textContent = defiJourActif ? 'DÉFI DU JOUR : ON' : 'DÉFI DU JOUR : OFF';
     }
     if (desc) {
-        desc.textContent = `${biome?.icone ?? ''} ${biome?.nom ?? defi.biomeId} — effacer ${defi.objectifLignes} lignes (record du jour : ${record})`;
+        desc.textContent = `${biome?.icone ?? ''} ${biome?.nom ?? defi.biomeId} : effacez ${defi.objectifLignes} lignes pour gagner. ${record ? `Votre record du jour : ${record.toLocaleString('fr-FR')}` : 'Pas encore réussi aujourd’hui'}`;
     }
 }

@@ -18,18 +18,18 @@ export const SLIDES_PROLOGUE = [
         avecControles: true,
     },
     {
-        titre: 'OBJECTIFS, BOSS ET BIOMES',
+        titre: 'OBJECTIFS, BOSS ET MONDES',
         lignes: [
             'Chaque monde se termine après un quota de lignes ou un combat de boss — visez ★★★ pour les secrets.',
             'Les boss changent de phase quand leur jauge baisse ; le palier de vitesse monte en partie.',
-            'À l’atterrissage, un court délai (lock) et une fenêtre coyote permettent encore de bouger — ce n’est pas un bug.',
-            'Chaque biome modifie les règles (météo, cellules vivantes, reliques…) : lisez l’indicateur sous l’objectif.',
+            'Une pièce qui touche le sol peut encore glisser un court instant avant de se figer. Profitez-en.',
+            'Chaque monde a ses propres règles (météo, blocs vivants, reliques…). Elles s’affichent sous l’objectif.',
         ],
     },
     {
         titre: 'RELIQUES ET ORACLE',
         lignes: [
-            'Les reliques apparaissent après un nombre de pièces — choisissez-en une à chaque palier.',
+            'Toutes les 15 à 20 pièces, une relique tombe : une pièce spéciale, propre à chaque monde.',
             "L'Oracle (débloqué plus tard) suggère un placement : suivez-le ou défiez-le pour multiplier le score.",
             'Amusez-vous — les modes Coop, Architecte et Oracle ont leur propre tutoriel au premier lancement.',
         ],
@@ -43,18 +43,18 @@ export const SLIDES_LIBRE = [
     {
         titre: 'BIENVENUE — MODE LIBRE',
         lignes: [
-            'Choisissez un biome sur la constellation, puis effacez des lignes pour monter en niveau.',
-            'En marathon, le compteur TEMPS NIV. force un passage de niveau à zéro — la barre sous le chrono montre le temps restant.',
-            'Le sprint vise 40 lignes au chrono, sans timer de niveau.',
-            'À l’atterrissage, un court délai (lock) et une fenêtre coyote permettent encore de bouger — ce n’est pas un bug.',
+            'Choisissez un monde sur la constellation, puis effacez des lignes pour monter en niveau.',
+            'En mode Sans fin, quand le compteur TEMPS NIV. arrive à zéro, le niveau monte tout seul.',
+            'En mode Sprint, effacez 40 lignes le plus vite possible.',
+            'Une pièce qui touche le sol peut encore glisser un court instant avant de se figer. Profitez-en.',
         ],
         avecControles: true,
     },
     {
         titre: 'SCORE ET PROGRESSION',
         lignes: [
-            'Quadruplés, combos et back-to-back multiplient les points. Battez vos records par biome.',
-            'Les reliques apparaissent après un nombre de pièces — le compteur est affiché sous NEXT.',
+            'Effacez plusieurs lignes d’un coup, et plusieurs fois de suite, pour multiplier les points. Chaque monde garde son record.',
+            'Toutes les 15 à 20 pièces, une relique tombe : une pièce spéciale. Le compte à rebours est sous la pièce suivante.',
         ],
     },
     {
@@ -95,16 +95,17 @@ export const CONTENUS = {
     architecte: {
         titre: 'MODE ARCHITECTE',
         lignes: [
-            'Placez les pièces sans gravité automatique pour remplir l’objectif du puzzle.',
-            'La touche Retour arrière (ou le bouton ↩) annule le dernier placement. Visez la précision et le nombre minimal de pièces pour les étoiles.',
+            'Remplissez exactement le modèle bleu. Les pièces ne tombent pas toutes seules : placez-les, puis validez avec Entrée (ou le bouton OK).',
+            'La touche C change de pièce. Une pièce ne remonte jamais : commencez par le bas. Aux niveaux moyens et experts, il y a des pièces en trop.',
+            'La touche Retour arrière (ou le bouton ↩) annule le dernier placement. Un modèle rempli sans déborder ni gaspiller de pièce vaut 3 étoiles.',
         ],
     },
     oracle: {
         titre: 'MODE ORACLE',
         lignes: [
             'L’Oracle suggère un placement optimal pour la pièce en cours (fantôme cyan).',
-            'Suivez la suggestion : bonus de score. Ignorez-la avec succès : multiplicateur jusqu’a ×5.0.',
-            'Échouez en ignorant : le multiplicateur retombe a ×1.0. Idéal pour les joueurs avances !',
+            'Suivez-la : 10 points de plus par pièce. Ignorez-la et effacez une ligne quand même : multiplicateur jusqu’à ×5.',
+            'Ignorez-la sans rien effacer : le multiplicateur baisse. Pour les joueurs qui aiment le risque !',
             'Disponible après le boss Avant-Garde. Activez-le depuis le menu ou en partie.',
         ],
     },
@@ -113,7 +114,7 @@ export const CONTENUS = {
         lignes: [
             "L'Avant-Garde est un combat d'entraînement : PV réduits, attaques ralenties.",
             'La Distorsion a 3 phases : rangées de braise, glace + glitch, puis distorsion du plateau.',
-            'Observez la jauge de vie et anticipez les changements de phase a 50 % et 25 % des PV.',
+            'Observez la jauge de vie et préparez-vous : elle change d’attaque chaque fois que la jauge baisse d’un tiers.',
             "Validez l'entraînement avant d'affronter la finale.",
         ],
     },

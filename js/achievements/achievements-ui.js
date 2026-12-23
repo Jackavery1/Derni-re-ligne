@@ -50,7 +50,7 @@ export function ouvrirExploitMemorial(ach) {
         description: debloque ? ach.description : '',
         typoDescription: 'ui',
         lignesMeta: debloque
-            ? [`Grave le ${formaterDateGravure(statsGlobales.debloqués[ach.id])}`]
+            ? [`Gravé le ${formaterDateGravure(statsGlobales.debloqués[ach.id])}`]
             : undefined,
         verrouille: !debloque,
         conditionTexte: debloque ? '' : obtenirTexteVerrouillePanneau(categorie, ach.description),

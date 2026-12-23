@@ -44,7 +44,7 @@ export function initialiserEffetsVisuelsPartie() {
                 notifierTetrisRobo();
                 afficherTexteFlottant('QUADRUPLÉ !', '#ffe600', 16);
                 if (result.backToBack) {
-                    afficherTexteFlottant('BACK-TO-BACK !', '#ff006e', 13);
+                    afficherTexteFlottant('ENCORE QUATRE !', '#ff006e', 13);
                 }
             } else {
                 if (nbLignes === 3) afficherTexteFlottant('TRIPLE !', '#b400ff', 14);

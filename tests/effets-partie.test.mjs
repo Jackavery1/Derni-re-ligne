@@ -175,6 +175,7 @@ describe('effets-partie', () => {
         const { obtenirActions } = await import('../js/logique/actions-jeu.js');
         const terminer = vi.fn();
         obtenirActions.mockReturnValue({ terminerPartie: terminer });
+        etat.estEnCours = true;
         etat.modeJeu = 'sprint';
         etat.lignes = 40;
         const { emettre } = await import('../js/etat/bus-jeu.js');

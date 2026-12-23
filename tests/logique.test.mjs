@@ -1,12 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import {
     remplirSac,
-    verifierSacValide,
     obtenirEssaisKick,
-    compterLignesCompletes,
     supprimerLignesDuPlateau,
     estPositionValidePlateau,
-    estPositionValideAvecForme,
     calculerPointsLignes,
     calculerNiveauDepuisLignes,
     detecterTSpin,
@@ -18,7 +15,8 @@ import { CONFIG } from '../js/config/config-jeu.js';
 describe('logique-pure', () => {
     it('Sac 7-bag contient 7 pièces uniques', () => {
         const sac = remplirSac();
-        expect(verifierSacValide(sac)).toBe(true);
+        expect(sac).toHaveLength(7);
+        expect(new Set(sac).size).toBe(7);
     });
 
     it('SRS : pièce O un seul kick', () => {
@@ -38,14 +36,10 @@ describe('logique-pure', () => {
         expect(estPositionValidePlateau(plateau, { x: 4, y: 0 }, forme)).toBe(true);
     });
 
-    it('estPositionValideAvecForme refuse hors limites', () => {
+    it('estPositionValidePlateau refuse hors limites', () => {
         const plateau = Array.from({ length: CONFIG.lignes }, () => Array(CONFIG.colonnes).fill(0));
         const forme = [[1, 1, 1, 1]];
-        expect(estPositionValideAvecForme(plateau, { x: -1, y: 0 }, forme)).toBe(false);
-    });
-
-    it('verifierSacValide rejette un sac incomplet', () => {
-        expect(verifierSacValide(['I', 'O'])).toBe(false);
+        expect(estPositionValidePlateau(plateau, { x: -1, y: 0 }, forme)).toBe(false);
     });
 
     it('supprimerLignesDuPlateau ne modifie pas sans ligne complète', () => {
@@ -54,12 +48,6 @@ describe('logique-pure', () => {
         const { nbSupprimees, plateau: sortie } = supprimerLignesDuPlateau(plateau);
         expect(nbSupprimees).toBe(0);
         expect(sortie).toBe(plateau);
-    });
-
-    it('Ligne complète détectée', () => {
-        const plateau = Array.from({ length: CONFIG.lignes }, () => Array(CONFIG.colonnes).fill(0));
-        plateau[19].fill('#00f5ff');
-        expect(compterLignesCompletes(plateau)).toBe(1);
     });
 
     it('Points Tetris niveau 1', () => {
@@ -82,7 +70,7 @@ describe('logique-pure', () => {
         plateau[19].fill('#ff006e');
         const { nbSupprimees, plateau: sortie } = supprimerLignesDuPlateau(plateau);
         expect(nbSupprimees).toBe(2);
-        expect(compterLignesCompletes(sortie)).toBe(0);
+        expect(sortie.some((ligne) => ligne.every((c) => c !== 0))).toBe(false);
     });
 
     it('supprimerLignesDuPlateauExcluantRouille efface une ligne complète rouillée', () => {

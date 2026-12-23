@@ -55,7 +55,7 @@ test('audit B — game over histoire avertissement continue Trame', async ({ pag
     });
 
     await expect(page.locator('#ecran-game-over')).toHaveClass(/actif/, { timeout: 10000 });
-    await expect(page.locator('#go-avertissement-trame')).toContainText(/Continue gratuit/i);
+    await expect(page.locator('#go-avertissement-trame')).toContainText(/Continue est offert/i);
     await expect(page.locator('#btn-continue-boss')).toBeVisible();
 });
 

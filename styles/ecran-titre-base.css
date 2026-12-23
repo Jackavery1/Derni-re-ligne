@@ -179,7 +179,7 @@
 
 /* Bouton JOUER — plus proéminent */
 .bouton-jouer {
-    font-size: clamp(11px, 2.5vw, 0.95rem) !important;
+    font-size: clamp(12px, 2.5vw, 0.95rem) !important;
     padding: 18px 48px !important;
     letter-spacing: 5px;
     animation: pulseBordureJouer 3s ease-in-out infinite;

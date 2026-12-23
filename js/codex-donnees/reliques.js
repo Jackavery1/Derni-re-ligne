@@ -58,7 +58,7 @@ export const CODEX_RELIQUES = {
         illustration: 'dessinerIllustReliqueSpore',
         texte: [
             "La Spore ne pose pas des blocs. Elle les sème. La différence est importante : ce qu'on sème, on ne contrôle pas entièrement où ça pousse.",
-            'Issue de la Forêt profonde, cette relique est la plus organique du Codex. Elle favorise les joueurs intuitifs, ceux qui sentent les espaces vides plutôt que de les calculer.',
+            'Issue du fond de la Canopée, cette relique est la plus organique du Codex. Elle favorise les joueurs intuitifs, ceux qui sentent les espaces vides plutôt que de les calculer.',
             "« J'ai eu une longue conversation avec la Spore, » écrit Robo dans son journal. « Elle m'a dit que le contrôle est une illusion. J'ai répondu que je suis un robot. Elle n'a pas semblé impressionnée. »",
         ],
     },
@@ -99,7 +99,7 @@ export const CODEX_RELIQUES = {
         id: 'relique_virus',
         chapitre: 'reliques',
         titre: 'LE VIRUS',
-        sousTitre: "L'Effacement Cible",
+        sousTitre: "L'Effacement Ciblé",
         icone: '⚠',
         condition: (s) => (s.typesReliquesUtilises || new Set()).has('hack'),
         conditionTexte: 'Utiliser la relique Virus',
@@ -122,7 +122,7 @@ export const CODEX_RELIQUES = {
         illustration: 'dessinerIllustReliqueFusee',
         texte: [
             'La Fusée ne raisonne pas horizontalement. Elle voit le plateau comme une collection de colonnes, et elle en choisit une pour la purger complètement, de haut en bas.',
-            "Forgée dans l'enthousiasme pyrotechnique du biome Feux d'Artifice, elle est à la fois spectaculaire et efficace — ce qui est rare.",
+            "Forgée dans l'enthousiasme pyrotechnique des Feux d'artifice, elle est à la fois spectaculaire et efficace — ce qui est rare.",
             "« La première fois que j'ai utilisé la Fusée, j'ai fermé les yeux par réflexe, » raconte Robo. « Puis j'ai réalisé que je n'avais pas de paupières. C'était une réaction purement émotionnelle. Je la considère comme un progrès. »",
         ],
     },

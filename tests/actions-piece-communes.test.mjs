@@ -4,7 +4,6 @@ import {
     poserPieceSurPlateau,
     vitesseChuteDepuisNiveau,
     deplacerPieceSiValide,
-    tenterRotationSimple,
     tenterRotationSrs,
     calculerSpawnXCoop,
     executerChuteRapide,
@@ -50,17 +49,6 @@ describe('actions-piece-communes', () => {
         expect(deplacerPieceSiValide(piece, 0, 1, estValide)).toBe(true);
         const dist = executerChuteRapide(piece, estValide);
         expect(dist).toBeGreaterThan(0);
-    });
-
-    it('tenterRotationSimple tourne si valide', () => {
-        const plateau = creerPlateau();
-        const piece = { type: 'T', rotation: 0, x: 3, y: 0 };
-        const ok = tenterRotationSimple(piece, 1, (p, dx, dy, rot) => {
-            const forme = extraireForme(p, rot);
-            return estPositionValideSurPlateau(plateau, p, forme, dx, dy);
-        });
-        expect(ok).toBe(true);
-        expect(piece.rotation).toBe(1);
     });
 
     it('tenterRotationSrs applique les wall kicks guideline', () => {

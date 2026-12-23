@@ -21,7 +21,7 @@ test('toggle coop active le mode coopératif', async ({ page }) => {
 
     const toggle = page.locator('#toggle-coop');
     await expect(toggle).toBeVisible();
-    await toggle.click({ force: true });
+    await toggle.click();
     await expect(page.locator('#coop-toggle-label')).toHaveText('COOP : ON');
     await expect(toggle).toHaveClass(/actif/);
 });

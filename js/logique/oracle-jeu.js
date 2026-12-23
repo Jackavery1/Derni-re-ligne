@@ -6,6 +6,10 @@ import { desactiverPreferenceCoop, modeCoopActif } from './coop-preference.js';
 import { calculerMeilleurPlacement } from './oracle-placement.js';
 
 export { evaluerPlateau, calculerMeilleurPlacement } from './oracle-placement.js';
+
+/** Suivre l'Oracle rapporte peu, mais sûrement. */
+const BONUS_PIECE_SUIVIE = 10;
+
 export const oracle = {
     actif: false,
     suggestion: null,
@@ -74,6 +78,7 @@ export function evaluerDecisionOracle(nbLignesEffacees) {
 
     if (suivi) {
         oracle.piecesSuivies++;
+        oracle.scoreBonus += BONUS_PIECE_SUIVIE;
     } else if (nbLignesEffacees > 0) {
         oracle.piecesIgnorees++;
         oracle.dernierePlaceOk = true;
@@ -125,7 +130,7 @@ export function afficherFeedbackOracle(succes, multiplicateur) {
         notif.textContent = `✦ DÉVIATION ×${multiplicateur.toFixed(1)}`;
         notif.classList.add('oracle-feedback-succes');
     } else {
-        notif.textContent = `↺ RESET ×${multiplicateur.toFixed(1)}`;
+        notif.textContent = `↺ RETOUR À ×${multiplicateur.toFixed(1)}`;
         notif.classList.add('oracle-feedback-reset');
     }
 
@@ -157,7 +162,7 @@ export function basculerOracle() {
         if (coopBtn) coopBtn.disabled = true;
         if (desc) {
             desc.textContent =
-                "Ignorez les suggestions avec succès pour multiplier votre score jusqu'a x5.0. " +
+                "Ignorez les suggestions avec succès pour multiplier votre score jusqu'à ×5. " +
                 'Incompatible avec le mode Coop.';
         }
     } else {
@@ -167,7 +172,7 @@ export function basculerOracle() {
         if (desc) {
             desc.textContent =
                 "Activez l'Oracle pour obtenir des suggestions de placement. " +
-                'Deviez avec succès pour multiplier votre score. Incompatible avec le mode Coop.';
+                'Faites mieux que lui pour multiplier votre score. Incompatible avec le mode Coop.';
         }
     }
 }

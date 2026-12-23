@@ -206,12 +206,10 @@ export function obtenirSecondesRestantesAttenteTrame() {
 /** @param {string} mondeId @returns {string | null} */
 export function obtenirGuideMondeSecret(mondeId) {
     const guides = {
-        monde_miroir:
-            'Après le boss Archiviste : enchaîner 3 quadruplés d’affilée dans le biome Cyber.',
+        monde_miroir: 'Battez l’Archiviste, et effacez 3 fois quatre lignes d’un coup dans Cyber.',
         monde_trame:
-            'Complétez le Miroir, trouvez les 9 transmissions, battez tous les boss sans continue, puis l’action secrète dans Distorsion.',
-        monde_paradoxe:
-            'Obtenez la fin secrète de la campagne et réalisez 3 tops volontaires au Prologue.',
+            'Complétez le Miroir, trouvez les 9 transmissions, battez tous les boss sans Continue, puis faites attendre La Distorsion : plateau à moitié plein, 30 secondes sans effacer.',
+        monde_paradoxe: 'Obtenez la fin secrète, puis perdez exprès 3 fois au Prologue.',
     };
     return guides[mondeId] ?? null;
 }
@@ -227,12 +225,12 @@ export function obtenirResumeConditionsTrame(etatHist) {
         },
         {
             cle: 'tousBossSansContinue',
-            libelle: 'Tous les boss sans continue',
+            libelle: 'Tous les boss sans Continue',
             ok: !!ct.tousBossSansContinue,
         },
         {
             cle: 'actionDistorsionFaite',
-            libelle: 'Action secrète Distorsion',
+            libelle: 'La Distorsion a attendu 30 secondes',
             ok: !!ct.actionDistorsionFaite,
         },
     ];

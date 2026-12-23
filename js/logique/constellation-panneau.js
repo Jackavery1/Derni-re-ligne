@@ -5,6 +5,7 @@ import { biomeEstDebloqueParHistoire, obtenirMondeHistoirePourBiome } from '../i
 import { modeSprintActif } from './mode-sprint.js';
 import { obtenirRecordSprintBiome } from '../io/progression.js';
 import { formaterTemps } from './formatage.js';
+import { defiPourMonde, desactiverDefiJour } from './mode-defi-jour.js';
 import {
     ouvrirPanneauDetail,
     fermerPanneauDetail,
@@ -97,6 +98,7 @@ export function ouvrirPanneauBiomeConstellation(idBiome, deps) {
                 : undefined,
     };
 
+    if (!defiPourMonde(idBiome)) desactiverDefiJour();
     ouvrirPanneauDetail(config, { basculerSiMemeId: false });
     afficherBarreModesBiome(idBiome);
     deps.appliquerThemeBiome(idBiome);

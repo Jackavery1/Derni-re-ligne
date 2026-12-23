@@ -110,7 +110,7 @@ async function _afficherEcranFin(finId, etatHist) {
     const elHint = document.getElementById('histoire-fin-hint');
     if (elHint) {
         elHint.textContent =
-            finId === 'fin_normale' ? "D'autres fins existent. Explore davantage." : '';
+            finId === 'fin_normale' ? "D'autres fins existent. Explorez encore." : '';
         elHint.classList.toggle('element-masque', finId !== 'fin_normale');
     }
 

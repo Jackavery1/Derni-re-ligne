@@ -190,27 +190,27 @@ export const METEO_BIOMES = {
 export const INFOBULLES_MODES = {
     sansFin: {
         titre: 'SANS FIN',
-        texte: 'Partie ouverte sans quota de lignes. En solo, un timer par niveau vous pousse à viser le meilleur score.',
-        desc: 'Partie ouverte : progressez sans limite. Timer par niveau en solo.',
+        texte: 'Partie ouverte sans quota de lignes. En solo, un compte à rebours par niveau vous pousse à avancer.',
+        desc: 'Partie ouverte : progressez sans limite. Compte à rebours par niveau en solo.',
     },
     sprint: {
         titre: 'SPRINT',
-        texte: 'Effacez 40 lignes le plus vite possible. Le chrono démarre tout de suite ; record par biome.',
-        desc: '40 lignes au chrono — meilleur temps par biome.',
+        texte: 'Effacez 40 lignes le plus vite possible. Le chrono démarre tout de suite ; un record par monde.',
+        desc: '40 lignes au chrono — meilleur temps par monde.',
     },
     oracle: {
         titre: 'ORACLE',
-        texte: 'Fantôme cyan : suivez-le pour un bonus ou défiez-le pour le multiplicateur. Incompatible Coop.',
+        texte: 'Fantôme cyan : suivez-le pour un bonus ou défiez-le pour le multiplicateur. Incompatible avec le mode Coop.',
         desc: 'Suggestion cyan : bonus ou défi multiplicateur. Solo uniquement.',
     },
     coop: {
         titre: 'COOP',
-        texte: 'Deux joueurs, plateau partage (J1 cols 1-5, J2 cols 6-10). Ligne valide si les deux moitiés sont pleines.',
-        desc: 'Plateau partage a deux — lignes sur toute la largeur.',
+        texte: 'Deux joueurs, un seul plateau : J1 à gauche, J2 à droite. Une ligne s’efface quand les deux moitiés sont pleines.',
+        desc: 'Un plateau partagé à deux, des lignes sur toute la largeur.',
     },
     defiJour: {
         titre: 'DÉFI DU JOUR',
-        texte: 'Un biome et un quota de lignes imposes pour la journée. Battez votre record du jour avant minuit — mode Sans fin désactivé.',
-        desc: 'Biome et quota imposes — record a battre chaque jour.',
+        texte: 'Un monde et un nombre de lignes imposés pour la journée. Battez votre record avant minuit. Le mode Sans fin est désactivé.',
+        desc: 'Monde et objectif imposés, un record à battre chaque jour.',
     },
 };

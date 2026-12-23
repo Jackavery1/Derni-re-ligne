@@ -1,10 +1,10 @@
 import { CONFIG } from '../config/config-jeu.js';
-import { etat } from '../etat/store-jeu.js';
+import { sprintEnCours } from './objectif-libre.js';
 
 /** @typedef {'tourner_cw' | 'tourner_ccw' | 'hold' | 'gauche' | 'droite' | 'bas' | 'chute'} ActionBufferisee */
 
 export function obtenirInputBufferMax() {
-    if (etat.modeJeu === 'sprint') {
+    if (sprintEnCours()) {
         return CONFIG.sprintInputBufferMax ?? CONFIG.inputBufferMax ?? 2;
     }
     return CONFIG.marathonInputBufferMax ?? CONFIG.inputBufferMax ?? 2;
@@ -19,12 +19,6 @@ export function creerBufferInputVide() {
 export function premierBufferInput(file) {
     if (Array.isArray(file)) return file[0] ?? null;
     return file ?? null;
-}
-
-/** @param {ActionBufferisee[] | ActionBufferisee | null | undefined} file */
-export function bufferInputEstVide(file) {
-    if (Array.isArray(file)) return file.length === 0;
-    return file == null;
 }
 
 /** @param {ActionBufferisee[] | ActionBufferisee | null | undefined} file @param {ActionBufferisee} action */

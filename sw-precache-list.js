@@ -361,6 +361,7 @@ const FICHIERS_A_CACHER = [
     './js/logique/modes-input-lazy.js',
     './js/logique/moteur-config-actions.js',
     './js/logique/moteur-piece.js',
+    './js/logique/objectif-libre.js',
     './js/logique/oracle-jeu.js',
     './js/logique/oracle-placement.js',
     './js/logique/partie-arret.js',

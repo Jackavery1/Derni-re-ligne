@@ -84,14 +84,3 @@ export function estPositionValidePiece(
     }
     return true;
 }
-
-/**
- * @param {(number | string)[][]} plateau
- * @param {{ x: number, y: number }} piece
- * @param {(piece: object, dx: number, dy: number) => boolean} estValide
- */
-export function calculerDistanceChuteSurPlateau(plateau, piece, estValide) {
-    let distance = 0;
-    while (estValide(piece, 0, distance + 1)) distance++;
-    return distance;
-}

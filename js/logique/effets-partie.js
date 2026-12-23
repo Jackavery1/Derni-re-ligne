@@ -1,6 +1,5 @@
 import { AudioMoteur } from '../audio/audio.js';
 import { jouerSfxMortPartie, reinitialiserSfxMortPartie } from '../audio/sfx-mort-partie.js';
-import { CONFIG } from '../config/config-jeu.js';
 import { obtenirActions } from './actions-jeu.js';
 import { ecouter } from '../etat/bus-jeu.js';
 import { creerParticulesLigne } from '../etat/particules-spawn.js';
@@ -26,6 +25,7 @@ import { enregistrerProgression, suiviDifficulteActif } from './gestionnaire-dif
 import { modeHistoireEnCours } from '../etat/mode-histoire.js';
 import { brancherBusReactionsMascotte } from '../ui/mascotte-robo.js';
 import { reinitialiserTimerNiveau } from './timer-niveau.js';
+import { objectifLignesLibre } from './objectif-libre.js';
 
 let effetsInitialises = false;
 
@@ -157,9 +157,11 @@ export function initialiserEffetsPartie() {
         _traiterLevelUpSolo(result);
         rafraichirStats();
 
-        if (etat.modeJeu === 'sprint' && etat.lignes >= CONFIG.sprintLignes) {
-            etat.victoireSprint = true;
-            setTimeout(() => obtenirActions().terminerPartie?.(true), 400);
+        const objectif = objectifLignesLibre();
+        if (objectif > 0 && etat.lignes >= objectif) {
+            setTimeout(() => {
+                if (etat.estEnCours) obtenirActions().terminerPartie?.(true);
+            }, 400);
         }
     });
 }

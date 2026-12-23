@@ -69,6 +69,11 @@ vi.mock('../js/achievements.js', () => ({
     verifierAchievements: vi.fn(),
 }));
 
+// Chargé en différé après une défaite : hors sujet ici, et l'import finissait après les tests.
+vi.mock('../js/histoire/histoire-manager-ui.js', () => ({
+    afficherBoutonCarteGameOver: vi.fn(),
+}));
+
 vi.mock('../js/histoire/histoire-etat.js', () => ({
     obtenirEtatHistoirePersiste: vi.fn(),
     persisterEtatHistoire: vi.fn(),
@@ -203,7 +208,7 @@ describe('audit 2 — gameplay UX', () => {
 
         it('oriente vers le mode histoire pour exploits verrouilles', () => {
             expect(obtenirTexteVerrouillePanneau('histoire_boss', 'Spoiler')).toContain(
-                'MODE HISTOIRE'
+                'mode Histoire'
             );
             expect(obtenirTexteVerrouille('histoire_boss', 'Spoiler')).toContain('Histoire');
         });

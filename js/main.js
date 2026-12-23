@@ -57,7 +57,7 @@ async function demarrer() {
     }
 
     try {
-        definirMessageChargement('Chargement des biomes…');
+        definirMessageChargement('Chargement des mondes…');
         definirProgressionChargement(0.55);
         const prefetchNavigation = precchargerNavigation();
         await Promise.all([

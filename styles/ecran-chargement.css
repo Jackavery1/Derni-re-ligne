@@ -46,7 +46,7 @@
 
 .ecran-chargement-titre {
     font-family: var(--font-logo);
-    font-size: clamp(11px, 2.4vw, 0.75rem);
+    font-size: clamp(12px, 2.4vw, 0.75rem);
     letter-spacing: 4px;
     color: var(--rose);
     text-shadow: 0 0 12px var(--glow-rose-chargement-fort);

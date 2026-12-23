@@ -144,18 +144,6 @@ export function archi_dessinerPieceActive() {
     );
 }
 
-export function archi_dessinerScoreTempsReel() {
-    const ctx2d = obtenirCtx();
-    const canvas = obtenirCanvasPlateau();
-    const pct = Math.round(archi.precisionActuelle * 100);
-    ctx2d.save();
-    ctx2d.font = '6px monospace';
-    ctx2d.textAlign = 'right';
-    ctx2d.fillStyle = pct >= 80 ? '#00ff88' : pct >= 50 ? '#ffe600' : '#ff006e';
-    ctx2d.fillText(`PRÉCISION ${pct}%`, canvas.width - 4, 10);
-    ctx2d.restore();
-}
-
 export function archi_rendreFrame() {
     const ctx2d = obtenirCtx();
     archi_dessinerPlateau();
@@ -172,6 +160,5 @@ export function archi_rendreFrame() {
             obtenirForme
         );
     }
-    archi_dessinerScoreTempsReel();
     dessinerParticules();
 }

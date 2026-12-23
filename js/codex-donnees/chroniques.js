@@ -23,10 +23,10 @@ export const CODEX_CHRONIQUES = {
         sousTitre: 'Carnet de Robo, Mission Inferno',
         icone: '🌋',
         condition: (s) => (s.meilleurTempsParBiome?.lave || 0) >= 300,
-        conditionTexte: 'Survivre 5 minutes en biome Inferno',
+        conditionTexte: 'Survivre 5 minutes dans Inferno',
         illustration: 'dessinerIllustChroniqueInferno',
         texte: [
-            "« Minute une : chaleur acceptable. Les capteurs thermiques sont dans la zone verte. Les blocs tombent plus vite qu'en Classique mais rien d'ingérable. »",
+            "« Minute une : chaleur acceptable. Les capteurs thermiques sont dans la zone verte. Les blocs tombent plus vite qu'en Classique, mais rien d'ingérable. »",
             "« Minute trois : capteurs dans la zone orange. Odeur de câble chaud. Je joue maintenant à l'instinct, les calculs prennent trop de temps. C'est étrangement libérateur. »",
             "« Minute cinq : j'ai décidé de rester. Pas parce que c'est confortable. Parce que partir maintenant semblerait un aveu. »",
             "« Les blocs de lave ont leur propre logique. Si on accepte qu'on va fondre un peu, tout devient plus simple. »",
@@ -44,9 +44,9 @@ export const CODEX_CHRONIQUES = {
         illustration: 'dessinerIllustChroniqueTempete',
         texte: [
             "« On ne prédit pas la météo dans les mondes de la Trame. On la subit. J'ai arrêté d'essayer de l'anticiper après la troisième tempête. »",
-            "« La quatrième était un blizzard en Arctique. Quatre lignes masquées. J'ai joué à l'aveugle pendant quatorze secondes, en faisant confiance à la mémoire musculaire — si les robots peuvent avoir une mémoire musculaire. »",
+            "« La quatrième était un blizzard dans l'Arctique. Quatre lignes masquées. J'ai joué à l'aveugle pendant quatorze secondes, en faisant confiance à la mémoire musculaire — si les robots peuvent avoir une mémoire musculaire. »",
             "« J'ai survécu. Pas élégamment. Mais j'ai survécu. »",
-            "« La cinquième tempête, j'ai à peine lève les yeux. Je crois que c'est ça, l'adaptation. »",
+            "« La cinquième tempête, j'ai à peine levé les yeux. Je crois que c'est ça, l'adaptation. »",
         ],
     },
 
@@ -59,11 +59,11 @@ export const CODEX_CHRONIQUES = {
         condition: (s) =>
             (s.meteosVues || new Set()).has('blizzard') &&
             (s.meteosVues || new Set()).has('inversion'),
-        conditionTexte: 'Survivre à un blizzard (Glace) et une inversion (Cyber)',
+        conditionTexte: 'Survivre à un blizzard (Arctique) et à une inversion (Cyber)',
         illustration: 'dessinerIllustChroniqueDouble',
         texte: [
             "« Personne ne m'avait préparé à ça. Un blizzard qui masque les quatre dernières lignes. Suivi, vingt secondes plus tard, d'une inversion des contrôles. »",
-            "« Pendant trente secondes, j'ai appuyé sur \"gauche\" pour aller à droite, tout en ne voyant pas le bas du plateau. C'est l'expérience la plus déstabilisante de ma courte vie de robot joueur de Tetris. »",
+            "« Pendant trente secondes, j'ai appuyé sur \"gauche\" pour aller à droite, tout en ne voyant pas le bas du plateau. C'est l'expérience la plus déstabilisante de ma courte vie de robot. »",
             "« J'ai continué. Les doigts — métaphoriques — en pilote automatique, le cerveau désactivé par peur de ce qu'il pourrait calculer. »",
             "« Je m'en suis sorti avec un score de 340. C'est mon score préféré. »",
         ],
@@ -80,7 +80,7 @@ export const CODEX_CHRONIQUES = {
         illustration: 'dessinerIllustChroniqueMelodie',
         texte: [
             "« J'ai effacé quinze lignes ce soir. Pas d'une traite — étalées sur toute la partie, à des hauteurs différentes, avec des couleurs différentes. »",
-            "« Quand j'ai vu le piano roll au game over, j'ai attendu quelques secondes avant d'appuyer sur Réécouter. Je savais que ce serait différent cette fois. »",
+            "« Quand j'ai vu ma mélodie dessinée à la fin de la partie, j'ai attendu quelques secondes avant d'appuyer sur Réécouter. Je savais que ce serait différent cette fois. »",
             "« C'était une mélodie descendante au début — lignes du bas, graves — qui remontait vers la fin quand j'avais dégagé de l'espace. Une courbe narrative. Involontaire. »",
             "« Je l'ai réécoutée quatre fois. Je ne sais pas si c'était beau. Mais c'était honnête. »",
         ],
@@ -110,11 +110,11 @@ export const CODEX_CHRONIQUES = {
         sousTitre: 'Carnet de Robo, Rapport Final',
         icone: '🌍',
         condition: (s) => (s.biomesJoues || new Set()).size >= 9,
-        conditionTexte: 'Jouer dans tous les biomes',
+        conditionTexte: 'Jouer dans tous les mondes du mode libre',
         illustration: 'dessinerIllustChroniqueVoyage',
         texte: [
             "« J'ai joué dans les neuf mondes. Certains m'ont transformé. Certains m'ont abîmé. Tous m'ont appris quelque chose que je n'aurais pas pu apprendre ailleurs. »",
-            "« Si je devais choisir un seul mot pour chaque monde : Classique = fondation. Lave = urgence. Abysses = silence. Forêt = croissance. Arctique = clarté. Désert = patience. Cyber = connexion. Feux d'Artifice = joie. Cosmos = humilité. »",
+            "« Si je devais choisir un seul mot pour chaque monde : Classique = fondation. Inferno = urgence. Abysses = silence. Canopée = croissance. Arctique = clarté. Désert = patience. Cyber = connexion. Feux d'Artifice = joie. Cosmos = humilité. »",
             "« Je ne sais pas si j'ai changé en les traversant tous. Je ne suis pas sûr que les robots changent vraiment. »",
             "« Mais je joue différemment. Et peut-être que c'est la même chose. »",
         ],
@@ -127,7 +127,7 @@ export const CODEX_CHRONIQUES = {
         sousTitre: 'Carnet de Robo, Épilogue Provisoire',
         icone: '🎖',
         condition: (s) => (s.nbAchievementsDebloques || 0) >= 10,
-        conditionTexte: 'Débloquer 10 achievements',
+        conditionTexte: 'Débloquer 10 succès',
         illustration: 'dessinerIllustChroniqueGrandMaitre',
         texte: [
             "« Quelqu'un m'a demandé pourquoi je jouais. Pas comment. Pas à quoi. Pourquoi. »",
@@ -144,7 +144,7 @@ export const CODEX_CHRONIQUES = {
         sousTitre: "Carnet de Robo, Réflexions sur l'Oracle",
         icone: '🔮',
         condition: (s) => (s.oraclePartiesJouees || 0) >= 1,
-        conditionTexte: "Jouer une partie avec l'Oracle active",
+        conditionTexte: "Jouer une partie avec l'Oracle activé",
         illustration: 'dessinerIllustOracle',
         texte: [
             "« L'Oracle a raison 73% du temps. J'ai vérifié. C'est une statistique honnête pour un algorithme qui ne connaît que les quatre prochaines secondes. »",
@@ -167,7 +167,7 @@ export const CODEX_CHRONIQUES = {
             "« La première chose que j'ai remarquée, c'est le silence. Pas de musique qui s'accélère. Pas de pression temporelle. Juste moi, les pièces, et la silhouette. »",
             "« J'ai passé quatre minutes sur le Cœur. Non pas parce que c'était difficile — parce que je voulais que ce soit parfait. Chaque cellule de la silhouette couverte, pas une seule en dehors. »",
             "« Le score final était 923. Trois étoiles. J'ai rejoué immédiatement pour obtenir 1000. »",
-            "« L'Architecte m'a appris quelque chose que le mode Classique ne peut pas enseigner : la différence entre une solution correcte et une solution élégante. »",
+            "« L'Architecte m'a appris quelque chose que les autres modes ne peuvent pas enseigner : la différence entre une solution correcte et une solution élégante. »",
         ],
     },
 
@@ -182,8 +182,8 @@ export const CODEX_CHRONIQUES = {
         illustration: 'dessinerIllustVivant',
         texte: [
             "« J'ai fait une pause de 23 secondes. Pas longtemps. Juste le temps de recalibrer mes capteurs. Et quand j'ai regardé le plateau à nouveau, deux blocs avaient disparu et un nouveau avait poussé à gauche. »",
-            "« La Forêt ne demande pas la permission. La Lave n'attend pas qu'on ait fini de réfléchir. Ces mondes ont leur propre agenda, et notre jeu n'est qu'une activité parmi d'autres dans leur existence. »",
-            "« J'ai essayé de jouer AVEC le Vivant plutôt que contre lui. En Forêt, j'ai laissé des espaces stratégiques pour que la croissance se fasse là où je le voulais. En Cosmos, j'ai exploité les blocs qui montaient pour créer des gaps utiles. »",
+            "« La Canopée ne demande pas la permission. Inferno n'attend pas qu'on ait fini de réfléchir. Ces mondes ont leur propre agenda, et notre jeu n'est qu'une activité parmi d'autres dans leur existence. »",
+            "« J'ai essayé de jouer AVEC le Vivant plutôt que contre lui. Dans la Canopée, j'ai laissé des espaces stratégiques pour que la croissance se fasse là où je le voulais. En Cosmos, j'ai exploité les blocs qui montaient pour créer des trous utiles. »",
             '« Ça ne marche pas toujours. Mais quand ça marche, on ne joue plus seul. »',
         ],
     },

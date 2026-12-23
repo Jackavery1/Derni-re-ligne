@@ -199,7 +199,7 @@
 }
 
 .options-titre {
-    font-size: clamp(11px, 2.5vw, 0.95rem);
+    font-size: clamp(12px, 2.5vw, 0.95rem);
     color: var(--cyan);
     letter-spacing: 4px;
 }
@@ -218,6 +218,7 @@
 }
 
 .option-slider {
+    height: 32px;
     width: 100%;
     accent-color: var(--cyan);
 }

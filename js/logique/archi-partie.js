@@ -140,7 +140,12 @@ export function archi_mettreAJourScore() {
 
     if (elPrc) {
         elPrc.textContent = `${pct}%`;
-        elPrc.style.color = pct >= 80 ? 'var(--vert)' : pct >= 50 ? 'var(--jaune)' : 'var(--rose)';
+        elPrc.style.color =
+            pct >= 80
+                ? 'var(--vert)'
+                : pct >= 50
+                  ? 'var(--jaune)'
+                  : 'var(--menu-danger-texte, var(--rose-ui))';
     }
     if (elUsd) elUsd.textContent = String(archi.piecesUtilisees);
     if (elScr) elScr.textContent = String(archi.scorePartie);

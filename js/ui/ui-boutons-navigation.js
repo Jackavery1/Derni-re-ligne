@@ -4,7 +4,11 @@ import { jouerMelodie } from '../audio/melodie.js';
 import { AudioMoteur } from '../audio/audio.js';
 import { basculerOracle } from '../logique/oracle-jeu.js';
 import { basculerModeSprint, mettreAJourToggleSprint } from '../logique/mode-sprint.js';
-import { basculerDefiJour, mettreAJourToggleDefiJour } from '../logique/mode-defi-jour.js';
+import {
+    basculerDefiJour,
+    desactiverDefiJour,
+    mettreAJourToggleDefiJour,
+} from '../logique/mode-defi-jour.js';
 import { afficherTutorielContextuel } from './tutoriel.js';
 import { mettreAJourVisibiliteModesDebloques } from './deblocage-ui.js';
 import { initialiserBoutonsCampagne } from './ui-boutons-campagne.js';
@@ -116,6 +120,7 @@ function _lierSelectionEtModes() {
             await assurerInputCoop();
             const { basculerModeCoop } = await import('../logique/coop-jeu.js');
             basculerModeCoop();
+            desactiverDefiJour();
             mettreAJourToggleSprint();
             if (document.getElementById('toggle-coop')?.classList.contains('actif')) {
                 afficherTutorielContextuel('coop');
@@ -125,6 +130,7 @@ function _lierSelectionEtModes() {
     lierBouton('toggle-sprint', () => {
         vibrerUi();
         basculerModeSprint();
+        desactiverDefiJour();
     });
     lierBouton('toggle-defi-jour', () => {
         vibrerUi();

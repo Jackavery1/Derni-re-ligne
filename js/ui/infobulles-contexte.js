@@ -106,8 +106,7 @@ export function proposerInfobulleVivant(biomeId, config) {
     afficherInfobulle({
         titre: `${config.icone ?? '⚡'} ${config.nom ?? 'PLATEAU VIVANT'} — ${biome}`,
         texte:
-            config.description ??
-            'Ce biome possède un comportement vivant : observez l’alerte avant l’effet.',
+            config.description ?? 'Ce monde est vivant : une alerte prévient avant chaque effet.',
     });
 }
 
@@ -138,7 +137,7 @@ export function proposerInfobulleRelique(biomeId, relique) {
         titre: `${data.icone ?? '✦'} ${data.nom ?? 'RELIQUE'} — ${biome}`,
         texte:
             data.description ??
-            'Déclenchée au niveau 5 : effet unique a ce biome, une fois par partie.',
+            'Une pièce spéciale, propre à ce monde. Il en tombe une toutes les 15 à 20 pièces.',
     });
 }
 

@@ -1,7 +1,8 @@
 <div id="conteneur-principal-archi" class="element-masque">
+    <h1 class="sr-only">Mode Architecte</h1>
     <div id="interface-echelle-archi">
         <div id="interface-jeu-archi">
-            <aside class="panneau panneau-archi">
+            <aside class="panneau panneau-archi" aria-label="Pièces et précision">
                 <div class="section">
                     <div class="section-titre">PIÈCES</div>
                     <div id="archi-inventaire" class="archi-inventaire"></div>
@@ -29,8 +30,8 @@
                     </div>
                 </div>
             </aside>
-            <main id="zone-jeu-archi"></main>
-            <aside class="panneau panneau-archi">
+            <div id="zone-jeu-archi"></div>
+            <aside class="panneau panneau-archi" aria-label="Niveau et objectif">
                 <div class="section">
                     <div class="section-titre" id="archi-niveau-titre">NIVEAU</div>
                     <div id="archi-niveau-nom"></div>
@@ -99,7 +100,7 @@
                 class="btn-tactile rouge"
                 id="btn-archi-chute"
                 type="button"
-                aria-label="Descendre en bas"
+                aria-label="Poser la pièce tout en bas"
             >
                 ⬇
             </button>
@@ -107,7 +108,7 @@
                 class="btn-tactile violet"
                 id="btn-archi-changer"
                 type="button"
-                aria-label="Changer de pièce"
+                aria-label="C, changer de pièce"
             >
                 C
             </button>
@@ -115,7 +116,7 @@
                 class="btn-tactile jaune"
                 id="btn-archi-valider"
                 type="button"
-                aria-label="Valider la pièce"
+                aria-label="OK, valider la pièce"
             >
                 OK
             </button>
@@ -159,7 +160,7 @@
                 class="btn-tactile rouge"
                 id="btn-archi-chute-p"
                 type="button"
-                aria-label="Descendre en bas"
+                aria-label="Poser la pièce tout en bas"
             >
                 ⬇
             </button>
@@ -167,7 +168,7 @@
                 class="btn-tactile jaune"
                 id="btn-archi-valider-p"
                 type="button"
-                aria-label="Valider"
+                aria-label="OK, valider la pièce"
             >
                 OK
             </button>
@@ -175,11 +176,13 @@
                 class="btn-tactile violet"
                 id="btn-archi-changer-p"
                 type="button"
-                aria-label="Changer"
+                aria-label="C, changer de pièce"
             >
                 C
             </button>
-            <button class="btn-tactile" id="btn-archi-annuler-p" type="button">↩</button>
+            <button class="btn-tactile" id="btn-archi-annuler-p" type="button" aria-label="Annuler">
+                ↩
+            </button>
         </div>
     </div>
 </div>
