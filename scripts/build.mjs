@@ -65,6 +65,9 @@ if (existsSync('assets')) {
     });
 }
 execSync('node scripts/bundler-cutscenes-css.mjs dist/assets/cutscenes', { stdio: 'inherit' });
+// Script autonome charge avant le bundle : previent si le jeu ne demarre pas.
+mkdirSync(`${dist}/js/ui`, { recursive: true });
+cpSync('js/ui/chargement-watchdog.js', `${dist}/js/ui/chargement-watchdog.js`);
 cpSync('manifest.json', `${dist}/manifest.json`);
 cpSync('img', `${dist}/img`, { recursive: true });
 

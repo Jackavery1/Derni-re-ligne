@@ -77,6 +77,10 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 - 630 répliques au lieu de 432 : neuf haltes entre les mondes, dossiers des parties abandonnées, scènes entre gardiens.
 - Le Terminal devient un compagnon ; on apprend pourquoi la phrase de VERA a été coupée et à qui appartient la ligne au trou.
 
+### Corrections
+
+- Version publiée : le script qui prévient quand le jeu ne démarre pas n'était pas copié dans `dist/`.
+
 ## [2.6.0] — 2026-12-22
 
 ### Histoire
