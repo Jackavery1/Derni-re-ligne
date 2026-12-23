@@ -39,6 +39,7 @@ export {
     attendreNotificationsInitiales,
     fermerInfobulleContexteSiVisible,
     forcerValeurSelect,
+    choisirDifficulte,
 } from './helpers-page.mjs';
 
 export {

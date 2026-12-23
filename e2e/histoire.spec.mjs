@@ -125,7 +125,8 @@ test('lancement boss affiche le HUD boss', async ({ page }) => {
     await lancerMondeBossBrasier(page);
 
     await expect(page.locator('#boss-nom-affiche')).toContainText('BRASIER');
-    await expect(page.locator('#boss-hp-label')).toHaveText('14 / 14');
+    // 14 PV de base, ×1,4 dans le mode par defaut (moyen).
+    await expect(page.locator('#boss-hp-label')).toHaveText('20 / 20');
     await expect(page.locator('#canvas-boss-portrait')).toBeVisible();
 });
 

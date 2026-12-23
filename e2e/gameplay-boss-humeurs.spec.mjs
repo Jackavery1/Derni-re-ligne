@@ -20,6 +20,13 @@ import { passerFluxLancementMonde } from './helpers-partie.mjs';
 import { pivotReplique } from './helpers-narratif-donnees.mjs';
 import { CUTSCENES_VICTOIRE_BOSS } from '../js/histoire-textes/cutscenes-boss-victoire.js';
 
+/** Les valeurs attendues ici sont celles de base : le mode « facile » les laisse telles quelles. */
+test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+        localStorage.setItem('derniereLigne_modeDifficulte', 'facile');
+    });
+});
+
 test('boss Brasier gameplay reel — expression calme au combat (audit B/D)', async ({ page }) => {
     test.setTimeout(60000);
     await ouvrirCarteHistoire(page);
