@@ -4,9 +4,8 @@
 
 | Version | Supportée |
 | ------- | --------- |
-| 2.6.x   | Oui       |
-| 2.5.x   | Oui       |
-| < 2.5   | Non       |
+| 2.9.x   | Oui       |
+| < 2.9   | Non       |
 
 ## Signaler une vulnérabilité
 
@@ -49,6 +48,8 @@ Délai de réponse visé : **7 jours ouvrés**.
 - API E2E `__NEO_TEST__` conditionnée (`js/moteur/neo-test-api.js`) — absente sur le déploiement public par défaut
 
 ## Données utilisateur
+
+Version pour les joueurs : [confidentialite.html](confidentialite.html), ouverte depuis les options.
 
 Scores, préférences et progression sont stockés **localement** (`localStorage`). Aucune transmission réseau hors chargement des fichiers du jeu, sauf si le joueur active la sauvegarde en ligne (voir plus haut).
 

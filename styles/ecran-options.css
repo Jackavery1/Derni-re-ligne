@@ -278,3 +278,12 @@
     background: var(--ui-fond-discret-bouton-hover);
     color: var(--fond);
 }
+
+.options-lien-confidentialite {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    font-size: var(--typo-ui-note);
+    color: var(--texte);
+}

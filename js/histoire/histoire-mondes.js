@@ -11,14 +11,14 @@ export const SEUILS_COMPLETION = {
     ocean: 12,
     foret: 12,
     glace: 12,
-    desert: 13,
-    eclipse: 12,
+    desert: 16,
+    eclipse: 14,
     cyber: 14,
     fuochi: 14,
-    cosmos: 14,
-    vide: 11,
+    cosmos: 16,
+    vide: 14,
     miroir: 14,
-    trame: 16,
+    trame: 14,
 };
 
 /** Lignes à effacer pour réussir un monde, dans le mode de difficulté choisi. @param {string} biomeId */

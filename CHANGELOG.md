@@ -6,6 +6,7 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 
 | Version    | Date       | En bref                                                                                                 |
 | ---------- | ---------- | ------------------------------------------------------------------------------------------------------- |
+| **2.9.0**  | 2026-12-23 | Mondes rééquilibrés, trois reliques et le courant corrigés, « Recommencer » réparé, confidentialité     |
 | **2.8.0**  | 2026-12-23 | ROBO réagit en jeu, parties abandonnées à finir, dossiers du Codex, image à partager, VERA redessinée   |
 | **2.7.0**  | 2026-12-23 | Terminal retrouvé, quatre modes de difficulté, niveaux qui suivent la musique, histoire allongée        |
 | **2.6.0**  | 2026-12-22 | Dialogues réécrits, vrais visages pour les gardiens, écran titre ROBO, lisibilité, options allégées     |
@@ -52,6 +53,16 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 | **2.0.0**  | 2026-06-04 | Jeu complet : 7-bag, SRS, hold, FX, Web Audio                                                           |
 
 ---
+
+## [2.9.0] — 2026-12-23
+
+- **Difficulté mesurée** : `scripts/simuler-campagne.mjs` fait jouer un robot dans 19 mondes. Vitesses, lignes et grilles sont réglées d'après ses résultats.
+- **Mondes** : Cyber, L'Archiviste, l'Océan et les Feux d'artifice sont adoucis ; le Désert, le Cosmos, Le Vide et L'Avant-Garde sont plus fermes.
+- **Objectifs** : garder la pile basse demande 26 à 30 pièces au lieu de 12 à 16 ; « deux lignes d'un coup » se fait 2 fois au lieu de 3 ou 4.
+- **Reliques** : le Virus ouvre les trous au lieu d'en percer, la Spore comble ses propres creux, la Bulle s'envole sans laisser de trou.
+- **Courant et distorsion** : une pièce poussée après la pose retombe sur le tas au lieu de rester suspendue.
+- **Recommencer** : en campagne, les lignes et l'objectif repartent aussi de zéro.
+- **Confidentialité** : une page explique ce que le jeu garde et où, avec un lien dans les options.
 
 ## [2.8.0] — 2026-12-23
 

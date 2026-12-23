@@ -107,7 +107,7 @@
             },
             "mission": {
                 "type": "pile_basse",
-                "valeur": 14
+                "valeur": 26
             }
         },
         "monde_boss_1": {
@@ -137,7 +137,7 @@
                 },
                 {
                     "a": 0.9,
-                    "palier": 7
+                    "palier": 6
                 }
             ],
             "etoile2": {
@@ -151,7 +151,7 @@
             "mission": {
                 "type": "sauver",
                 "valeur": 6,
-                "grille": ["D..xxx...D", "x..xDx..Dx", "Dx.xxDx.xx"]
+                "grille": ["D........D", "xD..xx..Dx", "xxDxxD.xxx"]
             }
         },
         "monde_foret": {
@@ -185,7 +185,7 @@
             "mission": {
                 "type": "sauver",
                 "valeur": 6,
-                "grille": ["D.x...x..D", "Dxx..Dx..x", "xDxx.xD.xx"]
+                "grille": ["D........D", "xDx....xDx", "xxD.xxDxxx"]
             }
         },
         "monde_glace": {
@@ -213,7 +213,7 @@
             },
             "mission": {
                 "type": "multi",
-                "valeur": 3
+                "valeur": 2
             }
         },
         "monde_boss_2": {
@@ -227,23 +227,23 @@
             }
         },
         "monde_desert": {
-            "objectifLignes": 13,
+            "objectifLignes": 16,
             "profilVitesse": [
                 {
                     "a": 0,
-                    "palier": 5
-                },
-                {
-                    "a": 0.35,
                     "palier": 6
                 },
                 {
-                    "a": 0.6,
+                    "a": 0.35,
                     "palier": 7
                 },
                 {
+                    "a": 0.6,
+                    "palier": 9
+                },
+                {
                     "a": 0.85,
-                    "palier": 8
+                    "palier": 10
                 }
             ],
             "etoile2": {
@@ -252,7 +252,7 @@
             },
             "etoile3": {
                 "type": "pieces_max",
-                "valeur": 56
+                "valeur": 66
             },
             "mission": {
                 "type": "sauver",
@@ -261,23 +261,23 @@
             }
         },
         "monde_eclipse": {
-            "objectifLignes": 12,
+            "objectifLignes": 14,
             "profilVitesse": [
                 {
                     "a": 0,
-                    "palier": 5
+                    "palier": 7
                 },
                 {
                     "a": 0.3,
-                    "palier": 8
+                    "palier": 9
                 },
                 {
                     "a": 0.55,
-                    "palier": 5
+                    "palier": 6
                 },
                 {
                     "a": 0.8,
-                    "palier": 8
+                    "palier": 9
                 }
             ],
             "etoile2": {
@@ -290,7 +290,7 @@
             },
             "mission": {
                 "type": "multi",
-                "valeur": 4
+                "valeur": 2
             }
         },
         "monde_cyber": {
@@ -298,23 +298,23 @@
             "profilVitesse": [
                 {
                     "a": 0,
-                    "palier": 6
+                    "palier": 5
                 },
                 {
                     "a": 0.35,
-                    "palier": 9
+                    "palier": 7
                 },
                 {
                     "a": 0.55,
-                    "palier": 6
+                    "palier": 5
                 },
                 {
                     "a": 0.75,
-                    "palier": 10
+                    "palier": 8
                 },
                 {
                     "a": 0.92,
-                    "palier": 7
+                    "palier": 6
                 }
             ],
             "etoile2": {
@@ -327,12 +327,12 @@
             },
             "mission": {
                 "type": "pile_basse",
-                "valeur": 16
+                "valeur": 30
             }
         },
         "monde_boss_3": {
             "boss": true,
-            "phasePaliers": [8, 10, 11],
+            "phasePaliers": [7, 8, 9],
             "etoile2": {
                 "type": "sans_topout"
             },
@@ -345,23 +345,23 @@
             "profilVitesse": [
                 {
                     "a": 0,
-                    "palier": 6
+                    "palier": 5
                 },
                 {
                     "a": 0.3,
-                    "palier": 8
+                    "palier": 7
                 },
                 {
                     "a": 0.5,
-                    "palier": 6
+                    "palier": 5
                 },
                 {
                     "a": 0.7,
-                    "palier": 9
+                    "palier": 8
                 },
                 {
                     "a": 0.9,
-                    "palier": 7
+                    "palier": 6
                 }
             ],
             "etoile2": {
@@ -378,23 +378,23 @@
             }
         },
         "monde_cosmos": {
-            "objectifLignes": 14,
+            "objectifLignes": 16,
             "profilVitesse": [
                 {
                     "a": 0,
-                    "palier": 7
-                },
-                {
-                    "a": 0.4,
                     "palier": 9
                 },
                 {
+                    "a": 0.4,
+                    "palier": 10
+                },
+                {
                     "a": 0.6,
-                    "palier": 7
+                    "palier": 9
                 },
                 {
                     "a": 0.8,
-                    "palier": 10
+                    "palier": 11
                 }
             ],
             "etoile2": {
@@ -403,7 +403,7 @@
             },
             "etoile3": {
                 "type": "pieces_max",
-                "valeur": 58
+                "valeur": 66
             },
             "mission": {
                 "type": "sauver",
@@ -412,19 +412,19 @@
             }
         },
         "monde_vide": {
-            "objectifLignes": 11,
+            "objectifLignes": 14,
             "profilVitesse": [
                 {
                     "a": 0,
-                    "palier": 7
+                    "palier": 8
                 },
                 {
                     "a": 0.45,
-                    "palier": 9
+                    "palier": 10
                 },
                 {
                     "a": 0.75,
-                    "palier": 7
+                    "palier": 8
                 }
             ],
             "etoile2": {
@@ -436,13 +436,13 @@
             },
             "mission": {
                 "type": "pile_basse",
-                "valeur": 12
+                "valeur": 28
             }
         },
         "monde_boss_4": {
             "boss": true,
             "entrainement": true,
-            "phasePaliers": [8, 9, 10],
+            "phasePaliers": [10, 11, 12],
             "etoile2": {
                 "type": "sans_topout"
             },
@@ -452,7 +452,7 @@
         },
         "monde_finale": {
             "boss": true,
-            "phasePaliers": [9, 11, 10],
+            "phasePaliers": [10, 11, 11],
             "etoile2": {
                 "type": "sans_topout"
             },
@@ -490,7 +490,7 @@
             }
         },
         "monde_trame": {
-            "objectifLignes": 16,
+            "objectifLignes": 14,
             "profilVitesse": [
                 {
                     "a": 0,

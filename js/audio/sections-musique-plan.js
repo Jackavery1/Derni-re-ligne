@@ -36,7 +36,7 @@ export const STRUCTURES_MONDES = {
     cyber: [[C, 8], [M, 3], [R, 8], [P, 2], [M, 2], [R, 6]],
     // Le bouquet final revient toujours plus long.
     // prettier-ignore
-    fuochi: [[C, 6], [M, 3], [R, 4], [C, 4], [M, 4], [R, 12], [P, 6]],
+    fuochi: [[C, 6], [M, 3], [R, 4], [C, 8], [M, 4], [R, 8], [P, 6]],
     // prettier-ignore
     cosmos: [[C, 8], [P, 4], [M, 5], [R, 8]],
     // prettier-ignore

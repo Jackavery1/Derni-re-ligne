@@ -25,7 +25,7 @@ export const RELIQUES = {
     ocean: {
         nom: 'BULLE',
         icone: '🫧',
-        description: "Remonte de 2 rangées après s'être posée",
+        description: "Remonte et s'envole : elle n'encombre jamais le plateau",
         couleur: '#00cfff',
         forme: [
             [0, 1, 0],
@@ -36,7 +36,7 @@ export const RELIQUES = {
     foret: {
         nom: 'SPORE',
         icone: '🌱',
-        description: 'Fait pousser 4 cellules dans les espaces vides adjacents',
+        description: 'Fait pousser 4 cellules qui comblent ses propres creux',
         couleur: '#00cc44',
         forme: [
             [1, 0, 1],
@@ -68,7 +68,7 @@ export const RELIQUES = {
     cyber: {
         nom: 'VIRUS',
         icone: '⚠',
-        description: "Efface une demi-ligne aléatoire (libère de l'espace)",
+        description: "Efface jusqu'à 6 cellules qui bouchent un trou",
         couleur: '#ff00ff',
         forme: [
             [1, 0, 1],

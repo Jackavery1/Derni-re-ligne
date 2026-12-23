@@ -69,6 +69,7 @@ execSync('node scripts/bundler-cutscenes-css.mjs dist/assets/cutscenes', { stdio
 mkdirSync(`${dist}/js/ui`, { recursive: true });
 cpSync('js/ui/chargement-watchdog.js', `${dist}/js/ui/chargement-watchdog.js`);
 cpSync('manifest.json', `${dist}/manifest.json`);
+cpSync('confidentialite.html', `${dist}/confidentialite.html`);
 cpSync('img', `${dist}/img`, { recursive: true });
 
 const bundlePath = `${dist}/js/bundle.js`;

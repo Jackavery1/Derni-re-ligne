@@ -1,8 +1,12 @@
 # Dernière Ligne ✦
 
-Jeu de blocs narratif en Vanilla JS + Canvas 2D. PWA hors-ligne.
+## [▶ Jouer à Dernière Ligne](https://jackavery1.github.io/Derni-re-ligne/)
 
-**Version : 2.8.0** — détails dans [CHANGELOG.md](CHANGELOG.md).
+Le jeu s'ouvre dans le navigateur, sur ordinateur ou sur téléphone. Rien à installer.
+
+Jeu de blocs narratif en Vanilla JS + Canvas 2D. PWA hors-ligne. [Confidentialité](https://jackavery1.github.io/Derni-re-ligne/confidentialite.html).
+
+**Version : 2.9.0** — détails dans [CHANGELOG.md](CHANGELOG.md).
 
 ## Contenu
 
@@ -29,6 +33,8 @@ npm start          # http://127.0.0.1:3000 — pas Live Server (modules ES)
 npm test
 npm run build      # → dist/
 ```
+
+Équilibrage : `node scripts/simuler-campagne.mjs moyen occasionnel 20` fait jouer un robot dans tous les mondes et affiche son taux de réussite (jeu lancé avec `npm start`).
 
 **Important :** n’ouvrez pas `index.html` via Live Server ou `file://` — les imports ES échouent et l’écran reste sur « Chargement… ». Utilisez **`npm start`** (voir [CONTRIBUTING.md](CONTRIBUTING.md)).
 

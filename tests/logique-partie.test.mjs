@@ -321,3 +321,23 @@ describe('logique-partie', () => {
         expect(etat.plateau[18][5]).not.toBe(0);
     });
 });
+
+describe('dérive à la pose', () => {
+    it('le courant pousse la pièce puis la laisse retomber, sans trou dessous', async () => {
+        const { meteo } = await import('../js/logique/meteo.js');
+        const bas = CONFIG.lignes - 1;
+        definirAccumulateur(0);
+        etat.plateau = creerPlateau();
+        for (let l = bas - 2; l <= bas; l++) etat.plateau[l][0] = '#fff';
+        etat.pieceActuelle = { type: 'O', rotation: 0, x: 0, y: 0, reliqueForme: [[1]] };
+        etat.pieceActuelle.y = bas - 3;
+        meteo.decalageForce = 1;
+        try {
+            verrouillerPiece();
+        } finally {
+            meteo.decalageForce = 0;
+        }
+        expect(etat.plateau[bas][1]).not.toBe(0);
+        expect(etat.plateau[bas - 3][1]).toBe(0);
+    });
+});

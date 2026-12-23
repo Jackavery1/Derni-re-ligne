@@ -3,6 +3,7 @@ const FICHIERS_A_CACHER = [
     /* PRECACHE:DEBUT */
     './',
     './index.html',
+    './confidentialite.html',
     './manifest.json',
     './sw-precache.js',
     './sw-precache-list.js',
@@ -55,6 +56,7 @@ const FICHIERS_A_CACHER = [
     './styles/overlays-notifs.css',
     './styles/overlays-profil-ach.css',
     './styles/overlays-tutoriel.css',
+    './styles/page-texte.css',
     './styles/panneau-detail.css',
     './styles/responsive.css',
     './styles/selection-constellation.css',

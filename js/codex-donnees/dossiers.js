@@ -21,7 +21,7 @@ export const CODEX_DOSSIERS = {
         titre: 'ODETTE, 72 ANS',
         sousTitre: 'Dossier n° 4 118 208',
         condition: (s) => (s.dossiersHistoire ?? []).includes('monde_rouille'),
-        conditionTexte: 'LA ROUILLE : poser 14 pièces sans dépasser la mi-hauteur',
+        conditionTexte: 'LA ROUILLE : poser 26 pièces sans dépasser la mi-hauteur',
         texte: [
             "Motif d'abandon : a montré le jeu à son petit-fils. N'a jamais revu le téléphone.",
             "Odette ne laissait jamais un trou. Quarante ans de couture : elle disait que c'était pareil, mais sans épingles.",
@@ -63,7 +63,7 @@ export const CODEX_DOSSIERS = {
         titre: 'BORIS, 58 ANS',
         sousTitre: 'Dossier n° 6 300 412',
         condition: (s) => (s.dossiersHistoire ?? []).includes('monde_glace'),
-        conditionTexte: "ARCTIQUE : 3 fois deux lignes d'un coup",
+        conditionTexte: "ARCTIQUE : 2 fois deux lignes d'un coup",
         texte: [
             "Motif d'abandon : fin du service.",
             "Gardien de nuit d'un entrepôt de surgelés. Vingt-deux ans à surveiller une porte que personne n'a jamais essayé d'ouvrir. Il effaçait les lignes par deux, « pour qu'elles aient de la compagnie ».",
@@ -91,7 +91,7 @@ export const CODEX_DOSSIERS = {
         titre: 'TOM ET ISMAËL, 11 ANS',
         sousTitre: 'Dossier n° 7 000 002',
         condition: (s) => (s.dossiersHistoire ?? []).includes('monde_eclipse'),
-        conditionTexte: "L'ÉCLIPSE : 4 fois deux lignes d'un coup",
+        conditionTexte: "L'ÉCLIPSE : 2 fois deux lignes d'un coup",
         texte: [
             "Motif d'abandon : déménagement.",
             "Un seul téléphone pour deux. Tom jouait le jour, Ismaël jouait le soir, et chacun laissait la partie dans un état épouvantable pour faire rire l'autre.",
@@ -105,7 +105,7 @@ export const CODEX_DOSSIERS = {
         titre: 'KENZA, 29 ANS',
         sousTitre: 'Dossier n° 7 314 159',
         condition: (s) => (s.dossiersHistoire ?? []).includes('monde_cyber'),
-        conditionTexte: 'CYBER : poser 16 pièces sans dépasser la mi-hauteur',
+        conditionTexte: 'CYBER : poser 30 pièces sans dépasser la mi-hauteur',
         texte: [
             "Motif d'abandon : réunion. Durée prévue : dix minutes. Durée réelle : deux heures quarante.",
             'Kenza jouait caméra coupée. À la question « Kenza, un avis ? », elle a répondu « il faudrait faire tomber la barre ». Le projet a été validé.',
@@ -147,7 +147,7 @@ export const CODEX_DOSSIERS = {
         titre: 'SANS NOM',
         sousTitre: 'Dossier sans numéro',
         condition: (s) => (s.dossiersHistoire ?? []).includes('monde_vide'),
-        conditionTexte: 'LE VIDE : poser 12 pièces sans dépasser la mi-hauteur',
+        conditionTexte: 'LE VIDE : poser 28 pièces sans dépasser la mi-hauteur',
         texte: [
             "Motif d'abandon : non renseigné.",
             "Une seule partie. Trois pièces posées, très proprement, puis plus rien. Pas de nom, pas d'heure, pas de score.",
