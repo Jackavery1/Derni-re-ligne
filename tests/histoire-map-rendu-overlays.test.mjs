@@ -22,9 +22,15 @@ function creerCtx() {
 
 describe('histoire-map-rendu-overlays', () => {
     it('dessine la vignette carte', () => {
-        const ctx = creerCtx();
+        const ctx = { ...creerCtx(), drawImage: vi.fn() };
+        const ctxSprite = { ...creerCtx(), scale: vi.fn(), translate: vi.fn() };
+        const creer = vi
+            .spyOn(document, 'createElement')
+            .mockReturnValue({ getContext: () => ctxSprite });
         dessinerVignetteCarte(ctx, 800, 600);
-        expect(ctx.fillRect).toHaveBeenCalledWith(0, 0, 800, 600);
+        creer.mockRestore();
+        expect(ctxSprite.fillRect).toHaveBeenCalledWith(-400, -300, 800, 600);
+        expect(ctx.drawImage).toHaveBeenCalledWith(expect.anything(), 0, 0, 800, 600);
     });
 
     it('ignore l indicateur scroll sans camera', () => {

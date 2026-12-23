@@ -1,3 +1,4 @@
+import { hauteurCss, largeurCss, surveillerCadence } from '../logique/canvas-net.js';
 import {
     dessinerFondBiomeConstellationCache,
     dessinerLignesConstellation as dessinerLignesRendu,
@@ -27,8 +28,9 @@ export function boucleConstellation(timestamp) {
     const ecranSelection = document.getElementById('ecran-selection');
     if (!ecranSelection?.classList.contains('actif') || document.hidden) return;
 
-    const w = canvasConst.width;
-    const h = canvasConst.height;
+    surveillerCadence(canvasConst, timestamp);
+    const w = largeurCss(canvasConst);
+    const h = hauteurCss(canvasConst);
     const parallax = window.innerWidth <= 768 ? 36 : 18;
     const offsetCamX = (obtenirSourisCX() / w - 0.5) * parallax;
     const offsetCamY = (obtenirSourisCY() / h - 0.5) * parallax;

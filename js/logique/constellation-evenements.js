@@ -1,3 +1,4 @@
+import { hauteurCss, largeurCss } from './canvas-net.js';
 import { obtenirConstellationClicSeul } from '../ui/accessibilite.js';
 
 /** @typedef {object} ConstellationEvenementsCtx */
@@ -25,8 +26,8 @@ function noeudSousCurseur(cx, cy) {
 function coordonneesCanvas(clientX, clientY) {
     const canvas = ctx.obtenirCanvas();
     const rect = canvas.getBoundingClientRect();
-    const scaleX = canvas.width / rect.width;
-    const scaleY = canvas.height / rect.height;
+    const scaleX = largeurCss(canvas) / rect.width;
+    const scaleY = hauteurCss(canvas) / rect.height;
     return {
         x: (clientX - rect.left) * scaleX,
         y: (clientY - rect.top) * scaleY,
@@ -36,8 +37,8 @@ function coordonneesCanvas(clientX, clientY) {
 function noeudDepuisPointer(clientX, clientY) {
     const canvas = ctx.obtenirCanvas();
     const { x, y } = coordonneesCanvas(clientX, clientY);
-    const w = canvas.width;
-    const h = canvas.height;
+    const w = largeurCss(canvas);
+    const h = hauteurCss(canvas);
     const parallax = window.innerWidth <= 768 ? 36 : 18;
     const offX = (x / w - 0.5) * parallax;
     const offY = (y / h - 0.5) * parallax;

@@ -42,6 +42,12 @@ async function glisser(page, dx, dy) {
     await doigt.detach();
 }
 
+/** Glisse d'un nombre de cases : leur taille change d'un appareil à l'autre. */
+async function glisserCases(page, cases) {
+    const { width } = await page.locator('#canvas-plateau').boundingBox();
+    await glisser(page, (cases * width) / 10, 0);
+}
+
 async function fermerTutoriel(page) {
     const fermer = page.locator('#btn-tutoriel-fermer');
     for (let i = 0; i < 6 && (await fermer.isVisible()); i++) await fermer.tap();
@@ -87,8 +93,8 @@ for (const { nom, viewport, cotes } of APPAREILS) {
             expect(await colonne(page)).toBeGreaterThan(depart);
 
             const avantGlisse = await colonne(page);
-            await glisser(page, -80, 0);
-            expect(avantGlisse - (await colonne(page))).toBeGreaterThanOrEqual(2);
+            await glisserCases(page, -2.4);
+            expect(await colonne(page)).toBe(avantGlisse - 2);
 
             const score = () =>
                 page.evaluate(() => {
@@ -161,8 +167,8 @@ for (const { nom, viewport, cotes } of APPAREILS) {
             const avant = await colonneArchi(page);
             await toucher(page, `#btn-archi-gauche${cotes ? '-p' : ''}`);
             expect(await colonneArchi(page)).toBe(avant - 1);
-            await glisser(page, 80, 0);
-            expect(await colonneArchi(page)).toBeGreaterThan(avant);
+            await glisserCases(page, 2.4);
+            expect(await colonneArchi(page)).toBe(avant + 1);
             await toucher(page, `#btn-archi-chute${cotes ? '-p' : ''}`);
             await toucher(page, `#btn-archi-valider${cotes ? '-p' : ''}`);
             await expect(page.locator('#archi-pieces-used')).toHaveText('1');

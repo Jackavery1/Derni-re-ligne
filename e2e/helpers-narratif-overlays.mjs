@@ -79,7 +79,9 @@ export async function terminerCutscenesVersEcranFin(page) {
         /* fin directe sans overlay intermediaire */
     }
 
-    for (let tentative = 0; tentative < 80; tentative++) {
+    // Compter en temps, pas en essais : 80 clics partaient avant la scène suivante.
+    const limite = Date.now() + 45000;
+    while (Date.now() < limite) {
         if (page.isClosed()) break;
 
         const etat = await page.evaluate(() => ({
@@ -105,6 +107,7 @@ export async function terminerCutscenesVersEcranFin(page) {
 
         if (etat.cutscene || etat.cutsceneUi) {
             await passerCutsceneEntiere(page);
+            await page.waitForTimeout(100);
             continue;
         }
         if (etat.recap) {

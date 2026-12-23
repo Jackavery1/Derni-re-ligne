@@ -1,3 +1,4 @@
+import { dimensionnerCanvasNet, hauteurCss, largeurCss } from './canvas-net.js';
 import { BIOMES, ORDRE_BIOMES_LIBRE } from '../config/biomes.js';
 import { obtenirDimensionsViewport } from './viewport-dimensions.js';
 import { obtenirCanvas } from './dom-utils.js';
@@ -60,10 +61,10 @@ function placerMondes(canvas) {
     const entete = document.getElementById('selection-header')?.getBoundingClientRect();
     const retour = document.getElementById('btn-selection-retour')?.getBoundingClientRect();
     const zone = calculerZoneConstellation({
-        largeur: canvas.width,
-        hauteur: canvas.height,
+        largeur: largeurCss(canvas),
+        hauteur: hauteurCss(canvas),
         haut: entete?.bottom ?? 0,
-        bas: retour?.height ? canvas.height - retour.top : 0,
+        bas: retour?.height ? hauteurCss(canvas) - retour.top : 0,
         panneauOuvert: panneauBiomeEstOuvert(),
     });
     const { rayon, nomsVisibles, positions } = disposerConstellation(
@@ -140,8 +141,7 @@ export function initConstellation(traiterSelectionNoeud) {
     definirCanvasConstellation(canvasConst, ctxConst);
 
     const { largeur: w, hauteur: h } = obtenirDimensionsViewport();
-    canvasConst.width = w;
-    canvasConst.height = h;
+    dimensionnerCanvasNet(canvasConst, w, h);
 
     constellationEtoiles.length = 0;
     constellationNoeuds.length = 0;

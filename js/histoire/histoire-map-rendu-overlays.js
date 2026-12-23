@@ -1,3 +1,4 @@
+import { dessinerSprite } from '../rendu/sprites-cache.js';
 import { obtenirEtatHistoire } from './histoire-mondes.js';
 import { mondeVersEcran } from './histoire-map-camera.js';
 
@@ -47,6 +48,14 @@ export function dessinerEtiquettesChapitres(etatCarte, w, h) {
     const margeBas = 56;
     const margeGauche = 22;
 
+    // Entre deux mondes, jamais à hauteur d'un nom : les deux textes se superposaient sur téléphone.
+    const hauteurs = Object.values(positionsNoeuds)
+        .map(({ y }) => y)
+        .sort((a, b) => a - b);
+    const milieux = hauteurs.slice(1).map((y, i) => (y + hauteurs[i]) / 2);
+    const yLibre = (/** @type {number} */ y) =>
+        milieux.reduce((a, b) => (Math.abs(b - y) < Math.abs(a - y) ? b : a), milieux[0] ?? y);
+
     for (const { chapId, ids } of rangees) {
         if (!chapitreEstRevele(ids, etatCarte)) continue;
 
@@ -54,21 +63,28 @@ export function dessinerEtiquettesChapitres(etatCarte, w, h) {
         if (!ys.length) continue;
 
         const yMoy = chapId === 'finale' ? ys[0] : ys.reduce((a, b) => a + b, 0) / ys.length;
-        const { sy } = mondeVersEcran(camera, w * 0.5, yMoy, w, h);
+        const { sy } = mondeVersEcran(camera, w * 0.5, yLibre(yMoy), w, h);
         if (sy < margeHaut || sy > h - margeBas) continue;
 
         const couleur = chapitresCouleurs[chapId] ?? '#ffffff';
         const label = chapitresLabels[chapId] ?? '';
 
         ctx.save();
-        ctx.font = '600 13px Orbitron, sans-serif';
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'middle';
-        ctx.fillStyle = couleur + 'cc';
-        ctx.shadowColor = couleur;
-        ctx.shadowBlur = 8;
-        ctx.fillText(label, margeGauche, sy - 10);
-        ctx.shadowBlur = 0;
+        dessinerSprite(
+            ctx,
+            `carte-chapitre|${label}`,
+            { x: margeGauche + 190, y: sy - 10, demiLargeur: 200, demiHauteur: 20 },
+            (c, densite) => {
+                c.font = '600 13px Orbitron, sans-serif';
+                c.textBaseline = 'middle';
+                c.fillStyle = 'rgba(4, 4, 16, 0.8)';
+                c.fillRect(-198, -13, c.measureText(label).width + 16, 26);
+                c.fillStyle = couleur;
+                c.shadowColor = couleur;
+                c.shadowBlur = 8 * densite;
+                c.fillText(label, -190, 0);
+            }
+        );
         ctx.strokeStyle = couleur + '35';
         ctx.lineWidth = 1;
         ctx.beginPath();
@@ -114,11 +130,14 @@ export function dessinerBrouillardFutur(etatCarte, ctx, w, h) {
 
 /** @param {CanvasRenderingContext2D} ctx @param {number} w @param {number} h */
 export function dessinerVignetteCarte(ctx, w, h) {
-    const grad = ctx.createRadialGradient(w / 2, h / 2, h * 0.25, w / 2, h / 2, h * 0.78);
-    grad.addColorStop(0, 'rgba(0,0,0,0)');
-    grad.addColorStop(1, 'rgba(0,0,0,0.40)');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, w, h);
+    const cadre = { x: w / 2, y: h / 2, demiLargeur: w / 2, demiHauteur: h / 2 };
+    dessinerSprite(ctx, 'carte-vignette', cadre, (c) => {
+        const grad = c.createRadialGradient(0, 0, h * 0.25, 0, 0, h * 0.78);
+        grad.addColorStop(0, 'rgba(0,0,0,0)');
+        grad.addColorStop(1, 'rgba(0,0,0,0.40)');
+        c.fillStyle = grad;
+        c.fillRect(-w / 2, -h / 2, w, h);
+    });
 }
 
 /** @param {object} etatCarte @param {CanvasRenderingContext2D} ctx @param {number} w @param {number} h */
@@ -142,10 +161,7 @@ export function dessinerIndicateurScroll(etatCarte, ctx, w, h) {
     ctx.fillRect(trackX - 2, trackTop, 3, trackH);
     ctx.globalAlpha = 0.7;
     ctx.fillStyle = '#00f5ff';
-    ctx.shadowColor = '#00f5ff';
-    ctx.shadowBlur = 6;
     ctx.fillRect(trackX - 2, thumbY, 3, thumbH);
-    ctx.shadowBlur = 0;
     ctx.restore();
 }
 

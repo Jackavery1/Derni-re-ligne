@@ -1,10 +1,16 @@
-﻿import { SEQUENCE_HISTOIRE } from '../histoire/histoire-donnees-exports.js';
+﻿import { largeurCss } from '../logique/canvas-net.js';
+import { dessinerSprite } from '../rendu/sprites-cache.js';
+import { SEQUENCE_HISTOIRE } from '../histoire/histoire-donnees-exports.js';
 import { BIOMES } from '../config/biomes.js';
 import { obtenirEtatHistoire, mondePeutEtreJoue, obtenirEtatMonde } from './histoire-mondes.js';
 import { dessinerRoboMiniature } from '../rendu/rendu-robo-mini.js';
 import { dessinerIconePixel, iconesPixelChargees } from '../rendu/icones-pixel.js';
 import { obtenirIdIconeMondeHistoire } from '../rendu/biome-icones-map.js';
 
+/** Demi-largeur réservée au nom d'un monde. */
+const DEMI_LABEL = 120;
+
+/** @returns {{ x: number, y: number, align: "left" | "right" | "center" }} */
 function _positionLabel(pos, rayon, w) {
     const centreX = w * 0.5;
     const marge = rayon + 14;
@@ -52,7 +58,7 @@ function _dessinerNoeudFantome(etatCarte, pos, timestamp) {
     ctxCarte.setLineDash([]);
     ctxCarte.globalAlpha = 0.08;
     ctxCarte.fillStyle = '#ffffff';
-    ctxCarte.font = '600 11px Orbitron, sans-serif';
+    ctxCarte.font = '600 12px Orbitron, sans-serif';
     ctxCarte.textAlign = 'center';
     ctxCarte.textBaseline = 'middle';
     ctxCarte.fillText('?', x, y);
@@ -82,23 +88,20 @@ function _dessinerSurbrillanceNoeud(ctx, x, y, rayon) {
 }
 
 function _dessinerCorpsNoeud(ctx, x, y, rayon, monde, couleur, estComplete, estDisponible) {
-    _traceFormeNoeud(ctx, x, y, rayon, monde.estBoss);
-
-    if (estComplete) {
-        ctx.fillStyle = couleur + 'aa';
-    } else if (estDisponible) {
-        ctx.fillStyle = couleur + '33';
-    } else {
-        ctx.fillStyle = '#06060f';
-    }
-    ctx.shadowColor = couleur;
-    ctx.shadowBlur = estComplete || estDisponible ? 10 : 0;
-    ctx.fill();
-
-    ctx.strokeStyle = couleur;
-    ctx.lineWidth = estDisponible && !estComplete ? 2 : 1;
-    ctx.stroke();
-    ctx.shadowBlur = 0;
+    const demi = rayon + 24;
+    const cle = `carte-noeud|${couleur}|${rayon}|${!!monde.estBoss}|${estComplete}|${estDisponible}`;
+    dessinerSprite(ctx, cle, { x, y, demiLargeur: demi, demiHauteur: demi }, (c, densite) => {
+        _traceFormeNoeud(c, 0, 0, rayon, monde.estBoss);
+        if (estComplete) c.fillStyle = couleur + 'aa';
+        else if (estDisponible) c.fillStyle = couleur + '33';
+        else c.fillStyle = '#06060f';
+        c.shadowColor = couleur;
+        c.shadowBlur = estComplete || estDisponible ? 10 * densite : 0;
+        c.fill();
+        c.strokeStyle = couleur;
+        c.lineWidth = estDisponible && !estComplete ? 2 : 1;
+        c.stroke();
+    });
 }
 
 function _dessinerIconeNoeud(ctx, x, y, rayon, monde, biome, estComplete, estDisponible) {
@@ -134,12 +137,20 @@ function _dessinerIconeNoeud(ctx, x, y, rayon, monde, biome, estComplete, estDis
 
     if (estComplete) {
         ctx.globalAlpha = 1;
-        ctx.font = '600 11px Orbitron, sans-serif';
-        ctx.fillStyle = '#ffffff';
-        ctx.shadowColor = biome.lueurCoul;
-        ctx.shadowBlur = 6;
-        ctx.fillText('✓', x + rayon * 0.52, y - rayon * 0.52);
-        ctx.shadowBlur = 0;
+        dessinerSprite(
+            ctx,
+            `carte-fini|${biome.lueurCoul}`,
+            { x: x + rayon * 0.52, y: y - rayon * 0.52, demiLargeur: 16, demiHauteur: 16 },
+            (c, densite) => {
+                c.font = '600 12px Orbitron, sans-serif';
+                c.textAlign = 'center';
+                c.textBaseline = 'middle';
+                c.fillStyle = '#ffffff';
+                c.shadowColor = biome.lueurCoul;
+                c.shadowBlur = 6 * densite;
+                c.fillText('✓', 0, 0);
+            }
+        );
     }
 
     ctx.restore();
@@ -155,13 +166,22 @@ function _dessinerLabelNoeud(
     estComplete,
     estDisponible
 ) {
-    const w = etatCarte.canvasCarte.width;
+    const w = largeurCss(etatCarte.canvasCarte);
     const lbl = _positionLabel(pos, rayon, w);
-    ctx.font = '600 11px Orbitron, sans-serif';
-    ctx.textAlign = lbl.align;
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = estComplete || estDisponible ? couleur + 'cc' : '#2a2a4a';
-    ctx.fillText(monde.nomAffiche, lbl.x, lbl.y);
+    const encre = estComplete || estDisponible ? couleur : '#2a2a4a';
+    const ancre = { left: -DEMI_LABEL, center: 0, right: DEMI_LABEL }[lbl.align];
+    dessinerSprite(
+        ctx,
+        `carte-nom|${monde.nomAffiche}|${encre}|${lbl.align}`,
+        { x: lbl.x - ancre, y: lbl.y, demiLargeur: DEMI_LABEL, demiHauteur: 10 },
+        (c) => {
+            c.font = '600 12px Orbitron, sans-serif';
+            c.textAlign = lbl.align;
+            c.textBaseline = 'middle';
+            c.fillStyle = encre;
+            c.fillText(monde.nomAffiche, ancre, 0);
+        }
+    );
 }
 
 function dessinerNoeud(etatCarte, monde, pos, etatHist, timestamp) {
@@ -246,7 +266,7 @@ function dessinerNoeudCache(etatCarte, monde, pos, etatHist, timestamp) {
     }
 
     if (noeudSelectionne === monde.id || noeudSurvole === monde.id) {
-        ctxCarte.font = '600 11px Orbitron, sans-serif';
+        ctxCarte.font = '600 12px Orbitron, sans-serif';
         ctxCarte.fillStyle = '#ffe600';
         ctxCarte.fillText(monde.nomAffiche, x, y + rayon + 11);
     }

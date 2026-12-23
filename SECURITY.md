@@ -4,8 +4,8 @@
 
 | Version | Supportée |
 | ------- | --------- |
-| 2.10.x  | Oui       |
-| < 2.10  | Non       |
+| 2.11.x  | Oui       |
+| < 2.11  | Non       |
 
 ## Signaler une vulnérabilité
 

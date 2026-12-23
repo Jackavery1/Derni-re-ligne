@@ -33,16 +33,72 @@
     ],
     "screenshots": [
         {
-            "src": "assets/captures/titre-large.png",
-            "sizes": "1280x720",
-            "type": "image/png",
+            "src": "assets/captures/boss-large.jpg",
+            "sizes": "1920x1080",
+            "type": "image/jpeg",
+            "form_factor": "wide",
+            "label": "Combat contre le Brasier"
+        },
+        {
+            "src": "assets/captures/carte-large.jpg",
+            "sizes": "1920x1080",
+            "type": "image/jpeg",
+            "form_factor": "wide",
+            "label": "Carte de l'histoire"
+        },
+        {
+            "src": "assets/captures/partie-large.jpg",
+            "sizes": "1920x1080",
+            "type": "image/jpeg",
+            "form_factor": "wide",
+            "label": "Une partie dans le monde Forêt"
+        },
+        {
+            "src": "assets/captures/mondes-large.jpg",
+            "sizes": "1920x1080",
+            "type": "image/jpeg",
+            "form_factor": "wide",
+            "label": "Choix des mondes"
+        },
+        {
+            "src": "assets/captures/titre-large.jpg",
+            "sizes": "1920x1080",
+            "type": "image/jpeg",
             "form_factor": "wide",
             "label": "Écran titre"
         },
         {
-            "src": "assets/captures/titre-etroit.png",
-            "sizes": "720x1280",
-            "type": "image/png",
+            "src": "assets/captures/boss-etroit.jpg",
+            "sizes": "1080x1920",
+            "type": "image/jpeg",
+            "form_factor": "narrow",
+            "label": "Combat contre le Brasier sur téléphone"
+        },
+        {
+            "src": "assets/captures/carte-etroit.jpg",
+            "sizes": "1080x1920",
+            "type": "image/jpeg",
+            "form_factor": "narrow",
+            "label": "Carte de l'histoire sur téléphone"
+        },
+        {
+            "src": "assets/captures/partie-etroit.jpg",
+            "sizes": "1080x1920",
+            "type": "image/jpeg",
+            "form_factor": "narrow",
+            "label": "Une partie dans le monde Forêt sur téléphone"
+        },
+        {
+            "src": "assets/captures/mondes-etroit.jpg",
+            "sizes": "1080x1920",
+            "type": "image/jpeg",
+            "form_factor": "narrow",
+            "label": "Choix des mondes sur téléphone"
+        },
+        {
+            "src": "assets/captures/titre-etroit.jpg",
+            "sizes": "1080x1920",
+            "type": "image/jpeg",
             "form_factor": "narrow",
             "label": "Écran titre sur téléphone"
         }

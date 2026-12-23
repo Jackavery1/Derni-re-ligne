@@ -11,6 +11,7 @@
         animation: none;
     }
     .ecran {
+        -webkit-backdrop-filter: none;
         backdrop-filter: none;
     }
 }

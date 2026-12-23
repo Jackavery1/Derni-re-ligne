@@ -1,6 +1,6 @@
 {
     "name": "derniere-ligne",
-    "version": "2.10.0",
+    "version": "2.11.0",
     "type": "module",
     "description": "Dernière Ligne — Jeu de blocs narratif, PWA hors-ligne",
     "private": true,
@@ -14,6 +14,7 @@
         "node": ">=18"
     },
     "scripts": {
+        "captures": "playwright test -c playwright.captures.config.mjs",
         "prestart": "node scripts/exporter-donnees-json.mjs && node scripts/lister-musique.mjs",
         "pretest": "node scripts/exporter-donnees-json.mjs",
         "start": "serve . -c serve.json -l tcp://127.0.0.1:3000",

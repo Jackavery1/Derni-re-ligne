@@ -6,6 +6,7 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 
 | Version    | Date       | En bref                                                                                                 |
 | ---------- | ---------- | ------------------------------------------------------------------------------------------------------- |
+| **2.11.0** | 2026-12-23 | Carte et choix des mondes nets et plus fluides sur téléphone, corrections pour Safari, captures du jeu  |
 | **2.10.0** | 2026-12-23 | Architecte entièrement réalisable, Défi du jour gagnable, Codex réécrit, bandeau Coop, textes lisibles  |
 | **2.9.1**  | 2026-12-23 | Jeu au doigt réparé (téléphone et tablette), Monde libre jouable, Coop et Architecte à la bonne taille  |
 | **2.9.0**  | 2026-12-23 | Mondes rééquilibrés, trois reliques et le courant corrigés, « Recommencer » réparé, confidentialité     |
@@ -55,6 +56,14 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 | **2.0.0**  | 2026-06-04 | Jeu complet : 7-bag, SRS, hold, FX, Web Audio                                                           |
 
 ---
+
+## [2.11.0] — 2026-12-23
+
+- **Netteté** : la carte de l'histoire et le choix des mondes étaient flous sur téléphone et tablette. Ils utilisent maintenant tous les points de l'écran.
+- **Fluidité** : sur ces deux écrans, les lueurs, dégradés et noms sont peints une fois puis recopiés au lieu d'être recalculés à chaque image. Sur un appareil trop lent, l'affichage repasse de lui-même en définition simple.
+- **Carte** : les titres de chapitre ne recouvrent plus le nom d'un monde.
+- **Safari** : le décor des mondes s'affiche aussi sur les iPhone et iPad d'avant iOS 16.4, et les panneaux gardent leur fond flouté sur les versions d'avant Safari 18.
+- **Installation** : cinq vraies captures du jeu, en deux formats, remplacent l'écran titre seul. `npm run captures` les refait.
 
 ## [2.10.0] — 2026-12-23
 
