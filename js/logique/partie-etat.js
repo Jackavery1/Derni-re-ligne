@@ -37,7 +37,6 @@ import { annoncerPieceCourante } from '../ui/annonces.js';
 
 export function initialiserEtatPartie() {
     etat.plateau = creerPlateau();
-    etat.victoireSprint = false;
     etat.score = 0;
     etat.lignes = 0;
     etat.niveau = 1;

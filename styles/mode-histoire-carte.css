@@ -49,7 +49,7 @@
     display: flex;
     align-items: baseline;
     gap: 10px;
-    font-size: clamp(11px, 2.5vw, 0.88rem);
+    font-size: clamp(12px, 2.5vw, 0.88rem);
     letter-spacing: 0;
     opacity: 1 !important;
 }

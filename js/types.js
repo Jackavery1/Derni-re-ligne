@@ -74,7 +74,7 @@
  * @property {number | null} tempsNiveauDebut
  * @property {number} tempsNiveauBudgetMs
  * @property {string} modeJeu
- * @property {boolean} victoireSprint
+ * @property {{ date: string, biomeId: string, objectifLignes: number } | null} defiJour
  * @property {number} [compteurEvenementsPartie]
  */
 

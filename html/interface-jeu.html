@@ -9,6 +9,7 @@
         <ul id="bandeau-trame-detail" class="bandeau-trame-detail"></ul>
     </div>
     <canvas id="canvas-fond-biome" aria-hidden="true"></canvas>
+    <h1 class="sr-only">Partie en cours</h1>
     <div id="interface-echelle">
         <div id="interface-jeu">
             <!-- Panneau gauche : reserve + statistiques -->
@@ -128,7 +129,7 @@
             </aside>
 
             <!-- Zone centrale : canvas du jeu -->
-            <main id="zone-jeu">
+            <div id="zone-jeu">
                 <canvas
                     id="canvas-plateau"
                     width="320"
@@ -141,7 +142,7 @@
                 <div id="section-musique" class="section-musique" aria-hidden="true">
                     <span id="section-musique-libelle" class="section-musique-libelle"></span>
                 </div>
-            </main>
+            </div>
 
             <!-- Panneau droit : prochaine piece + mascotte -->
             <aside class="panneau" tabindex="0" aria-label="Prochaine pièce et mascotte">

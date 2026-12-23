@@ -151,7 +151,7 @@ body.effets-reduits .panneau-detail-progression-fill {
 }
 .panneau-detail-progression-texte {
     font-family: 'Orbitron', var(--font-stats);
-    font-size: clamp(11px, 1vw, 0.7rem);
+    font-size: 12px;
     color: var(--accent-carte);
     text-align: center;
     letter-spacing: 0.5px;

@@ -49,7 +49,7 @@ export function couperEnLignes(ctx, texte, largeurMax) {
 function _dessinerTitre(ctx) {
     ctx.textAlign = 'left';
     ctx.font = '72px "Press Start 2P", monospace';
-    const lettres = [...'DERNIÈRE'];
+    const lettres = [...'DERNIERE'];
     const pas = 84;
     let x = (LARGEUR_CARTE - lettres.length * pas) / 2 + 6;
     lettres.forEach((lettre, i) => {

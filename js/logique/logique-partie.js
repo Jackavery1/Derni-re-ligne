@@ -18,12 +18,13 @@ import { etat } from '../etat/store-jeu.js';
 import { vitesseHistoireMs } from './gestionnaire-difficulte.js';
 import { obtenirVitesseChuteModifiee } from '../histoire/mecaniques-histoire.js';
 import { modeHistoireEnCours } from '../etat/mode-histoire.js';
+import { sprintEnCours } from './objectif-libre.js';
 
 export function vitesseChute() {
     if (modeHistoireEnCours()) {
         return obtenirVitesseChuteModifiee(vitesseHistoireMs());
     }
-    const estSprint = etat.modeJeu === 'sprint';
+    const estSprint = sprintEnCours();
     const vitesseBase = estSprint ? CONFIG.sprintVitesseBase : CONFIG.vitesseBase;
     const reduction = estSprint ? CONFIG.sprintReductionParNiveau : CONFIG.reductionParNiveau;
     const vitesseMin = estSprint ? CONFIG.sprintVitesseMin : CONFIG.vitesseMin;

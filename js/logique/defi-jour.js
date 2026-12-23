@@ -12,9 +12,15 @@ function hashDate(isoDate) {
     return h;
 }
 
+/** Le défi change à minuit chez le joueur, pas à minuit à Greenwich. @param {Date} date */
+function dateLocale(date) {
+    const deux = (n) => String(n).padStart(2, '0');
+    return `${date.getFullYear()}-${deux(date.getMonth() + 1)}-${deux(date.getDate())}`;
+}
+
 /** @returns {{ date: string, biomeId: string, objectifLignes: number }} */
 export function obtenirDefiDuJour(date = new Date()) {
-    const iso = date.toISOString().slice(0, 10);
+    const iso = dateLocale(date);
     const h = hashDate(iso);
     const debloques = ORDRE_BIOMES_LIBRE.filter((id) => biomeEstDebloqueParHistoire(id));
     const pool = debloques.length ? debloques : ['classique'];

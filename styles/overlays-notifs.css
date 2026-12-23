@@ -136,20 +136,20 @@
 }
 .profil-rapport-meta {
     font-family: 'Rajdhani', var(--font-ui);
-    font-size: clamp(11px, 1.4vw, 0.95rem);
+    font-size: clamp(12px, 1.4vw, 0.95rem);
     font-variant: small-caps;
     letter-spacing: 2px;
     color: var(--rgba-0-221-200-0-62);
 }
 .profil-rapport-ref {
     font-family: 'Orbitron', var(--font-stats);
-    font-size: clamp(11px, 1vw, 0.7rem);
+    font-size: 12px;
     letter-spacing: 3px;
     color: var(--rgba-0-221-200-0-45);
 }
 .profil-titre {
     font-family: var(--font-titre);
-    font-size: clamp(11px, 1.2vw, 0.7rem);
+    font-size: 12px;
     color: var(--cyan);
     letter-spacing: 5px;
     text-shadow: 0 0 10px var(--cyan);

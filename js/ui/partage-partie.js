@@ -9,6 +9,7 @@ import { logger } from '../io/logger.js';
 import { formaterTemps } from '../logique/formatage.js';
 import { modeDifficulte } from '../logique/mode-difficulte.js';
 import { obtenirTempsEcoule } from '../logique/temps-partie.js';
+import { defiEnCours, sprintEnCours } from '../logique/objectif-libre.js';
 
 const NOM_FICHIER = 'derniere-ligne.png';
 const LIBELLE_BOUTON = 'PARTAGER';
@@ -27,7 +28,8 @@ function _lieu() {
 
 function _mode() {
     if (modeHistoireEnCours()) return `Histoire · mode ${modeDifficulte().nom.toLowerCase()}`;
-    return etat.modeJeu === 'sprint' ? 'Sprint' : 'Marathon';
+    if (defiEnCours()) return 'Défi du jour';
+    return sprintEnCours() ? 'Sprint' : 'Sans fin';
 }
 
 /** Les chiffres sont relevés tout de suite : l'histoire peut continuer avant l'écran de fin. */

@@ -6,6 +6,10 @@ import { desactiverPreferenceCoop, modeCoopActif } from './coop-preference.js';
 import { calculerMeilleurPlacement } from './oracle-placement.js';
 
 export { evaluerPlateau, calculerMeilleurPlacement } from './oracle-placement.js';
+
+/** Suivre l'Oracle rapporte peu, mais sûrement. */
+const BONUS_PIECE_SUIVIE = 10;
+
 export const oracle = {
     actif: false,
     suggestion: null,
@@ -74,6 +78,7 @@ export function evaluerDecisionOracle(nbLignesEffacees) {
 
     if (suivi) {
         oracle.piecesSuivies++;
+        oracle.scoreBonus += BONUS_PIECE_SUIVIE;
     } else if (nbLignesEffacees > 0) {
         oracle.piecesIgnorees++;
         oracle.dernierePlaceOk = true;

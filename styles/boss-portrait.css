@@ -29,7 +29,7 @@
 
     .menu-titre-dl .dl-mot-2,
     .histoire-titre-principale .dl-mot-2 {
-        font-size: clamp(11px, 2.8vw, 0.7rem);
+        font-size: 12px;
     }
 
     .histoire-detail-nom {
@@ -163,7 +163,7 @@
 .boss-presentation-epithete {
     font-family: 'Crimson Pro', Georgia, serif;
     font-style: italic;
-    font-size: clamp(0.72rem, 2.4vw, 0.9rem);
+    font-size: clamp(0.75rem, 2.4vw, 0.9rem);
     color: var(--texte-dim);
     max-width: min(28em, 92vw);
     line-height: 1.45;

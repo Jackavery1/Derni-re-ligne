@@ -17,6 +17,7 @@ import { estPositionValide } from './piece-jeu.js';
 import { emettre } from '../etat/bus-jeu.js';
 import { obtenirActions } from './actions-jeu.js';
 import { modeHistoireEnCours } from '../etat/mode-histoire.js';
+import { sprintEnCours } from './objectif-libre.js';
 import { estMondeZenActif } from './gestionnaire-difficulte.js';
 
 export function reinitialiserGameFeel() {
@@ -31,7 +32,7 @@ export function demarrerAre() {
 }
 
 export function demarrerGraceSpawn() {
-    const graceMs = etat.modeJeu === 'sprint' ? CONFIG.sprintSpawnGraceMs : CONFIG.spawnGraceMs;
+    const graceMs = sprintEnCours() ? CONFIG.sprintSpawnGraceMs : CONFIG.spawnGraceMs;
     store.spawnGraceRestant = graceMs;
 }
 

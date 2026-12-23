@@ -31,7 +31,7 @@ function creerEtatPartieInitial() {
         tempsNiveauDebut: null,
         tempsNiveauBudgetMs: 0,
         modeJeu: 'marathon',
-        victoireSprint: false,
+        defiJour: null,
     };
 }
 

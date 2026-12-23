@@ -18,8 +18,8 @@ import { finaliserPartieCommune } from './partie-fin-commun.js';
 import { DELAI_GAME_OVER_MS } from './partie-fin-constantes.js';
 import { modeCoopEnCours } from '../etat/registre-modes.js';
 import { modeHistoireEnCours } from '../etat/mode-histoire.js';
-import { defiJourActif } from './mode-defi-jour.js';
-import { obtenirDefiDuJour, enregistrerScoreDefiJour } from './defi-jour.js';
+import { enregistrerScoreDefiJour } from './defi-jour.js';
+import { defiEnCours, sprintEnCours } from './objectif-libre.js';
 import { enregistrerTopOut } from './gestionnaire-difficulte.js';
 import {
     bossEstActif,
@@ -35,7 +35,7 @@ import { emettre } from '../etat/bus-jeu.js';
 function _soumettreLeaderboardSiRecord(nouveauRecordMarathon, nouveauRecordSprint, scoreFinal) {
     if (modeHistoireEnCours() || modeCoopEnCours()) return;
     if (!nouveauRecordMarathon && !nouveauRecordSprint) return;
-    const mode = etat.modeJeu === 'sprint' ? 'sprint' : 'marathon';
+    const mode = sprintEnCours() ? 'sprint' : 'marathon';
     planifierSoumissionLeaderboard({
         mode,
         biome: obtenirBiomeActif(),
@@ -47,18 +47,14 @@ function _soumettreLeaderboardSiRecord(nouveauRecordMarathon, nouveauRecordSprin
 
 function _enregistrerRecordsFinPartie(victoire, scoreFinal) {
     let nouveauRecordSprint = false;
-    if (victoire && etat.modeJeu === 'sprint' && !modeHistoireEnCours()) {
+    if (victoire && sprintEnCours()) {
         nouveauRecordSprint = sauvegarderRecordSprintBiome(
             obtenirBiomeActif(),
             obtenirTempsEcoule()
         );
     }
-    if (victoire && defiJourActif && !modeHistoireEnCours()) {
-        const defi = obtenirDefiDuJour();
-        if (obtenirBiomeActif() === defi.biomeId && etat.lignes >= defi.objectifLignes) {
-            enregistrerScoreDefiJour(defi.date, scoreFinal);
-        }
-    }
+    const defi = defiEnCours();
+    if (victoire && defi) enregistrerScoreDefiJour(defi.date, scoreFinal);
     return nouveauRecordSprint;
 }
 
@@ -90,9 +86,11 @@ export function terminerPartie(victoire = false, options = {}) {
 
     const annonceVictoire = modeHistoireEnCours()
         ? 'Monde terminé ! Victoire'
-        : etat.modeJeu === 'sprint'
+        : sprintEnCours()
           ? 'Sprint terminé ! Victoire'
-          : 'Partie terminée ! Victoire';
+          : defiEnCours()
+            ? 'Défi du jour réussi ! Victoire'
+            : 'Partie terminée ! Victoire';
 
     const textes = BIOMES[obtenirBiomeActif()]?.textes ?? BIOMES.classique.textes;
     const titreGo = victoire ? 'VICTOIRE !' : textes.gameOver;

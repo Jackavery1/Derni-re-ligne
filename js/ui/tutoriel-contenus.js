@@ -103,8 +103,8 @@ export const CONTENUS = {
         titre: 'MODE ORACLE',
         lignes: [
             'L’Oracle suggère un placement optimal pour la pièce en cours (fantôme cyan).',
-            'Suivez la suggestion : bonus de score. Ignorez-la avec succès : multiplicateur jusqu’à ×5.',
-            'Échouez en ignorant : le multiplicateur retombe à ×1. Pour les joueurs qui aiment le risque !',
+            'Suivez-la : 10 points de plus par pièce. Ignorez-la et effacez une ligne quand même : multiplicateur jusqu’à ×5.',
+            'Ignorez-la sans rien effacer : le multiplicateur baisse. Pour les joueurs qui aiment le risque !',
             'Disponible après le boss Avant-Garde. Activez-le depuis le menu ou en partie.',
         ],
     },

@@ -40,7 +40,11 @@ export function coop_rafraichirStats() {
     const elAttenteJ1 = document.getElementById('coop-attente-j1');
     const elAttenteJ2 = document.getElementById('coop-attente-j2');
     const elSynchroHud = document.getElementById('coop-synchro-hud');
+    const elScoreBandeau = document.getElementById('coop-bandeau-score');
+    const elNiveauBandeau = document.getElementById('coop-bandeau-niveau');
     if (elScore) elScore.textContent = coop.score.toLocaleString('fr-FR');
+    if (elScoreBandeau) elScoreBandeau.textContent = coop.score.toLocaleString('fr-FR');
+    if (elNiveauBandeau) elNiveauBandeau.textContent = `NIV. ${coop.niveau}`;
     if (elLignes) elLignes.textContent = String(coop.lignes);
     if (elNiveau) elNiveau.textContent = String(coop.niveau);
     const j1Attente = coop.lignesEnAttenteJ1 >= 0;

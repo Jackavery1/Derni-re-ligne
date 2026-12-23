@@ -11,6 +11,7 @@ export function timerNiveauActif() {
     return (
         etat.estEnCours &&
         etat.modeJeu === 'marathon' &&
+        !etat.defiJour &&
         !modeHistoireEnCours() &&
         !modeArchiEnCours() &&
         !modeCoopEnCours()

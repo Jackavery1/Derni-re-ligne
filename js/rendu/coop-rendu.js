@@ -25,35 +25,27 @@ function obtenirFormeCoop(piece) {
     return rotations[piece.rotation % rotations.length];
 }
 
+/** @param {HTMLCanvasElement | null} canvas @param {{ type: string } | null | undefined} piece */
+function dessinerApercuCoop(canvas, piece) {
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (piece) dessinerPreview(ctx, canvas, piece);
+}
+
+/** Pièces en réserve et suivante, dans les panneaux (clavier) et dans le bandeau (au doigt). */
 export function coop_dessinerPreview(joueur) {
-    const jData = coop[joueur];
-    if (joueur === 'j1') {
-        const canvas = obtenirCanvas('canvas-coop-preview-j1');
-        const hold = obtenirCanvas('canvas-coop-hold-j1');
-        if (canvas) {
-            const ctx = canvas.getContext('2d');
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            dessinerPreview(ctx, canvas, jData.prochainePiece);
-        }
-        if (hold) {
-            const ctxH = hold.getContext('2d');
-            ctxH.clearRect(0, 0, hold.width, hold.height);
-            if (jData.pieceEnReserve) dessinerPreview(ctxH, hold, jData.pieceEnReserve);
-        }
-    } else {
-        const canvas = obtenirCanvas('canvas-coop-preview-j2');
-        const hold = obtenirCanvas('canvas-coop-hold-j2');
-        if (canvas) {
-            const ctx = canvas.getContext('2d');
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            dessinerPreview(ctx, canvas, jData.prochainePiece);
-        }
-        if (hold) {
-            const ctxH = hold.getContext('2d');
-            ctxH.clearRect(0, 0, hold.width, hold.height);
-            if (jData.pieceEnReserve) dessinerPreview(ctxH, hold, jData.pieceEnReserve);
-        }
-    }
+    const { prochainePiece, pieceEnReserve } = coop[joueur];
+    dessinerApercuCoop(obtenirCanvas(`canvas-coop-preview-${joueur}`), prochainePiece);
+    dessinerApercuCoop(obtenirCanvas(`canvas-coop-hold-${joueur}`), pieceEnReserve);
+    dessinerApercuCoop(
+        document.querySelector(`[data-coop-apercu="suivante-${joueur}"]`),
+        prochainePiece
+    );
+    dessinerApercuCoop(
+        document.querySelector(`[data-coop-apercu="reserve-${joueur}"]`),
+        pieceEnReserve
+    );
 }
 
 export function coop_dessinerPlateau() {

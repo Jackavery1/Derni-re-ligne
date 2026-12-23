@@ -91,10 +91,6 @@ vi.mock('../js/etat/registre-modes.js', () => ({
     modeCoopEnCours: vi.fn(() => false),
 }));
 
-vi.mock('../js/logique/mode-defi-jour.js', () => ({
-    defiJourActif: false,
-}));
-
 vi.mock('../js/audio/haptique.js', () => ({
     vibrerFinPartie: vi.fn(),
 }));

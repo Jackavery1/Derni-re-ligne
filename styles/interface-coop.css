@@ -70,8 +70,8 @@ body.coop-active #conteneur-principal {
     text-shadow: 0 0 8px var(--cyan);
 }
 .j2-badge {
-    color: var(--rose);
-    text-shadow: 0 0 8px var(--rose);
+    color: var(--rose-ui);
+    text-shadow: 0 0 8px var(--rose-ui);
 }
 
 .bouton-passerelle {
@@ -181,32 +181,71 @@ body.coop-active #conteneur-principal {
     text-align: center;
 }
 
-.btn-pause-coop-mobile {
+.coop-bandeau {
     display: none;
     position: fixed;
-    top: max(4px, var(--safe-top));
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 9600;
+    top: var(--safe-top);
+    left: var(--safe-left);
+    right: var(--safe-right);
+    z-index: 60;
+    height: 56px;
+    padding: 2px 6px;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--police);
+    font-size: 12px;
+    line-height: 1;
+}
+.coop-bandeau-joueur {
+    display: flex;
+    gap: 4px;
+}
+.coop-bandeau-piece {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+.coop-bandeau-piece canvas {
+    width: 46px;
+    height: 34px;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+}
+.coop-bandeau-centre {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.coop-bandeau-score {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 46px;
+    color: var(--texte-dim);
+}
+.coop-bandeau-score strong {
+    font-size: 15px;
+    color: var(--jaune);
+}
+
+.btn-pause-coop-mobile {
     min-width: 48px;
     min-height: 48px;
-    padding: 8px 14px;
+    padding: 8px 10px;
     background: var(--rgba-0-0-0-0-72);
     border: 1px solid var(--bordure);
     color: var(--texte);
     font-family: var(--police);
     font-size: var(--typo-ui-compact);
-    letter-spacing: 1px;
     cursor: pointer;
     border-radius: 4px;
-    align-items: center;
-    justify-content: center;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
 }
 
 body.coop-active:is([data-controles='bas'], [data-controles='cotes'])
-    :is(.btn-pause-coop-mobile, #controles-coop-j1, #controles-coop-j2) {
+    :is(.coop-bandeau, #controles-coop-j1, #controles-coop-j2) {
     display: flex;
 }
 body.coop-active:is([data-controles='bas'], [data-controles='cotes'])
@@ -241,5 +280,5 @@ body.coop-active:is([data-controles='bas'], [data-controles='cotes']) #interface
     }
 }
 body.coop-active:is([data-controles='bas'], [data-controles='cotes']) #conteneur-principal-coop {
-    padding-top: calc(var(--safe-top) + 56px);
+    padding-top: calc(var(--safe-top) + 60px);
 }
