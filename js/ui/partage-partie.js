@@ -64,6 +64,21 @@ function _telecharger(blob) {
     setTimeout(() => URL.revokeObjectURL(lien.href), 5000);
 }
 
+/**
+ * @param {File} fichier
+ * @returns {Promise<boolean>} faux si le navigateur ne partage pas ou refuse (préparation trop longue)
+ */
+async function _partagerFichier(fichier) {
+    if (!navigator.canShare?.({ files: [fichier] })) return false;
+    try {
+        await navigator.share({ files: [fichier], title: 'Dernière Ligne' });
+        return true;
+    } catch (err) {
+        // Fermer la feuille de partage n'est pas une erreur.
+        return /** @type {Error} */ (err)?.name === 'AbortError';
+    }
+}
+
 export async function partagerPartie() {
     if (!_derniere || _enCours) return;
     _enCours = true;
@@ -75,18 +90,13 @@ export async function partagerPartie() {
         });
         if (!blob) throw new Error('image vide');
         const fichier = new File([blob], NOM_FICHIER, { type: 'image/png' });
-        if (navigator.canShare?.({ files: [fichier] })) {
-            await navigator.share({ files: [fichier], title: 'Dernière Ligne' });
-        } else {
+        if (!(await _partagerFichier(fichier))) {
             _telecharger(blob);
             _ecrireBouton('IMAGE ENREGISTRÉE');
         }
     } catch (err) {
-        // Fermer la feuille de partage n'est pas une erreur.
-        if (/** @type {Error} */ (err)?.name !== 'AbortError') {
-            logger.warn('[partage] image impossible :', err);
-            _ecrireBouton('PARTAGE IMPOSSIBLE');
-        }
+        logger.warn('[partage] image impossible :', err);
+        _ecrireBouton('PARTAGE IMPOSSIBLE');
     } finally {
         _enCours = false;
     }

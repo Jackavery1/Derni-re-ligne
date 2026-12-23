@@ -76,6 +76,7 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 ### Corrections
 
 - Les annonces de niveau n'apparaissaient pas pendant la partie (placées hors de l'écran).
+- Une mise à jour du jeu ne recharge plus la page en pleine partie : elle attend le retour à l'écran titre. La première visite ne recharge plus rien.
 - Écran de fin : libellés coupés. Fiche du Codex : texte invisible sur téléphone à l'horizontale.
 
 ## [2.7.0] — 2026-12-23

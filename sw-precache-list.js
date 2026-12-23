@@ -289,6 +289,7 @@ const FICHIERS_A_CACHER = [
     './js/io/progression-sync-cloud.js',
     './js/io/progression.js',
     './js/io/sw-dev.js',
+    './js/io/sw-mise-a-jour.js',
     './js/logique/actions-jeu.js',
     './js/logique/actions-piece-communes.js',
     './js/logique/archi-filtre-difficulte.js',
