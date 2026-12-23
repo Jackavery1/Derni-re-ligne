@@ -261,6 +261,7 @@ const FICHIERS_A_CACHER = [
     './js/histoire-textes/cutscenes-post-monde-prologue.js',
     './js/histoire-textes/cutscenes-post-monde.js',
     './js/histoire-textes/dialogues-boss.js',
+    './js/histoire-textes/interludes-campement.js',
     './js/histoire-textes/interludes.js',
     './js/histoire-textes/intro-histoire.js',
     './js/histoire-textes/intro-interludes.js',

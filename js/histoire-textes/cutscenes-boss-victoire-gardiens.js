@@ -19,6 +19,13 @@ export const CUTSCENES_VICTOIRE_BOSS_GARDIENS = {
             humeur: 'vacillant',
         },
         {
+            personnage: 'systeme',
+            scene: 'seuil_brasier',
+            texte: "TEMPÉRATURE : 38 °C. C'EST CELLE D'UN BAIN. JE NE PRENDS PAS DE BAINS. JE CONSTATE.",
+            humeur: 'content',
+        },
+
+        {
             personnage: 'brasier_voix',
             scene: 'seuil_brasier',
             texte: "La femme au casque est passée, l'autre jour. Elle voulait m'éteindre. Elle n'a pas réussi, alors elle s'est assise et elle m'a raconté sa journée.",
@@ -92,6 +99,19 @@ export const CUTSCENES_VICTOIRE_BOSS_GARDIENS = {
             humeur: 'vacillant',
         },
         {
+            personnage: 'robo',
+            scene: 'seuil_sentinelle',
+            texte: "Et vous, qu'est-ce que vous allez faire, maintenant ?",
+            humeur: 'neutre',
+        },
+        {
+            personnage: 'sentinelle',
+            scene: 'seuil_sentinelle',
+            texte: "Je l'ignore. Le règlement s'arrête ici. Je suppose que... je vais regarder pousser.",
+            humeur: 'vacillant',
+        },
+
+        {
             personnage: 'narrateur',
             scene: 'seuil_sentinelle',
             texte: 'La Sentinelle pose enfin son arme. Entre deux fleurs, un voyant clignote : la transmission 05.',
@@ -144,6 +164,17 @@ export const CUTSCENES_VICTOIRE_BOSS_GARDIENS = {
             personnage: 'archiviste',
             scene: 'labo',
             texte: "Je rectifie. Elle a écrit une liste. Tout le reste, vous l'avez fait vous-même. C'est noté au dossier.",
+            humeur: 'calme',
+        },
+        {
+            personnage: 'archiviste',
+            texte: 'Une chose encore. Il me manque un dossier. Le numéro un. Emprunté il y a sept ans, jamais rendu.',
+            humeur: 'vacillant',
+        },
+        { personnage: 'robo', texte: 'Emprunté par qui ?', humeur: 'neutre' },
+        {
+            personnage: 'archiviste',
+            texte: 'Par votre VERA. Dans la case « motif », elle a écrit : « personnel ».',
             humeur: 'calme',
         },
     ],

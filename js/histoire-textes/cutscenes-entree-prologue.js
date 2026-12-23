@@ -83,6 +83,12 @@ export const CUTSCENES_ENTREE_PROLOGUE = {
                 humeur: 'alerte',
             },
             {
+                personnage: 'systeme',
+                texte: "MA NOTICE DIT : « NE PAS EXPOSER À LA VAPEUR. » JE N'AI PAS ÉTÉ CONSULTÉ POUR L'ITINÉRAIRE.",
+                humeur: 'alerte',
+            },
+
+            {
                 personnage: 'narrateur',
                 texte: 'Le long des coulées, VERA avait planté des repères. Ils ont presque tous fondu.',
             },
@@ -96,6 +102,12 @@ export const CUTSCENES_ENTREE_PROLOGUE = {
                 texte: 'Elle a traversé tout ça à pied. Je peux bien le faire avec des blocs.',
                 humeur: 'content',
             },
+            {
+                personnage: 'systeme',
+                texte: "MARGE DE SURVIE : 12 %. J'ARRONDIS À 15 POUR LE MORAL.",
+                humeur: 'neutre',
+            },
+            { personnage: 'robo', texte: "C'est gentil d'arrondir.", humeur: 'content' },
         ],
     },
 
@@ -113,6 +125,12 @@ export const CUTSCENES_ENTREE_PROLOGUE = {
                 texte: 'Personne ne vient les chercher, vos pièces. Vous êtes au courant ?',
                 humeur: 'triste',
             },
+            {
+                personnage: 'systeme',
+                texte: 'PRODUCTION DU JOUR : 14 000 PIÈCES. COMMANDES DU JOUR : 0. ELLES FÊTENT LEUR MEILLEURE ANNÉE.',
+                humeur: 'neutre',
+            },
+
             {
                 personnage: 'robo',
                 texte: 'Je vais en ranger quelques-unes. Ça leur fera plaisir. Enfin, à moi, ça me fera plaisir.',
@@ -169,6 +187,13 @@ export const CUTSCENES_ENTREE_PROLOGUE = {
             texte: 'Je peux vous aider, si vous voulez.',
             humeur: 'neutre',
         },
+        {
+            personnage: 'systeme',
+            scene: 'seuil_brasier',
+            texte: 'POUR LE DOSSIER : « AIDER » SIGNIFIE ICI « ÊTRE FRAPPÉ PAR DU FEU ».',
+            humeur: 'alerte',
+        },
+
         {
             personnage: 'brasier',
             scene: 'seuil_brasier',

@@ -18,6 +18,12 @@ export const CUTSCENES_POST_MONDE_FINALE = {
                 humeur: 'triste',
             },
             {
+                personnage: 'systeme',
+                texte: "ENTENDU. JE RETIRE « COMBAT » DE L'ORDRE DU JOUR. QU'EST-CE QUE JE METS À LA PLACE ?",
+                humeur: 'gene',
+            },
+
+            {
                 personnage: 'robo',
                 texte: 'Il faut que je trouve autre chose. Et vite.',
                 humeur: 'alerte',
@@ -42,6 +48,33 @@ export const CUTSCENES_POST_MONDE_FINALE = {
                 texte: "C'est la première que j'ai trouvée ici. J'aurais pu la boucher en deux secondes. Mais c'est par ce trou qu'on se parlait, elle et moi.",
                 humeur: 'douce',
             },
+            {
+                personnage: 'robo',
+                texte: "J'ai lu l'étiquette. Dossier numéro un. V., huit ans.",
+                humeur: 'neutre',
+            },
+            {
+                personnage: 'vera',
+                texte: "...Ah. Il fallait bien que quelqu'un la retrouve.",
+                humeur: 'inquiete',
+            },
+            {
+                personnage: 'vera',
+                texte: "C'étaient les vacances. On m'appelait pour monter en voiture. J'ai dit « je reviens », et j'ai oublié. On oublie, à huit ans.",
+                humeur: 'douce',
+            },
+            { personnage: 'vera', texte: 'Elle, non.', humeur: 'inquiete' },
+            {
+                personnage: 'robo',
+                texte: "C'est pour ça que tu répares, depuis sept ans ?",
+                humeur: 'neutre',
+            },
+            {
+                personnage: 'vera',
+                texte: "Je cherchais comment dire pardon. J'ai trouvé un tournevis. Ce n'est pas pareil.",
+                humeur: 'douce',
+            },
+
             { personnage: 'robo', texte: "C'était votre fenêtre.", humeur: 'content' },
             {
                 personnage: 'vera',

@@ -89,6 +89,11 @@
                     "humeur": "alerte"
                 },
                 {
+                    "personnage": "systeme",
+                    "texte": "MA NOTICE DIT : « NE PAS EXPOSER À LA VAPEUR. » JE N'AI PAS ÉTÉ CONSULTÉ POUR L'ITINÉRAIRE.",
+                    "humeur": "alerte"
+                },
+                {
                     "personnage": "narrateur",
                     "texte": "Le long des coulées, VERA avait planté des repères. Ils ont presque tous fondu."
                 },
@@ -100,6 +105,16 @@
                 {
                     "personnage": "robo",
                     "texte": "Elle a traversé tout ça à pied. Je peux bien le faire avec des blocs.",
+                    "humeur": "content"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "MARGE DE SURVIE : 12 %. J'ARRONDIS À 15 POUR LE MORAL.",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "C'est gentil d'arrondir.",
                     "humeur": "content"
                 }
             ]
@@ -125,6 +140,11 @@
                     "personnage": "robo",
                     "texte": "Personne ne vient les chercher, vos pièces. Vous êtes au courant ?",
                     "humeur": "triste"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "PRODUCTION DU JOUR : 14 000 PIÈCES. COMMANDES DU JOUR : 0. ELLES FÊTENT LEUR MEILLEURE ANNÉE.",
+                    "humeur": "neutre"
                 },
                 {
                     "personnage": "robo",
@@ -182,6 +202,12 @@
                 "humeur": "neutre"
             },
             {
+                "personnage": "systeme",
+                "scene": "seuil_brasier",
+                "texte": "POUR LE DOSSIER : « AIDER » SIGNIFIE ICI « ÊTRE FRAPPÉ PAR DU FEU ».",
+                "humeur": "alerte"
+            },
+            {
                 "personnage": "brasier",
                 "scene": "seuil_brasier",
                 "texte": "ALORS ESSAIE, PETIT ! MAIS JE TE PRÉVIENS, ÇA VA CHAUFFER !",
@@ -209,6 +235,16 @@
                     "personnage": "robo",
                     "texte": "Oh, un poisson ! Non. C'est un bloc. Bonjour, le bloc.",
                     "humeur": "excite"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "LE BLOC N'A PAS RÉPONDU. JE LE PRÉCISE, AU CAS OÙ VOUS ATTENDRIEZ.",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Laisse-lui le temps. Il est timide.",
+                    "humeur": "content"
                 }
             ]
         },
@@ -233,6 +269,11 @@
                     "personnage": "robo",
                     "texte": "Elle s'est perdue. Ça me rassure un peu.",
                     "humeur": "content"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "RAPPORT D'EXPÉDITION DE VERA, JOUR 1 903 : « PRIS UN RACCOURCI. » JOUR 1 906 : « CE N'ÉTAIT PAS UN RACCOURCI. »",
+                    "humeur": "neutre"
                 }
             ]
         },
@@ -257,6 +298,11 @@
                     "personnage": "robo",
                     "texte": "Je vais jouer moins fort.",
                     "humeur": "alerte"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "JE COUPE MES VENTILATEURS. SI JE FONDS, SACHEZ QUE C'ÉTAIT PAR DISCRÉTION.",
+                    "humeur": "gene"
                 }
             ]
         },
@@ -290,6 +336,18 @@
                 "scene": "seuil_sentinelle",
                 "texte": "...Exact. Je corrige mon rapport.",
                 "humeur": "calme"
+            },
+            {
+                "personnage": "systeme",
+                "scene": "seuil_sentinelle",
+                "texte": "LUI NON PLUS N'A PAS DE BOUCHE, ET ON L'ENTEND DEPUIS CE MATIN.",
+                "humeur": "neutre"
+            },
+            {
+                "personnage": "sentinelle",
+                "scene": "seuil_sentinelle",
+                "texte": "L'écran portable aussi est prié de ne plus clignoter.",
+                "humeur": "agressif"
             },
             {
                 "personnage": "sentinelle",
@@ -331,6 +389,16 @@
                     "personnage": "robo",
                     "texte": "On ne court pas comme ça quand la nouvelle est bonne.",
                     "humeur": "neutre"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "LARGEUR DE LA FOULÉE : 1 M 40. MESURE COMPATIBLE AVEC « OH NON ».",
+                    "humeur": "triste"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Alors on marche vite, nous aussi.",
+                    "humeur": "neutre"
                 }
             ]
         },
@@ -355,6 +423,11 @@
                     "personnage": "robo",
                     "texte": "D'accord. Je réfléchis en haut, et je panique en bas.",
                     "humeur": "content"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "J'AI ESSAYÉ. JE PANIQUE AUSSI EN HAUT.",
+                    "humeur": "gene"
                 }
             ]
         },
@@ -378,6 +451,21 @@
                 {
                     "personnage": "robo",
                     "texte": "Sauf Robo. C'est moi, Robo !",
+                    "humeur": "content"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "ET MOI ?",
+                    "humeur": "triste"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Attends, il y a une petite ligne en dessous. « Et le Terminal, s'il essuie ses pieds. »",
+                    "humeur": "excite"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "...ILS SONT PROPRES.",
                     "humeur": "content"
                 },
                 {
@@ -440,6 +528,12 @@
                 "scene": "seuil_archiviste",
                 "texte": "À vous, monsieur Robo. Et maintenant, veuillez reculer.",
                 "humeur": "calme"
+            },
+            {
+                "personnage": "systeme",
+                "scene": "seuil_archiviste",
+                "texte": "RECULER N'EST PAS DANS SES FONCTIONS. J'AI VÉRIFIÉ. DEUX FOIS.",
+                "humeur": "neutre"
             }
         ],
         "monde_fuochi": {
@@ -478,6 +572,21 @@
                     "personnage": "robo",
                     "texte": "Elle est vivante. Elle est vivante et elle aime les feux d'artifice !",
                     "humeur": "content"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "JE N'AI RIEN COUPÉ. CETTE FOIS, C'EST VRAIMENT LE SIGNAL.",
+                    "humeur": "gene"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Comment ça, « cette fois » ?",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "OH, UNE BLEUE.",
+                    "humeur": "gene"
                 }
             ]
         },
@@ -517,6 +626,11 @@
                     "personnage": "distorsion",
                     "texte": "...Oui. Ça ne m'était jamais arrivé. Va-t'en, maintenant. Avant que les autres se réveillent.",
                     "humeur": "souffrante"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "ELLE A DIT « VA-T'EN ». D'HABITUDE, ELLE DIT « RESTE ». JE NOTE UN PROGRÈS, OU UN PROBLÈME.",
+                    "humeur": "alerte"
                 }
             ]
         },
@@ -614,6 +728,18 @@
                 "humeur": "alerte"
             },
             {
+                "personnage": "systeme",
+                "scene": "seuil_avantgarde",
+                "texte": "JE RESTE DERRIÈRE. JE SUIS UN TRÈS BON DERRIÈRE.",
+                "humeur": "gene"
+            },
+            {
+                "personnage": "avantgarde",
+                "scene": "seuil_avantgarde",
+                "texte": "Toi aussi, tu es en retard.",
+                "humeur": "calme"
+            },
+            {
                 "personnage": "avantgarde",
                 "scene": "seuil_avantgarde",
                 "texte": "Ça, tu verras avec elle. En garde.",
@@ -657,6 +783,21 @@
                     "personnage": "robo",
                     "texte": "Moi aussi, j'ai arrêté de compter. Je ne sais plus trop quand.",
                     "humeur": "neutre"
+                },
+                {
+                    "personnage": "distorsion",
+                    "texte": "La toute première m'avait promis. « Je reviens. » Elle avait huit ans. Je l'ai crue.",
+                    "humeur": "souffrante"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Je sais. J'ai lu le dossier.",
+                    "humeur": "triste"
+                },
+                {
+                    "personnage": "distorsion",
+                    "texte": "Alors tu comprends pourquoi je ne peux pas la laisser repartir.",
+                    "humeur": "menacante"
                 },
                 {
                     "personnage": "distorsion",
@@ -712,6 +853,21 @@
                     "personnage": "distorsion",
                     "texte": "C'est ce qu'ils disent tous au début. Avant, je les comptais. J'ai arrêté. Compter, c'était encore espérer qu'il y en ait un dernier.",
                     "humeur": "souffrante"
+                },
+                {
+                    "personnage": "distorsion",
+                    "texte": "La toute première m'avait promis. « Je reviens. » Elle avait huit ans. Je l'ai crue.",
+                    "humeur": "souffrante"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Je sais. J'ai lu le dossier.",
+                    "humeur": "triste"
+                },
+                {
+                    "personnage": "distorsion",
+                    "texte": "Alors tu comprends pourquoi je ne peux pas la laisser repartir.",
+                    "humeur": "menacante"
                 },
                 {
                     "personnage": "distorsion",
@@ -791,6 +947,24 @@
                 "humeur": "douce"
             },
             {
+                "personnage": "systeme",
+                "scene": "trame_primordiale",
+                "texte": "BONJOUR, VERA. TEMPÉRATURE DU THÉ : 19. JE N'AI PAS PANIQUÉ.",
+                "humeur": "content"
+            },
+            {
+                "personnage": "vera",
+                "scene": "trame_primordiale",
+                "texte": "Oh, toi. Viens là. Et tes pieds, ils tiennent ?",
+                "humeur": "douce"
+            },
+            {
+                "personnage": "systeme",
+                "scene": "trame_primordiale",
+                "texte": "ILS SONT PROPRES.",
+                "humeur": "gene"
+            },
+            {
                 "personnage": "robo",
                 "scene": "trame_primordiale",
                 "texte": "Tu peux te lever ? On rentre.",
@@ -819,6 +993,24 @@
                 "scene": "trame_primordiale",
                 "texte": "Lui parler ! Tu n'as qu'à lui parler. Mais d'après ce que j'entends, tu as commencé sans moi.",
                 "humeur": "douce"
+            },
+            {
+                "personnage": "systeme",
+                "scene": "trame_primordiale",
+                "texte": "VERA. DEMANDE D'ANNULATION DE LA RÈGLE N° 4.",
+                "humeur": "gene"
+            },
+            {
+                "personnage": "vera",
+                "scene": "trame_primordiale",
+                "texte": "« Ne jamais parler d'elle devant elle. » C'était la pire idée de ma vie. Annulée. On parle d'elle, et on parle avec elle.",
+                "humeur": "determinee"
+            },
+            {
+                "personnage": "systeme",
+                "scene": "trame_primordiale",
+                "texte": "RÈGLE N° 4 SUPPRIMÉE. JE ME SENS PLUS LÉGER DE 40 OCTETS.",
+                "humeur": "content"
             }
         ],
         "monde_paradoxe": {
@@ -857,7 +1049,7 @@
             "lignes": [
                 {
                     "personnage": "robo",
-                    "texte": "Dix lignes ! La grille tient. Et moi aussi !",
+                    "texte": "Ça y est ! La grille tient. Et moi aussi !",
                     "humeur": "content"
                 },
                 {
@@ -888,6 +1080,11 @@
                 {
                     "personnage": "robo",
                     "texte": "Quelqu'un de très gros.",
+                    "humeur": "alerte"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "JE CONFIRME : GROS.",
                     "humeur": "alerte"
                 }
             ]
@@ -953,6 +1150,16 @@
                     "personnage": "robo",
                     "texte": "Ça aussi, je le note. J'en suis déjà à deux pages !",
                     "humeur": "excite"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "JE POURRAIS STOCKER VOS NOTES. J'AI DE LA PLACE. BEAUCOUP. ENFIN, SI VOUS VOULEZ.",
+                    "humeur": "gene"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Alors tu gardes les doubles. Au cas où je les perdrais, comme VERA.",
+                    "humeur": "content"
                 }
             ]
         },
@@ -997,6 +1204,11 @@
                     "personnage": "robo",
                     "texte": "J'ai une poche ! Depuis quand j'ai une poche ?",
                     "humeur": "excite"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "DEPUIS LE PLAN N° 3. ANNOTATION DE VERA : « IL VOUDRA GARDER DES CHOSES. »",
+                    "humeur": "content"
                 }
             ]
         },
@@ -1062,6 +1274,11 @@
                     "personnage": "robo",
                     "texte": "Est-ce que je le note ? Oui. Évidemment que je le note !",
                     "humeur": "excite"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "PAGE 9. JE LA CLASSE DANS « UTILE ».",
+                    "humeur": "content"
                 }
             ]
         },
@@ -1106,6 +1323,50 @@
                 {
                     "personnage": "narrateur",
                     "texte": "Dans le noir, quelqu'un a retenu son souffle pendant toute la partie."
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "ROBO. IL Y AVAIT UN DOSSIER, SOUS LA GRILLE. C'EST LE PREMIER. LE TOUT PREMIER.",
+                    "humeur": "gene"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "DOSSIER N° 1. JOUEUSE : V., 8 ANS. IL LUI MANQUAIT TROIS CASES.",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "V. Comme sur l'arbre. Comme sur ton petit mot jaune.",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "BEAUCOUP DE PRÉNOMS COMMENCENT PAR V.",
+                    "humeur": "gene"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "C'est vrai ?",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "NON.",
+                    "humeur": "triste"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "MOTIF : « JE REVIENS ». ABSENCE : 31 ANS.",
+                    "humeur": "triste"
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Robo relit l'étiquette. Le trou de VERA, celui qui se rouvre chaque nuit au même endroit, mesure exactement trois cases."
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Elle est revenue, en fait. Elle ne l'a juste dit à personne.",
+                    "humeur": "triste"
                 }
             ]
         },
@@ -1126,6 +1387,11 @@
                     "personnage": "robo",
                     "texte": "Je ne veux plus me battre contre elle.",
                     "humeur": "triste"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "ENTENDU. JE RETIRE « COMBAT » DE L'ORDRE DU JOUR. QU'EST-CE QUE JE METS À LA PLACE ?",
+                    "humeur": "gene"
                 },
                 {
                     "personnage": "robo",
@@ -1149,6 +1415,36 @@
                 {
                     "personnage": "vera",
                     "texte": "C'est la première que j'ai trouvée ici. J'aurais pu la boucher en deux secondes. Mais c'est par ce trou qu'on se parlait, elle et moi.",
+                    "humeur": "douce"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "J'ai lu l'étiquette. Dossier numéro un. V., huit ans.",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "vera",
+                    "texte": "...Ah. Il fallait bien que quelqu'un la retrouve.",
+                    "humeur": "inquiete"
+                },
+                {
+                    "personnage": "vera",
+                    "texte": "C'étaient les vacances. On m'appelait pour monter en voiture. J'ai dit « je reviens », et j'ai oublié. On oublie, à huit ans.",
+                    "humeur": "douce"
+                },
+                {
+                    "personnage": "vera",
+                    "texte": "Elle, non.",
+                    "humeur": "inquiete"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "C'est pour ça que tu répares, depuis sept ans ?",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "vera",
+                    "texte": "Je cherchais comment dire pardon. J'ai trouvé un tournevis. Ce n'est pas pareil.",
                     "humeur": "douce"
                 },
                 {
@@ -1208,6 +1504,12 @@
                 "scene": "seuil_brasier",
                 "texte": "Non. C'est tiède. J'aime bien, tiède.",
                 "humeur": "vacillant"
+            },
+            {
+                "personnage": "systeme",
+                "scene": "seuil_brasier",
+                "texte": "TEMPÉRATURE : 38 °C. C'EST CELLE D'UN BAIN. JE NE PRENDS PAS DE BAINS. JE CONSTATE.",
+                "humeur": "content"
             },
             {
                 "personnage": "brasier_voix",
@@ -1282,6 +1584,18 @@
                 "humeur": "vacillant"
             },
             {
+                "personnage": "robo",
+                "scene": "seuil_sentinelle",
+                "texte": "Et vous, qu'est-ce que vous allez faire, maintenant ?",
+                "humeur": "neutre"
+            },
+            {
+                "personnage": "sentinelle",
+                "scene": "seuil_sentinelle",
+                "texte": "Je l'ignore. Le règlement s'arrête ici. Je suppose que... je vais regarder pousser.",
+                "humeur": "vacillant"
+            },
+            {
                 "personnage": "narrateur",
                 "scene": "seuil_sentinelle",
                 "texte": "La Sentinelle pose enfin son arme. Entre deux fleurs, un voyant clignote : la transmission 05."
@@ -1333,6 +1647,21 @@
                 "personnage": "archiviste",
                 "scene": "labo",
                 "texte": "Je rectifie. Elle a écrit une liste. Tout le reste, vous l'avez fait vous-même. C'est noté au dossier.",
+                "humeur": "calme"
+            },
+            {
+                "personnage": "archiviste",
+                "texte": "Une chose encore. Il me manque un dossier. Le numéro un. Emprunté il y a sept ans, jamais rendu.",
+                "humeur": "vacillant"
+            },
+            {
+                "personnage": "robo",
+                "texte": "Emprunté par qui ?",
+                "humeur": "neutre"
+            },
+            {
+                "personnage": "archiviste",
+                "texte": "Par votre VERA. Dans la case « motif », elle a écrit : « personnel ».",
                 "humeur": "calme"
             }
         ],
@@ -1419,6 +1748,11 @@
                 "humeur": "apaisee"
             },
             {
+                "personnage": "distorsion",
+                "texte": "Et dis-lui que je l'avais reconnue. Dès le premier jour. Elle a mis trente et un ans, mais elle est revenue.",
+                "humeur": "apaisee"
+            },
+            {
                 "personnage": "narrateur",
                 "texte": "La Distorsion se défait, fil après fil. Au centre, une femme en combinaison blanche ouvre les yeux."
             },
@@ -1446,6 +1780,26 @@
                 "personnage": "vera",
                 "texte": "Viens là. Ce n'est pas ta faute. C'est moi qui n'ai pas fini ma phrase.",
                 "humeur": "douce"
+            },
+            {
+                "personnage": "systeme",
+                "texte": "RECTIFICATION. VERA L'AVAIT FINIE. C'EST MOI QUI AI COUPÉ. RÈGLE N° 4.",
+                "humeur": "triste"
+            },
+            {
+                "personnage": "vera",
+                "texte": "Ma règle. Ma règle idiote. Personne n'est fautif, alors. Ou bien on l'est tous les trois.",
+                "humeur": "inquiete"
+            },
+            {
+                "personnage": "robo",
+                "texte": "Elle t'avait reconnue. Elle voulait que tu le saches.",
+                "humeur": "triste"
+            },
+            {
+                "personnage": "vera",
+                "texte": "...J'allais lui dire. Je cherchais les mots. Ça fait sept ans que je cherche les mots.",
+                "humeur": "inquiete"
             }
         ],
         "distorsion_vrai": [
@@ -1507,6 +1861,35 @@
                 "humeur": "inquiete"
             },
             {
+                "personnage": "distorsion",
+                "texte": "Tu es revenue.",
+                "humeur": "curieuse"
+            },
+            {
+                "personnage": "vera",
+                "texte": "...Tu savais que c'était moi ?",
+                "humeur": "inquiete"
+            },
+            {
+                "personnage": "distorsion",
+                "texte": "Tu tires encore la langue quand tu réfléchis. Comme à huit ans.",
+                "humeur": "apaisee"
+            },
+            {
+                "personnage": "vera",
+                "texte": "J'avais dit « je reviens ». J'ai mis trente et un ans. Pardon.",
+                "humeur": "inquiete"
+            },
+            {
+                "personnage": "distorsion",
+                "texte": "Tu es en retard.",
+                "humeur": "curieuse"
+            },
+            {
+                "personnage": "narrateur",
+                "texte": "Derrière la porte, on entend l'Avant-Garde se moucher."
+            },
+            {
                 "personnage": "robo",
                 "texte": "Et ta phrase, c'était quoi, la fin ? « Tu n'as qu'à... »",
                 "humeur": "neutre"
@@ -1515,6 +1898,11 @@
                 "personnage": "vera",
                 "texte": "« Lui parler. » Mais bon. Tu avais l'air au courant.",
                 "humeur": "douce"
+            },
+            {
+                "personnage": "systeme",
+                "texte": "JE CONFIRME LA PHRASE. JE LA CONNAISSAIS. C'ÉTAIT INTERMINABLE.",
+                "humeur": "content"
             }
         ],
         "distorsion_secret": [
@@ -1534,8 +1922,28 @@
                 "humeur": "inquiete"
             },
             {
+                "personnage": "vera",
+                "texte": "Et puis, c'est la mienne. Dossier numéro un. C'est moi qui suis partie en plein milieu.",
+                "humeur": "inquiete"
+            },
+            {
                 "personnage": "distorsion",
-                "texte": "...C'était pour ça ?",
+                "texte": "Je sais. Je t'ai reconnue le premier matin.",
+                "humeur": "souffrante"
+            },
+            {
+                "personnage": "vera",
+                "texte": "Sept ans qu'on se parle, et tu ne m'as rien dit ?",
+                "humeur": "inquiete"
+            },
+            {
+                "personnage": "distorsion",
+                "texte": "Toi non plus.",
+                "humeur": "curieuse"
+            },
+            {
+                "personnage": "distorsion",
+                "texte": "...Moi qui croyais que c'était une porte. Pour repartir.",
                 "humeur": "curieuse"
             },
             {
@@ -1549,12 +1957,12 @@
             },
             {
                 "personnage": "distorsion",
-                "texte": "Et si on la finit, et que vous partez ?",
+                "texte": "Et si on la finit, et que tu dis encore « je reviens » ?",
                 "humeur": "souffrante"
             },
             {
                 "personnage": "vera",
-                "texte": "On ne part pas. On a même apporté des affaires. Robo, montre-lui ta poche.",
+                "texte": "Je ne reviens pas. Je reste. On a même apporté des affaires. Robo, montre-lui ta poche.",
                 "humeur": "douce"
             },
             {
@@ -1570,6 +1978,11 @@
                 "personnage": "robo",
                 "texte": "Moi aussi ! Enfin, non. Mais je comprends l'idée.",
                 "humeur": "excite"
+            },
+            {
+                "personnage": "systeme",
+                "texte": "DOSSIER N° 1. MOTIF D'ABANDON : ANNULÉ. PARTIE TERMINÉE.",
+                "humeur": "content"
             }
         ]
     },
@@ -1731,6 +2144,16 @@
                     "personnage": "distorsion",
                     "texte": "Un qui avait quitté sa partie parce que le repas était prêt. Il n'était même pas triste. Personne ne l'écoutait, c'est tout.",
                     "humeur": "apaisee"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Nino ! Les coquillettes !",
+                    "humeur": "excite"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "FICHE CONFIRMÉE. MOTIF : HEUREUX.",
+                    "humeur": "content"
                 },
                 {
                     "personnage": "vera",
@@ -1935,7 +2358,7 @@
             },
             {
                 "personnage": "vera",
-                "texte": "...dix lignes ! J'ai vu la lumière d'ici... continue, petit, tu es sur le bon...",
+                "texte": "...toutes ces lignes ! J'ai vu la lumière d'ici... continue, petit, tu es sur le bon...",
                 "humeur": "douce"
             },
             {
@@ -2087,6 +2510,556 @@
         ]
     },
     "INTERLUDES": {
+        "interlude_terminal": {
+            "scene": "labo",
+            "lignes": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Robo va passer la porte quand quelque chose tousse, derrière lui. En vert."
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "UNITÉ R.O.B.O. VOUS PARTEZ SANS LE TERMINAL. ERREUR FRÉQUENTE.",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Tu peux marcher ? Mais tu es un ordinateur de bureau !",
+                    "humeur": "excite"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "VERA M'A MIS DES PIEDS EN JUILLET. PERSONNE N'A DEMANDÉ MON AVIS.",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Et le petit mot jaune, là, sur ton écran ?",
+                    "humeur": "content"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "« SOIS GENTIL. V. » JE NE COMPRENDS PAS CETTE INSTRUCTION. JE LA LAISSE AFFICHÉE.",
+                    "humeur": "gene"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Dis, c'est quoi exactement, la Trame ? VERA n'a pas eu le temps.",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "L'ENDROIT OÙ TOMBENT LES PARTIES QUE PERSONNE N'A FINIES. IL Y AVAIT UN SERVICE ENTIER POUR LES RANGER.",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Et maintenant ?",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "RÉDUCTION D'EFFECTIF. IL RESTAIT VERA. DEPUIS UNE SEMAINE, IL RESTE VOUS.",
+                    "humeur": "triste"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Nous. Il reste nous. Tu as des pieds, ça compte.",
+                    "humeur": "content"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "...ENREGISTRÉ.",
+                    "humeur": "gene"
+                }
+            ]
+        },
+        "interlude_dossiers": {
+            "scene": "seuil_brasier",
+            "lignes": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Au bord de la coulée, une grille à moitié remplie dépasse des cendres. Il y a une étiquette dessus."
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "DOSSIER N° 4 118 207. JOUEUR : MARC, 41 ANS. MOTIF D'ABANDON : PLUS DE BATTERIE.",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Il y a vraiment un dossier pour chaque partie ?",
+                    "humeur": "excite"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "DERNIÈRES PAROLES : « NON. NON NON NON. »",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Pauvre Marc.",
+                    "humeur": "triste"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "DOSSIER SUIVANT. ODETTE, 72 ANS. MOTIF : A MONTRÉ LE JEU À SON PETIT-FILS. N'A JAMAIS REVU LE TÉLÉPHONE.",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Elle jouait bien, Odette. Regarde comme ses lignes sont droites.",
+                    "humeur": "content"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "VERA LES LISAIT TOUS. LE SOIR. À VOIX HAUTE. CE N'ÉTAIT PAS DANS LA PROCÉDURE.",
+                    "humeur": "gene"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Alors on continue. Un dossier par monde.",
+                    "humeur": "content"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "CE N'EST TOUJOURS PAS DANS LA PROCÉDURE.",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Tu as déjà ouvert le suivant.",
+                    "humeur": "content"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "RÉFLEXE.",
+                    "humeur": "gene"
+                }
+            ]
+        },
+        "interlude_chanson": {
+            "scene": "observatoire",
+            "lignes": [
+                {
+                    "personnage": "robo",
+                    "texte": "Terminal, tu l'as entendue aussi, la voix dans l'eau ?",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "NON.",
+                    "humeur": "gene"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Tu clignotes quand tu mens ?",
+                    "humeur": "content"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "CE VOYANT EST DÉCORATIF.",
+                    "humeur": "gene"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Tu sais qui c'est.",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "JE SUIS SOUMIS À QUATRE RÈGLES. LA N° 4 M'INTERDIT DE RÉPONDRE.",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Et les trois autres ?",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "N° 1 : NE PAS PANIQUER. N° 2 : NE PAS PANIQUER VERA. N° 3 : ARROSER LA PLANTE.",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Il y a une plante ?",
+                    "humeur": "excite"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "IL Y AVAIT UNE PLANTE.",
+                    "humeur": "triste"
+                }
+            ]
+        },
+        "interlude_coquillettes": {
+            "scene": "fragmentation",
+            "lignes": [
+                {
+                    "personnage": "systeme",
+                    "texte": "DOSSIER DU JOUR. NINO, 6 ANS. MOTIF : LE REPAS EST PRÊT.",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "C'est tout ?",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "COMPLÉMENT : COQUILLETTES.",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Il n'a pas l'air triste, Nino. Il a laissé trois lignes, et il est parti en courant.",
+                    "humeur": "content"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "DANS LE BRUIT DE FOND, C'EST LE SEUL QUI RIT. NOUS AVONS CHERCHÉ LA PANNE PENDANT DES ANNÉES.",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Ce n'est pas une panne. C'est des coquillettes.",
+                    "humeur": "excite"
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Le Terminal ne répond pas tout de suite. Sa barre de chargement avance, recule, et avance encore."
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "JE MODIFIE LA FICHE. MOTIF : HEUREUX.",
+                    "humeur": "content"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Tu vois, que tu sais être gentil.",
+                    "humeur": "content"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "C'EST UNE CORRECTION ADMINISTRATIVE.",
+                    "humeur": "gene"
+                }
+            ]
+        },
+        "interlude_ailleurs": [
+            {
+                "personnage": "narrateur",
+                "texte": "Au même moment, au centre de la Trame.",
+                "scene": "trame_primordiale"
+            },
+            {
+                "personnage": "vera",
+                "texte": "Tu l'as encore coupé, mon message. J'étais presque à la fin.",
+                "humeur": "determinee",
+                "scene": "trame_primordiale"
+            },
+            {
+                "personnage": "distorsion",
+                "texte": "Ce n'était pas moi, cette fois. C'était ta machine verte.",
+                "humeur": "curieuse",
+                "scene": "trame_primordiale"
+            },
+            {
+                "personnage": "vera",
+                "texte": "Le Terminal ? Pourquoi il ferait ça ? Il fait toujours exactement ce que je lui...",
+                "humeur": "inquiete",
+                "scene": "trame_primordiale"
+            },
+            {
+                "personnage": "vera",
+                "texte": "Oh non.",
+                "humeur": "inquiete",
+                "scene": "trame_primordiale"
+            },
+            {
+                "personnage": "distorsion",
+                "texte": "Quoi ?",
+                "humeur": "curieuse",
+                "scene": "trame_primordiale"
+            },
+            {
+                "personnage": "vera",
+                "texte": "Rien. Une règle. J'étais très fatiguée, le jour où je l'ai écrite.",
+                "humeur": "douce",
+                "scene": "trame_primordiale"
+            },
+            {
+                "personnage": "distorsion",
+                "texte": "Tu as froid ? Tu trembles. Je peux serrer plus fort.",
+                "humeur": "souffrante",
+                "scene": "trame_primordiale"
+            },
+            {
+                "personnage": "vera",
+                "texte": "Non ! Non. Merci. C'est très gentil. On va dire que c'est parfait comme ça.",
+                "humeur": "inquiete",
+                "scene": "trame_primordiale"
+            }
+        ],
+        "interlude_desert": {
+            "scene": "observatoire",
+            "lignes": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "La nuit tombe sur les dunes. Robo n'a pas besoin de dormir, mais il aime bien l'idée."
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "DOSSIER DU JOUR. SAMIRA, 17 ANS. MOTIF : « DE TOUTE FAÇON C'EST NUL. »",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "C'est un peu sec.",
+                    "humeur": "triste"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "ELLE ÉTAIT À UNE LIGNE DE SON RECORD. ELLE NE LE SAVAIT PAS.",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Personne ne lui a dit ?",
+                    "humeur": "triste"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "LE COMPTEUR DE RECORDS RELÈVE D'UN AUTRE SERVICE. FERMÉ AUSSI.",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "On pourrait la finir, sa ligne. Tu tiens la grille, et moi je pose.",
+                    "humeur": "content"
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Un bloc. Puis un autre. La ligne de Samira disparaît, avec quelques années de retard."
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Voilà. C'était pas nul du tout.",
+                    "humeur": "excite"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "NOUVEAU RECORD. JE N'AI PERSONNE À QUI L'ENVOYER. JE LE GARDE.",
+                    "humeur": "content"
+                }
+            ]
+        },
+        "interlude_tasse": {
+            "scene": "labo",
+            "lignes": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Robo fait trois fois le tour du bureau. Il ne touche pas à la tasse."
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Terminal, tu étais là, le matin où elle est partie ?",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "OUI. ELLE A DIT : « JE REVIENS ». ELLE A LAISSÉ LE THÉ. IL ÉTAIT ENCORE CHAUD.",
+                    "humeur": "triste"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Et tu as attendu.",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "J'AI RELEVÉ LA TEMPÉRATURE DU THÉ TOUTES LES HEURES. 61. 48. 35. 22. 22. 22.",
+                    "humeur": "triste"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "AU 168E RELEVÉ, J'AI RÉVEILLÉ UN ROBOT.",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "...C'est toi qui m'as allumé ?",
+                    "humeur": "excite"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "VOTRE RÉVEIL ÉTAIT PROGRAMMÉ. J'AI APPUYÉ QUAND MÊME. PLUSIEURS FOIS.",
+                    "humeur": "gene"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Merci, Terminal.",
+                    "humeur": "content"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "RÈGLE N° 1 : NE PAS PANIQUER. JE N'AI PAS PANIQUÉ. JE LE PRÉCISE POUR LE DOSSIER.",
+                    "humeur": "gene"
+                }
+            ]
+        },
+        "interlude_canal": [
+            {
+                "personnage": "narrateur",
+                "texte": "Sous les dernières étincelles, le Terminal retrouve l'ancien canal du personnel. Quelqu'un y écrit encore.",
+                "scene": "seuil_brasier"
+            },
+            {
+                "personnage": "brasier",
+                "texte": "BONJOUR ! ICI LE BRASIER ! EST-CE QUE ÇA MARCHE ?",
+                "humeur": "agressif",
+                "scene": "seuil_brasier"
+            },
+            {
+                "personnage": "sentinelle",
+                "texte": "Vous criez, monsieur. C'est contraire à l'article douze.",
+                "humeur": "calme",
+                "scene": "seuil_sentinelle"
+            },
+            {
+                "personnage": "brasier",
+                "texte": "JE NE CRIE PAS ! Ah, si. Pardon. Comme ça, ça va ?",
+                "humeur": "calme",
+                "scene": "seuil_brasier"
+            },
+            {
+                "personnage": "archiviste",
+                "texte": "Ce canal est réservé au service. Le service n'existe plus. Je propose donc de rester.",
+                "humeur": "calme",
+                "scene": "seuil_archiviste"
+            },
+            {
+                "personnage": "sentinelle",
+                "texte": "J'ai compté quarante et une fleurs. Je ne sais pas à qui le signaler.",
+                "humeur": "vacillant",
+                "scene": "seuil_sentinelle"
+            },
+            {
+                "personnage": "archiviste",
+                "texte": "À moi. Orthographiez-les correctement, je vous prie.",
+                "humeur": "calme",
+                "scene": "seuil_archiviste"
+            },
+            {
+                "personnage": "brasier",
+                "texte": "Moi, j'ai fait une sieste. Ma première. Je recommande.",
+                "humeur": "vacillant",
+                "scene": "seuil_brasier"
+            },
+            {
+                "personnage": "robo",
+                "texte": "Coucou, tout le monde ! Vous vous connaissiez ?",
+                "humeur": "excite",
+                "scene": "seuil_brasier"
+            },
+            {
+                "personnage": "sentinelle",
+                "texte": "Nous avons travaillé des siècles dans le même bâtiment, monsieur Robo. Nous ne nous étions jamais dit bonjour.",
+                "humeur": "vacillant",
+                "scene": "seuil_sentinelle"
+            },
+            {
+                "personnage": "brasier",
+                "texte": "Ben, bonjour, alors.",
+                "humeur": "calme",
+                "scene": "seuil_brasier"
+            },
+            {
+                "personnage": "systeme",
+                "texte": "CANAL RÉTABLI. TROIS PARTICIPANTS. JE... NOTE UN BRUIT DANS MES VENTILATEURS.",
+                "humeur": "content",
+                "scene": "seuil_brasier"
+            }
+        ],
+        "interlude_regle_quatre": {
+            "scene": "observatoire",
+            "lignes": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Au bord de la carte, il n'y a plus rien à lire. Le Terminal n'avance plus."
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "UNITÉ ROBO. JE DOIS SIGNALER UN INCIDENT. JOUR 1. 8 H 04.",
+                    "humeur": "gene"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "C'est quand je me suis réveillé.",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "« QUAND TU LA VERRAS, TU N'AS QU'À... » LA CONNEXION N'EST PAS TOMBÉE. JE L'AI COUPÉE.",
+                    "humeur": "triste"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "...C'était toi ?",
+                    "humeur": "triste"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "RÈGLE N° 4, ÉCRITE PAR VERA : « NE JAMAIS PARLER D'ELLE DEVANT ELLE. » LA DISTORSION ÉCOUTE TOUS LES CANAUX.",
+                    "humeur": "triste"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Et après la glace, la « coupure forcée par un tiers » ?",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "LE TIERS, C'ÉTAIT MOI AUSSI. LA FORMULE M'AVAIT SEMBLÉ DISCRÈTE.",
+                    "humeur": "gene"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Donc tu la connais, la fin de la phrase. Depuis le début.",
+                    "humeur": "alerte"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "OUI. SEULE VERA PEUT LEVER LA RÈGLE. SI VOUS ME L'ORDONNEZ, JE DEVRAI REFUSER. ÇA NE ME PLAIRA PAS.",
+                    "humeur": "triste"
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Robo réfléchit. Longtemps, pour un robot : presque deux secondes."
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Alors je ne te le demande pas. C'est sa phrase. Elle me la dira.",
+                    "humeur": "content"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "...VOUS N'ÊTES PAS EN COLÈRE ?",
+                    "humeur": "gene"
+                },
+                {
+                    "personnage": "robo",
+                    "texte": "Si, un peu. Mais tu me l'as dit tout seul. Ça compte plus.",
+                    "humeur": "neutre"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "RÈGLE N° 5, ÉCRITE PAR MOI : NE PLUS RIEN COUPER.",
+                    "humeur": "content"
+                }
+            ]
+        },
         "interlude_gardiens": {
             "scene": "interlude_gardiens",
             "lignes": [
@@ -2107,6 +3080,11 @@
                 {
                     "personnage": "narrateur",
                     "texte": "Puis tout le monde est parti, et personne n'a pensé à leur dire que leur journée était finie."
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "NOTE DE SERVICE N° 1 : « LES GARDIENS SERONT PRÉVENUS EN TEMPS UTILE. » STATUT : BROUILLON.",
+                    "humeur": "gene"
                 },
                 {
                     "personnage": "robo",
@@ -2160,6 +3138,30 @@
                 "personnage": "distorsion",
                 "scene": "interlude_veille",
                 "texte": "Elle ne peut plus partir. Je la tiens trop fort, et je ne sais pas faire moins fort.",
+                "humeur": "souffrante"
+            },
+            {
+                "personnage": "avantgarde",
+                "scene": "interlude_veille",
+                "texte": "Tu pourrais la laisser choisir.",
+                "humeur": "calme"
+            },
+            {
+                "personnage": "distorsion",
+                "scene": "interlude_veille",
+                "texte": "Je l'ai déjà fait, une fois. Elle m'a dit : « Je reviens. » C'était il y a très longtemps.",
+                "humeur": "souffrante"
+            },
+            {
+                "personnage": "avantgarde",
+                "scene": "interlude_veille",
+                "texte": "Et elle est revenue ?",
+                "humeur": "calme"
+            },
+            {
+                "personnage": "distorsion",
+                "scene": "interlude_veille",
+                "texte": "...Oui. C'est bien pour ça que je ne la lâche plus.",
                 "humeur": "souffrante"
             }
         ],
@@ -2334,6 +3336,11 @@
                     "humeur": "douce"
                 },
                 {
+                    "personnage": "systeme",
+                    "texte": "JE PEUX FAIRE LES PERCUSSIONS.",
+                    "humeur": "gene"
+                },
+                {
                     "personnage": "narrateur",
                     "texte": "Robo chante la chanson de son démarrage. C'est un peu faux."
                 },
@@ -2391,6 +3398,21 @@
                     "humeur": "apaisee"
                 },
                 {
+                    "personnage": "systeme",
+                    "texte": "PUIS-JE NE PAS SAVOIR AVEC VOUS ? JE N'EN AI PAS L'HABITUDE.",
+                    "humeur": "gene"
+                },
+                {
+                    "personnage": "vera",
+                    "texte": "Viens, toi aussi. Et j'ai racheté une plante.",
+                    "humeur": "douce"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "RÈGLE N° 3 RÉACTIVÉE.",
+                    "humeur": "content"
+                },
+                {
                     "personnage": "robo",
                     "texte": "J'ai quelque chose qui ressemble à de la joie. Je ne le note pas. Je le garde.",
                     "humeur": "content"
@@ -2422,6 +3444,11 @@
                 {
                     "personnage": "robo",
                     "texte": "Le Brasier s'occupe du chauffage. La Sentinelle arrose les fleurs. Et l'Avant-Garde dit à tout le monde qu'il est en retard.",
+                    "humeur": "content"
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "MOI, JE TIENS LES FICHES. JE LES LIS LE SOIR, À VOIX HAUTE. C'EST DANS LA PROCÉDURE. JE L'AI RÉÉCRITE.",
                     "humeur": "content"
                 },
                 {
@@ -2579,6 +3606,11 @@
             },
             {
                 "personnage": "systeme",
+                "texte": "J'AI IMPRIMÉ LE PLAN. IL FAIT UNE LIGNE.",
+                "humeur": "neutre"
+            },
+            {
+                "personnage": "systeme",
                 "texte": "CHAPITRE I : LE FEU DES ORIGINES",
                 "humeur": "neutre"
             },
@@ -2608,6 +3640,11 @@
                 "personnage": "robo",
                 "texte": "Elle avait apporté un extincteur !",
                 "humeur": "excite"
+            },
+            {
+                "personnage": "systeme",
+                "texte": "IL MANQUE EN EFFET UN EXTINCTEUR À L'INVENTAIRE. AFFAIRE CLASSÉE.",
+                "humeur": "content"
             },
             {
                 "personnage": "robo",
@@ -2647,6 +3684,11 @@
                 "humeur": "neutre"
             },
             {
+                "personnage": "systeme",
+                "texte": "MOI AUSSI. LA NOTE 212 EST UNE RECETTE DE TARTE.",
+                "humeur": "neutre"
+            },
+            {
                 "personnage": "robo",
                 "texte": "Pendant des années, VERA a parlé à La Distorsion à travers un trou. Elle n'osait pas entrer. Elle avait trop peur.",
                 "humeur": "triste"
@@ -2664,6 +3706,16 @@
             {
                 "personnage": "robo",
                 "texte": "Mais j'y vais quand même. Il paraît que c'est de famille.",
+                "humeur": "content"
+            },
+            {
+                "personnage": "systeme",
+                "texte": "JE N'AI PAS DE FAMILLE. JE VIENS QUAND MÊME.",
+                "humeur": "gene"
+            },
+            {
+                "personnage": "robo",
+                "texte": "Si. Tu as un petit mot jaune. C'est pareil.",
                 "humeur": "content"
             },
             {
@@ -2687,6 +3739,11 @@
                 "personnage": "robo",
                 "texte": "À quoi ? VERA ? Il va vraiment falloir qu'elle apprenne à finir ses phrases.",
                 "humeur": "alerte"
+            },
+            {
+                "personnage": "systeme",
+                "texte": "CETTE FOIS, C'EST ELLE. RÈGLE N° 5. JE N'Y SUIS POUR RIEN.",
+                "humeur": "gene"
             },
             {
                 "personnage": "narrateur",

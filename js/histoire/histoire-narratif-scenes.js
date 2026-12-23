@@ -7,8 +7,17 @@ export const SCENE_DEFAUT_TRANSITION_CHAPITRE = {
     vers_finale: 'antre_distorsion',
 };
 
-/** Scènes PNG dédiées aux trois interludes narratifs (post rouille / éclipse / vide). */
+/** Scène d'ouverture de chaque interlude (trois ont leur propre décor). */
 export const SCENE_DEFAUT_INTERLUDE = {
+    interlude_terminal: 'labo',
+    interlude_dossiers: 'seuil_brasier',
+    interlude_chanson: 'observatoire',
+    interlude_coquillettes: 'fragmentation',
+    interlude_ailleurs: 'trame_primordiale',
+    interlude_desert: 'observatoire',
+    interlude_tasse: 'labo',
+    interlude_canal: 'seuil_brasier',
+    interlude_regle_quatre: 'observatoire',
     interlude_gardiens: 'interlude_gardiens',
     interlude_elle: 'interlude_elle',
     interlude_veille: 'interlude_veille',

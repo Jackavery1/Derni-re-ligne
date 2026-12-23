@@ -140,6 +140,15 @@ calme et attentive.
 
 ---
 
+## 2 bis. LE TERMINAL (canon v2.7.0, identifiant `systeme`)
+
+- Vieil écran cathodique beige, écran vert, visage en glyphes, barre de chargement qui n'aboutit jamais, clavier à la ceinture, petits pieds.
+- Post-it jaune « Sois gentil. V. » toujours visible. Rouge uniquement en alerte.
+- Parle en capitales, pince-sans-rire. Humeurs : `neutre`, `alerte`, `content`, `triste`, `gene`.
+- Règles de VERA : n° 1 ne pas paniquer, n° 2 ne pas paniquer VERA, n° 3 arroser la plante, n° 4 ne jamais parler d'elle devant elle (raison des coupures). N° 5, écrite par lui : ne plus rien couper.
+
+**Fil de l'histoire** : le dossier n° 1 est la partie de VERA enfant (« je reviens », 31 ans d'absence). Il lui manque trois cases : c'est la ligne au trou de la Trame.
+
 ## 3 à 6. Les gardiens et La Distorsion (canon v2.6.0)
 
 > Remplace les emblèmes abstraits de juin 2026 (étoile, hexagones, monolithe, triangles). Un

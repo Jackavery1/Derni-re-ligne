@@ -17,6 +17,12 @@ export const CUTSCENES_ENTREE_DESERT = {
                 texte: 'On ne court pas comme ça quand la nouvelle est bonne.',
                 humeur: 'neutre',
             },
+            {
+                personnage: 'systeme',
+                texte: 'LARGEUR DE LA FOULÉE : 1 M 40. MESURE COMPATIBLE AVEC « OH NON ».',
+                humeur: 'triste',
+            },
+            { personnage: 'robo', texte: 'Alors on marche vite, nous aussi.', humeur: 'neutre' },
         ],
     },
 
@@ -42,6 +48,11 @@ export const CUTSCENES_ENTREE_DESERT = {
                 texte: "D'accord. Je réfléchis en haut, et je panique en bas.",
                 humeur: 'content',
             },
+            {
+                personnage: 'systeme',
+                texte: "J'AI ESSAYÉ. JE PANIQUE AUSSI EN HAUT.",
+                humeur: 'gene',
+            },
         ],
     },
 
@@ -63,6 +74,14 @@ export const CUTSCENES_ENTREE_DESERT = {
                 humeur: 'neutre',
             },
             { personnage: 'robo', texte: "Sauf Robo. C'est moi, Robo !", humeur: 'content' },
+            { personnage: 'systeme', texte: 'ET MOI ?', humeur: 'triste' },
+            {
+                personnage: 'robo',
+                texte: "Attends, il y a une petite ligne en dessous. « Et le Terminal, s'il essuie ses pieds. »",
+                humeur: 'excite',
+            },
+            { personnage: 'systeme', texte: '...ILS SONT PROPRES.', humeur: 'content' },
+
             {
                 personnage: 'narrateur',
                 texte: "Sous le verrou, une petite note : « Quatre lignes d'un coup, trois fois de suite. Comme ça, je saurai que c'est toi. V. »",
@@ -119,11 +138,18 @@ export const CUTSCENES_ENTREE_DESERT = {
             texte: 'De la peine à qui ?',
             humeur: 'neutre',
         },
+
         {
             personnage: 'archiviste',
             scene: 'seuil_archiviste',
             texte: 'À vous, monsieur Robo. Et maintenant, veuillez reculer.',
             humeur: 'calme',
+        },
+        {
+            personnage: 'systeme',
+            scene: 'seuil_archiviste',
+            texte: "RECULER N'EST PAS DANS SES FONCTIONS. J'AI VÉRIFIÉ. DEUX FOIS.",
+            humeur: 'neutre',
         },
     ],
 };

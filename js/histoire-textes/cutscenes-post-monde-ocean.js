@@ -39,6 +39,16 @@ export const CUTSCENES_POST_MONDE_OCEAN = {
                 texte: "Ça aussi, je le note. J'en suis déjà à deux pages !",
                 humeur: 'excite',
             },
+            {
+                personnage: 'systeme',
+                texte: "JE POURRAIS STOCKER VOS NOTES. J'AI DE LA PLACE. BEAUCOUP. ENFIN, SI VOUS VOULEZ.",
+                humeur: 'gene',
+            },
+            {
+                personnage: 'robo',
+                texte: 'Alors tu gardes les doubles. Au cas où je les perdrais, comme VERA.',
+                humeur: 'content',
+            },
         ],
     },
 

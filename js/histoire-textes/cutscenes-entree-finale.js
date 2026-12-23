@@ -35,6 +35,17 @@ export const CUTSCENES_ENTREE_FINALE = {
             },
             {
                 personnage: 'distorsion',
+                texte: "La toute première m'avait promis. « Je reviens. » Elle avait huit ans. Je l'ai crue.",
+                humeur: 'souffrante',
+            },
+            { personnage: 'robo', texte: "Je sais. J'ai lu le dossier.", humeur: 'triste' },
+            {
+                personnage: 'distorsion',
+                texte: 'Alors tu comprends pourquoi je ne peux pas la laisser repartir.',
+                humeur: 'menacante',
+            },
+            {
+                personnage: 'distorsion',
                 texte: 'Les autres se réveillent. Je ne vais pas pouvoir les retenir.',
                 humeur: 'menacante',
             },
@@ -84,6 +95,17 @@ export const CUTSCENES_ENTREE_FINALE = {
                 personnage: 'distorsion',
                 texte: "C'est ce qu'ils disent tous au début. Avant, je les comptais. J'ai arrêté. Compter, c'était encore espérer qu'il y en ait un dernier.",
                 humeur: 'souffrante',
+            },
+            {
+                personnage: 'distorsion',
+                texte: "La toute première m'avait promis. « Je reviens. » Elle avait huit ans. Je l'ai crue.",
+                humeur: 'souffrante',
+            },
+            { personnage: 'robo', texte: "Je sais. J'ai lu le dossier.", humeur: 'triste' },
+            {
+                personnage: 'distorsion',
+                texte: 'Alors tu comprends pourquoi je ne peux pas la laisser repartir.',
+                humeur: 'menacante',
             },
             {
                 personnage: 'distorsion',
@@ -160,6 +182,25 @@ export const CUTSCENES_ENTREE_FINALE = {
             humeur: 'douce',
         },
         {
+            personnage: 'systeme',
+            scene: 'trame_primordiale',
+            texte: "BONJOUR, VERA. TEMPÉRATURE DU THÉ : 19. JE N'AI PAS PANIQUÉ.",
+            humeur: 'content',
+        },
+        {
+            personnage: 'vera',
+            scene: 'trame_primordiale',
+            texte: 'Oh, toi. Viens là. Et tes pieds, ils tiennent ?',
+            humeur: 'douce',
+        },
+        {
+            personnage: 'systeme',
+            scene: 'trame_primordiale',
+            texte: 'ILS SONT PROPRES.',
+            humeur: 'gene',
+        },
+
+        {
             personnage: 'robo',
             scene: 'trame_primordiale',
             texte: 'Tu peux te lever ? On rentre.',
@@ -188,6 +229,24 @@ export const CUTSCENES_ENTREE_FINALE = {
             scene: 'trame_primordiale',
             texte: "Lui parler ! Tu n'as qu'à lui parler. Mais d'après ce que j'entends, tu as commencé sans moi.",
             humeur: 'douce',
+        },
+        {
+            personnage: 'systeme',
+            scene: 'trame_primordiale',
+            texte: "VERA. DEMANDE D'ANNULATION DE LA RÈGLE N° 4.",
+            humeur: 'gene',
+        },
+        {
+            personnage: 'vera',
+            scene: 'trame_primordiale',
+            texte: "« Ne jamais parler d'elle devant elle. » C'était la pire idée de ma vie. Annulée. On parle d'elle, et on parle avec elle.",
+            humeur: 'determinee',
+        },
+        {
+            personnage: 'systeme',
+            scene: 'trame_primordiale',
+            texte: 'RÈGLE N° 4 SUPPRIMÉE. JE ME SENS PLUS LÉGER DE 40 OCTETS.',
+            humeur: 'content',
         },
     ],
 

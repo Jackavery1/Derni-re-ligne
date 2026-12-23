@@ -8,6 +8,8 @@ export const OUTRO_FINS = {
             },
             { personnage: 'robo', texte: "Tu crois qu'elle nous entend ?", humeur: 'neutre' },
             { personnage: 'vera', texte: 'Je ne sais pas. Chante toujours.', humeur: 'douce' },
+            { personnage: 'systeme', texte: 'JE PEUX FAIRE LES PERCUSSIONS.', humeur: 'gene' },
+
             {
                 personnage: 'narrateur',
                 texte: "Robo chante la chanson de son démarrage. C'est un peu faux.",
@@ -51,6 +53,18 @@ export const OUTRO_FINS = {
                 humeur: 'apaisee',
             },
             {
+                personnage: 'systeme',
+                texte: "PUIS-JE NE PAS SAVOIR AVEC VOUS ? JE N'EN AI PAS L'HABITUDE.",
+                humeur: 'gene',
+            },
+            {
+                personnage: 'vera',
+                texte: "Viens, toi aussi. Et j'ai racheté une plante.",
+                humeur: 'douce',
+            },
+            { personnage: 'systeme', texte: 'RÈGLE N° 3 RÉACTIVÉE.', humeur: 'content' },
+
+            {
                 personnage: 'robo',
                 texte: "J'ai quelque chose qui ressemble à de la joie. Je ne le note pas. Je le garde.",
                 humeur: 'content',
@@ -77,6 +91,12 @@ export const OUTRO_FINS = {
                 texte: "Le Brasier s'occupe du chauffage. La Sentinelle arrose les fleurs. Et l'Avant-Garde dit à tout le monde qu'il est en retard.",
                 humeur: 'content',
             },
+            {
+                personnage: 'systeme',
+                texte: "MOI, JE TIENS LES FICHES. JE LES LIS LE SOIR, À VOIX HAUTE. C'EST DANS LA PROCÉDURE. JE L'AI RÉÉCRITE.",
+                humeur: 'content',
+            },
+
             {
                 personnage: 'distorsion',
                 texte: 'Et toi, Robo ? Tu notes quoi ?',

@@ -136,7 +136,7 @@ export const FRAGMENTS_VERA_SIGNAL = {
         { personnage: 'systeme', texte: 'PREMIER SIGNAL. CANAL DE VERA.', humeur: 'neutre' },
         {
             personnage: 'vera',
-            texte: "...dix lignes ! J'ai vu la lumière d'ici... continue, petit, tu es sur le bon...",
+            texte: "...toutes ces lignes ! J'ai vu la lumière d'ici... continue, petit, tu es sur le bon...",
             humeur: 'douce',
         },
         { personnage: 'systeme', texte: 'SIGNAL PERDU', humeur: 'alerte' },

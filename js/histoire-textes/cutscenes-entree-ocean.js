@@ -21,6 +21,12 @@ export const CUTSCENES_ENTREE_OCEAN = {
                 texte: "Oh, un poisson ! Non. C'est un bloc. Bonjour, le bloc.",
                 humeur: 'excite',
             },
+            {
+                personnage: 'systeme',
+                texte: "LE BLOC N'A PAS RÉPONDU. JE LE PRÉCISE, AU CAS OÙ VOUS ATTENDRIEZ.",
+                humeur: 'neutre',
+            },
+            { personnage: 'robo', texte: 'Laisse-lui le temps. Il est timide.', humeur: 'content' },
         ],
     },
 
@@ -46,6 +52,11 @@ export const CUTSCENES_ENTREE_OCEAN = {
                 texte: "Elle s'est perdue. Ça me rassure un peu.",
                 humeur: 'content',
             },
+            {
+                personnage: 'systeme',
+                texte: "RAPPORT D'EXPÉDITION DE VERA, JOUR 1 903 : « PRIS UN RACCOURCI. » JOUR 1 906 : « CE N'ÉTAIT PAS UN RACCOURCI. »",
+                humeur: 'neutre',
+            },
         ],
     },
 
@@ -67,6 +78,11 @@ export const CUTSCENES_ENTREE_OCEAN = {
                 texte: "Entre les piliers de glace, une silhouette fait sa ronde. Elle s'arrête à chaque « ding ».",
             },
             { personnage: 'robo', texte: 'Je vais jouer moins fort.', humeur: 'alerte' },
+            {
+                personnage: 'systeme',
+                texte: "JE COUPE MES VENTILATEURS. SI JE FONDS, SACHEZ QUE C'ÉTAIT PAR DISCRÉTION.",
+                humeur: 'gene',
+            },
         ],
     },
 
@@ -96,6 +112,19 @@ export const CUTSCENES_ENTREE_OCEAN = {
             texte: '...Exact. Je corrige mon rapport.',
             humeur: 'calme',
         },
+        {
+            personnage: 'systeme',
+            scene: 'seuil_sentinelle',
+            texte: "LUI NON PLUS N'A PAS DE BOUCHE, ET ON L'ENTEND DEPUIS CE MATIN.",
+            humeur: 'neutre',
+        },
+        {
+            personnage: 'sentinelle',
+            scene: 'seuil_sentinelle',
+            texte: "L'écran portable aussi est prié de ne plus clignoter.",
+            humeur: 'agressif',
+        },
+
         {
             personnage: 'sentinelle',
             scene: 'seuil_sentinelle',

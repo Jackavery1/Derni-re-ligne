@@ -1,4 +1,7 @@
+import { INTERLUDES_CAMPEMENT } from './interludes-campement.js';
+
 export const INTERLUDES = {
+    ...INTERLUDES_CAMPEMENT,
     interlude_gardiens: {
         scene: 'interlude_gardiens',
         lignes: [
@@ -20,6 +23,12 @@ export const INTERLUDES = {
                 personnage: 'narrateur',
                 texte: "Puis tout le monde est parti, et personne n'a pensé à leur dire que leur journée était finie.",
             },
+            {
+                personnage: 'systeme',
+                texte: 'NOTE DE SERVICE N° 1 : « LES GARDIENS SERONT PRÉVENUS EN TEMPS UTILE. » STATUT : BROUILLON.',
+                humeur: 'gene',
+            },
+
             {
                 personnage: 'robo',
                 texte: 'Alors il travaille depuis tout ce temps ? Sans une seule pause ?',
@@ -73,6 +82,30 @@ export const INTERLUDES = {
             personnage: 'distorsion',
             scene: 'interlude_veille',
             texte: 'Elle ne peut plus partir. Je la tiens trop fort, et je ne sais pas faire moins fort.',
+            humeur: 'souffrante',
+        },
+        {
+            personnage: 'avantgarde',
+            scene: 'interlude_veille',
+            texte: 'Tu pourrais la laisser choisir.',
+            humeur: 'calme',
+        },
+        {
+            personnage: 'distorsion',
+            scene: 'interlude_veille',
+            texte: "Je l'ai déjà fait, une fois. Elle m'a dit : « Je reviens. » C'était il y a très longtemps.",
+            humeur: 'souffrante',
+        },
+        {
+            personnage: 'avantgarde',
+            scene: 'interlude_veille',
+            texte: 'Et elle est revenue ?',
+            humeur: 'calme',
+        },
+        {
+            personnage: 'distorsion',
+            scene: 'interlude_veille',
+            texte: "...Oui. C'est bien pour ça que je ne la lâche plus.",
             humeur: 'souffrante',
         },
     ],

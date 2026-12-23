@@ -28,6 +28,13 @@ export const CUTSCENES_ENTREE_COSMOS = {
                 texte: "Elle est vivante. Elle est vivante et elle aime les feux d'artifice !",
                 humeur: 'content',
             },
+            {
+                personnage: 'systeme',
+                texte: "JE N'AI RIEN COUPÉ. CETTE FOIS, C'EST VRAIMENT LE SIGNAL.",
+                humeur: 'gene',
+            },
+            { personnage: 'robo', texte: 'Comment ça, « cette fois » ?', humeur: 'neutre' },
+            { personnage: 'systeme', texte: 'OH, UNE BLEUE.', humeur: 'gene' },
         ],
     },
 
@@ -48,6 +55,11 @@ export const CUTSCENES_ENTREE_COSMOS = {
                 personnage: 'distorsion',
                 texte: "...Oui. Ça ne m'était jamais arrivé. Va-t'en, maintenant. Avant que les autres se réveillent.",
                 humeur: 'souffrante',
+            },
+            {
+                personnage: 'systeme',
+                texte: "ELLE A DIT « VA-T'EN ». D'HABITUDE, ELLE DIT « RESTE ». JE NOTE UN PROGRÈS, OU UN PROBLÈME.",
+                humeur: 'alerte',
             },
         ],
     },
@@ -145,6 +157,18 @@ export const CUTSCENES_ENTREE_COSMOS = {
             scene: 'seuil_avantgarde',
             texte: "Et comment elle s'excuse ?",
             humeur: 'alerte',
+        },
+        {
+            personnage: 'systeme',
+            scene: 'seuil_avantgarde',
+            texte: 'JE RESTE DERRIÈRE. JE SUIS UN TRÈS BON DERRIÈRE.',
+            humeur: 'gene',
+        },
+        {
+            personnage: 'avantgarde',
+            scene: 'seuil_avantgarde',
+            texte: 'Toi aussi, tu es en retard.',
+            humeur: 'calme',
         },
         {
             personnage: 'avantgarde',

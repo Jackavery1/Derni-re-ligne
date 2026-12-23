@@ -6,6 +6,7 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 
 | Version    | Date       | En bref                                                                                                 |
 | ---------- | ---------- | ------------------------------------------------------------------------------------------------------- |
+| **2.7.0**  | 2026-12-23 | Terminal retrouvé, quatre modes de difficulté, niveaux qui suivent la musique, histoire allongée        |
 | **2.6.0**  | 2026-12-22 | Dialogues réécrits, vrais visages pour les gardiens, écran titre ROBO, lisibilité, options allégées     |
 | **2.5.34** | 2026-06-27 | Audits B/C/D E2E, portrait VERA sprite, presets cutscene, mute UI, pipeline esbuild/CSS prod            |
 | **2.5.33** | 2026-06-23 | Audit A/D : bundle test hors budget, E2E post-monde texte+scène, campagne secrets narratif, docs 560 Ko |
@@ -50,6 +51,31 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 | **2.0.0**  | 2026-06-04 | Jeu complet : 7-bag, SRS, hold, FX, Web Audio                                                           |
 
 ---
+
+## [2.7.0] — 2026-12-23
+
+### Personnages
+
+- Le Terminal est de nouveau à l'écran : son écran vert d'origine, avec un visage, des pieds et cinq humeurs. Il a sa propre place et ne cache plus personne.
+- Les gardiens sont visibles dès le début de leur scène ; un halo détache chaque personnage du décor.
+- Titre « DERNIERE » de nouveau multicolore (écran titre et carte).
+
+### Difficulté
+
+- Quatre modes : facile, moyen, dur, hardcore. Choix à la nouvelle partie, modifiable depuis la carte.
+- Le mode règle la longueur du monde, la vitesse, le temps de pose, les gardiens, les pièces annoncées et la pièce fantôme (`js/logique/mode-difficulte.js`).
+- Chapitre IV et finale accélérés : ils étaient plus lents que le chapitre III.
+
+### Musique et niveaux
+
+- Le niveau suit la musique : la montée prévient, le refrain passe en SURTENSION (plus vite, points doublés, rangées qui montent), le pont ralentit.
+- Effacer des lignes pendant la montée bloque les rangées annoncées.
+- Chaque monde a sa structure ; pour les fichiers audio, les sections sont détectées automatiquement (`js/audio/sections-musique-plan.js`).
+
+### Histoire
+
+- 630 répliques au lieu de 432 : neuf haltes entre les mondes, dossiers des parties abandonnées, scènes entre gardiens.
+- Le Terminal devient un compagnon ; on apprend pourquoi la phrase de VERA a été coupée et à qui appartient la ligne au trou.
 
 ## [2.6.0] — 2026-12-22
 

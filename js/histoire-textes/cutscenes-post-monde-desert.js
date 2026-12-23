@@ -21,6 +21,11 @@ export const CUTSCENES_POST_MONDE_DESERT = {
                 texte: "J'ai une poche ! Depuis quand j'ai une poche ?",
                 humeur: 'excite',
             },
+            {
+                personnage: 'systeme',
+                texte: 'DEPUIS LE PLAN N° 3. ANNOTATION DE VERA : « IL VOUDRA GARDER DES CHOSES. »',
+                humeur: 'content',
+            },
         ],
     },
 

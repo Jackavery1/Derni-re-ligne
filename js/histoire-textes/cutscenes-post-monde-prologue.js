@@ -4,7 +4,7 @@ export const CUTSCENES_POST_MONDE_PROLOGUE = {
         lignes: [
             {
                 personnage: 'robo',
-                texte: 'Dix lignes ! La grille tient. Et moi aussi !',
+                texte: 'Ça y est ! La grille tient. Et moi aussi !',
                 humeur: 'content',
             },
             {
@@ -34,6 +34,7 @@ export const CUTSCENES_POST_MONDE_PROLOGUE = {
                 humeur: 'neutre',
             },
             { personnage: 'robo', texte: "Quelqu'un de très gros.", humeur: 'alerte' },
+            { personnage: 'systeme', texte: 'JE CONFIRME : GROS.', humeur: 'alerte' },
         ],
     },
 
