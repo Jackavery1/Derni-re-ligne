@@ -3,9 +3,11 @@
 /** Au-delà de 2, l'œil ne voit plus la différence mais le dessin coûte deux fois plus cher. */
 const DENSITE_MAX = 2;
 
-/** Sous 36 images par seconde pendant 40 images, la fluidité passe avant la netteté. */
+/** Sous 36 images par seconde deux fois de suite sur 40 images, la fluidité passe avant la netteté. */
 const IMAGE_LENTE_MS = 28;
 const IMAGES_OBSERVEES = 40;
+/** Une seule série lente peut venir d'un chargement passager. */
+const SERIES_LENTES_MAX = 2;
 /** Au-delà, c'est une pause (onglet caché, chargement), pas un appareil lent. */
 const PAUSE_MS = 250;
 
@@ -13,6 +15,7 @@ let densiteMax = DENSITE_MAX;
 let dernierTemps = 0;
 let duree = 0;
 let images = 0;
+let seriesLentes = 0;
 
 /** @type {WeakMap<object, number>} */
 const densites = new WeakMap();
@@ -46,6 +49,7 @@ export function hauteurCss(canvas) {
  */
 export function surveillerCadence(canvas, timestamp) {
     const ecart = timestamp - dernierTemps;
+    if (ecart === 0) return;
     dernierTemps = timestamp;
     if (densiteEcran() === 1) {
         if ((densites.get(canvas) ?? 1) > 1) {
@@ -53,7 +57,7 @@ export function surveillerCadence(canvas, timestamp) {
         }
         return;
     }
-    if (ecart <= 0 || ecart > PAUSE_MS) {
+    if (ecart < 0 || ecart > PAUSE_MS) {
         duree = 0;
         images = 0;
         return;
@@ -61,7 +65,8 @@ export function surveillerCadence(canvas, timestamp) {
     duree += ecart;
     images += 1;
     if (images < IMAGES_OBSERVEES) return;
-    if (duree / images > IMAGE_LENTE_MS) densiteMax = 1;
+    seriesLentes = duree / images > IMAGE_LENTE_MS ? seriesLentes + 1 : 0;
+    if (seriesLentes >= SERIES_LENTES_MAX) densiteMax = 1;
     duree = 0;
     images = 0;
 }

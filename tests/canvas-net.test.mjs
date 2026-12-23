@@ -44,12 +44,13 @@ describe('canvas nets sur écran haute densité', () => {
 describe('cadence', () => {
     let net;
     let canvas;
+    let temps;
     const animer = (ecart, nombre) => {
-        let temps = 1000;
         for (let i = 0; i <= nombre; i++) net.surveillerCadence(canvas, (temps += ecart));
     };
 
     beforeEach(async () => {
+        temps = 1000;
         vi.resetModules();
         vi.stubGlobal('devicePixelRatio', 2);
         net = await import('../js/logique/canvas-net.js');
@@ -64,9 +65,24 @@ describe('cadence', () => {
     });
 
     it('repasse en densité simple sur un appareil lent, sans changer les mesures', () => {
-        animer(50, 60);
+        animer(50, 100);
         expect([canvas.width, canvas.height]).toEqual([300, 500]);
         expect(net.largeurCss(canvas)).toBe(300);
+    });
+
+    it('pardonne un ralentissement passager', () => {
+        animer(50, 45);
+        animer(17, 200);
+        expect(canvas.width).toBe(600);
+    });
+
+    it('ignore un second appel dans la même image', () => {
+        for (let i = 0; i < 100; i++) {
+            temps += 50;
+            net.surveillerCadence(canvas, temps);
+            net.surveillerCadence(canvas, temps);
+        }
+        expect(canvas.width).toBe(300);
     });
 
     it('ne prend pas une pause pour de la lenteur', () => {
