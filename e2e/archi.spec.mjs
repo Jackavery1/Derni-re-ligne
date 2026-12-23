@@ -138,31 +138,34 @@ test('sélection architecte mobile — grille et filtres utilisables', async ({ 
     expect(metriques.filtreH).toBeGreaterThanOrEqual(48);
 });
 
-test('architecte paysage tablette — contrôles paysage visibles', async ({ page }) => {
-    await page.setViewportSize({ width: 1024, height: 768 });
-    await preparerPageSansSw(page, ETAT_DEBLOCAGE_META_RAPIDE);
-    await page.goto('/');
-    await attendreApplicationPrete(page);
-    await page.locator('#btn-architecte').click();
-    await ouvrirPremierNiveauArchitecte(page);
-    await expect(page.locator('#interface-jeu-archi')).toBeVisible({ timeout: 5000 });
+test.describe('tablette', () => {
+    test.use({ viewport: { width: 1024, height: 768 }, hasTouch: true, isMobile: true });
 
-    const layout = await page.evaluate(() => {
-        const portrait = document.getElementById('controles-archi');
-        const paysage = document.getElementById('controles-archi-paysage');
-        const styleP = portrait ? getComputedStyle(portrait) : null;
-        const styleL = paysage ? getComputedStyle(paysage) : null;
-        return {
-            paysageVisible: styleL?.display !== 'none' && styleL?.visibility !== 'hidden',
-            portraitMasque: styleP?.display === 'none' || styleP?.visibility === 'hidden',
-        };
+    test('architecte paysage tablette — contrôles paysage visibles', async ({ page }) => {
+        await preparerPageSansSw(page, ETAT_DEBLOCAGE_META_RAPIDE);
+        await page.goto('/');
+        await attendreApplicationPrete(page);
+        await page.locator('#btn-architecte').click();
+        await ouvrirPremierNiveauArchitecte(page);
+        await expect(page.locator('#interface-jeu-archi')).toBeVisible({ timeout: 5000 });
+
+        const layout = await page.evaluate(() => {
+            const portrait = document.getElementById('controles-archi');
+            const paysage = document.getElementById('controles-archi-paysage');
+            const styleP = portrait ? getComputedStyle(portrait) : null;
+            const styleL = paysage ? getComputedStyle(paysage) : null;
+            return {
+                paysageVisible: styleL?.display !== 'none' && styleL?.visibility !== 'hidden',
+                portraitMasque: styleP?.display === 'none' || styleP?.visibility === 'hidden',
+            };
+        });
+        expect(layout.paysageVisible).toBe(true);
+        expect(layout.portraitMasque).toBe(true);
+
+        const piecesAvant = (await page.locator('#archi-pieces-used').textContent()) ?? '0';
+        await page.locator('#btn-archi-valider-p').click();
+        await expect(page.locator('#archi-pieces-used')).not.toHaveText(piecesAvant);
     });
-    expect(layout.paysageVisible).toBe(true);
-    expect(layout.portraitMasque).toBe(true);
-
-    const piecesAvant = (await page.locator('#archi-pieces-used').textContent()) ?? '0';
-    await page.locator('#btn-archi-valider-p').click();
-    await expect(page.locator('#archi-pieces-used')).not.toHaveText(piecesAvant);
 });
 
 test('architecte telephone paysage — panneau stats scrollable', async ({ page }) => {

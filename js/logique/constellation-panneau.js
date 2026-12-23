@@ -55,7 +55,7 @@ export function ouvrirPanneauBiomeConstellation(idBiome, deps) {
     let statut;
     if (verrouille) {
         statut = requis
-            ? `Terminez ${requis} dans l’histoire pour débloquer ce monde`
+            ? `Terminez ${requis} en mode Histoire pour débloquer ce monde`
             : 'Monde verrouillé';
     } else if (idBiome === 'cosmos' || idBiome === 'fuochi') {
         statut = 'Rythme modéré : ce monde laisse le temps de réfléchir';
