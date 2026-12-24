@@ -18,17 +18,25 @@ export function demarrerTypewriter(el, texte, vitesseMs) {
     el.textContent = '';
     _typewriterActif = true;
     let i = 0;
+    let echeance = performance.now();
 
+    /** Écrit toutes les lettres dues : sur un appareil lent, le texte garde son rythme. */
     function tapper() {
         if (!_typewriterActif) return;
-        if (i < texte.length) {
-            el.textContent += texte[i];
+        const maintenant = performance.now();
+        let ajout = '';
+        while (i < texte.length && echeance <= maintenant) {
+            const lettre = texte[i];
+            ajout += lettre;
             i++;
-            const pause = /[.,!?;:…—]/.test(texte[i - 1]) ? vitesseMs * 5 : vitesseMs;
-            _typewriterTimeout = setTimeout(tapper, pause);
-        } else {
-            _typewriterActif = false;
+            echeance += /[.,!?;:…—]/.test(lettre) ? vitesseMs * 5 : vitesseMs;
         }
+        if (ajout) el.textContent += ajout;
+        else if (i >= texte.length) {
+            _typewriterActif = false;
+            return;
+        }
+        _typewriterTimeout = setTimeout(tapper, Math.max(0, echeance - maintenant));
     }
     tapper();
 }

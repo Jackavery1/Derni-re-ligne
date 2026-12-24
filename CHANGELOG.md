@@ -84,6 +84,7 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 ### Corrections
 
 - La touche Échap restait sans effet si on l'utilisait juste après le démarrage du jeu.
+- Sur un appareil lent, le texte des dialogues prenait du retard. Il garde maintenant son rythme.
 
 ## [2.15.0] — 2026-12-24
 
