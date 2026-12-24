@@ -81,6 +81,10 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 - Tenu debout, le plateau est jusqu'à 20 % plus grand, et les messages tiennent dans la bande au-dessus.
 - Le rapport d'erreur à copier précise la taille de l'écran.
 
+### Corrections
+
+- La touche Échap restait sans effet si on l'utilisait juste après le démarrage du jeu.
+
 ## [2.15.0] — 2026-12-24
 
 ### Jeu

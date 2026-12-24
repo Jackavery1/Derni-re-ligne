@@ -12,13 +12,15 @@ export function initialiserBoutons() {
             enregistrerEcouteurFragments();
             return assurerBoutonsApresFragments();
         })
-        .then(() => {
-            void import('./ui-raccourcis-histoire.js').then(({ initialiserRaccourcisHistoire }) =>
-                initialiserRaccourcisHistoire()
-            );
-            void import('./ui-raccourcis-ecrans.js').then(({ initialiserRaccourcisEcrans }) =>
-                initialiserRaccourcisEcrans()
-            );
-        });
+        // Les raccourcis font partie du « prêt » : sinon Échap reste sans effet juste après le démarrage.
+        .then(() =>
+            Promise.all([
+                import('./ui-raccourcis-histoire.js').then((m) =>
+                    m.initialiserRaccourcisHistoire()
+                ),
+                import('./ui-raccourcis-ecrans.js').then((m) => m.initialiserRaccourcisEcrans()),
+            ])
+        )
+        .then(() => undefined);
     return promesseBoutons;
 }
