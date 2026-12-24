@@ -1,4 +1,8 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
+
+// Les tests de campagne laissent leur propre jalon dans e2e/.cache : on simule son absence.
+vi.mock('fs', async (importer) => ({ ...(await importer()), existsSync: () => false }));
+
 import { ETAT_D9_PARTIE1, ETAT_D9_PARTIE2 } from '../e2e/etats-histoire-campagne-d9.mjs';
 import { chargerEtatHistoireCampagne } from '../e2e/helpers-campagne-narratif.mjs';
 
