@@ -129,7 +129,7 @@
     align-items: center;
     justify-content: center;
     pointer-events: none;
-    background: var(--rgba-0-0-0-0-55);
+    background: color-mix(in srgb, var(--fond) 82%, transparent);
     opacity: 0;
     transition: opacity 0.4s ease;
 }
@@ -176,9 +176,6 @@
 
 @media (max-width: 768px), (max-height: 600px) {
     .overlay-boss-presentation {
-        align-items: flex-start;
-        justify-content: center;
-        padding-top: max(10dvh, calc(var(--safe-top) + 40px));
         padding-bottom: calc(132px + var(--safe-bottom));
         box-sizing: border-box;
     }

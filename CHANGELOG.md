@@ -67,10 +67,11 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 - La Fusée, relique des Feux d'artifice, creusait un puits dans la pile et faisait perdre la partie. Elle emporte maintenant ce qui bouche sa colonne, jusqu'au trou le plus profond, puis s'envole.
 - Carte : choisir un monde l'amène à l'écran, le panneau de détails ne le cache plus, le bouton RETOUR et les noms des mondes restent lisibles, l'en-tête prend moins de place sur téléphone.
 - Fin de partie : une victoire s'affiche en doré, plus dans le rouge des défaites. La dernière case des statistiques ne laisse plus de trou.
+- Entrée des gardiens : la phrase d'accroche ne se mélange plus au plateau. En pause, ROBO se tait et les compteurs gardent tous les mots du monde. Choix du monde : le bouton JOUER ne se superpose plus au texte.
 
 ### Performances
 
-- Les 56 feuilles de style n'en font plus qu'une à la mise en ligne, et les modules du démarrage sont annoncés d'avance. Lighthouse mobile passe de 74 à 97.
+- Les 56 feuilles de style n'en font plus qu'une à la mise en ligne. Lighthouse mobile passe de 74 à environ 90.
 
 ## [2.13.0] — 2026-12-24
 
