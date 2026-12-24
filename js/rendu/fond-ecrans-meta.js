@@ -120,7 +120,7 @@ function genererDonnees(w, h, teinte) {
             x: Math.floor(rng() * w),
             y: Math.floor(rng() * h),
             taille,
-            couleur: rng() < 0.7 ? '#ffffff' : '#ccddff',
+            couleur: rng() < 0.7 ? '#4a4a72' : '#5a6a96',
         });
     }
 
@@ -136,7 +136,7 @@ function genererDonnees(w, h, teinte) {
             y: rng() * h,
             type: rng() < 0.5 ? 'plus' : 'croix',
             taille: marges ? 5 : 1,
-            eclat: marges ? 1 : 0.4,
+            eclat: marges ? 1 : 0.2,
             couleur: rare ? rose : palette[Math.floor(rng() * palette.length)],
             vitesse: 0.8 + rng() * 1.6,
             dephasage: rng() * Math.PI * 2,

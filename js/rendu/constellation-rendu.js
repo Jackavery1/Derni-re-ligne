@@ -1,4 +1,5 @@
 import { mettreEnPageNom, TAILLE_NOM } from '../logique/constellation-zone.js';
+import { rendreLisible } from '../logique/couleurs-lisibles.js';
 import { eclaircir, assombrir } from './rendu-blocs-utils.js';
 import { dessinerSprite } from './sprites-cache.js';
 import { rendreIconeSurCanvas } from './icones-pixel.js';
@@ -62,25 +63,24 @@ export function dessinerFondBiomeConstellationCache(ctx, w, h, biomeId) {
 /** @type {Map<string, HTMLCanvasElement>} */
 const cacheIconesNoeud = new Map();
 
-/**
- * @param {string} biomeId
- * @param {number} taille
- */
-function obtenirCanvasIconeNoeud(biomeId, taille) {
-    const cle = `${biomeId}_${taille}`;
-    const existant = cacheIconesNoeud.get(cle);
+/** Assez grand pour rester net sur un écran dense, quel que soit le rayon du monde. */
+const TAILLE_SOURCE_ICONE = 128;
+
+/** @param {string} biomeId */
+function obtenirCanvasIconeNoeud(biomeId) {
+    const existant = cacheIconesNoeud.get(biomeId);
     if (existant) return existant;
     const canvas = document.createElement('canvas');
-    canvas.width = taille;
-    canvas.height = taille;
-    rendreIconeSurCanvas(canvas, obtenirIdIconeBiome(biomeId), { taillePixel: 2 });
-    cacheIconesNoeud.set(cle, canvas);
+    canvas.width = TAILLE_SOURCE_ICONE;
+    canvas.height = TAILLE_SOURCE_ICONE;
+    rendreIconeSurCanvas(canvas, obtenirIdIconeBiome(biomeId));
+    cacheIconesNoeud.set(biomeId, canvas);
     return canvas;
 }
 
 function dessinerIconeNoeud(ctx, noeud, rayon) {
-    const taille = Math.max(20, Math.floor(rayon * 1.1));
-    const icone = obtenirCanvasIconeNoeud(noeud.id, taille);
+    const taille = Math.max(20, Math.floor(rayon * 1.3));
+    const icone = obtenirCanvasIconeNoeud(noeud.id);
     ctx.drawImage(icone, noeud.x - taille / 2, noeud.y - taille / 2, taille, taille);
 }
 
@@ -158,7 +158,7 @@ function dessinerSphereNoeud(ctx, noeud, rayon, couleur, sansLueur) {
             c.stroke();
 
             const grad = c.createRadialGradient(-rayon * 0.2, -rayon * 0.2, 0, 0, 0, rayon);
-            grad.addColorStop(0, eclaircir(couleur, 1.35));
+            grad.addColorStop(0, eclaircir(rendreLisible(couleur), 1.35));
             grad.addColorStop(0.55, couleur);
             grad.addColorStop(1, assombrir(couleur, 0.45));
             c.shadowColor = couleur;
@@ -245,7 +245,7 @@ export function dessinerNoeudBiome(ctx, noeud, timestamp, biomeHover, biomeChois
     if (noeud.nomVisible || estChoisi || estHover) {
         // L'anneau du monde choisi passe plus bas que les autres : le nom lui laisse la place.
         const haut = rayon + (estChoisi ? 20 : 14);
-        dessinerNom(ctx, noeud, haut, eclaircir(couleur, 1.35));
+        dessinerNom(ctx, noeud, haut, eclaircir(rendreLisible(couleur), 1.35));
     }
 
     ctx.restore();

@@ -4,6 +4,7 @@ import { reinitialiserDas } from './piece-jeu.js';
 import { obtenirActions } from './actions-jeu.js';
 import { partieSpecialiseeActive } from '../etat/registre-modes.js';
 import { attacherRepetitionBouton } from './input-repetition.js';
+import { annoncerPlateau } from '../ui/annonces.js';
 
 function attacher(idBouton, action, avecRepetition = false) {
     attacherRepetitionBouton(document.getElementById(idBouton), action, avecRepetition);
@@ -61,7 +62,8 @@ export function initialiserInput() {
             reinitialiserDas(e.code);
         }
 
-        traiterToucheClavier(touches, e.code, actions);
+        if (e.code === touches.decrire && etat.estEnCours) annoncerPlateau();
+        else traiterToucheClavier(touches, e.code, actions);
 
         if (e.code === touches.chute) {
             e.preventDefault();

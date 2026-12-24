@@ -40,14 +40,14 @@ export function coop_calculerScore(nbLignes, tSpin = null) {
         lignes: coop.lignes,
         niveau: coop.niveau,
         combo: coop.combo,
-        dernierEtaitTetris: coop.dernierEtaitTetris,
+        dernierEtaitGrosCoup: coop.dernierEtaitGrosCoup,
     };
     const result = appliquerScoreLignes(etatScore, nbLignes, tSpin);
     coop.score = etatScore.score;
     coop.lignes = etatScore.lignes;
     coop.niveau = etatScore.niveau;
     coop.combo = etatScore.combo;
-    coop.dernierEtaitTetris = etatScore.dernierEtaitTetris;
+    coop.dernierEtaitGrosCoup = etatScore.dernierEtaitGrosCoup;
 
     statsGlobales.lignesCoopTotal = (statsGlobales.lignesCoopTotal || 0) + nbLignes;
     if (nbLignes > (statsGlobales.coopMaxLignesUnCoup || 0)) {

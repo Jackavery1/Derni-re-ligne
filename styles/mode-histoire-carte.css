@@ -100,7 +100,7 @@
 
 .histoire-prog-trame-btn {
     font: inherit;
-    color: inherit;
+    color: var(--rose-objectif);
     letter-spacing: inherit;
     background: var(--rgba-255-45-120-0-08);
     border: 1px solid var(--rgba-255-45-120-0-35);

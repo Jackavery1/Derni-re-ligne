@@ -187,12 +187,12 @@
             "niveauDeblocage": 12,
             "couleursBlocs": [
                 "#aaeeff",
-                "#cceeff",
-                "#88ddff",
+                "#5a9cff",
+                "#7fe8d8",
                 "#ffffff",
-                "#66ccff",
-                "#aaddff",
-                "#ddf4ff"
+                "#3fc0f0",
+                "#b8a8ff",
+                "#d8f4ff"
             ],
             "fondCiel": "#030d14",
             "fondSol": "#061828",
@@ -232,12 +232,12 @@
             "niveauDeblocage": 15,
             "couleursBlocs": [
                 "#ffbb44",
-                "#ffaa00",
+                "#ff7a2a",
                 "#dd8800",
-                "#ff9922",
-                "#cc7700",
-                "#ffcc66",
-                "#ffdd88"
+                "#ffe08a",
+                "#c46a24",
+                "#e8584a",
+                "#c8c060"
             ],
             "fondCiel": "#140800",
             "fondSol": "#201000",
@@ -276,13 +276,13 @@
             "icone": "⚡",
             "niveauDeblocage": 18,
             "couleursBlocs": [
-                "#ff00ff",
-                "#aa00ff",
-                "#ff0099",
-                "#cc00ee",
-                "#8800cc",
-                "#ff33cc",
-                "#dd00ff"
+                "#ff33ff",
+                "#2ee6ff",
+                "#ff2d8a",
+                "#9b5cff",
+                "#3dffa0",
+                "#ffd23a",
+                "#5a7bff"
             ],
             "fondCiel": "#0a000f",
             "fondSol": "#140020",
@@ -414,13 +414,13 @@
             "chapitre": 1,
             "ordreHistoire": 2,
             "couleursBlocs": [
-                "#8b4513",
-                "#cd6839",
-                "#a0522d",
-                "#d2691e",
-                "#8b6914",
-                "#b8860b",
-                "#c0a060"
+                "#c4562a",
+                "#d89a3a",
+                "#7fb0a0",
+                "#e07a2a",
+                "#9a8a34",
+                "#f0b440",
+                "#d0b890"
             ],
             "fondCiel": "#1a0d05",
             "fondSol": "#2a1505",
@@ -466,10 +466,10 @@
             "couleursBlocs": [
                 "#ffd700",
                 "#ffffff",
-                "#e6c800",
+                "#ff9a3a",
                 "#c8e6ff",
-                "#1a0a60",
-                "#3a1a80",
+                "#5a48d8",
+                "#b06aff",
                 "#8080ff"
             ],
             "fondCiel": "#1a1540",
@@ -540,7 +540,7 @@
             "textes": {
                 "score": "TRACES",
                 "lignes": "ABSENCES",
-                "niveau": "PROFONDEUR",
+                "niveau": "ABÎME",
                 "hold": "NÉANT",
                 "next": "ÉCHO",
                 "gameOver": "EFFACÉ",
@@ -569,12 +569,12 @@
             "ordreHistoire": 12,
             "couleursBlocs": [
                 "#ff8800",
-                "#001aff",
+                "#3a5aff",
                 "#4aff00",
-                "#370091",
-                "#00917a",
-                "#bb1700",
-                "#0077ff"
+                "#8a4aff",
+                "#00b89c",
+                "#ff3a2a",
+                "#30a0ff"
             ],
             "fondCiel": "#f7f7e5",
             "fondSol": "#efe8c0",
@@ -592,7 +592,7 @@
             "textes": {
                 "score": "REFLET",
                 "lignes": "BRISURES",
-                "niveau": "PROFONDEUR",
+                "niveau": "ABÎME",
                 "hold": "IMAGE",
                 "next": "INVERSE",
                 "gameOver": "BRISÉ",
@@ -758,13 +758,13 @@
             "chapitre": 1,
             "ordreHistoire": 2,
             "couleursBlocs": [
-                "#8b4513",
-                "#cd6839",
-                "#a0522d",
-                "#d2691e",
-                "#8b6914",
-                "#b8860b",
-                "#c0a060"
+                "#c4562a",
+                "#d89a3a",
+                "#7fb0a0",
+                "#e07a2a",
+                "#9a8a34",
+                "#f0b440",
+                "#d0b890"
             ],
             "fondCiel": "#1a0d05",
             "fondSol": "#2a1505",
@@ -810,10 +810,10 @@
             "couleursBlocs": [
                 "#ffd700",
                 "#ffffff",
-                "#e6c800",
+                "#ff9a3a",
                 "#c8e6ff",
-                "#1a0a60",
-                "#3a1a80",
+                "#5a48d8",
+                "#b06aff",
                 "#8080ff"
             ],
             "fondCiel": "#1a1540",
@@ -884,7 +884,7 @@
             "textes": {
                 "score": "TRACES",
                 "lignes": "ABSENCES",
-                "niveau": "PROFONDEUR",
+                "niveau": "ABÎME",
                 "hold": "NÉANT",
                 "next": "ÉCHO",
                 "gameOver": "EFFACÉ",
@@ -913,12 +913,12 @@
             "ordreHistoire": 12,
             "couleursBlocs": [
                 "#ff8800",
-                "#001aff",
+                "#3a5aff",
                 "#4aff00",
-                "#370091",
-                "#00917a",
-                "#bb1700",
-                "#0077ff"
+                "#8a4aff",
+                "#00b89c",
+                "#ff3a2a",
+                "#30a0ff"
             ],
             "fondCiel": "#f7f7e5",
             "fondSol": "#efe8c0",
@@ -936,7 +936,7 @@
             "textes": {
                 "score": "REFLET",
                 "lignes": "BRISURES",
-                "niveau": "PROFONDEUR",
+                "niveau": "ABÎME",
                 "hold": "IMAGE",
                 "next": "INVERSE",
                 "gameOver": "BRISÉ",

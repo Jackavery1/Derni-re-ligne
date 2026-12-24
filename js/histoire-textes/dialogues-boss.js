@@ -9,6 +9,14 @@ export const DIALOGUES_COMBAT_BOSS = {
         reactionTetris: "QUATRE D'UN COUP ?! REFAIS-LE !",
         quasiVaincu: "Attends... je crois que je fatigue. C'est normal, de fatiguer ?",
         gameOver: 'TU PARS DÉJÀ ?! Reviens quand tu veux. Moi, je ne bouge pas.',
+        retour: [
+            "TE REVOILÀ ! J'ai gardé le feu au chaud !",
+            "ENCORE TOI ! Tu ne lâches rien, hein ? J'aime bien !",
+        ],
+        gameOverSuite: [
+            "ALLEZ, SOUFFLE UN PEU ! Pas sur moi, ça m'attise.",
+            'Tu étais plus près que la dernière fois. JE CROIS ! JE NE SAIS PAS COMPTER !',
+        ],
     },
     sentinelle: {
         epithete: "Rien ne bouge, donc rien ne casse. C'est sa théorie.",
@@ -21,6 +29,14 @@ export const DIALOGUES_COMBAT_BOSS = {
         quasiVaincu:
             "Cessez, je vous prie. Je commence à avoir des doutes, et c'est contraire au règlement.",
         gameOver: 'Voilà. Ne bougez plus. Vous êtes en sécurité.',
+        retour: [
+            'Vous êtes revenu. Le règlement ne prévoit rien pour les gens qui reviennent.',
+            "Encore vous. J'ai préparé un tampon à votre nom.",
+        ],
+        gameOverSuite: [
+            'Immobile, enfin. Je note tout de même que vous allez recommencer.',
+            "Incident clos. C'est le même qu'avant. Je photocopie.",
+        ],
     },
     archiviste: {
         epithete: "Il range tout. Surtout ce qu'on voudrait lire.",
@@ -32,6 +48,14 @@ export const DIALOGUES_COMBAT_BOSS = {
         reactionTetris: "Quatre lignes. C'est... très bien rangé. Je n'ai rien dit.",
         quasiVaincu: 'Doucement avec les étagères ! Elles sont par ordre alphabétique !',
         gameOver: 'Demande rejetée. Vous pouvez faire appel autant de fois que vous voulez.',
+        retour: [
+            "Deuxième demande, donc. J'ai classé la première sous « optimisme ».",
+            "Votre dossier s'épaissit, monsieur Robo. Je commence à le trouver intéressant.",
+        ],
+        gameOverSuite: [
+            'Rejeté pour le même motif : le plafond. Souhaitez-vous un formulaire vierge ?',
+            "Vous avez perdu avec méthode. C'est déjà une forme de rangement.",
+        ],
     },
     avantgarde: {
         epithete: 'Elle ne veut pas gagner. Elle veut que tu gagnes.',
@@ -43,6 +67,14 @@ export const DIALOGUES_COMBAT_BOSS = {
         reactionTetris: 'Ça, elle va en parler pendant des jours.',
         quasiVaincu: 'Encore un effort. Je ne te laisse pas entrer à moitié prêt.',
         gameOver: "Pas encore. On reprend au début, j'ai tout mon temps.",
+        retour: [
+            "Te revoilà. Tu n'es même pas en retard, cette fois.",
+            "On reprend. Tu sais ce qui arrive, maintenant. C'est tout l'intérêt.",
+        ],
+        gameOverSuite: [
+            'Tu as tenu plus longtemps que tu ne crois. Je regardais.',
+            "Tomber, ça s'apprend. Toi, tu tombes déjà très bien.",
+        ],
     },
     distorsion: {
         epithete: 'Des millions de parties abandonnées, et une seule voix.',
@@ -55,5 +87,13 @@ export const DIALOGUES_COMBAT_BOSS = {
         reactionTetris: "Quatre d'un coup ! Elles ont toutes fait « oh ».",
         quasiVaincu: "J'ai peur. Ne le dis pas aux autres.",
         gameOver: "Tu t'en vas ?... D'accord. Tout le monde s'en va. Tu reviendras, dis ?",
+        retour: [
+            "Tu es revenu. Tu avais dit que tu reviendrais. Enfin, non. Mais tu l'as fait.",
+            "Elles t'ont gardé ta place. Je ne leur avais rien demandé.",
+        ],
+        gameOverSuite: [
+            "Ce n'est pas grave. Moi aussi, je m'arrête souvent au milieu.",
+            "On t'attend. Ça, on sait très bien le faire.",
+        ],
     },
 };

@@ -6,7 +6,7 @@ import {
 } from './logique-pure.js';
 
 /**
- * @param {{ score: number, lignes: number, niveau: number, combo: number, dernierEtaitTetris: boolean }} etatPartie
+ * @param {{ score: number, lignes: number, niveau: number, combo: number, dernierEtaitGrosCoup: boolean }} etatPartie
  * @param {number} nbLignes
  * @param {null | 'mini' | 'full'} [tSpin]
  * @param {{ niveauScore?: number, ignorerLevelUp?: boolean, multiplicateur?: number }} [options]
@@ -23,23 +23,21 @@ export function appliquerScoreLignes(etatPartie, nbLignes, tSpin = null, options
         if (tSpin) points = calculerPointsTSpin(tSpin, 0, niveauScore);
     } else {
         etatPartie.combo++;
-        if (nbLignes === 4) {
-            tetris = true;
-            backToBack = etatPartie.dernierEtaitTetris;
-            etatPartie.dernierEtaitTetris = true;
-        } else {
-            etatPartie.dernierEtaitTetris = false;
-        }
+        tetris = nbLignes === 4;
+        // Quatre lignes ou un T-Spin : deux gros coups de suite rapportent plus.
+        const grosCoup = tetris || Boolean(tSpin);
+        backToBack = grosCoup && etatPartie.dernierEtaitGrosCoup;
+        etatPartie.dernierEtaitGrosCoup = grosCoup;
 
         points = calculerPointsLignes(nbLignes, niveauScore);
         if (etatPartie.combo >= 2) {
             points = Math.floor(points * (1 + 0.25 * (etatPartie.combo - 1)));
         }
-        if (backToBack) {
-            points = Math.floor(points * 1.5);
-        }
         if (tSpin) {
             points += calculerPointsTSpin(tSpin, nbLignes, niveauScore);
+        }
+        if (backToBack) {
+            points = Math.floor(points * 1.5);
         }
     }
 

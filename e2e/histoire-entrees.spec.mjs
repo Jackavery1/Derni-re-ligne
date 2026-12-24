@@ -136,6 +136,31 @@ const ENTREES_HUMEUR_SECRETS = [
         humeurCle: 'monde_finale_miroir',
         label: 'monde_finale_miroir',
     },
+    {
+        mondeId: 'monde_finale',
+        etat: { ...ETAT_AVANT_FIN_NORMALE, toutesFinObtenues: ['fin_normale'] },
+        humeurCle: 'monde_finale_retour',
+        label: 'monde_finale_retour',
+    },
+    {
+        mondeId: 'monde_finale',
+        etat: {
+            ...ETAT_AVANT_FIN_NORMALE,
+            mondesCompletes: [
+                ...ETAT_AVANT_FIN_NORMALE.mondesCompletes,
+                'monde_miroir',
+                'monde_trame',
+            ],
+        },
+        humeurCle: 'monde_finale_trame',
+        label: 'monde_finale_trame',
+    },
+    {
+        mondeId: 'monde_trame',
+        etat: { ...ETAT_ENTREE_TRAME, toutesFinObtenues: ['fin_vraie'] },
+        humeurCle: 'monde_trame_apres_fin',
+        label: 'monde_trame_apres_fin',
+    },
 ].filter((e) => HUMEURS_ENTREE_PIVOT[e.humeurCle]);
 
 for (const { mondeId, etat, humeurCle, label } of ENTREES_HUMEUR_SECRETS) {
@@ -155,7 +180,7 @@ for (const { mondeId, etat, humeurCle, label } of ENTREES_HUMEUR_SECRETS) {
     });
 }
 
-test('humeurs entree — couvre les 21 pivots HUMEURS_ENTREE_PIVOT', () => {
+test('humeurs entree — couvre tous les pivots HUMEURS_ENTREE_PIVOT', () => {
     const couverts = new Set([
         ...ENTREES_HUMEUR_CAMPAGNE,
         ...ENTREES_HUMEUR_SECRETS.map((e) => e.humeurCle),

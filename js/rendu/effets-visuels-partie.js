@@ -44,12 +44,13 @@ export function initialiserEffetsVisuelsPartie() {
             if (result.tetris) {
                 notifierTetrisRobo();
                 afficherTexteFlottant(t('QUADRUPLÉ !'), '#ffe600', 16);
-                if (result.backToBack) {
-                    afficherTexteFlottant(t('ENCORE QUATRE !'), '#ff006e', 13);
-                }
             } else {
                 if (nbLignes === 3) afficherTexteFlottant(t('TRIPLE !'), '#b400ff', 14);
                 if (nbLignes === 2) afficherTexteFlottant(t('DOUBLE !'), '#00f5ff', 12);
+            }
+
+            if (result.backToBack) {
+                afficherTexteFlottant(t('DEUX DE SUITE !'), '#ff006e', 13);
             }
 
             if (result.combo >= 2) {

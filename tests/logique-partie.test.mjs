@@ -116,7 +116,7 @@ describe('logique-partie', () => {
         etat.lignes = 0;
         etat.niveau = 1;
         etat.combo = 0;
-        etat.dernierEtaitTetris = false;
+        etat.dernierEtaitGrosCoup = false;
         etat.plateau = creerPlateau();
         remplirSac();
         definirRefsCanvas({
@@ -225,7 +225,7 @@ describe('logique-partie', () => {
     });
 
     it('appliquerScoreLignes ajoute les points Tetris', () => {
-        const partie = { score: 0, lignes: 0, niveau: 2, combo: 0, dernierEtaitTetris: false };
+        const partie = { score: 0, lignes: 0, niveau: 2, combo: 0, dernierEtaitGrosCoup: false };
         const result = appliquerScoreLignes(partie, 4);
         expect(result.points).toBe(1600);
         expect(partie.score).toBe(1600);
@@ -235,34 +235,43 @@ describe('logique-partie', () => {
     });
 
     it('appliquerScoreLignes détecte back-to-back Tetris', () => {
-        const partie = { score: 1000, lignes: 4, niveau: 1, combo: 1, dernierEtaitTetris: true };
+        const partie = { score: 1000, lignes: 4, niveau: 1, combo: 1, dernierEtaitGrosCoup: true };
         const result = appliquerScoreLignes(partie, 4);
         expect(result.backToBack).toBe(true);
     });
 
     it('appliquerScoreLignes remet le combo à zéro sans ligne', () => {
-        const partie = { score: 500, lignes: 10, niveau: 2, combo: 3, dernierEtaitTetris: false };
+        const partie = { score: 500, lignes: 10, niveau: 2, combo: 3, dernierEtaitGrosCoup: false };
         appliquerScoreLignes(partie, 0);
         expect(partie.combo).toBe(0);
         expect(partie.score).toBe(500);
     });
 
     it('appliquerScoreLignes applique le bonus combo', () => {
-        const partie = { score: 0, lignes: 4, niveau: 2, combo: 1, dernierEtaitTetris: false };
+        const partie = { score: 0, lignes: 4, niveau: 2, combo: 1, dernierEtaitGrosCoup: false };
         const result = appliquerScoreLignes(partie, 2);
         expect(result.points).toBe(750);
         expect(partie.score).toBe(750);
     });
 
     it('appliquerScoreLignes applique le bonus back-to-back Tetris', () => {
-        const partie = { score: 0, lignes: 4, niveau: 2, combo: 1, dernierEtaitTetris: true };
+        const partie = { score: 0, lignes: 4, niveau: 2, combo: 1, dernierEtaitGrosCoup: true };
         const result = appliquerScoreLignes(partie, 4);
         expect(result.backToBack).toBe(true);
         expect(result.points).toBe(3000);
     });
 
+    it('deux T-Spin de suite comptent comme deux gros coups', () => {
+        const partie = { score: 0, lignes: 0, niveau: 1, combo: 0, dernierEtaitGrosCoup: false };
+        expect(appliquerScoreLignes(partie, 2, 'full').points).toBe(1500);
+        partie.combo = 0;
+        const result = appliquerScoreLignes(partie, 2, 'full');
+        expect(result.backToBack).toBe(true);
+        expect(result.points).toBe(2250);
+    });
+
     it('appliquerScoreLignes monte de niveau à 15 lignes', () => {
-        const partie = { score: 0, lignes: 14, niveau: 1, combo: 0, dernierEtaitTetris: false };
+        const partie = { score: 0, lignes: 14, niveau: 1, combo: 0, dernierEtaitGrosCoup: false };
         const result = appliquerScoreLignes(partie, 1);
         expect(result.levelUp).toBe(true);
         expect(partie.niveau).toBe(2);

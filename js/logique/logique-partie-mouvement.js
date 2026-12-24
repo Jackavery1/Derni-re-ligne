@@ -17,7 +17,7 @@ import {
     signalerApparitionPiece,
 } from '../ui/profil-jeu.js';
 import { declencherCalculOracle } from './oracle-jeu.js';
-import { annoncer, annoncerPieceCourante } from '../ui/annonces.js';
+import { annoncer, annoncerPieceCourante, annoncerPosition } from '../ui/annonces.js';
 import { actionMiroir } from '../histoire/mecaniques-histoire.js';
 import { obtenirControlesInversesBoss } from './boss-jeu.js';
 import { obtenirEssaisKick } from './logique-pure.js';
@@ -52,6 +52,7 @@ function deplacerGaucheReel() {
         emettre('piece:son', { type: 'deplacement' });
         reinitialiserLockDelay();
         compterMouvementLateral();
+        annoncerPosition();
     }
 }
 
@@ -63,6 +64,7 @@ function deplacerDroiteReel() {
         emettre('piece:son', { type: 'deplacement' });
         reinitialiserLockDelay();
         compterMouvementLateral();
+        annoncerPosition();
     }
 }
 
@@ -163,7 +165,7 @@ export function tourner(sens) {
             emettre('piece:son', { type: 'rotation' });
             reinitialiserLockDelay();
             compterRotation();
-            annoncer(t('Pièce tournée'));
+            annoncerPosition();
             return;
         }
     }

@@ -45,7 +45,7 @@ export function initialiserEtatPartie() {
     etat.estEnCours = true;
     etat.estEnPause = false;
     etat.combo = 0;
-    etat.dernierEtaitTetris = false;
+    etat.dernierEtaitGrosCoup = false;
     etat.tempsDebut = Date.now();
     etat.tempsPauseAccumule = 0;
     etat.tempsPauseDebut = null;

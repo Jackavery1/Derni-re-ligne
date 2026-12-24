@@ -1,5 +1,5 @@
 // Versions du cache — bumper VERSION_SHELL a chaque livraison ; VERSION_MEDIAS si le format medias change.
-const VERSION_SHELL = 'dl-shell-v90';
+const VERSION_SHELL = 'dl-shell-v91';
 const VERSION_MEDIAS = 'dl-medias-v9';
 
 /** Precache install : splash, CSS cutscenes (+ partials DEV), scènes prologue (parcours early). */
@@ -146,7 +146,7 @@ async function gererFetchMedia(evenement) {
 /** @param {FetchEvent} evenement */
 async function gererFetchShell(evenement) {
     const url = new URL(evenement.request.url);
-    const estChunkHashe = /\/js\/chunk-[A-Z0-9]+\.js/.test(url.pathname);
+    const estChunkHashe = /\/js\/chunk-[a-z0-9]+\.js/.test(url.pathname);
     const estNonVersionne = /\.(html|css|js)$/.test(url.pathname) && !estChunkHashe;
 
     const reponseCache = await chercherDansCache(evenement.request, VERSION_SHELL);

@@ -66,7 +66,7 @@ function rgbaHex(hex, alpha) {
  */
 function dessinerGrille(ctx, icone, x, y, taillePixel, options = {}) {
     const { silhouette = false, accent = '#ffffff' } = options;
-    const tons = [null, rgbaHex(accent, 0.12), rgbaHex(accent, 0.2), rgbaHex(accent, 0.28)];
+    const tons = [null, rgbaHex(accent, 0.1), rgbaHex(accent, 0.3), rgbaHex(accent, 0.42)];
 
     for (let lig = 0; lig < icone.grille.length; lig++) {
         const ligne = icone.grille[lig];

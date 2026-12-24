@@ -24,7 +24,7 @@ function creerEtatPartieInitial() {
         estEnPause: false,
         humeur: 'neutre',
         combo: 0,
-        dernierEtaitTetris: false,
+        dernierEtaitGrosCoup: false,
         tempsDebut: null,
         tempsPauseAccumule: 0,
         tempsPauseDebut: null,

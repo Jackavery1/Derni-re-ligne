@@ -133,7 +133,6 @@ test('import progression — fusionne un fichier JSON', async ({ page }) => {
     await page.addInitScript(() => {
         localStorage.setItem('derniereLigne_record_classique', '1000');
     });
-    page.on('dialog', (dialog) => dialog.accept());
 
     await page.goto('/');
     await attendreApplicationPrete(page);
@@ -151,6 +150,8 @@ test('import progression — fusionne un fichier JSON', async ({ page }) => {
         donnees: { derniereLigne_record_classique: '4200' },
     };
 
+    // Le message de confirmation s'ouvre après l'écriture : on l'attend avant de finir.
+    const confirmation = page.waitForEvent('dialog').then((dialog) => dialog.accept());
     await page.locator('#input-import-progression').setInputFiles({
         name: 'records-test.json',
         mimeType: 'application/json',
@@ -162,6 +163,7 @@ test('import progression — fusionne un fichier JSON', async ({ page }) => {
             page.evaluate(() => localStorage.getItem('derniereLigne_record_classique'))
         )
         .toBe('4200');
+    await confirmation;
 });
 
 test('options — toggle haptique persiste', async ({ page }) => {

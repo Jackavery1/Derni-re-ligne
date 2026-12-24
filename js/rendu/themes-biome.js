@@ -1,4 +1,5 @@
 import { BIOMES } from '../config/biomes.js';
+import { rendreLisible } from '../logique/couleurs-lisibles.js';
 export {
     changerHumeur,
     reagirRoboAuxLignes,
@@ -25,9 +26,9 @@ export function appliquerThemeBiome(biomeId) {
     const biome = BIOMES[biomeId] ?? BIOMES.classique;
     const ui = biome.ui ?? BIOMES.classique.ui;
     const root = document.documentElement.style;
-    root.setProperty('--theme-primaire', ui.couleurPrimaire);
-    root.setProperty('--theme-score', ui.couleurScore);
-    root.setProperty('--theme-accent', ui.couleurAccent);
+    root.setProperty('--theme-primaire', rendreLisible(ui.couleurPrimaire));
+    root.setProperty('--theme-score', rendreLisible(ui.couleurScore));
+    root.setProperty('--theme-accent', rendreLisible(ui.couleurAccent));
     root.setProperty('--theme-fond', ui.fondPanneau);
     root.setProperty('--theme-bordure', ui.bordurePanneau);
     root.setProperty('--theme-canvas', ui.bordureCanvas);

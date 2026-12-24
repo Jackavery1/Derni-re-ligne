@@ -12,6 +12,7 @@ import {
 import { execSync } from 'child_process';
 import { optionsCommunesProd } from './esbuild-prod-options.mjs';
 import { listerSortiesTestUniquement } from './budget-exclus-test.mjs';
+import { regrouperJs } from './regrouper-js.mjs';
 
 const dist = 'dist';
 
@@ -27,6 +28,9 @@ mkdirSync(`${dist}/data`, { recursive: true });
 cpSync('data', `${dist}/data`, { recursive: true });
 execSync('node scripts/minifier-json-dist.mjs', { stdio: 'inherit' });
 
+const jsBrut = 'scripts/.cache/js-brut';
+rmSync(jsBrut, { recursive: true, force: true });
+
 const buildResult = await esbuild.build({
     ...optionsCommunesProd,
     entryPoints: {
@@ -34,17 +38,20 @@ const buildResult = await esbuild.build({
         'neo-test-init': 'js/moteur/neo-test-init.js',
         'dev-init': 'js/logique/dev-init.js',
     },
-    outdir: `${dist}/js`,
+    outdir: jsBrut,
     entryNames: '[name]',
     chunkNames: 'chunk-[hash]',
     sourcemap: false,
     logLevel: 'info',
 });
 
-writeFileSync(
-    `${dist}/js/budget-exclus.json`,
-    JSON.stringify(listerSortiesTestUniquement(buildResult.metafile), null, 0)
-);
+const { prechargements, exclus } = await regrouperJs({
+    metafile: buildResult.metafile,
+    source: jsBrut,
+    sortie: `${dist}/js`,
+    exclus: listerSortiesTestUniquement(buildResult.metafile),
+});
+writeFileSync(`${dist}/js/budget-exclus.json`, JSON.stringify(exclus));
 
 mkdirSync('scripts/.cache', { recursive: true });
 writeFileSync('scripts/.cache/metafile-build.json', JSON.stringify(buildResult.metafile));
@@ -87,6 +94,10 @@ writeFileSync(
         .replace(
             /\n?\s*<script type="module" src="js\/moteur\/neo-test-init\.js[^"]*"><\/script>/,
             ''
+        )
+        .replace(
+            '</head>',
+            `${prechargements.map((f) => `<link rel="modulepreload" href="js/${f}" />`).join('')}</head>`
         )
 );
 

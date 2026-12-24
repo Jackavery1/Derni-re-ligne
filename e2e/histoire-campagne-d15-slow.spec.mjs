@@ -8,7 +8,8 @@ test(
     'campagne — cutscenes intermediaires boss et chapitres (audit D15) @slow',
     { tag: '@slow' },
     async ({ page }) => {
-        test.setTimeout(900000);
+        // Tous les textes défilent à leur vraie vitesse : l'histoire s'est allongée depuis la 2.7.
+        test.setTimeout(1800000);
         const etatDepart = {
             ...ETAT_HISTOIRE_VIDE,
             mondesDejaMontres: ['monde_prologue'],

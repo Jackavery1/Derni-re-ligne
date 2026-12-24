@@ -45,9 +45,17 @@ describe('histoire-map-rendu', () => {
             ctxCarte: ctx,
             camera: {},
         };
+        ctx.drawImage = vi.fn();
+        const ctxCiel = { fillStyle: '', fillRect: vi.fn() };
+        const calque = { width: 0, height: 0, getContext: () => ctxCiel };
+        vi.spyOn(document, 'createElement').mockReturnValue(calque);
         dessinerCarteHistoire(etatCarte, 100);
-        expect(ctx.fillRect).toHaveBeenCalledWith(0, 0, 200, 400);
-        expect(dessinerEtoilesFond).toHaveBeenCalled();
+        expect(ctxCiel.fillRect).toHaveBeenCalledWith(0, 0, 200, 400);
+        expect(ctx.drawImage).toHaveBeenCalledWith(calque, 0, 0, 200, 400);
+        dessinerCarteHistoire(etatCarte, 116);
+        expect(dessinerEtoilesFond).toHaveBeenCalledTimes(1);
+        dessinerCarteHistoire(etatCarte, 160);
+        expect(dessinerEtoilesFond).toHaveBeenCalledTimes(2);
         expect(dessinerTousLesNoeuds).toHaveBeenCalled();
         expect(ctx.save).toHaveBeenCalled();
         expect(ctx.restore).toHaveBeenCalled();

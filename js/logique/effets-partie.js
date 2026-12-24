@@ -135,10 +135,10 @@ export function initialiserEffetsPartie() {
             if (result.tetris) {
                 if (bossEstActif() && !bossEstVaincu()) notifierTetrisBoss();
                 annoncer(t('Quadruplé ! Quatre lignes effacées'));
-                if (result.backToBack) {
-                    annoncer(t('Deux quadruplés de suite'));
-                    AudioMoteur.son('b2b');
-                }
+            }
+            if (result.backToBack) {
+                annoncer(t('Deux gros coups de suite'));
+                AudioMoteur.son('b2b');
             }
 
             if (result.combo >= 2) {
