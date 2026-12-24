@@ -330,6 +330,7 @@ const FICHIERS_A_CACHER = [
     './js/logique/coop-logique-piece.js',
     './js/logique/coop-logique.js',
     './js/logique/coop-preference.js',
+    './js/logique/couleurs-lisibles.js',
     './js/logique/defi-jour.js',
     './js/logique/dev-ecouteur.js',
     './js/logique/dom-utils.js',

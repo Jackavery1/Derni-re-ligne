@@ -2,6 +2,7 @@ import { LOCALE, t } from '../i18n/langue.js';
 import { BIOMES, ORDRE_BIOMES_LIBRE } from '../config/biomes.js';
 import { NOMS_MONDES_REQUIS } from '../config/constellation-donnees.js';
 import { obtenirIdIconeBiome } from '../config/biome-icones.js';
+import { rendreLisible } from './couleurs-lisibles.js';
 import { biomeEstDebloqueParHistoire, obtenirMondeHistoirePourBiome } from '../io/progression.js';
 import { modeSprintActif } from './mode-sprint.js';
 import { obtenirRecordSprintBiome } from '../io/progression.js';
@@ -33,7 +34,7 @@ export function ouvrirPanneauBiomeConstellation(idBiome, deps) {
     const record = deps.obtenirRecordBiome(idBiome);
     const niveauRecord = deps.obtenirRecordNiveauBiome(idBiome);
     const etoiles = deps.formaterEtoiles(deps.calculerEtoiles(record, niveauRecord));
-    const accent = biome.lueurCoul ?? biome.ui?.couleurPrimaire ?? '#00f5ff';
+    const accent = rendreLisible(biome.lueurCoul ?? biome.ui?.couleurPrimaire ?? '#00f5ff');
     const requis = NOMS_MONDES_REQUIS[idBiome];
     const mondeHistoire = obtenirMondeHistoirePourBiome(idBiome);
 
@@ -83,7 +84,7 @@ export function ouvrirPanneauBiomeConstellation(idBiome, deps) {
         id: `biome-${idBiome}`,
         accent,
         titre: biome.nom,
-        sousTitre: biome.icone ? `${biome.icone} ${biome.tagline ?? ''}`.trim() : '',
+        sousTitre: biome.tagline ?? '',
         description: statut,
         typoDescription: 'ui',
         lignesMeta: meta,

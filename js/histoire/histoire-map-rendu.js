@@ -1,4 +1,9 @@
-import { hauteurCss, largeurCss, surveillerCadence } from '../logique/canvas-net.js';
+import {
+    dimensionnerCanvasNet,
+    hauteurCss,
+    largeurCss,
+    surveillerCadence,
+} from '../logique/canvas-net.js';
 import { appliquerTransformCamera } from './histoire-map-camera.js';
 import { dessinerEtoilesFond, invaliderDonneesEtoilesHistoire } from './histoire-map-fond.js';
 import { dessinerTousLesNoeuds } from './histoire-map-noeuds.js';
@@ -13,6 +18,35 @@ import {
 
 export { invaliderDonneesEtoilesHistoire };
 
+/** Le ciel bouge lentement : vingt images par seconde suffisent, les téléphones lents respirent. */
+const DUREE_CIEL_MS = 50;
+
+/** @type {{ canvas: HTMLCanvasElement | null, dessineA: number }} */
+const ciel = { canvas: null, dessineA: -Infinity };
+
+/** Ciel, étoiles et vignette, peints sur un calque recopié d'un bloc à chaque image. */
+function obtenirCiel(etatCarte, timestamp, w, h) {
+    const { canvasCarte } = etatCarte;
+    ciel.canvas ??= document.createElement('canvas');
+    const { canvas } = ciel;
+    const memeTaille = canvas.width === canvasCarte.width && canvas.height === canvasCarte.height;
+    const age = timestamp - ciel.dessineA;
+    if (memeTaille && age >= 0 && age < DUREE_CIEL_MS) return canvas;
+
+    if (!memeTaille) dimensionnerCanvasNet(canvas, w, h);
+    ciel.dessineA = timestamp;
+    const ctx = canvas.getContext('2d', { alpha: false });
+    if (!ctx) return canvas;
+    ctx.fillStyle = '#020210';
+    ctx.fillRect(0, 0, w, h);
+    dessinerEtoilesFond(
+        { canvasCarte: canvas, ctxCarte: ctx, camera: etatCarte.camera },
+        timestamp
+    );
+    dessinerVignetteCarte(ctx, w, h);
+    return canvas;
+}
+
 export function dessinerCarteHistoire(etatCarte, timestamp) {
     const { canvasCarte: cvs, ctxCarte: ctx } = etatCarte;
     if (!cvs || !ctx) return;
@@ -20,9 +54,7 @@ export function dessinerCarteHistoire(etatCarte, timestamp) {
     const w = largeurCss(cvs);
     const h = hauteurCss(cvs);
 
-    ctx.fillStyle = '#020210';
-    ctx.fillRect(0, 0, w, h);
-    dessinerEtoilesFond(etatCarte, timestamp);
+    ctx.drawImage(obtenirCiel(etatCarte, timestamp, w, h), 0, 0, w, h);
 
     ctx.save();
     appliquerTransformCamera(etatCarte.camera, ctx, w, h);
@@ -34,7 +66,6 @@ export function dessinerCarteHistoire(etatCarte, timestamp) {
 
     dessinerBrouillardFutur(etatCarte, ctx, w, h);
     dessinerEtiquettesChapitres(etatCarte, w, h);
-    dessinerVignetteCarte(ctx, w, h);
     dessinerIndicateurScroll(etatCarte, ctx, w, h);
     synchroniserPanneauMondeSelectionne(etatCarte);
 }

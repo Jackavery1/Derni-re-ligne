@@ -6,6 +6,9 @@ import { logger } from '../io/logger.js';
 
 /** Place occupée à l'écran par ROBO et son monde, au zoom de départ. */
 const HAUTEUR_ROBO_PX = 190;
+const ZOOM_DEPART = 1.6;
+/** Part de la hauteur sous laquelle le monde visé ne descend pas : son nom doit rester visible. */
+const RATIO_FOCUS_MAX = 0.68;
 
 const SEQUENCE_FOCUS = [
     'monde_prologue',
@@ -60,10 +63,18 @@ export function mettreAJourCameraCarte(etatCarte, traiterSelection) {
     const pos = etatCarte.positionsNoeuds[idCible];
     if (!pos) return;
 
-    const ZOOM = 1.6;
-    // ROBO est dessiné au-dessus du monde visé : il doit rester sous l'en-tête.
+    // ROBO est dessiné au-dessus du monde visé : il doit rester sous l'en-tête. Sur un téléphone
+    // couché, la place manque : la carte démarre un peu plus petite.
     const hauteurEntete = document.getElementById('histoire-map-header')?.offsetHeight ?? 0;
-    const RATIO_FOCUS_Y = Math.min(0.68, Math.max(0.42, (hauteurEntete + HAUTEUR_ROBO_PX) / h));
+    const echelle = Math.min(
+        1,
+        Math.max(0.6, (h * RATIO_FOCUS_MAX - hauteurEntete) / HAUTEUR_ROBO_PX)
+    );
+    const ZOOM = ZOOM_DEPART * echelle;
+    const RATIO_FOCUS_Y = Math.min(
+        RATIO_FOCUS_MAX,
+        Math.max(0.42, (hauteurEntete + HAUTEUR_ROBO_PX * echelle) / h)
+    );
 
     const cibleY = pos.y - h / 2 + ((0.5 - RATIO_FOCUS_Y) * h) / ZOOM;
 

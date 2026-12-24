@@ -173,7 +173,7 @@
 }
 
 .histoire-prog-trame-btn.histoire-prog-trame--en-cours {
-    color: var(--rose-ui);
+    color: var(--rose-objectif);
     border-color: var(--rgba-255-45-120-0-55);
 }
 

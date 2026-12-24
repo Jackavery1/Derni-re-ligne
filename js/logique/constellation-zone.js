@@ -52,11 +52,13 @@ function ecart(index, sel) {
  * @returns {{ rayon: number, nomsVisibles: boolean, largeurNom: number, positions: { x: number, y: number }[] }}
  */
 export function disposerConstellation(nombre, zone) {
-    let meilleur = { rayon: 0, lignes: 1, colonnes: nombre };
+    let meilleur = { note: 0, rayon: 0, lignes: 1, colonnes: nombre };
     for (let lignes = 1; lignes <= nombre; lignes++) {
         const colonnes = Math.ceil(nombre / lignes);
         const rayon = Math.min(zone.largeur / colonnes, zone.hauteur / lignes - HAUTEUR_NOM) * 0.36;
-        if (rayon > meilleur.rayon) meilleur = { rayon, lignes, colonnes };
+        // À taille presque égale, mieux vaut des colonnes assez larges pour écrire les noms.
+        const note = zone.largeur / colonnes >= LARGEUR_NOM ? rayon * 1.3 : rayon;
+        if (note > meilleur.note) meilleur = { note, rayon, lignes, colonnes };
     }
     const { lignes, colonnes } = meilleur;
     const rayon = Math.max(RAYON_MIN, Math.min(RAYON_MAX, meilleur.rayon));

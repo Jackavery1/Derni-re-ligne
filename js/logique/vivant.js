@@ -8,6 +8,7 @@ import {
     configurerStrategiesVivant,
 } from './vivant-strategies.js';
 import { proposerInfobulleVivant } from '../ui/infobulles-contexte.js';
+import { rendreLisible } from './couleurs-lisibles.js';
 import { COMPORTEMENTS_VIVANT } from './vivant-comportements.js';
 
 export { COMPORTEMENTS_VIVANT };
@@ -205,8 +206,9 @@ export function mettreAJourIndicateurVivant() {
 
     if (elNom) elNom.textContent = config.nom;
     if (elTitr) {
-        elTitr.style.color = config.couleurAlerte;
-        elTitr.style.textShadow = `0 0 6px ${config.couleurAlerte}`;
+        const couleur = rendreLisible(config.couleurAlerte);
+        elTitr.style.color = couleur;
+        elTitr.style.textShadow = `0 0 6px ${couleur}`;
     }
 
     if (elBar) {

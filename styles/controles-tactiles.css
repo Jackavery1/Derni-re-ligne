@@ -46,7 +46,7 @@
 }
 .btn-tactile.violet {
     border-color: var(--rgba-180-0-255-0-4);
-    color: var(--violet);
+    color: var(--violet-clair);
 }
 .btn-tactile.violet:active {
     background: var(--rgba-180-0-255-0-25);

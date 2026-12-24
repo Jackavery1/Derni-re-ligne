@@ -24,6 +24,8 @@ export function annoncer(texte) {
     const memeCoup = maintenant - _dernierMs < FENETRE_MS && !_deplacement && el.textContent;
     _dernierMs = maintenant;
     _deplacement = false;
+    // Le HUD se rafraîchit parfois deux fois pour un même coup.
+    if (memeCoup && el.textContent.includes(texte)) return;
     _ecrire(memeCoup ? `${el.textContent}. ${texte}` : texte);
 }
 

@@ -2,6 +2,8 @@ import { CONFIG } from '../config/config-jeu.js';
 import { etat } from '../etat/store-jeu.js';
 import { modeHistoireEnCours } from '../etat/mode-histoire.js';
 import { modeArchiEnCours, modeCoopEnCours } from '../etat/registre-modes.js';
+import { t } from '../i18n/langue.js';
+import { annoncer } from '../ui/annonces.js';
 import { emettre } from '../etat/bus-jeu.js';
 
 let _derniereSecondeRestante = -1;
@@ -65,6 +67,10 @@ export function mettreAJourAffichageTimerNiveau() {
     const sec = Math.ceil(restantMs / 1000);
     if (sec === _derniereSecondeRestante) return restantMs <= 0;
     _derniereSecondeRestante = sec;
+    // Le chrono se tait à chaque seconde pour les lecteurs d'écran : une seule alerte suffit.
+    if (sec === CONFIG.tempsAlerteFinSec) {
+        annoncer(t('Plus que {0} secondes avant le niveau suivant', sec));
+    }
 
     const el = document.getElementById('affichage-temps-niveau');
     const section = document.getElementById('section-timer-niveau');
