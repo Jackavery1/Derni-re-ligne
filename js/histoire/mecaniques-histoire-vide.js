@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import { BIOMES } from '../config/biomes.js';
 import { modeDifficulte } from '../logique/mode-difficulte.js';
 import { store } from '../etat/store-jeu.js';
@@ -54,12 +55,12 @@ export function mettreAJourHudVide() {
     const el = document.querySelector('#indicateur-vide-actif .section-vide-msg');
     if (!el) return;
     if (store.histoire.mecaniques.videInvisible) {
-        el.textContent = 'SIGNAL PERDU';
+        el.textContent = t('SIGNAL PERDU');
         return;
     }
     const restantMs =
         VIDE_SEUIL_INVISIBILITE_MS() -
         (performance.now() - store.histoire.mecaniques.videTimestamp);
     const sec = Math.max(0, Math.ceil(restantMs / 1000));
-    el.textContent = sec > 0 ? `TRACE ${sec}s` : 'SIGNAL PERDU';
+    el.textContent = sec > 0 ? t('TRACE {0}s', sec) : t('SIGNAL PERDU');
 }

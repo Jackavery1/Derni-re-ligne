@@ -1,3 +1,4 @@
+import { enAnglais } from '../i18n/langue.js';
 import { logger } from '../io/logger.js';
 
 function planifierIdle(callback) {
@@ -9,7 +10,9 @@ function planifierIdle(callback) {
 }
 
 function envoyerPrecacheArrierePlan() {
-    navigator.serviceWorker.controller?.postMessage({ type: 'PRECACHE_SCENES_ARRIERE_PLAN' });
+    const { controller } = navigator.serviceWorker;
+    controller?.postMessage({ type: 'PRECACHE_SCENES_ARRIERE_PLAN' });
+    if (enAnglais) controller?.postMessage({ type: 'PRECACHE_ANGLAIS' });
 }
 
 /** Déclenche le remplissage différé du cache médias SW (hors chemin install). */

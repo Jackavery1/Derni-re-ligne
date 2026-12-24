@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import { store } from '../etat/store-jeu.js';
 import { modeHistoireEnCours } from '../etat/mode-histoire.js';
 import { obtenirBiomeActif } from '../etat/store-jeu.js';
@@ -34,7 +35,7 @@ function rafraichirHudTrame() {
     }
 
     wrap.classList.remove('element-masque');
-    const resumeTexte = `TRAME ${resume.validees}/${resume.total}`;
+    const resumeTexte = t('TRAME {0}/{1}', resume.validees, resume.total);
     texteObjectif('hud-trame-resume', resumeTexte);
 
     const remplirListe = (ulId) => {
@@ -59,7 +60,7 @@ function rafraichirHudTrame() {
 export function flashVagueObjectifs(montee) {
     const el = elObjectif('hud-flash-vitesse');
     if (!el) return;
-    el.textContent = montee ? 'VITESSE +' : 'ACCALMIE −';
+    el.textContent = montee ? t('VITESSE +') : t('ACCALMIE −');
     el.classList.remove('hud-flash-vitesse-actif', 'hud-flash-vitesse-descente');
     if (!montee) el.classList.add('hud-flash-vitesse-descente');
     void el.offsetWidth;
@@ -96,20 +97,20 @@ export function rafraichirHudObjectifsHistoire() {
     if (config?.boss) {
         afficherObjectif('hud-objectif-boss');
         masquerObjectif('hud-objectif-lignes');
-        texteObjectif('hud-boss-phase', `PHASE ${(store.histoire.boss.phase ?? 0) + 1}`);
+        texteObjectif('hud-boss-phase', t('PHASE {0}', (store.histoire.boss.phase ?? 0) + 1));
     } else {
         masquerObjectif('hud-objectif-boss');
         afficherObjectif('hud-objectif-lignes');
         texteObjectif(
             'hud-objectif-lignes-val',
-            `OBJECTIFS ${suivi.lignesEffacees}/${suivi.lignesObjectif}`
+            t('OBJECTIFS {0}/{1}', suivi.lignesEffacees, suivi.lignesObjectif)
         );
     }
 
-    texteObjectif('hud-palier-val', `PALIER ${suivi.palierCourant}`);
+    texteObjectif('hud-palier-val', t('PALIER {0}', suivi.palierCourant));
     const elPalier = elObjectif('hud-palier-val');
     if (elPalier) {
-        elPalier.title = 'Vitesse de chute : palier 1 = lent, palier 20 = très rapide';
+        elPalier.title = t('Vitesse de chute : palier 1 = lent, palier 20 = très rapide');
     }
 
     const modificateur = obtenirLibelleModificateurBiomeHud();

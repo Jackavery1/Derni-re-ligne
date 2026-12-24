@@ -45,6 +45,7 @@ export const CLES_STOCKAGE = new Set([
     'derniereLigne_syncCloudId',
     'derniereLigne_supabaseUrl',
     'derniereLigne_supabaseAnonKey',
+    'derniereLigne_langue',
 ]);
 
 /** Préférences conservées lors d'une nouvelle partie. */
@@ -63,6 +64,7 @@ export const CLES_PREFERENCES = new Set([
     'derniereLigne_mixBiomes',
     'derniereLigne_touches',
     'dl_migration_v1',
+    'derniereLigne_langue',
 ]);
 
 export const MOTIFS_CLES_PROGRESSION = [

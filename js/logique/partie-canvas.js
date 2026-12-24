@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import { affinerCanvasJeu } from './canvas-net.js';
 import { logger, afficherErreurUtilisateur } from '../io/logger.js';
 import { obtenirCanvas } from './dom-utils.js';
@@ -61,7 +62,7 @@ export function assurerCanvasPartie() {
     if (!initialiserCanvas()) {
         logger.error('Canvas introuvable dans le DOM');
         afficherErreurUtilisateur(
-            'Impossible de charger le jeu — canvas manquant. Rechargez la page.'
+            t('Impossible de charger le jeu — canvas manquant. Rechargez la page.')
         );
         return false;
     }

@@ -1,4 +1,5 @@
 /** Bouton « Partager » de l'écran de fin : feuille de partage du téléphone, sinon téléchargement. */
+import { LOCALE, t } from '../i18n/langue.js';
 import { BIOMES } from '../config/biomes.js';
 import { etat, obtenirBiomeActif, store } from '../etat/store-jeu.js';
 import { ecouter } from '../etat/bus-jeu.js';
@@ -12,7 +13,7 @@ import { obtenirTempsEcoule } from '../logique/temps-partie.js';
 import { defiEnCours, sprintEnCours } from '../logique/objectif-libre.js';
 
 const NOM_FICHIER = 'derniere-ligne.png';
-const LIBELLE_BOUTON = 'PARTAGER';
+const LIBELLE_BOUTON = t('PARTAGER');
 
 /** @type {Omit<import('../rendu/carte-partage.js').DonneesPartage, 'phrase'> | null} */
 let _derniere = null;
@@ -27,9 +28,9 @@ function _lieu() {
 }
 
 function _mode() {
-    if (modeHistoireEnCours()) return `Histoire · mode ${modeDifficulte().nom.toLowerCase()}`;
-    if (defiEnCours()) return 'Défi du jour';
-    return sprintEnCours() ? 'Sprint' : 'Sans fin';
+    if (modeHistoireEnCours()) return t('Histoire · mode {0}', modeDifficulte().nom.toLowerCase());
+    if (defiEnCours()) return t('Défi du jour');
+    return sprintEnCours() ? 'Sprint' : t('Sans fin');
 }
 
 /** Les chiffres sont relevés tout de suite : l'histoire peut continuer avant l'écran de fin. */
@@ -39,7 +40,7 @@ function _retenirPartie({ victoire = false, nouveauRecord = false, scoreFinal = 
         record: nouveauRecord,
         lieu: _lieu().toUpperCase(),
         mode: _mode(),
-        score: scoreFinal.toLocaleString('fr-FR'),
+        score: scoreFinal.toLocaleString(LOCALE),
         lignes: String(etat.lignes),
         temps: formaterTemps(obtenirTempsEcoule()),
     };
@@ -94,11 +95,11 @@ export async function partagerPartie() {
         const fichier = new File([blob], NOM_FICHIER, { type: 'image/png' });
         if (!(await _partagerFichier(fichier))) {
             _telecharger(blob);
-            _ecrireBouton('IMAGE ENREGISTRÉE');
+            _ecrireBouton(t('IMAGE ENREGISTRÉE'));
         }
     } catch (err) {
         logger.warn('[partage] image impossible :', err);
-        _ecrireBouton('PARTAGE IMPOSSIBLE');
+        _ecrireBouton(t('PARTAGE IMPOSSIBLE'));
     } finally {
         _enCours = false;
     }

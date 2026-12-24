@@ -1,4 +1,5 @@
 /** Cutscene histoire — orchestration (état séquence, navigation, callbacks). */
+import { t } from '../i18n/langue.js';
 import { store, etat } from '../etat/store-jeu.js';
 import { ECRANS } from '../ui/ecrans-config.js';
 import { modeHistoireEnCours } from '../etat/mode-histoire.js';
@@ -318,8 +319,8 @@ export function afficherFinHistoire(finId) {
 export function afficherBoutonCarteGameOver(afficher) {
     const btn = document.getElementById('btn-histoire-carte');
     if (!btn) return;
-    btn.textContent = '🗺 CARTE';
-    btn.setAttribute('aria-label', 'Retourner à la carte histoire');
+    btn.textContent = t('🗺 CARTE');
+    btn.setAttribute('aria-label', t('Retourner à la carte histoire'));
     btn.classList.toggle('element-masque', !afficher);
     btn.style.display = '';
 }

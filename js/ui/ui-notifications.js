@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 const DUREE_NOTIF_MS = 2400;
 /** @type {ReturnType<typeof setTimeout> | undefined} */
 let minuterieNotif;
@@ -28,7 +29,7 @@ export function afficherNotificationNiveau(texte, options = {}) {
 
 /** Bandeau court avant lancement du monde suivant en campagne. */
 export function afficherNotificationTransitionCampagne(nomMonde) {
-    afficherNotificationNiveau(`▶ MONDE SUIVANT : ${nomMonde}`, {
+    afficherNotificationNiveau(t('▶ MONDE SUIVANT : {0}', nomMonde), {
         classesAjouter: ['notif-campagne'],
         classesRetirer: ['notif-synchro', 'notif-niveau-vert'],
     });

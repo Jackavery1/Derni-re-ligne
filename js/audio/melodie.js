@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import { CONFIG } from '../config/config-jeu.js';
 import { AudioMoteur } from './audio.js';
 import { TONIQUES_BIOMES } from './audio-donnees.js';
@@ -103,15 +104,15 @@ export function enregistrerNotesLignesCompletes() {
 export function genererTitreMelodie() {
     if (melodie.notes.length === 0) return '';
 
-    const adjectifsBas = ['SOMBRE', 'PROFOND', 'GRAVE', 'LOURD', 'DENSE'];
-    const adjectifsHaut = ['LÉGER', 'CRISTALLIN', 'AIGU', 'CÉLESTE', 'ÉTHÉRÉ'];
-    const adjectifsMid = ['ÉQUILIBRÉ', 'FLUIDE', 'ONDULANT', 'VIVANT', 'ORGANIQUE'];
+    const adjectifsBas = [t('SOMBRE'), t('PROFOND'), t('GRAVE'), t('LOURD'), t('DENSE')];
+    const adjectifsHaut = [t('LÉGER'), t('CRISTALLIN'), t('AIGU'), t('CÉLESTE'), t('ÉTHÉRÉ')];
+    const adjectifsMid = [t('ÉQUILIBRÉ'), t('FLUIDE'), t('ONDULANT'), t('VIVANT'), t('ORGANIQUE')];
 
     const timbresNoms = {
-        sine: ['RÊVERIE', 'MURMURE', 'VAGUE', 'BRUME'],
-        triangle: ['CHALEUR', 'AMBRE', 'LUEUR', 'ÉCLAT'],
-        sawtooth: ['FOUDRE', 'FRACAS', 'TEMPÊTE', 'ÉCLIPSE'],
-        square: ['PIXEL', 'ARCADE', 'GLITCH', 'SIGNAL'],
+        sine: [t('RÊVERIE'), t('MURMURE'), t('VAGUE'), t('BRUME')],
+        triangle: [t('CHALEUR'), t('AMBRE'), t('LUEUR'), t('ÉCLAT')],
+        sawtooth: [t('FOUDRE'), t('FRACAS'), t('TEMPÊTE'), t('ÉCLIPSE')],
+        square: [t('PIXEL'), t('ARCADE'), t('GLITCH'), t('SIGNAL')],
     };
 
     const freqs = melodie.notes.map((n) => n.frequence);
@@ -130,7 +131,7 @@ export function genererTitreMelodie() {
         comptTimbre[n.timbre] = (comptTimbre[n.timbre] || 0) + 1;
     });
     const timbreDom = Object.entries(comptTimbre).sort((a, b) => b[1] - a[1])[0][0];
-    const motsTimbre = timbresNoms[timbreDom] || ['MÉLODIE'];
+    const motsTimbre = timbresNoms[timbreDom] || [t('MÉLODIE')];
     const motTimbre = motsTimbre[Math.floor(Math.random() * motsTimbre.length)];
     const num = String(melodie.notes.length).padStart(3, '0');
 
@@ -159,7 +160,7 @@ export function arreterLectureMelodie() {
     if (typeof document !== 'undefined') {
         dessinerPianoRoll();
         const btn = document.getElementById('btn-reecouter');
-        if (btn) btn.textContent = '▶ RÉÉCOUTER';
+        if (btn) btn.textContent = t('▶ RÉÉCOUTER');
     }
 }
 
@@ -178,7 +179,7 @@ export function jouerMelodie() {
     melodie.enLecture = true;
     if (typeof document !== 'undefined') {
         const btn = document.getElementById('btn-reecouter');
-        if (btn) btn.textContent = '♪ EN COURS...';
+        if (btn) btn.textContent = t('♪ EN COURS...');
     }
 
     const gainMaitre = audioCtx.createGain();
@@ -198,7 +199,7 @@ export function jouerMelodie() {
         env.gain.setValueAtTime(0, t);
         env.gain.linearRampToValueAtTime(0.6, t + 0.02);
         env.gain.linearRampToValueAtTime(0.4, t + 0.06);
-        env.gain.setValueAtTime(0.4, t + note.duree - 0.05);
+        env.gain.setValueAtTime(0.4, Math.max(t, t + note.duree - 0.05));
         env.gain.linearRampToValueAtTime(0, t + note.duree);
 
         osc.connect(env);
@@ -308,7 +309,7 @@ export function afficherMelodieGameOver() {
 
     if (btn) {
         btn.style.display = audioMelodieDisponible() ? '' : 'none';
-        btn.textContent = '▶ RÉÉCOUTER';
+        btn.textContent = t('▶ RÉÉCOUTER');
     }
 
     melodie.noteActive = -1;

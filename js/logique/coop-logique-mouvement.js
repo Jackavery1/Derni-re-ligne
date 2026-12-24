@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import { TETROMINOS } from '../config/config-jeu.js';
 import { emettre } from '../etat/bus-jeu.js';
 import { obtenirBouton } from './dom-utils.js';
@@ -187,7 +188,7 @@ export function utiliserPasserelle(joueur) {
     if (typeof document !== 'undefined') {
         const notif = document.getElementById('notif-niveau');
         if (notif) {
-            notif.textContent = `⇒ PASSEUR ${joueur.toUpperCase()} !`;
+            notif.textContent = t('⇒ PASSEUR {0} !', joueur.toUpperCase());
             notif.classList.remove('notif-synchro');
             notif.classList.add('notif-niveau-vert');
             notif.classList.remove('visible');

@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import { AudioMoteur } from '../audio/audio.js';
 import { creerPlateau, lierCouleursTetrominos } from './piece-jeu.js';
 import { particules, definirBiomeActif, ECRANS } from '../etat/store-jeu.js';
@@ -121,7 +122,7 @@ export function archi_mettreAJourInventaireUI() {
         }${item.qteDispo === 0 ? ' epuise' : ''}`;
 
         const label = document.createElement('span');
-        label.textContent = `Pièce ${item.type}`;
+        label.textContent = t('Pièce {0}', item.type);
         const qte = document.createElement('span');
         qte.className = 'archi-inv-qte';
         qte.textContent = String(item.qteDispo);
@@ -169,7 +170,7 @@ function archi_mettreAJourInfosNiveau() {
                   ? 'var(--jaune)'
                   : 'var(--vert)';
     }
-    if (elPar) elPar.textContent = `${niv.parPieces} pièces`;
+    if (elPar) elPar.textContent = t('{0} pièces', niv.parPieces);
 }
 
 export function archi_terminerNiveau() {
@@ -233,7 +234,11 @@ export async function archi_afficherResultat(score, etoiles) {
     }
     if (elPrecision) elPrecision.textContent = `${Math.round(archi.precisionActuelle * 100)}%`;
     if (elPieces) {
-        elPieces.textContent = `${archi.piecesUtilisees} / ${archi.niveauActuel.parPieces} min`;
+        elPieces.textContent = t(
+            '{0} / {1} min',
+            archi.piecesUtilisees,
+            archi.niveauActuel.parPieces
+        );
     }
 
     const niveaux = await obtenirTousNiveauxArchi();
@@ -266,9 +271,9 @@ export function archi_basculerPause() {
         const elN = document.getElementById('pause-niveau');
         if (elN) elN.textContent = archi.niveauActuel?.nom ?? '';
         const labelLignes = document.querySelector('#ecran-pause [data-label="lignes"]');
-        if (labelLignes) labelLignes.textContent = 'PRÉCISION';
+        if (labelLignes) labelLignes.textContent = t('PRÉCISION');
         const labelNiveau = document.querySelector('#ecran-pause [data-label="niveau"]');
-        if (labelNiveau) labelNiveau.textContent = 'PUZZLE';
+        if (labelNiveau) labelNiveau.textContent = t('PUZZLE');
     } else {
         cacherEcrans();
     }

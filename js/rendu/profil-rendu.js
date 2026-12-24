@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import { CONFIG } from '../config/config-jeu.js';
 
 const COULEUR_VIOLET = { r: 61, g: 34, b: 128 };
@@ -108,7 +109,7 @@ export function dessinerGrapheRythme(ctx2d, w, h, donnees) {
     const ts = donnees.timestampsVerrou;
     if (ts.length === 0) return;
     if (ts.length < 2) {
-        messageVide(ctx2d, w, h, 'Encore quelques pièces, et le rythme apparaîtra ici.');
+        messageVide(ctx2d, w, h, t('Encore quelques pièces, et le rythme apparaîtra ici.'));
         return;
     }
 
@@ -202,8 +203,8 @@ export function dessinerGrapheRythme(ctx2d, w, h, donnees) {
     ctx2d.fillStyle = 'rgba(255,255,255,0.85)';
     ctx2d.font = '11px Rajdhani, sans-serif';
     ctx2d.textAlign = 'left';
-    ctx2d.fillText('LENT', 6, margeH - 4);
-    ctx2d.fillText('RAPIDE', 6, h - 6);
+    ctx2d.fillText(t('LENT'), 6, margeH - 4);
+    ctx2d.fillText(t('RAPIDE'), 6, h - 6);
 }
 
 export function dessinerRadar(ctx2d, w, h, profil) {
@@ -213,12 +214,12 @@ export function dessinerRadar(ctx2d, w, h, profil) {
     const cy = h / 2;
     const rayon = Math.min(w, h) * 0.36;
     const axes = [
-        { label: 'VITESSE', val: profil.vitesse },
-        { label: 'PRÉCISION', val: profil.precision },
-        { label: 'AGRESSIVITÉ', val: profil.agressivite },
-        { label: 'ENDURANCE', val: profil.endurance },
-        { label: 'CRÉATIVITÉ', val: profil.creativite },
-        { label: 'ÉQUILIBRE', val: profil.equilibre },
+        { label: t('VITESSE'), val: profil.vitesse },
+        { label: t('PRÉCISION'), val: profil.precision },
+        { label: t('AGRESSIVITÉ'), val: profil.agressivite },
+        { label: t('ENDURANCE'), val: profil.endurance },
+        { label: t('CRÉATIVITÉ'), val: profil.creativite },
+        { label: t('ÉQUILIBRE'), val: profil.equilibre },
     ];
     const nb = axes.length;
     const angle0 = -Math.PI / 2;

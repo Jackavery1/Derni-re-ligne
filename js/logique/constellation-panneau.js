@@ -1,3 +1,4 @@
+import { LOCALE, t } from '../i18n/langue.js';
 import { BIOMES, ORDRE_BIOMES_LIBRE } from '../config/biomes.js';
 import { NOMS_MONDES_REQUIS } from '../config/constellation-donnees.js';
 import { obtenirIdIconeBiome } from '../config/biome-icones.js';
@@ -43,25 +44,29 @@ export function ouvrirPanneauBiomeConstellation(idBiome, deps) {
         ).length;
         recordTexte =
             nbVerrouilles > 0
-                ? `${nbVerrouilles} ${nbVerrouilles > 1 ? 'mondes' : 'monde'} à débloquer dans l’histoire`
-                : 'À débloquer en mode histoire';
+                ? t(
+                      '{0} {1} à débloquer dans l’histoire',
+                      nbVerrouilles,
+                      nbVerrouilles > 1 ? t('mondes') : t('monde')
+                  )
+                : t('À débloquer en mode histoire');
     } else if (modeSprintActif) {
         const ms = obtenirRecordSprintBiome(idBiome);
         recordTexte =
-            ms > 0 ? `Meilleur temps : ${formaterTemps(ms)}` : 'Sprint — chrono 40 lignes';
+            ms > 0 ? t('Meilleur temps : {0}', formaterTemps(ms)) : t('Sprint — chrono 40 lignes');
     } else {
-        recordTexte = `Record : ${record.toLocaleString('fr-FR')} — ${etoiles}`;
+        recordTexte = t('Record : {0} — {1}', record.toLocaleString(LOCALE), etoiles);
     }
 
     let statut;
     if (verrouille) {
         statut = requis
-            ? `Terminez ${requis} en mode Histoire pour débloquer ce monde`
-            : 'Monde verrouillé';
+            ? t('Terminez {0} en mode Histoire pour débloquer ce monde', requis)
+            : t('Monde verrouillé');
     } else if (idBiome === 'cosmos' || idBiome === 'fuochi') {
-        statut = 'Rythme modéré : ce monde laisse le temps de réfléchir';
+        statut = t('Rythme modéré : ce monde laisse le temps de réfléchir');
     } else {
-        statut = "Prêt pour l'aventure";
+        statut = t("Prêt pour l'aventure");
     }
 
     const meta = [recordTexte];
@@ -85,11 +90,11 @@ export function ouvrirPanneauBiomeConstellation(idBiome, deps) {
         verrouille,
         afficherTeaserVerrouille: verrouille,
         icone: { id: obtenirIdIconeBiome(idBiome), taillePixel: 10 },
-        actionPrincipale: verrouille ? undefined : { libelle: '▶ JOUER', onAction: jouer },
+        actionPrincipale: verrouille ? undefined : { libelle: t('▶ JOUER'), onAction: jouer },
         actionSecondaire:
             verrouille && mondeHistoire
                 ? {
-                      libelle: '◈ MODE HISTOIRE',
+                      libelle: t('◈ MODE HISTOIRE'),
                       onAction: () => {
                           fermerPanneauBiomeConstellation();
                           deps.ouvrirHistoireVersMonde?.(mondeHistoire);

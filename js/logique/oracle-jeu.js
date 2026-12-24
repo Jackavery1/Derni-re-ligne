@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import { CONFIG, TETROMINOS } from '../config/config-jeu.js';
 import { etat, obtenirCtx } from '../etat/store-jeu.js';
 import { estPositionValide } from './piece-jeu.js';
@@ -127,10 +128,10 @@ export function afficherFeedbackOracle(succes, multiplicateur) {
 
     notif.classList.remove('oracle-feedback-succes', 'oracle-feedback-reset');
     if (succes) {
-        notif.textContent = `✦ DÉVIATION ×${multiplicateur.toFixed(1)}`;
+        notif.textContent = t('✦ DÉVIATION ×{0}', multiplicateur.toFixed(1));
         notif.classList.add('oracle-feedback-succes');
     } else {
-        notif.textContent = `↺ RETOUR À ×${multiplicateur.toFixed(1)}`;
+        notif.textContent = t('↺ RETOUR À ×{0}', multiplicateur.toFixed(1));
         notif.classList.add('oracle-feedback-reset');
     }
 
@@ -153,7 +154,7 @@ export function basculerOracle() {
 
     if (oracle.actif) {
         btn.classList.add('actif');
-        label.textContent = 'ORACLE : OUI';
+        label.textContent = t('ORACLE : OUI');
         afficherTutorielContextuel('oracle');
         import('../ui/infobulles-contexte.js').then(({ proposerInfobulleModeJeu }) =>
             proposerInfobulleModeJeu('oracle')
@@ -162,17 +163,19 @@ export function basculerOracle() {
         if (coopBtn) coopBtn.disabled = true;
         if (desc) {
             desc.textContent =
-                "Ignorez les suggestions avec succès pour multiplier votre score jusqu'à ×5. " +
-                'Incompatible avec le mode Coop.';
+                t("Ignorez les suggestions avec succès pour multiplier votre score jusqu'à ×5. ") +
+                t('Incompatible avec le mode Coop.');
         }
     } else {
         btn.classList.remove('actif');
-        label.textContent = 'ORACLE : NON';
+        label.textContent = t('ORACLE : NON');
         if (coopBtn && !modeCoopActif) coopBtn.disabled = false;
         if (desc) {
             desc.textContent =
-                "Activez l'Oracle pour obtenir des suggestions de placement. " +
-                'Faites mieux que lui pour multiplier votre score. Incompatible avec le mode Coop.';
+                t("Activez l'Oracle pour obtenir des suggestions de placement. ") +
+                t(
+                    'Faites mieux que lui pour multiplier votre score. Incompatible avec le mode Coop.'
+                );
         }
     }
 }

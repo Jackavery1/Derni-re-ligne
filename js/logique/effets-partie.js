@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import { AudioMoteur } from '../audio/audio.js';
 import { jouerSfxMortPartie, reinitialiserSfxMortPartie } from '../audio/sfx-mort-partie.js';
 import { obtenirActions } from './actions-jeu.js';
@@ -43,7 +44,7 @@ function _traiterLevelUpSolo(result) {
     reagirRoboLevelUp();
     AudioMoteur.son('niveau');
     AudioMoteur.relancerIntervalleMusique();
-    annoncer(`Niveau ${etat.niveau} atteint`);
+    annoncer(t('Niveau {0} atteint', etat.niveau));
 }
 
 function _traiterLevelUpTemps({ niveau }) {
@@ -52,7 +53,7 @@ function _traiterLevelUpTemps({ niveau }) {
     reagirRoboLevelUp();
     AudioMoteur.son('niveau');
     AudioMoteur.relancerIntervalleMusique();
-    annoncer(`Niveau ${niveau} — temps écoulé`);
+    annoncer(t('Niveau {0} — temps écoulé', niveau));
     rafraichirStats();
 }
 
@@ -125,7 +126,7 @@ export function initialiserEffetsPartie() {
         verifierPlateauCritiqueRobo();
 
         if (result.tSpin) {
-            const label = result.tSpin === 'full' ? 'T-SPIN !' : 'T-SPIN MINI !';
+            const label = result.tSpin === 'full' ? t('T-SPIN !') : t('T-SPIN MINI !');
             annoncer(label);
             AudioMoteur.son(result.tSpin === 'full' ? 'tspin' : 'tspin_mini');
         }
@@ -133,21 +134,27 @@ export function initialiserEffetsPartie() {
         if (nbLignes > 0) {
             if (result.tetris) {
                 if (bossEstActif() && !bossEstVaincu()) notifierTetrisBoss();
-                annoncer('Quadruplé ! Quatre lignes effacées');
+                annoncer(t('Quadruplé ! Quatre lignes effacées'));
                 if (result.backToBack) {
-                    annoncer('Deux quadruplés de suite');
+                    annoncer(t('Deux quadruplés de suite'));
                     AudioMoteur.son('b2b');
                 }
             }
 
             if (result.combo >= 2) {
-                annoncer(`Combo ${result.combo}`);
+                annoncer(t('Combo {0}', result.combo));
                 AudioMoteur.son('combo');
             }
 
             if (result.points > 0) {
                 annoncer(
-                    `${nbLignes} ligne${nbLignes > 1 ? 's' : ''} effacée${nbLignes > 1 ? 's' : ''}, plus ${result.points} points`
+                    t(
+                        '{0} ligne{1} effacée{2}, plus {3} points',
+                        nbLignes,
+                        nbLignes > 1 ? 's' : '',
+                        nbLignes > 1 ? 's' : '',
+                        result.points
+                    )
                 );
             }
         }

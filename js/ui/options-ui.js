@@ -1,3 +1,4 @@
+import { changerLangue, enAnglais } from '../i18n/langue.js';
 import { lireStockage, ecrireStockage, chargerBiomeActif } from '../io/progression.js';
 import { haptiqueActif, definirHaptiqueActif } from '../audio/haptique.js';
 import {
@@ -203,6 +204,12 @@ export function initialiserOptions() {
         sliderMixEffBiome.value = String(Math.round(mix.effets * 100));
     }
 
+    if (enAnglais) {
+        document
+            .querySelector('.options-lien-confidentialite')
+            ?.setAttribute('href', 'privacy.html');
+    }
+    obtenirBouton('btn-changer-langue')?.addEventListener('click', changerLangue);
     lierEcouteursAudioOptions(slider, sliderMus, btnMute);
     lierEcouteursAccessibiliteOptions({
         btnContraste,

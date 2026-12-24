@@ -1,4 +1,5 @@
-﻿import { store } from '../etat/store-jeu.js';
+﻿import { t } from '../i18n/langue.js';
+import { store } from '../etat/store-jeu.js';
 import { etat } from '../etat/store-jeu.js';
 import { CONFIG } from '../config/config-jeu.js';
 import { ETAT_HISTOIRE_VIDE } from '../histoire/histoire-donnees-exports.js';
@@ -174,9 +175,9 @@ function _afficherNotifDeblocageMonde(mondeId) {
     if (typeof document === 'undefined') return;
 
     const MESSAGES = {
-        monde_miroir: "✦ UN NOUVEAU CHEMIN S'EST OUVERT",
-        monde_trame: '✦ LA TRAME PRIMORDIALE RÉVÉLÉE',
-        monde_paradoxe: '✦ AU-DELÀ DE TOUTE LOGIQUE',
+        monde_miroir: t("✦ UN NOUVEAU CHEMIN S'EST OUVERT"),
+        monde_trame: t('✦ LA TRAME PRIMORDIALE RÉVÉLÉE'),
+        monde_paradoxe: t('✦ AU-DELÀ DE TOUTE LOGIQUE'),
     };
     const msg = MESSAGES[mondeId];
     if (!msg) return;
@@ -206,10 +207,13 @@ export function obtenirSecondesRestantesAttenteTrame() {
 /** @param {string} mondeId @returns {string | null} */
 export function obtenirGuideMondeSecret(mondeId) {
     const guides = {
-        monde_miroir: 'Battez l’Archiviste, et effacez 3 fois quatre lignes d’un coup dans Cyber.',
-        monde_trame:
-            'Complétez le Miroir, trouvez les 9 transmissions, battez tous les boss sans Continue, puis faites attendre La Distorsion : plateau à moitié plein, 30 secondes sans effacer.',
-        monde_paradoxe: 'Obtenez la fin secrète, puis perdez exprès 3 fois au Prologue.',
+        monde_miroir: t(
+            'Battez l’Archiviste, et effacez 3 fois quatre lignes d’un coup dans Cyber.'
+        ),
+        monde_trame: t(
+            'Complétez le Miroir, trouvez les 9 transmissions, battez tous les boss sans Continue, puis faites attendre La Distorsion : plateau à moitié plein, 30 secondes sans effacer.'
+        ),
+        monde_paradoxe: t('Obtenez la fin secrète, puis perdez exprès 3 fois au Prologue.'),
     };
     return guides[mondeId] ?? null;
 }
@@ -217,20 +221,20 @@ export function obtenirGuideMondeSecret(mondeId) {
 export function obtenirResumeConditionsTrame(etatHist) {
     const ct = etatHist?.conditionsTrame ?? ETAT_HISTOIRE_VIDE.conditionsTrame;
     const details = [
-        { cle: 'miroirComplete', libelle: 'Monde Miroir complété', ok: !!ct.miroirComplete },
+        { cle: 'miroirComplete', libelle: t('Monde Miroir complété'), ok: !!ct.miroirComplete },
         {
             cle: 'tousJournauxTrouves',
-            libelle: '9 transmissions trouvées',
+            libelle: t('9 transmissions trouvées'),
             ok: !!ct.tousJournauxTrouves,
         },
         {
             cle: 'tousBossSansContinue',
-            libelle: 'Tous les boss sans Continue',
+            libelle: t('Tous les boss sans Continue'),
             ok: !!ct.tousBossSansContinue,
         },
         {
             cle: 'actionDistorsionFaite',
-            libelle: 'La Distorsion a attendu 30 secondes',
+            libelle: t('La Distorsion a attendu 30 secondes'),
             ok: !!ct.actionDistorsionFaite,
         },
     ];

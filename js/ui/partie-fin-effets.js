@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import { AudioMoteur } from '../audio/audio.js';
 import { afficherMelodieGameOver } from '../audio/melodie.js';
 import { vibrerFinPartie } from '../audio/haptique.js';
@@ -37,7 +38,7 @@ export function initialiserPartieFinEffets() {
             const {
                 lignes = 0,
                 biomeId = 'classique',
-                annonce = 'Partie terminée',
+                annonce = t('Partie terminée'),
             } = payload ?? {};
             sauvegarderSnapshotProfil(lignes, biomeId);
             annoncer(annonce);

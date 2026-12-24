@@ -1,4 +1,5 @@
-﻿import { JOURNAUX_VERA } from '../histoire/histoire-donnees-exports.js';
+﻿import { t } from '../i18n/langue.js';
+import { JOURNAUX_VERA } from '../histoire/histoire-donnees-exports.js';
 import { BIOMES } from '../config/biomes.js';
 import { obtenirEtatMonde, seuilCompletion } from './histoire-mondes.js';
 import { modeDevActif } from '../logique/mode-dev-etat.js';
@@ -36,10 +37,11 @@ function _mettreAJourGuideEtAvertissement(monde, etatMonde, estBoss) {
         if (estBoss && etatMonde === 'disponible' && monde.bossId) {
             texteAvert = obtenirBriefingMecaniqueBoss(monde.bossId);
         } else if (etatMonde === 'disponible' && mondesRespiration.includes(monde.id) && !estBoss) {
-            texteAvert =
-                'Courbe en vagues — après les pics de vitesse, des ACCALMIES offrent une respiration.';
+            texteAvert = t(
+                'Courbe en vagues — après les pics de vitesse, des ACCALMIES offrent une respiration.'
+            );
         } else if (etatMonde === 'disponible' && mondesDifficiles.includes(monde.id) && !estBoss) {
-            texteAvert = 'Monde exigeant : prenez le temps de lire les objectifs et les règles.';
+            texteAvert = t('Monde exigeant : prenez le temps de lire les objectifs et les règles.');
         }
         if (texteAvert) {
             elAvert.textContent = texteAvert;
@@ -77,7 +79,7 @@ export function mettreAJourPanneauDetails(etatCarte, monde, etatHist, lancerMond
         panneau.querySelector('.histoire-detail-type')
     );
     if (elType) {
-        definirTexteUi(elType, estBoss ? '⚔ COMBAT DE BOSS' : `${biome.icone} ${biome.nom}`);
+        definirTexteUi(elType, estBoss ? t('⚔ COMBAT DE BOSS') : `${biome.icone} ${biome.nom}`);
         elType.style.setProperty('--detail-couleur', estBoss ? 'var(--rose)' : biome.lueurCoul);
     }
 
@@ -86,20 +88,20 @@ export function mettreAJourPanneauDetails(etatCarte, monde, etatHist, lancerMond
     );
     if (elStatut) {
         if (etatMonde === 'complete') {
-            elStatut.textContent = '✓ COMPLÉTÉ';
+            elStatut.textContent = t('✓ COMPLÉTÉ');
             elStatut.classList.add('histoire-detail-statut-complete');
             elStatut.classList.remove('histoire-detail-statut-dim');
         } else if (etatMonde === 'disponible') {
             if (estBoss) {
-                elStatut.textContent = 'OBJECTIF : VAINCRE LE BOSS';
+                elStatut.textContent = t('OBJECTIF : VAINCRE LE BOSS');
             } else {
                 const seuil = seuilCompletion(monde.biomeId);
-                elStatut.textContent = `OBJECTIF : ${seuil} LIGNES`;
+                elStatut.textContent = t('OBJECTIF : {0} LIGNES', seuil);
             }
             elStatut.classList.remove('histoire-detail-statut-complete');
             elStatut.classList.add('histoire-detail-statut-dim');
         } else {
-            elStatut.textContent = '🔒 VERROUILLE';
+            elStatut.textContent = t('🔒 VERROUILLÉ');
             elStatut.classList.remove('histoire-detail-statut-complete');
             elStatut.classList.add('histoire-detail-statut-dim');
         }
@@ -116,7 +118,7 @@ export function mettreAJourPanneauDetails(etatCarte, monde, etatHist, lancerMond
             span.className = 'histoire-carte-etoile';
             span.textContent = '★';
             span.classList.toggle('histoire-carte-etoile-active', obtenue);
-            span.setAttribute('aria-label', `Étoile ${i + 1}${obtenue ? ' obtenue' : ''}`);
+            span.setAttribute('aria-label', t('Étoile {0}{1}', i + 1, obtenue ? ' obtenue' : ''));
             elEtoiles.appendChild(span);
         });
     }
@@ -134,7 +136,7 @@ export function mettreAJourPanneauDetails(etatCarte, monde, etatHist, lancerMond
             if (j.condition === 'trouver_laboratoire_vera') return monde.id === 'monde_cyber';
             return true;
         });
-        elJournal.textContent = journalDispo ? '📔 TRANSMISSION CACHÉE' : '';
+        elJournal.textContent = journalDispo ? t('📔 TRANSMISSION CACHÉE') : '';
     }
 
     const btnJouer = /** @type {HTMLButtonElement | null} */ (
@@ -143,7 +145,7 @@ export function mettreAJourPanneauDetails(etatCarte, monde, etatHist, lancerMond
     if (btnJouer) {
         const peutJouer = modeDevActif() || etatMonde !== 'verrouille';
         btnJouer.classList.toggle('element-masque', !peutJouer);
-        btnJouer.textContent = etatMonde === 'complete' ? '↺ REJOUER' : '▶ JOUER';
+        btnJouer.textContent = etatMonde === 'complete' ? t('↺ REJOUER') : t('▶ JOUER');
         btnJouer.onclick = () => lancerMondeDepuisCarte(monde);
     }
 

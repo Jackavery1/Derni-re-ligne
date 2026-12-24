@@ -1,3 +1,4 @@
+import { LOCALE, t } from '../i18n/langue.js';
 export const DEMI_LARGEUR = 5;
 export const COLONNES_J1 = [0, 1, 2, 3, 4];
 export const COLONNES_J2 = [5, 6, 7, 8, 9];
@@ -42,14 +43,14 @@ export function coop_rafraichirStats() {
     const elSynchroHud = document.getElementById('coop-synchro-hud');
     const elScoreBandeau = document.getElementById('coop-bandeau-score');
     const elNiveauBandeau = document.getElementById('coop-bandeau-niveau');
-    if (elScore) elScore.textContent = coop.score.toLocaleString('fr-FR');
-    if (elScoreBandeau) elScoreBandeau.textContent = coop.score.toLocaleString('fr-FR');
-    if (elNiveauBandeau) elNiveauBandeau.textContent = `NIV. ${coop.niveau}`;
+    if (elScore) elScore.textContent = coop.score.toLocaleString(LOCALE);
+    if (elScoreBandeau) elScoreBandeau.textContent = coop.score.toLocaleString(LOCALE);
+    if (elNiveauBandeau) elNiveauBandeau.textContent = t('NIV. {0}', coop.niveau);
     if (elLignes) elLignes.textContent = String(coop.lignes);
     if (elNiveau) elNiveau.textContent = String(coop.niveau);
     const j1Attente = coop.lignesEnAttenteJ1 >= 0;
     const j2Attente = coop.lignesEnAttenteJ2 >= 0;
-    if (elAttenteJ1) elAttenteJ1.textContent = j1Attente ? 'EN ATTENTE' : '—';
-    if (elAttenteJ2) elAttenteJ2.textContent = j2Attente ? 'EN ATTENTE' : '—';
+    if (elAttenteJ1) elAttenteJ1.textContent = j1Attente ? t('EN ATTENTE') : '—';
+    if (elAttenteJ2) elAttenteJ2.textContent = j2Attente ? t('EN ATTENTE') : '—';
     if (elSynchroHud) elSynchroHud.classList.toggle('element-masque', !j1Attente && !j2Attente);
 }

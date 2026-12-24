@@ -1,4 +1,5 @@
 /** Orchestration du rendu Canvas du plateau de jeu (fond, blocs, pièces, particules). */
+import { t } from '../i18n/langue.js';
 import { hauteurCss, largeurCss } from '../logique/canvas-net.js';
 import { CONFIG } from '../config/config-jeu.js';
 import { meteo } from '../logique/meteo.js';
@@ -98,7 +99,9 @@ export function rendreFrameJeu() {
         obtenirCtx().restore();
     } catch (err) {
         logger.error('Erreur rendu plateau:', err);
-        afficherErreurUtilisateur('Erreur d’affichage du jeu. Rechargez la page (Ctrl+Shift+R).');
+        afficherErreurUtilisateur(
+            t('Erreur d’affichage du jeu. Rechargez la page (Ctrl+Shift+R).')
+        );
     }
 }
 

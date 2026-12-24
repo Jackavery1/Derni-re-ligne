@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import { exporterProgressionB10, importerProgressionB10 } from '../io/progression.js';
 import { lierBouton } from './ui-lier-bouton.js';
 
@@ -19,17 +20,21 @@ async function traiterImportFichier(fichier) {
         const payload = JSON.parse(texte);
         const resultat = importerProgressionB10(payload);
         if (!resultat.ok) {
-            window.alert(resultat.erreur ?? 'Import impossible');
+            window.alert(resultat.erreur ?? t('Import impossible'));
             return;
         }
         const { chargerProfilDernier, afficherProfil } = await import('./profil-jeu.js');
         chargerProfilDernier();
         afficherProfil();
         window.alert(
-            `Import réussi : ${resultat.importes} nouvelle(s) entrée(s), ${resultat.fusionnes} fusion(s).`
+            t(
+                'Import réussi : {0} nouvelle(s) entrée(s), {1} fusion(s).',
+                resultat.importes,
+                resultat.fusionnes
+            )
         );
     } catch {
-        window.alert('Fichier de sauvegarde invalide.');
+        window.alert(t('Fichier de sauvegarde invalide.'));
     }
 }
 

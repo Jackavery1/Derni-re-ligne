@@ -1,11 +1,12 @@
+import { t } from '../i18n/langue.js';
 /** Configurations des comportements « vivant » par biome. */
 export const COMPORTEMENTS_VIVANT = {
     classique: null,
 
     lave: {
-        nom: 'CONVECTION',
+        nom: t('CONVECTION'),
         icone: '🔥',
-        description: "Les blocs anciens s'embrasent et disparaissent",
+        description: t("Les blocs anciens s'embrasent et disparaissent"),
         couleurAlerte: '#ff4500',
         intervalle: 22000,
         delaiMinimum: 30000,
@@ -14,9 +15,9 @@ export const COMPORTEMENTS_VIVANT = {
     },
 
     ocean: {
-        nom: 'COURANT MARIN',
+        nom: t('COURANT MARIN'),
         icone: '🌊',
-        description: "Un courant déplace tous les blocs d'une case",
+        description: t("Un courant déplace tous les blocs d'une case"),
         couleurAlerte: '#00cfff',
         intervalle: 18000,
         delaiMinimum: 25000,
@@ -24,9 +25,9 @@ export const COMPORTEMENTS_VIVANT = {
     },
 
     foret: {
-        nom: 'CROISSANCE',
+        nom: t('CROISSANCE'),
         icone: '🌿',
-        description: 'Les blocs anciens font pousser de nouvelles cellules',
+        description: t('Les blocs anciens font pousser de nouvelles cellules'),
         couleurAlerte: '#00cc44',
         intervalle: 15500,
         delaiMinimum: 22000,
@@ -35,9 +36,9 @@ export const COMPORTEMENTS_VIVANT = {
     },
 
     glace: {
-        nom: 'GIVRE',
+        nom: t('GIVRE'),
         icone: '❄️',
-        description: 'Le givre remplit partiellement des rangées vides',
+        description: t('Le givre remplit partiellement des rangées vides'),
         couleurAlerte: '#aaeeff',
         intervalle: 24000,
         delaiMinimum: 32000,
@@ -45,9 +46,9 @@ export const COMPORTEMENTS_VIVANT = {
     },
 
     desert: {
-        nom: 'ENSABLEMENT',
+        nom: t('ENSABLEMENT'),
         icone: '⌛',
-        description: 'Le sable comble les trous les plus profonds',
+        description: t('Le sable comble les trous les plus profonds'),
         couleurAlerte: '#ffbb44',
         intervalle: 17000,
         delaiMinimum: 22000,
@@ -55,9 +56,9 @@ export const COMPORTEMENTS_VIVANT = {
     },
 
     cyber: {
-        nom: 'CORRUPTION',
+        nom: t('CORRUPTION'),
         icone: '⚠',
-        description: 'Le virus efface des blocs au hasard',
+        description: t('Le virus efface des blocs au hasard'),
         couleurAlerte: '#ff00ff',
         intervalle: 18500,
         delaiMinimum: 24000,
@@ -65,9 +66,9 @@ export const COMPORTEMENTS_VIVANT = {
     },
 
     fuochi: {
-        nom: 'EXPLOSION SPONTANÉE',
+        nom: t('EXPLOSION SPONTANÉE'),
         icone: '💥',
-        description: 'Une zone du plateau explose sans prévenir',
+        description: t('Une zone du plateau explose sans prévenir'),
         couleurAlerte: '#ffe600',
         intervalle: 28000,
         delaiMinimum: 38000,
@@ -75,9 +76,9 @@ export const COMPORTEMENTS_VIVANT = {
     },
 
     cosmos: {
-        nom: 'ANTIGRAVITÉ',
+        nom: t('ANTIGRAVITÉ'),
         icone: '🌌',
-        description: "Les blocs flottants montent d'une case",
+        description: t("Les blocs flottants montent d'une case"),
         couleurAlerte: '#7700ff',
         intervalle: 20000,
         delaiMinimum: 28000,

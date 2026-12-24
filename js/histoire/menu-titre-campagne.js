@@ -1,4 +1,5 @@
-﻿import { chargerEtatHistoire } from '../io/progression-histoire.js';
+﻿import { t } from '../i18n/langue.js';
+import { chargerEtatHistoire } from '../io/progression-histoire.js';
 import { lireStockage } from '../io/progression-stockage.js';
 import { SEQUENCE_HISTOIRE } from '../histoire/histoire-donnees-exports.js';
 import { demanderConfirmationDialog } from '../ui/dialog-confirmation.js';
@@ -42,7 +43,7 @@ export function obtenirResumeCampagne() {
     const nbMondes = etat.mondesCompletes?.length ?? 0;
 
     if (etat.finObtenue) {
-        return 'Campagne terminée, tous les mondes sont ouverts';
+        return t('Campagne terminée, tous les mondes sont ouverts');
     }
 
     const mondeCourant = SEQUENCE_HISTOIRE.find(
@@ -50,10 +51,15 @@ export function obtenirResumeCampagne() {
     );
     if (mondeCourant && (nbMondes > 0 || introHistoireDejaVue())) {
         const total = SEQUENCE_HISTOIRE.filter((m) => !m.estCache).length;
-        return `Monde ${mondeCourant.ordreGlobal} sur ${total}\u00a0: ${mondeCourant.nomAffiche}`;
+        return t(
+            'Monde {0} sur {1} : {2}',
+            mondeCourant.ordreGlobal,
+            total,
+            mondeCourant.nomAffiche
+        );
     }
 
-    return 'La Fragmentation';
+    return t('La Fragmentation');
 }
 
 export function mettreAJourMenuCampagneTitre() {
@@ -89,6 +95,6 @@ export function demanderConfirmationNouvellePartie() {
         dialogId: 'dialog-nouvelle-partie',
         btnOuiId: 'btn-confirm-nouvelle-partie',
         btnNonId: 'btn-annuler-nouvelle-partie',
-        fallbackMessage: 'Recommencer toute la campagne ? La progression actuelle sera effacée.',
+        fallbackMessage: t('Recommencer toute la campagne ? La progression actuelle sera effacée.'),
     });
 }

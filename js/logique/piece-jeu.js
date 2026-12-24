@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import { CONFIG, TETROMINOS } from '../config/config-jeu.js';
 import { BIOMES } from '../config/biomes.js';
 import { RELIQUES } from '../config/contenu-jeu.js';
@@ -115,7 +116,7 @@ export function mettreAJourIndicateurRelique() {
             indic.style.color = 'var(--texte-dim)';
             if (iconeEl) iconeEl.textContent = '◇ ';
             if (nomEl) {
-                nomEl.textContent = `Relique dans ${restant} pièce${restant > 1 ? 's' : ''}`;
+                nomEl.textContent = t('Relique dans {0} pièce{1}', restant, restant > 1 ? 's' : '');
             }
             return;
         }

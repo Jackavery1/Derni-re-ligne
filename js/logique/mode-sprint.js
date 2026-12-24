@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import { etat } from '../etat/store-jeu.js';
 import { obtenirBouton, obtenirElement } from './dom-utils.js';
 import { INFOBULLES_MODES_JEU } from '../config/contenu-jeu.js';
@@ -44,13 +45,13 @@ export function mettreAJourToggleSprint() {
         btn?.classList.add('actif');
         if (label) label.textContent = 'SPRINT';
         if (desc) desc.textContent = INFOBULLES_MODES_JEU.sprint?.desc ?? '';
-        btn?.setAttribute('aria-label', 'Sprint : mode choisi. Appuyer pour passer en Sans fin');
+        btn?.setAttribute('aria-label', t('Sprint : mode choisi. Appuyer pour passer en Sans fin'));
         if (coopBtn) coopBtn.disabled = true;
     } else {
         btn?.classList.remove('actif');
-        if (label) label.textContent = 'SANS FIN';
+        if (label) label.textContent = t('SANS FIN');
         if (desc) desc.textContent = INFOBULLES_MODES_JEU.sansFin?.desc ?? '';
-        btn?.setAttribute('aria-label', 'Sans fin : mode choisi. Appuyer pour passer en Sprint');
+        btn?.setAttribute('aria-label', t('Sans fin : mode choisi. Appuyer pour passer en Sprint'));
         if (coopBtn && !coopActif) coopBtn.disabled = false;
     }
 }

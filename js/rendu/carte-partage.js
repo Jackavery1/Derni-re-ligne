@@ -1,4 +1,5 @@
 /** Image de fin de partie à partager : ROBO, les chiffres et l'avis du Terminal. */
+import { t } from '../i18n/langue.js';
 import { dessinerRobo } from './rendu-robo.js';
 import { rectArrondiPortrait } from './portraits-cutscene-utils.js';
 
@@ -86,9 +87,9 @@ function _dessinerLigne(ctx, victoire) {
 
 function _dessinerChiffres(ctx, donnees) {
     const cases = [
-        ['SCORE', donnees.score, '#ffe600'],
-        ['LIGNES', donnees.lignes, '#00f5ff'],
-        ['TEMPS', donnees.temps, '#00ff88'],
+        [t('SCORE'), donnees.score, '#ffe600'],
+        [t('LIGNES'), donnees.lignes, '#00f5ff'],
+        [t('TEMPS'), donnees.temps, '#00ff88'],
     ];
     cases.forEach(([libelle, valeur, couleur], i) => {
         const x = 220 + i * 320;
@@ -111,7 +112,7 @@ function _dessinerAvisTerminal(ctx, phrase) {
     ctx.textAlign = 'left';
     ctx.fillStyle = '#3dff86';
     ctx.font = '700 28px Orbitron, sans-serif';
-    ctx.fillText('LE TERMINAL', 116, 1132);
+    ctx.fillText(t('LE TERMINAL'), 116, 1132);
     ctx.font = '600 42px Rajdhani, sans-serif';
     couperEnLignes(ctx, phrase, LARGEUR_CARTE - 232).forEach((ligne, i) =>
         ctx.fillText(ligne, 116, 1188 + i * 50)
@@ -143,7 +144,11 @@ export function dessinerCartePartage(ctx, donnees) {
     }
 
     ctx.textAlign = 'center';
-    const titre = donnees.record ? 'NOUVEAU RECORD' : donnees.victoire ? 'VICTOIRE' : 'PRESQUE !';
+    const titre = donnees.record
+        ? t('NOUVEAU RECORD')
+        : donnees.victoire
+          ? t('VICTOIRE')
+          : t('PRESQUE !');
     ctx.fillStyle = donnees.record ? '#ffe600' : donnees.victoire ? '#00ff88' : '#ff5a98';
     ctx.font = '700 56px Orbitron, sans-serif';
     ctx.fillText(titre, 730, 500, 540);

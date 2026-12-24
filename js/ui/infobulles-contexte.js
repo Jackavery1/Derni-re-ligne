@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import { BIOMES } from '../config/biomes.js';
 import { RELIQUES } from '../config/contenu-jeu.js';
 import { INFOBULLES_MODES_JEU } from '../config/contenu-jeu.js';
@@ -104,9 +105,10 @@ export function proposerInfobulleVivant(biomeId, config) {
     marquerVu(biomeId, 'vivant');
     const biome = BIOMES[biomeId]?.nom ?? biomeId.toUpperCase();
     afficherInfobulle({
-        titre: `${config.icone ?? '⚡'} ${config.nom ?? 'PLATEAU VIVANT'} — ${biome}`,
+        titre: `${config.icone ?? '⚡'} ${config.nom ?? t('PLATEAU VIVANT')} — ${biome}`,
         texte:
-            config.description ?? 'Ce monde est vivant : une alerte prévient avant chaque effet.',
+            config.description ??
+            t('Ce monde est vivant : une alerte prévient avant chaque effet.'),
     });
 }
 
@@ -119,10 +121,10 @@ export function proposerInfobulleMeteo(biomeId, evenement) {
     marquerVu(biomeId, 'meteo');
     const biome = BIOMES[biomeId]?.nom ?? biomeId.toUpperCase();
     afficherInfobulle({
-        titre: `${evenement.icone ?? '🌦'} ${evenement.nom ?? 'MÉTÉO'} — ${biome}`,
+        titre: `${evenement.icone ?? '🌦'} ${evenement.nom ?? t('MÉTÉO')} — ${biome}`,
         texte:
             evenement.description ??
-            'La météo modifie temporairement les règles : adaptez votre stratégie.',
+            t('La météo modifie temporairement les règles : adaptez votre stratégie.'),
     });
 }
 
@@ -134,10 +136,10 @@ export function proposerInfobulleRelique(biomeId, relique) {
     const data = relique ?? RELIQUES[biomeId];
     if (!data) return;
     afficherInfobulle({
-        titre: `${data.icone ?? '✦'} ${data.nom ?? 'RELIQUE'} — ${biome}`,
+        titre: `${data.icone ?? '✦'} ${data.nom ?? t('RELIQUE')} — ${biome}`,
         texte:
             data.description ??
-            'Une pièce spéciale, propre à ce monde. Il en tombe une toutes les 15 à 20 pièces.',
+            t('Une pièce spéciale, propre à ce monde. Il en tombe une toutes les 15 à 20 pièces.'),
     });
 }
 
@@ -170,10 +172,10 @@ export function proposerInfobulleOracleCoopExclusif() {
     if (!wrapOracle?.classList.contains('mode-debloque')) return;
     if (
         !afficherInfobulle({
-            titre: 'ORACLE ET COOP',
+            titre: t('ORACLE ET COOP'),
             texte:
-                "L'Oracle (solo) et le mode Coop ne peuvent pas être actifs en même temps. " +
-                'Choisissez l’un des deux avant de lancer la partie.',
+                t("L'Oracle (solo) et le mode Coop ne peuvent pas être actifs en même temps. ") +
+                t('Choisissez l’un des deux avant de lancer la partie.'),
         })
     ) {
         return;

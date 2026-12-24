@@ -6,6 +6,7 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 
 | Version    | Date       | En bref                                                                                                  |
 | ---------- | ---------- | -------------------------------------------------------------------------------------------------------- |
+| **2.13.0** | 2026-12-24 | Version anglaise complète, choisie toute seule selon le navigateur ou dans les options                   |
 | **2.12.0** | 2026-12-23 | Plateau net, noms des mondes lisibles, profil vide allégé, options en français, fin de partie en paysage |
 | **2.11.0** | 2026-12-23 | Carte et choix des mondes nets et plus fluides sur téléphone, corrections pour Safari, captures du jeu   |
 | **2.10.0** | 2026-12-23 | Architecte entièrement réalisable, Défi du jour gagnable, Codex réécrit, bandeau Coop, textes lisibles   |
@@ -57,6 +58,15 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 | **2.0.0**  | 2026-06-04 | Jeu complet : 7-bag, SRS, hold, FX, Web Audio                                                            |
 
 ---
+
+## [2.13.0] — 2026-12-24
+
+- **Version anglaise** : menus, histoire, Codex, tutoriels et page de confidentialité, soit environ 2 300 textes. Les blagues sont adaptées, pas traduites mot à mot. Le jeu suit la langue du navigateur ; un bouton dans les options passe d'une langue à l'autre sans toucher à la progression.
+- **Hors connexion** : l'anglais n'est téléchargé que par les joueurs qui l'utilisent, puis marche sans réseau.
+- **Son** : une note très courte jouée au tout premier instant pouvait provoquer une erreur.
+- **Carte** : l'état des mondes lu par les lecteurs d'écran retrouve ses accents.
+
+Les textes anglais sont dans `data/langues/en/`, avec le texte français pour clé. `tests/langue.test.mjs` signale tout texte français ajouté sans traduction.
 
 ## [2.12.0] — 2026-12-23
 

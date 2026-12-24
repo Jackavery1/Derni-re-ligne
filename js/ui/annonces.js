@@ -1,8 +1,9 @@
+import { t } from '../i18n/langue.js';
 import { etat } from '../etat/store-jeu.js';
 
 const NOMS_PIECES = {
-    I: 'barre',
-    O: 'carrée',
+    I: t('barre'),
+    O: t('carrée'),
     T: 'T',
     S: 'S',
     Z: 'Z',
@@ -22,10 +23,10 @@ export function annoncerPieceActive(piece) {
     const colonne = typeof piece.x === 'number' ? piece.x + 1 : null;
     const ligne = typeof piece.y === 'number' ? piece.y + 1 : null;
     if (colonne !== null && ligne !== null) {
-        annoncer(`Pièce ${nom}, colonne ${colonne}, ligne ${ligne}`);
+        annoncer(t('Pièce {0}, colonne {1}, ligne {2}', nom, colonne, ligne));
         return;
     }
-    annoncer(`Nouvelle pièce ${nom}`);
+    annoncer(t('Nouvelle pièce {0}', nom));
 }
 
 export function annoncerPieceCourante() {

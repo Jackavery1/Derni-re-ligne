@@ -1,4 +1,5 @@
-﻿import { AudioMoteur } from '../audio/audio.js';
+﻿import { LOCALE, t } from '../i18n/langue.js';
+import { AudioMoteur } from '../audio/audio.js';
 import { ECRANS, etat, definirEcranActuel } from '../etat/store-jeu.js';
 import { FRAGMENTS_REQUIS_PAR_ECRAN } from './ecrans-config.js';
 import { assurerFragmentsEcran } from './charger-ecrans.js';
@@ -214,14 +215,14 @@ async function _afficherEcranAvecFragments(idEcran) {
         const elS = document.getElementById('pause-score');
         const elL = document.getElementById('pause-lignes');
         const elN = document.getElementById('pause-niveau');
-        if (elS) elS.textContent = etat.score.toLocaleString('fr-FR');
+        if (elS) elS.textContent = etat.score.toLocaleString(LOCALE);
         if (elL) elL.textContent = String(etat.lignes);
         if (elN) elN.textContent = String(etat.niveau);
         // Restaure les libelles solo (le mode Architecte les remplace par les siens).
         const labelLignes = document.querySelector('#ecran-pause [data-label="lignes"]');
-        if (labelLignes) labelLignes.textContent = 'LIGNES';
+        if (labelLignes) labelLignes.textContent = t('LIGNES');
         const labelNiveau = document.querySelector('#ecran-pause [data-label="niveau"]');
-        if (labelNiveau) labelNiveau.textContent = 'NIVEAU';
+        if (labelNiveau) labelNiveau.textContent = t('NIVEAU');
         document
             .getElementById('btn-pause-carte')
             ?.classList.toggle('element-masque', !modeHistoireEnCours() || modeArchiActif());

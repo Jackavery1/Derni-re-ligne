@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import { lireStockage, ecrireStockage } from '../io/progression.js';
 import { activerFocusTrap } from './focus-trap.js';
 import {
@@ -54,7 +55,7 @@ function remplirContenu(contenu, avecControles = false) {
             blocControles.classList.remove('element-masque');
             const intro = document.createElement('p');
             intro.className = 'tutoriel-controles-intro';
-            intro.textContent = 'CONTRÔLES';
+            intro.textContent = t('CONTRÔLES');
             blocControles.appendChild(intro);
 
             const dl = document.createElement('dl');
@@ -71,8 +72,9 @@ function remplirContenu(contenu, avecControles = false) {
 
             const mobile = document.createElement('p');
             mobile.className = 'tutoriel-controles-mobile';
-            mobile.textContent =
-                'Au doigt : des boutons entourent le plateau. Vous pouvez aussi glisser sur le plateau pour déplacer, toucher pour tourner, et lancer vers le haut pour lâcher.';
+            mobile.textContent = t(
+                'Au doigt : des boutons entourent le plateau. Vous pouvez aussi glisser sur le plateau pour déplacer, toucher pour tourner, et lancer vers le haut pour lâcher.'
+            );
             blocControles.appendChild(mobile);
         } else {
             blocControles.classList.add('element-masque');
@@ -141,7 +143,7 @@ function afficherSlide(slides, index) {
 
     const btnFermer = document.getElementById('btn-tutoriel-fermer');
     if (btnFermer) {
-        btnFermer.textContent = index < slides.length - 1 ? 'SUIVANT' : 'COMPRIS — JOUER';
+        btnFermer.textContent = index < slides.length - 1 ? t('SUIVANT') : t('COMPRIS — JOUER');
     }
 }
 
@@ -253,7 +255,7 @@ export function afficherTutorielContextuel(contexte, onFerme = null) {
 
     const btnFermer = document.getElementById('btn-tutoriel-fermer');
     if (btnFermer) {
-        btnFermer.textContent = 'COMPRIS';
+        btnFermer.textContent = t('COMPRIS');
         btnFermer.onclick = fermerContextuel;
     }
 }

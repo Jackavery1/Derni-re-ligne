@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import { CONFIG } from '../config/config-jeu.js';
 import { etat } from '../etat/store-jeu.js';
 import { obtenirForme } from '../logique/piece-jeu.js';
@@ -159,15 +160,15 @@ export function calculerProfilStyle(donnees, lignesPartie) {
 }
 
 const NOTES_VERA = {
-    agressivite: 'Il fonce. Comme si chaque ligne était la dernière. — V.',
-    precision: "Pas un geste de trop. Je n'ai jamais vu ça. — V.",
-    equilibre: "Il apprend l'équilibre. Plus vite que moi. — V.",
-    endurance: "Il ne s'arrête pas. Je me demande s'il sait pourquoi. — V.",
-    creativite: 'Il joue comme on invente. — V.',
-    vitesse: 'Chaque pièce, une décision instantanée. — V.',
+    agressivite: t('Il fonce. Comme si chaque ligne était la dernière. — V.'),
+    precision: t("Pas un geste de trop. Je n'ai jamais vu ça. — V."),
+    equilibre: t("Il apprend l'équilibre. Plus vite que moi. — V."),
+    endurance: t("Il ne s'arrête pas. Je me demande s'il sait pourquoi. — V."),
+    creativite: t('Il joue comme on invente. — V.'),
+    vitesse: t('Chaque pièce, une décision instantanée. — V.'),
 };
 
-const NOTE_VERA_DEFAUT = "La Trame m'observe à travers lui. — V.";
+const NOTE_VERA_DEFAUT = t("La Trame m'observe à travers lui. — V.");
 
 /**
  * @param {NonNullable<ReturnType<typeof calculerProfilStyle>>} profil
@@ -198,15 +199,15 @@ export function obtenirNoteVera(profil) {
 }
 
 export function genererTitreStyle(profil) {
-    if (!profil) return 'JOUEUR MYSTÉRIEUX';
+    if (!profil) return t('JOUEUR MYSTÉRIEUX');
 
     const axes = [
-        { val: profil.vitesse, titres: ['ÉCLAIR', 'FULGURANT', 'RAPIDE'] },
-        { val: profil.precision, titres: ['ARCHITECTE', 'CHIRURGIEN', 'PRÉCIS'] },
-        { val: profil.agressivite, titres: ['AGRESSIF', 'BRUTAL', 'FRÉNÉTIQUE'] },
-        { val: profil.endurance, titres: ['MARATHONIEN', 'TENACE', 'SOLIDE'] },
-        { val: profil.creativite, titres: ['CRÉATIF', 'ARTISTE', 'INVENTIF'] },
-        { val: profil.equilibre, titres: ['ZEN', 'ÉQUILIBRÉ', 'MAÎTRE'] },
+        { val: profil.vitesse, titres: [t('ÉCLAIR'), t('FULGURANT'), t('RAPIDE')] },
+        { val: profil.precision, titres: [t('ARCHITECTE'), t('CHIRURGIEN'), t('PRÉCIS')] },
+        { val: profil.agressivite, titres: [t('AGRESSIF'), t('BRUTAL'), t('FRÉNÉTIQUE')] },
+        { val: profil.endurance, titres: [t('MARATHONIEN'), t('TENACE'), t('SOLIDE')] },
+        { val: profil.creativite, titres: [t('CRÉATIF'), t('ARTISTE'), t('INVENTIF')] },
+        { val: profil.equilibre, titres: [t('ZEN'), t('ÉQUILIBRÉ'), t('MAÎTRE')] },
     ].sort((a, b) => b.val - a.val);
 
     const dominant = axes[0];

@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import { obtenirBouton, obtenirElement } from './dom-utils.js';
 
 /** Preference sur l'ecran selection (avant lancement). */
@@ -12,11 +13,11 @@ export function appliquerUiPreferenceCoop(actif) {
 
     if (actif) {
         btn?.classList.add('actif');
-        if (label) label.textContent = 'COOP : OUI';
+        if (label) label.textContent = t('COOP : OUI');
         if (oracleBtn) oracleBtn.disabled = true;
     } else {
         btn?.classList.remove('actif');
-        if (label) label.textContent = 'COOP : NON';
+        if (label) label.textContent = t('COOP : NON');
         if (oracleBtn) oracleBtn.disabled = false;
     }
 }

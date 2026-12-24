@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import {
     obtenirEtatHistoire,
     obtenirProchainMondeCarte,
@@ -12,21 +13,21 @@ function mettreAJourBoutonJouerSuivant() {
     const monde = obtenirProchainMondeCarte();
     btn.classList.toggle('element-masque', !monde);
     if (!monde) return;
-    btn.textContent = `▶ JOUER : ${monde.nomAffiche}`;
+    btn.textContent = t('▶ JOUER : {0}', monde.nomAffiche);
 }
 
 export function mettreAJourEnteteHistoire() {
     mettreAJourBoutonJouerSuivant();
     const elMode = document.getElementById('histoire-prog-difficulte');
-    if (elMode) elMode.textContent = `MODE ${modeDifficulte().nom}`;
+    if (elMode) elMode.textContent = t('MODE {0}', modeDifficulte().nom);
     const prog = obtenirProgressionGlobale();
     const elMondes = document.getElementById('histoire-prog-mondes');
     const elJournaux = document.getElementById('histoire-prog-journaux');
     const elTrame = document.getElementById('histoire-prog-trame');
     const btnTrame = document.getElementById('btn-histoire-trame');
-    if (elMondes) elMondes.textContent = `${prog.nbCompletes}/${prog.nbTotal} MONDES`;
+    if (elMondes) elMondes.textContent = t('{0}/{1} MONDES', prog.nbCompletes, prog.nbTotal);
     if (elJournaux) {
-        elJournaux.textContent = `${prog.nbJournaux}/${prog.nbJournauxTotal} TRANSMISSIONS`;
+        elJournaux.textContent = t('{0}/{1} TRANSMISSIONS', prog.nbJournaux, prog.nbJournauxTotal);
     }
 
     const etatHist = obtenirEtatHistoire();
@@ -43,7 +44,7 @@ export function mettreAJourEnteteHistoire() {
                 'histoire-prog-trame--en-cours',
                 resumeTrame.validees < resumeTrame.total
             );
-            elTrame.textContent = `TRAME ${resumeTrame.validees}/${resumeTrame.total}`;
+            elTrame.textContent = t('TRAME {0}/{1}', resumeTrame.validees, resumeTrame.total);
             const detail = resumeTrame.details
                 .map((d) => `${d.ok ? '✓' : '○'} ${d.libelle}`)
                 .join(' · ');

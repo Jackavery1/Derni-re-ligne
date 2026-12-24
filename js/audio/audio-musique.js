@@ -59,7 +59,7 @@ export function creerMethodesMusique({ calculerTempoActuel, noteVersFreq, obteni
             env.gain.setValueAtTime(0, t);
             env.gain.linearRampToValueAtTime(volume, t + adsr.a);
             env.gain.linearRampToValueAtTime(volume * adsr.s, t + adsr.a + adsr.d);
-            env.gain.setValueAtTime(volume * adsr.s, t + dur - adsr.r);
+            env.gain.setValueAtTime(volume * adsr.s, Math.max(t, t + dur - adsr.r));
             env.gain.linearRampToValueAtTime(0, t + dur);
 
             noeudSource.connect(env);
@@ -101,7 +101,7 @@ export function creerMethodesMusique({ calculerTempoActuel, noteVersFreq, obteni
             env.gain.setValueAtTime(0, t);
             env.gain.linearRampToValueAtTime(volume, t + 0.01);
             env.gain.linearRampToValueAtTime(volume * 0.6, t + 0.08);
-            env.gain.setValueAtTime(volume * 0.6, t + dur - 0.1);
+            env.gain.setValueAtTime(volume * 0.6, Math.max(t, t + dur - 0.1));
             env.gain.linearRampToValueAtTime(0, t + dur);
 
             filtre.connect(env);

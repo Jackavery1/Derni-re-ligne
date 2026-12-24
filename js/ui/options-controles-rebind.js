@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import {
     ACTIONS_TOUCHES,
     LIBELLES_ACTIONS,
@@ -30,7 +31,7 @@ function rafraichirPanneauControles() {
         btn.dataset.action = action;
         btn.textContent =
             actionEnAttente === action
-                ? 'Appuyez sur une touche…'
+                ? t('Appuyez sur une touche…')
                 : formaterCodeTouche(touches[action]);
         btn.setAttribute('aria-pressed', actionEnAttente === action ? 'true' : 'false');
         btn.addEventListener('click', () => {

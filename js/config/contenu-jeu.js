@@ -1,3 +1,4 @@
+import { traduireDonnees } from '../i18n/langue.js';
 export const RELIQUES = {};
 export const METEO_BIOMES = {};
 export const INFOBULLES_MODES_JEU = {};
@@ -18,6 +19,7 @@ export async function chargerContenuJeu() {
             if (!reponse.ok) throw new Error(`contenu-jeu.json : ${reponse.status}`);
             return reponse.json();
         })
+        .then(traduireDonnees)
         .then((donnees) => {
             Object.assign(RELIQUES, donnees.RELIQUES ?? {});
             Object.assign(METEO_BIOMES, donnees.METEO_BIOMES ?? {});

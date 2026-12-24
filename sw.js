@@ -1,5 +1,5 @@
 // Versions du cache — bumper VERSION_SHELL a chaque livraison ; VERSION_MEDIAS si le format medias change.
-const VERSION_SHELL = 'dl-shell-v88';
+const VERSION_SHELL = 'dl-shell-v89';
 const VERSION_MEDIAS = 'dl-medias-v9';
 
 /** Precache install : splash, CSS cutscenes (+ partials DEV), scènes prologue (parcours early). */
@@ -197,6 +197,18 @@ async function precacherUrlsMedias(urls) {
     );
 }
 
+const DICTIONNAIRES_ANGLAIS = ['interface', 'codex', 'histoire'].map(
+    (nom) => `./data/langues/en/${nom}.json`
+);
+
+/** Hors installation : un joueur français n'a pas à télécharger l'anglais. */
+async function precacherAnglais() {
+    const cache = await caches.open(VERSION_SHELL);
+    const presents = await Promise.all(DICTIONNAIRES_ANGLAIS.map((url) => cache.match(url)));
+    if (presents.every(Boolean)) return;
+    await cache.addAll(DICTIONNAIRES_ANGLAIS).catch(() => undefined);
+}
+
 self.addEventListener('install', (evenement) => {
     evenement.waitUntil(
         Promise.all([
@@ -225,6 +237,7 @@ self.addEventListener('message', (evenement) => {
     if (evenement.data?.type === 'PRECACHE_SCENES_ARRIERE_PLAN') {
         evenement.waitUntil(precacherUrlsMedias(SCENES_CUTSCENE_ARRIERE_PLAN));
     }
+    if (evenement.data?.type === 'PRECACHE_ANGLAIS') evenement.waitUntil(precacherAnglais());
 });
 
 self.addEventListener('fetch', (evenement) => {

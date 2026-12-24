@@ -1,4 +1,5 @@
-﻿import { chargerEcrans } from './ui/charger-ecrans.js';
+﻿import { t, traduireDom } from './i18n/langue.js';
+import { chargerEcrans } from './ui/charger-ecrans.js';
 import { chargerBiomesJeu } from './config/biomes.js';
 import { chargerContenuJeu } from './config/contenu-jeu.js';
 import { chargerHistoireDonneesMetier } from './histoire/histoire-donnees-exports.js';
@@ -24,40 +25,41 @@ if (window.top !== window.self) {
 
 window.addEventListener('error', (ev) => {
     logger.error(ev.message, ev.filename, ev.lineno);
-    afficherErreurUtilisateur('Erreur JavaScript. Rechargez la page (F5 ou Ctrl+Shift+R).');
+    afficherErreurUtilisateur(t('Erreur JavaScript. Rechargez la page (F5 ou Ctrl+Shift+R).'));
 });
 
 window.addEventListener('unhandledrejection', (ev) => {
     logger.error('Promesse rejetée :', ev.reason);
-    afficherErreurUtilisateur('Erreur de chargement asynchrone. Rechargez la page.');
+    afficherErreurUtilisateur(t('Erreur de chargement asynchrone. Rechargez la page.'));
 });
 
 async function demarrer() {
     if (await libererSwEnDevLocal()) return;
 
     definirProgressionChargement(0.08);
-    definirMessageChargement('Préparation…');
+    definirMessageChargement(t('Préparation…'));
 
     document.body?.classList.toggle(
         'contraste-eleve',
         lireStockage('derniereLigne_contraste', 'false') === 'true'
     );
     try {
-        definirMessageChargement('Chargement des écrans…');
+        definirMessageChargement(t('Chargement des écrans…'));
         definirProgressionChargement(0.25);
         prefetchIconesPixel();
+        traduireDom(document.body);
         await chargerEcrans();
     } catch (err) {
         logger.error('Échec chargement écrans :', err);
         masquerEcranChargement();
         afficherErreurUtilisateur(
-            'Impossible de charger les écrans du jeu. Vérifiez votre connexion et rechargez.'
+            t('Impossible de charger les écrans du jeu. Vérifiez votre connexion et rechargez.')
         );
         return;
     }
 
     try {
-        definirMessageChargement('Chargement des mondes…');
+        definirMessageChargement(t('Chargement des mondes…'));
         definirProgressionChargement(0.55);
         const prefetchNavigation = precchargerNavigation();
         await Promise.all([
@@ -80,7 +82,9 @@ async function demarrer() {
         logger.error('Échec initialisation moteur:', err);
         masquerEcranChargement();
         afficherErreurUtilisateur(
-            "Impossible d'initialiser le jeu. Rechargez la page ou videz le cache (Ctrl+Shift+R)."
+            t(
+                "Impossible d'initialiser le jeu. Rechargez la page ou videz le cache (Ctrl+Shift+R)."
+            )
         );
     }
 }

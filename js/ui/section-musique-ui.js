@@ -1,20 +1,21 @@
 /** Affichage de la section musicale en cours : liseré du plateau, jauge et annonces. */
+import { t } from '../i18n/langue.js';
 import { ecouter } from '../etat/bus-jeu.js';
 import { afficherNotificationNiveau } from './ui-notifications.js';
 
 const LIBELLES = {
     intro: 'INTRO',
-    couplet: 'COUPLET',
-    montee: 'ÇA MONTE',
-    refrain: 'SURTENSION · POINTS ×2',
-    pont: 'ACCALMIE',
+    couplet: t('COUPLET'),
+    montee: t('ÇA MONTE'),
+    refrain: t('SURTENSION · POINTS ×2'),
+    pont: t('ACCALMIE'),
 };
 
 let _branche = false;
 let _dernierPourcent = -1;
 
 function _texteMenace(menace) {
-    return `INTERFÉRENCE : EFFACEZ ${menace} LIGNE${menace > 1 ? 'S' : ''}`;
+    return t('INTERFÉRENCE : EFFACEZ {0} LIGNE{1}', menace, menace > 1 ? 'S' : '');
 }
 
 function _afficherLibelle(section, menace) {
@@ -37,8 +38,8 @@ function _surSection({ section, menace = 0, interferences = 0 }) {
     if (section === 'refrain') {
         afficherNotificationNiveau(
             interferences > 0
-                ? `SURTENSION ! +${interferences} RANGÉE${interferences > 1 ? 'S' : ''}`
-                : 'SURTENSION !'
+                ? t('SURTENSION ! +{0} RANGÉE{1}', interferences, interferences > 1 ? 'S' : '')
+                : t('SURTENSION !')
         );
     }
 }
@@ -49,7 +50,7 @@ function _surMenace({ menace }) {
         return;
     }
     const el = document.getElementById('section-musique-libelle');
-    if (el) el.textContent = 'INTERFÉRENCE BLOQUÉE !';
+    if (el) el.textContent = t('INTERFÉRENCE BLOQUÉE !');
 }
 
 function _surProgression({ progression }) {

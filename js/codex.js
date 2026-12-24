@@ -1,4 +1,5 @@
-﻿import { statsGlobales } from './achievements.js';
+﻿import { t } from './i18n/langue.js';
+import { statsGlobales } from './achievements.js';
 import { lireStockageJson, ecrireStockageJson, estTableauIds } from './io/progression.js';
 import { creerFileNotifications } from './ui/notifications-file.js';
 import { logger } from './io/logger.js';
@@ -225,7 +226,7 @@ export async function genererListeCodex(chapitre) {
     const nbDebloques = entrees.filter((e) => codexDebloque.has(e.id)).length;
     const elProg = document.getElementById('codex-progression');
     if (elProg) {
-        elProg.textContent = `${nbDebloques} / ${nbTotal} ENTRÉES DÉBLOQUÉES`;
+        elProg.textContent = t('{0} / {1} ENTRÉES DÉBLOQUÉES', nbDebloques, nbTotal);
     }
 }
 
@@ -234,7 +235,7 @@ export async function genererCodexComplet() {
     const total = Object.keys(CODEX).length;
     const debloques = codexDebloque.size;
     const elProg = document.getElementById('codex-progression');
-    if (elProg) elProg.textContent = `${debloques} / ${total} ENTRÉES`;
+    if (elProg) elProg.textContent = t('{0} / {1} ENTRÉES', debloques, total);
     await genererListeCodex(chapitreCodexActif);
 }
 

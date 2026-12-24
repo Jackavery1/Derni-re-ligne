@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import { CONFIG } from '../config/config-jeu.js';
 import { BIOMES } from '../config/biomes.js';
 import { store } from '../etat/store-jeu.js';
@@ -47,13 +48,13 @@ export function obtenirLigneEclipse() {
 export function obtenirLibelleModificateurBiomeHud() {
     if (!modeHistoireEnCours()) return '';
     const parties = [];
-    if (store.surtensionActive) parties.push('SURTENSION');
+    if (store.surtensionActive) parties.push(t('SURTENSION'));
     if (biomeActuelMecanique() === 'eclipse') {
-        parties.push(`ÉCLIPSE L${obtenirLigneEclipse()}`);
+        parties.push(t('ÉCLIPSE L{0}', obtenirLigneEclipse()));
     }
     if (store.histoire.mondeActuel === 'monde_cyber') {
         const n = store.histoire.mecaniques.cyberTetrisConsecutifs ?? 0;
-        parties.push(`QUADRUPLÉS ${n}/3`);
+        parties.push(t('QUADRUPLÉS {0}/3', n));
     }
     return parties.join(' · ');
 }

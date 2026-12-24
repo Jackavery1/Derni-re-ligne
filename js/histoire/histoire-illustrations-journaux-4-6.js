@@ -1,3 +1,4 @@
+import { t } from '../i18n/langue.js';
 import { fondJournal } from './histoire-illustrations-utils.js';
 
 // ---- Journal 4 — Forêt (La vraie forme) ----
@@ -109,8 +110,8 @@ export function dessinerJournal6(ctx, w, h) {
     ctx.shadowBlur = 0;
     ctx.fillStyle = 'rgba(255,180,50,0.4)';
     ctx.font = '5px monospace';
-    ctx.fillText('...pas la détruire...', 6, h * 0.22);
+    ctx.fillText(t('...pas la détruire...'), 6, h * 0.22);
     ctx.globalAlpha = 0.3;
-    ctx.fillText('com—prendre ce qu—elle res—', 6, h * 0.32);
+    ctx.fillText(t('com—prendre ce qu—elle res—'), 6, h * 0.32);
     ctx.restore();
 }

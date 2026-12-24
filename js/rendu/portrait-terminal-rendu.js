@@ -1,4 +1,5 @@
 /** LE TERMINAL — un vieil écran vert, une seule police, et beaucoup trop d'opinions. */
+import { t } from '../i18n/langue.js';
 import { rectArrondiPortrait } from './portraits-cutscene-utils.js';
 import {
     cadrerPortrait,
@@ -23,11 +24,11 @@ export const PALETTE_TERMINAL = {
 
 /** @type {Record<string, { regard: import('./portrait-visage-utils.js').Regard, bouche: 'ligne'|'sourire'|'moue'|'cri', lignes: string[] }>} */
 export const VISAGES_TERMINAL = {
-    neutre: { regard: 'neutre', bouche: 'ligne', lignes: ['> SYSTÈME', '> INIT OK'] },
-    alerte: { regard: 'colere', bouche: 'cri', lignes: ['> ALERTE', '> ANOMALIE'] },
-    content: { regard: 'heureux', bouche: 'sourire', lignes: ['> HUMEUR', '> OK (?)'] },
-    triste: { regard: 'triste', bouche: 'moue', lignes: ['> ERREUR', '> PAS GRAVE'] },
-    gene: { regard: 'curieux', bouche: 'moue', lignes: ['> CALCUL...', '> CALCUL...'] },
+    neutre: { regard: 'neutre', bouche: 'ligne', lignes: [t('> SYSTÈME'), t('> INIT OK')] },
+    alerte: { regard: 'colere', bouche: 'cri', lignes: [t('> ALERTE'), t('> ANOMALIE')] },
+    content: { regard: 'heureux', bouche: 'sourire', lignes: [t('> HUMEUR'), t('> OK (?)')] },
+    triste: { regard: 'triste', bouche: 'moue', lignes: [t('> ERREUR'), t('> PAS GRAVE')] },
+    gene: { regard: 'curieux', bouche: 'moue', lignes: [t('> CALCUL...'), t('> CALCUL...')] },
 };
 
 function _dessinerPied(ctx, balancement) {
@@ -99,7 +100,7 @@ function _dessinerPostIt(ctx) {
     ctx.fillStyle = P.ENCRE;
     ctx.font = 'italic 700 9px "Crimson Pro", Georgia, serif';
     ctx.textAlign = 'left';
-    ctx.fillText('Sois gentil.', -1 + 2, 12, 36);
+    ctx.fillText(t('Sois gentil.'), -1 + 2, 12, 36);
     ctx.fillText('V.', 28, 22);
     ctx.restore();
 }

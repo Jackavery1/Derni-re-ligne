@@ -1,4 +1,5 @@
-﻿import { BIOMES } from '../config/biomes.js';
+﻿import { t } from '../i18n/langue.js';
+import { BIOMES } from '../config/biomes.js';
 import { lireStockage } from '../io/progression.js';
 import { afficherEcran } from '../ui/ecrans-ui.js';
 import { ECRANS } from '../etat/store-jeu.js';
@@ -30,8 +31,8 @@ let archiSelectionListenersInitialises = false;
 function obtenirDescriptionObjectifArchi(niv) {
     const inventaire = niv.pieces.map((p) => `${p.type}×${p.qte}`).join(', ');
     return [
-        `Reconstituez la silhouette cible avec un minimum de ${niv.parPieces} pièces.`,
-        `Inventaire : ${inventaire}.`,
+        t('Reconstituez la silhouette cible avec un minimum de {0} pièces.', niv.parPieces),
+        t('Inventaire : {0}.', inventaire),
     ];
 }
 
@@ -43,17 +44,17 @@ function obtenirMetaDetailArchi(niv, etat) {
     const diffStr = '●'.repeat(niv.difficulte) + '○'.repeat(3 - niv.difficulte);
     const lignes = [];
     if (!etat.debloque) {
-        lignes.push(`Verrouillé : ${niv.deblocage} points au total pour l’ouvrir`);
+        lignes.push(t('Verrouillé : {0} points au total pour l’ouvrir', niv.deblocage));
     } else if (etat.fait) {
-        lignes.push('Statut : FAIT');
+        lignes.push(t('Statut : FAIT'));
     } else {
-        lignes.push('Statut : À FAIRE');
+        lignes.push(t('Statut : À FAIRE'));
     }
     if (etat.meilleur > 0) {
         lignes.push(`${'★'.repeat(etat.etoiles)}${'☆'.repeat(3 - etat.etoiles)}`);
-        lignes.push(`Record : ${etat.meilleur} pts`);
+        lignes.push(t('Record : {0} pts', etat.meilleur));
     }
-    lignes.push(`Difficulté : ${diffStr}`);
+    lignes.push(t('Difficulté : {0}', diffStr));
     return lignes;
 }
 
@@ -82,10 +83,10 @@ export function ouvrirDetailNiveauArchi(niv) {
         description: obtenirDescriptionObjectifArchi(niv),
         typoDescription: 'ui',
         lignesMeta: obtenirMetaDetailArchi(niv, { debloque, fait, meilleur, etoiles }),
-        conditionTexte: debloque ? '' : `${niv.deblocage} points au total pour l’ouvrir`,
+        conditionTexte: debloque ? '' : t('{0} points au total pour l’ouvrir', niv.deblocage),
         actionPrincipale: debloque
             ? {
-                  libelle: '▶ JOUER',
+                  libelle: t('▶ JOUER'),
                   onAction: () => {
                       fermerPanneauDetail();
                       void demarrerArchi(niv.id);
@@ -129,7 +130,7 @@ export async function archi_afficherSelection() {
     const total = niveaux.length;
     const completes = statsGlobales.archiNiveauxCompletes?.size ?? 0;
     const elProg = document.getElementById('archi-sel-progression');
-    if (elProg) elProg.textContent = `${completes} / ${total} NIVEAUX`;
+    if (elProg) elProg.textContent = t('{0} / {1} NIVEAUX', completes, total);
 
     niveaux.forEach((niv) => {
         const cle = `derniereLigne_archi_${niv.id}`;
@@ -187,13 +188,13 @@ export async function archi_afficherSelection() {
         statutEl.className = 'cna-statut';
         if (!debloque) {
             statutEl.classList.add('cna-statut--verrouille');
-            statutEl.textContent = `🔒 ${niv.deblocage} pts`;
+            statutEl.textContent = t('🔒 {0} pts', niv.deblocage);
         } else if (fait) {
             statutEl.classList.add('cna-statut--fait');
-            statutEl.textContent = meilleur > 0 ? `FAIT · ${meilleur} pts` : 'FAIT';
+            statutEl.textContent = meilleur > 0 ? t('FAIT · {0} pts', meilleur) : t('FAIT');
         } else {
             statutEl.classList.add('cna-statut--afaire');
-            statutEl.textContent = 'À FAIRE';
+            statutEl.textContent = t('À FAIRE');
         }
         carte.appendChild(statutEl);
 
