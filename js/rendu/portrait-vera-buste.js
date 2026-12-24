@@ -1,5 +1,6 @@
 /** Buste de VERA dans le repère commun des portraits (180×260). */
 import { PALETTE_VERA as P } from './portrait-vera-donnees.js';
+import { SEUIL_BOUCHE_OUVERTE } from './animation-parole.js';
 import { rectArrondiPortrait } from './portraits-cutscene-utils.js';
 
 /** @typedef {'neutre' | 'douce' | 'inquiete' | 'determinee'} ExpressionVera */
@@ -224,8 +225,12 @@ function _dessinerYeux(ctx, expression, ouverture, regardX) {
     }
 }
 
-function _dessinerBouche(ctx, expression) {
+function _dessinerBouche(ctx, expression, parole) {
     const y = 134;
+    if (parole > SEUIL_BOUCHE_OUVERTE) {
+        _ellipse(ctx, CX, y + 1, 8 - 2 * parole, 2 + 5 * parole, P.LEVRES);
+        return;
+    }
     ctx.strokeStyle = P.LEVRES;
     ctx.lineWidth = 3.5;
     ctx.lineCap = 'round';
@@ -251,9 +256,10 @@ function _dessinerBouche(ctx, expression) {
  * @param {ExpressionVera} expression
  * @param {number} ouverture paupières, de 0 (fermées) à 1
  * @param {number} regardX décalage du regard
+ * @param {number} [parole] ouverture de la bouche, de 0 à 1
  */
-export function dessinerExpressionVera(ctx, expression, ouverture, regardX) {
+export function dessinerExpressionVera(ctx, expression, ouverture, regardX, parole = 0) {
     _dessinerSourcils(ctx, expression);
     _dessinerYeux(ctx, expression, ouverture, regardX);
-    _dessinerBouche(ctx, expression);
+    _dessinerBouche(ctx, expression, parole);
 }

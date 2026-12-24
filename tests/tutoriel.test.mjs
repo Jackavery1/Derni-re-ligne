@@ -100,9 +100,8 @@ describe('tutoriel', () => {
         expect(blocControles.classList.contains('element-masque')).toBe(false);
     });
 
-    it('le tutoriel prologue compte au plus 3 slides', () => {
-        expect(NOMBRE_SLIDES_PROLOGUE).toBeLessThanOrEqual(3);
-        expect(NOMBRE_SLIDES_PROLOGUE).toBe(3);
+    it('le tutoriel prologue tient sur un seul écran : on joue tout de suite', () => {
+        expect(NOMBRE_SLIDES_PROLOGUE).toBe(1);
     });
 
     it('appelle onCompris directement si le tutoriel prologue a déjà été vu', () => {

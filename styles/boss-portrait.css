@@ -242,6 +242,16 @@
     }
 }
 
+.go-conseil {
+    font-family: var(--font-ui);
+    font-size: var(--typo-ui-caption);
+    color: var(--cyan-mascotte);
+    text-align: center;
+    max-width: 30em;
+    margin: var(--space-2) auto 0;
+    line-height: 1.4;
+}
+
 .go-boss-replique {
     font-family: 'Crimson Pro', Georgia, serif;
     font-style: italic;

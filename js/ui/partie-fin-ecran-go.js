@@ -9,6 +9,7 @@ import { obtenirEtatHistoire } from '../histoire/histoire-mondes.js';
 import { peutContinuerBossGratuit } from '../histoire/histoire-boss-continue.js';
 import { arreterSuiviMonde } from '../logique/gestionnaire-difficulte.js';
 import { oracle } from '../logique/oracle-jeu.js';
+import { afficherCompteurNiveau } from '../rendu/hud-jeu.js';
 import { statsGlobales } from '../achievements.js';
 
 /** @param {number} scoreFinal */
@@ -41,8 +42,10 @@ export function remplirEcranGameOver(scoreFinal, nouveauRecord) {
 
     scoreEl.textContent = scoreFinal.toLocaleString(LOCALE);
     lignesEl.textContent = String(etat.lignes);
-    niveauEl.textContent = String(etat.niveau);
+    afficherCompteurNiveau('#ecran-game-over', niveauEl);
     recordEl.textContent = obtenirRecordBiome(obtenirBiomeActif()).toLocaleString(LOCALE);
+    // Les records sont ceux du mode libre : en campagne, la case resterait à zéro.
+    recordEl.closest?.('.go-stat')?.classList.toggle('element-masque', modeHistoireEnCours());
     tempsEl.textContent = formaterTemps(obtenirTempsEcoule());
 
     const badge = document.getElementById('badge-record');

@@ -95,6 +95,10 @@ export function formaterRapportErreurs() {
             horodatage: new Date().toISOString(),
             url: typeof window !== 'undefined' && window.location ? window.location.href : '',
             userAgent: typeof navigator !== 'undefined' ? navigator.userAgent : '',
+            affichage:
+                typeof window !== 'undefined'
+                    ? `${window.innerWidth}×${window.innerHeight} @${window.devicePixelRatio ?? 1}`
+                    : '',
             journal: obtenirJournalErreurs(),
         },
         null,

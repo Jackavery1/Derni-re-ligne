@@ -105,7 +105,7 @@ function _dessinerPostIt(ctx) {
     ctx.restore();
 }
 
-function _dessinerEcran(ctx, visage, couleur, alerte, tAnim, effetsReduits) {
+function _dessinerEcran(ctx, visage, couleur, alerte, tAnim, effetsReduits, parole) {
     const P = PALETTE_TERMINAL;
     ctx.save();
     rectArrondiPortrait(ctx, 30, 60, 116, 84, 9);
@@ -130,7 +130,7 @@ function _dessinerEcran(ctx, visage, couleur, alerte, tAnim, effetsReduits) {
         ouverture: effetsReduits ? 1 : clignement(tAnim, 1.3),
         lueur: 9,
     });
-    dessinerBouche(ctx, 88, 122, 9, visage.bouche, couleur);
+    dessinerBouche(ctx, 88, 122, 9, visage.bouche, couleur, parole);
 
     // Barre de chargement : elle charge depuis des années.
     const progression = effetsReduits ? 0.65 : 0.5 + 0.5 * Math.sin(tAnim * 0.5);
@@ -167,7 +167,8 @@ export function dessinerPortraitTerminal(ctx, w, h, t, params, humeur) {
     _dessinerPied(ctx, effetsReduits ? 0 : Math.sin(tAnim * 1.6) * 2);
     ctx.translate(tremble, effetsReduits ? 0 : Math.sin(tAnim * 1.6) * 1.6);
     _dessinerCoque(ctx, couleur);
-    _dessinerEcran(ctx, visage, couleur, alerte, tAnim, effetsReduits);
+    const parole = /** @type {number} */ (params?.parole ?? 0);
+    _dessinerEcran(ctx, visage, couleur, alerte, tAnim, effetsReduits, parole);
     _dessinerPostIt(ctx);
     ctx.restore();
 }

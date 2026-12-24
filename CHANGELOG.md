@@ -6,6 +6,7 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 
 | Version    | Date       | En bref                                                                                                  |
 | ---------- | ---------- | -------------------------------------------------------------------------------------------------------- |
+| **2.16.0** | 2026-12-24 | Personnages qui parlent vraiment, récit bien placé, plateau plus grand au téléphone, débuts simplifiés   |
 | **2.15.0** | 2026-12-24 | Rotations justes, icônes redessinées, l'histoire se souvient des parties finies, démarrage plus léger    |
 | **2.14.0** | 2026-12-24 | Chargement deux fois plus rapide, carte lisible sur téléphone, écran de victoire doré, Fusée réparée     |
 | **2.13.0** | 2026-12-24 | Version anglaise complète, choisie toute seule selon le navigateur ou dans les options                   |
@@ -60,6 +61,25 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 | **2.0.0**  | 2026-06-04 | Jeu complet : 7-bag, SRS, hold, FX, Web Audio                                                            |
 
 ---
+
+## [2.16.0] — 2026-12-24
+
+### Histoire
+
+- Les personnages bougent la bouche tant que leur texte s'écrit, et ils se regardent. La Sentinelle et l'Avant-Garde, masquées, hochent la tête et leurs yeux s'allument.
+- Le récit du narrateur était collé tout en haut de l'écran, loin des dialogues. Il s'affiche maintenant à la place de la bulle, sur un fond lisible.
+- Sur téléphone couché, la bulle ne cache plus le Terminal.
+
+### Premiers pas
+
+- Le mode d'emploi du début passe de trois pages à une : le but du jeu et les commandes, au clavier ou au doigt. Le reste s'explique au moment utile.
+- Après une défaite en campagne, ROBO ou le Terminal dit ce qu'il manquait. À partir du deuxième échec sur un même monde, le jeu rappelle qu'on peut changer de difficulté.
+- En campagne, le compteur « NIVEAU P3 » devient « VITESSE 3 », aussi en pause et à la fin. Le record du mode libre, toujours à zéro, n'y apparaît plus.
+
+### Téléphone
+
+- Tenu debout, le plateau est jusqu'à 20 % plus grand, et les messages tiennent dans la bande au-dessus.
+- Le rapport d'erreur à copier précise la taille de l'écran.
 
 ## [2.15.0] — 2026-12-24
 

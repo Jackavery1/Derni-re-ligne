@@ -137,7 +137,14 @@ function _dessinerBraises(ctx, t, etat, effetsReduits) {
  * @param {Record<string, number | boolean | number[]> | null | undefined} params
  */
 export function dessinerPortraitBrasierCanon(ctx, w, h, t, params) {
-    const { tAnim, effetsReduits, echelle, params: p } = lireParamsGardien(params, t);
+    const {
+        tAnim,
+        effetsReduits,
+        echelle,
+        params: p,
+        parole,
+        regardX,
+    } = lireParamsGardien(params, t);
     const etat = etatBossDepuisParams(p);
     const P = PALETTE_BRASIER;
     const taille = etat === 'agressif' ? 176 : etat === 'vacillant' ? 112 : 150;
@@ -169,10 +176,11 @@ export function dessinerPortraitBrasierCanon(ctx, w, h, t, params) {
         couleur: P.VISAGE,
         fond: etat === 'vacillant' ? P.BRAISE : P.LISERE,
         regard: regardDepuisEtat(etat),
+        regardX,
         ouverture: effetsReduits ? 1 : clignement(tAnim),
     });
     const bouche = etat === 'agressif' ? 'cri' : etat === 'vacillant' ? 'sourire' : 'ligne';
-    dessinerBouche(ctx, 90, yYeux + 21, etat === 'agressif' ? 17 : 8, bouche, P.VISAGE);
+    dessinerBouche(ctx, 90, yYeux + 21, etat === 'agressif' ? 17 : 8, bouche, P.VISAGE, parole);
 
     _dessinerSocle(ctx, tAnim, etat);
     _dessinerPoings(ctx, tAnim, etat);

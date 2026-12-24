@@ -58,7 +58,9 @@ export function initialiserUiObjectifs() {
             _flashVague(montee);
             if (palierApres != null) {
                 afficherNotificationNiveau(
-                    montee ? t('VITESSE + P{0}', palierApres) : t('ACCALMIE − P{0}', palierApres)
+                    montee
+                        ? t('PLUS VITE : VITESSE {0}', palierApres)
+                        : t('ACCALMIE : VITESSE {0}', palierApres)
                 );
             }
             rafraichirHudObjectifsHistoire();

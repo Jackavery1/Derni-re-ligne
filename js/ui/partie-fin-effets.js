@@ -7,6 +7,7 @@ import { ecouter } from '../etat/bus-jeu.js';
 import { ECRANS } from '../etat/store-jeu.js';
 import { planifierBoucle } from '../rendu/boucle-jeu.js';
 import { DELAI_GAME_OVER_MS } from '../logique/partie-fin-constantes.js';
+import { afficherConsolationDefaite } from './consolation-defaite.js';
 import { annoncer } from './annonces.js';
 import { sauvegarderSnapshotProfil } from './profil-jeu.js';
 import {
@@ -75,6 +76,7 @@ export function initialiserPartieFinEffets() {
             appliquerStatsOracleFinPartie(scoreFinal);
             mettreAJourAffichageRecord();
             remplirEcranGameOver(scoreFinal, nouveauRecord);
+            afficherConsolationDefaite(Boolean(victoire));
             afficherActionsFinHistoire(victoire);
 
             const montrerGameOver = () => {

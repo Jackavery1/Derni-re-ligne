@@ -38,12 +38,52 @@ export function mettreAJourAffichageTemps() {
     if (el) el.textContent = formaterTemps(obtenirTempsEcoule());
 }
 
+/** En campagne, le compteur montre la vitesse de chute : il le dit, sauf si le monde l'a rebaptisé. */
+function _nommerCompteurNiveau(enCampagne, zone = '#interface-jeu') {
+    const label = document.querySelector?.(`${zone} [data-label="niveau"]`);
+    if (!label) return;
+    const [avant, apres] = enCampagne ? [t('NIVEAU'), t('VITESSE')] : [t('VITESSE'), t('NIVEAU')];
+    if (label.textContent === avant) label.textContent = apres;
+}
+
+/**
+ * Même compteur que pendant la partie, pour la pause et l'écran de fin.
+ * @param {string} zone sélecteur de l'écran
+ * @param {HTMLElement | null} elValeur
+ */
+export function afficherCompteurNiveau(zone, elValeur) {
+    const suivi = modeHistoireEnCours() ? obtenirSuiviDifficulte() : null;
+    const enCampagne = suivi?.actif === true;
+    if (elValeur) elValeur.textContent = String(enCampagne ? suivi.palierCourant : etat.niveau);
+    _nommerCompteurNiveau(enCampagne, zone);
+}
+
+/** @param {number} score @param {ReturnType<typeof obtenirSuiviDifficulte> | null} suiviHistoire */
+function _annoncerStats(score, suiviHistoire) {
+    annoncer(
+        suiviHistoire?.actif
+            ? t(
+                  'Score {0}, {1} lignes, vitesse palier {2}',
+                  score.toLocaleString(LOCALE),
+                  etat.lignes,
+                  suiviHistoire.palierCourant
+              )
+            : t(
+                  'Score {0}, {1} lignes, niveau {2}',
+                  score.toLocaleString(LOCALE),
+                  etat.lignes,
+                  etat.niveau
+              )
+    );
+}
+
 export function rafraichirStats() {
     const score = obtenirScoreAffiche();
     const suiviHistoire = modeHistoireEnCours() ? obtenirSuiviDifficulte() : null;
     const niveauAffiche = suiviHistoire?.actif
-        ? `P${suiviHistoire.palierCourant}`
+        ? String(suiviHistoire.palierCourant)
         : String(etat.niveau);
+    _nommerCompteurNiveau(suiviHistoire?.actif === true);
     const ids = {
         'affichage-score': score.toLocaleString(LOCALE),
         'affichage-lignes': String(etat.lignes),
@@ -62,21 +102,7 @@ export function rafraichirStats() {
         setTimeout(() => el.classList.remove('anime'), 150);
     }
 
-    annoncer(
-        suiviHistoire?.actif
-            ? t(
-                  'Score {0}, {1} lignes, vitesse palier {2}',
-                  score.toLocaleString(LOCALE),
-                  etat.lignes,
-                  suiviHistoire.palierCourant
-              )
-            : t(
-                  'Score {0}, {1} lignes, niveau {2}',
-                  score.toLocaleString(LOCALE),
-                  etat.lignes,
-                  etat.niveau
-              )
-    );
+    _annoncerStats(score, suiviHistoire);
 
     const lignesParNiveau = CONFIG.lignesParNiveau;
     const modNiveau = etat.lignes % lignesParNiveau;

@@ -167,7 +167,14 @@ function _dessinerEclats(ctx, t, effetsReduits) {
  * @param {Record<string, number | boolean | number[]> | null | undefined} params
  */
 export function dessinerPortraitAvantgardeCanon(ctx, w, h, t, params) {
-    const { tAnim, effetsReduits, echelle, params: p } = lireParamsGardien(params, t);
+    const {
+        tAnim,
+        effetsReduits,
+        echelle,
+        params: p,
+        parole,
+        regardX,
+    } = lireParamsGardien(params, t);
     const etat = etatBossDepuisParams(p);
     const P = PALETTE_AVANTGARDE;
 
@@ -177,6 +184,9 @@ export function dessinerPortraitAvantgardeCanon(ctx, w, h, t, params) {
     _dessinerCorps(ctx);
     _dessinerEcharpe(ctx, tAnim, etat);
     _dessinerBras(ctx, tAnim, etat);
+    // Masquée : la parole passe par le masque qui bouge et les yeux qui s'allument.
+    ctx.save();
+    ctx.translate(0, -2.5 * parole);
     _dessinerMasque(ctx);
     dessinerYeux(ctx, 90, 78, {
         ecart: 16,
@@ -185,9 +195,11 @@ export function dessinerPortraitAvantgardeCanon(ctx, w, h, t, params) {
         couleur: P.AMBRE,
         fond: P.VISIERE,
         regard: regardDepuisEtat(etat),
+        regardX,
         ouverture: effetsReduits ? 1 : clignement(tAnim, 0.7),
-        lueur: 10,
+        lueur: 10 + 16 * parole,
     });
+    ctx.restore();
     _dessinerEclats(ctx, tAnim, effetsReduits);
     ctx.restore();
 }

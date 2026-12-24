@@ -51,6 +51,8 @@ const REF_H = 150;
  *   niveauDetail?: 'complet'|'mini',
  *   refletEcran?: boolean,
  *   skipClear?: boolean,
+ *   parole?: number,
+ *   regardX?: number,
  * }} options
  */
 function _dessinerRoboCore(ctx, w, h, humeur, t, options) {
@@ -99,7 +101,11 @@ function _dessinerRoboCore(ctx, w, h, humeur, t, options) {
         niveauDetail === 'mini' ? 0 : anim.inclinaisonTete,
         _clignementInactif,
         ecranBounds,
-        { reflet: options.refletEcran !== false && niveauDetail !== 'mini' }
+        {
+            reflet: options.refletEcran !== false && niveauDetail !== 'mini',
+            parole: options.parole,
+            regardX: options.regardX,
+        }
     );
     dessinerAntenneRobo(ctx, bounds, E, anim);
 
@@ -124,6 +130,8 @@ function _dessinerRoboCore(ctx, w, h, humeur, t, options) {
  *   niveauDetail?: 'complet'|'mini',
  *   refletEcran?: boolean,
  *   skipClear?: boolean,
+ *   parole?: number,
+ *   regardX?: number,
  * }} [options]
  */
 export function dessinerRobo(ctx, w, h, humeur, t, options = {}) {

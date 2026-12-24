@@ -124,7 +124,14 @@ function _dessinerPapiers(ctx, t, etat, effetsReduits) {
  * @param {Record<string, number | boolean | number[]> | null | undefined} params
  */
 export function dessinerPortraitArchivisteCanon(ctx, w, h, t, params) {
-    const { tAnim, effetsReduits, echelle, params: p } = lireParamsGardien(params, t);
+    const {
+        tAnim,
+        effetsReduits,
+        echelle,
+        params: p,
+        parole,
+        regardX,
+    } = lireParamsGardien(params, t);
     const etat = etatBossDepuisParams(p);
     const P = PALETTE_ARCHIVISTE;
 
@@ -140,12 +147,13 @@ export function dessinerPortraitArchivisteCanon(ctx, w, h, t, params) {
         couleur: P.YEUX,
         fond: P.ECRAN,
         regard: regardDepuisEtat(etat),
+        regardX,
         ouverture: effetsReduits ? 1 : clignement(tAnim, 2.1),
         lueur: 6,
     });
     _dessinerMonocle(ctx);
     const bouche = etat === 'agressif' ? 'moue' : etat === 'vacillant' ? 'cri' : 'ligne';
-    dessinerBouche(ctx, 86, 90, etat === 'vacillant' ? 5 : 9, bouche, P.YEUX);
+    dessinerBouche(ctx, 86, 90, etat === 'vacillant' ? 5 : 9, bouche, P.YEUX, parole);
     _dessinerPapiers(ctx, tAnim, etat, effetsReduits);
     ctx.restore();
 }

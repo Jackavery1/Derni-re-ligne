@@ -48,7 +48,7 @@ test('audit B — toast ACCALMIE sur descente de palier (G4/G5)', async ({ page 
             palierApres: 6,
         });
     });
-    await expect(page.locator('#notif-niveau')).toContainText(/ACCALMIE\s*[−-]\s*P6/i);
+    await expect(page.locator('#notif-niveau')).toContainText(/ACCALMIE : VITESSE 6/i);
 });
 
 test('audit B — toast VITESSE + et sfx niveau sur montee (G4/G5)', async ({ page }) => {
@@ -62,7 +62,7 @@ test('audit B — toast VITESSE + et sfx niveau sur montee (G4/G5)', async ({ pa
             palierApres: 4,
         });
     });
-    await expect(page.locator('#notif-niveau')).toContainText(/VITESSE\s*\+\s*P4/i);
+    await expect(page.locator('#notif-niveau')).toContainText(/PLUS VITE : VITESSE 4/i);
     const sfx = await page.evaluate(() => window.__NEO_TEST__?.obtenirJournalSfxTest?.() ?? []);
     expect(sfx).toContain('niveau');
 });

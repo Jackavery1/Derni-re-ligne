@@ -73,15 +73,16 @@
     text-transform: uppercase;
 }
 
-.tutoriel-guide {
+/* Prioritaire sur .guide, masqué ailleurs sur petit écran. */
+.guide.tutoriel-guide {
+    display: grid;
     margin: 0 auto calc(var(--space-2) + 2px);
     max-width: 320px;
 }
 
 /* Une aide à la fois : le clavier, ou les doigts. */
-body:is([data-controles='bas'], [data-controles='cotes'])
-    :is(.tutoriel-guide, .tutoriel-controles-intro),
-body[data-controles='aucun'] .tutoriel-controles-mobile {
+body:is([data-controles='bas'], [data-controles='cotes']) .guide.tutoriel-guide-clavier,
+body[data-controles='aucun'] :is(.guide.tutoriel-guide-tactile, .tutoriel-controles-mobile) {
     display: none;
 }
 
@@ -118,4 +119,31 @@ body[data-controles='aucun'] .tutoriel-controles-mobile {
     flex-wrap: wrap;
     gap: var(--space-3);
     justify-content: center;
+}
+
+/* Téléphone couché : tout tient sans défiler, les gestes sur deux colonnes. */
+@media (max-height: 480px) and (orientation: landscape) {
+    .tutoriel-titre {
+        margin-bottom: var(--space-2);
+    }
+
+    .tutoriel-actions {
+        margin-top: var(--space-2);
+        padding-block: var(--space-2);
+    }
+
+    .tutoriel-controles {
+        margin-top: var(--space-2);
+        padding-top: var(--space-2);
+    }
+
+    .tutoriel-controles-intro {
+        display: none;
+    }
+
+    .guide.tutoriel-guide {
+        max-width: none;
+        grid-template-columns: repeat(4, auto);
+        padding: 8px 12px;
+    }
 }

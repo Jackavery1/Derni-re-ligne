@@ -33,6 +33,7 @@ vi.mock('../js/etat/biome-fond.js', () => ({
 import { calculerEchelleInterface } from '../js/rendu/layout-calcul.js';
 import {
     obtenirHauteurInterface,
+    mesuresInterface,
     adapterInterface,
     adapterInterfaceArchi,
     adapterInterfaceCoop,
@@ -120,6 +121,24 @@ describe('layout-jeu', () => {
         );
         expect(scalePortrait).toBeGreaterThanOrEqual(0.52);
         expect(scalePortrait).toBeLessThanOrEqual(2.2);
+    });
+
+    it('au téléphone debout, le plateau prend la largeur aux panneaux sans déborder', () => {
+        const lireEchelle = () =>
+            Number(
+                document
+                    .getElementById('interface-jeu')
+                    .style.setProperty.mock.calls.findLast((c) => c[0] === '--iface-scale')?.[1]
+            );
+        window.visualViewport = null;
+        window.innerWidth = 412;
+        window.innerHeight = 839;
+        adapterInterface();
+        expect(320 * lireEchelle()).toBeGreaterThan(240);
+        const mesures = mesuresInterface(412, 839);
+        const total = 320 + 2 * (mesures.panneauLargeur + mesures.gap);
+        expect(total * lireEchelle()).toBeLessThanOrEqual(412);
+        expect(mesuresInterface(839, 412).panneauLargeur).toBe(128);
     });
 
     it('adapterInterfaceCoop reduit l echelle en portrait mobile', () => {
