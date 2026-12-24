@@ -31,7 +31,7 @@ test('intro Jour 2 554 — première visite depuis Nouvelle partie', async ({ pa
         timeout: 10000,
     });
     await expect(page.locator('#ecran-histoire-cutscene')).toHaveClass(/cutscene-mode-narration/);
-    await expect(page.locator('#texte-narration-cutscene')).toContainText(/juste un jeu/i);
+    await expect(page.locator('#texte-narration-cutscene')).toContainText(/Des blocs tombent/i);
 
     await passerCutsceneHistoire(page);
     await expect(page.locator('#canvas-histoire-map')).toBeVisible();
@@ -96,7 +96,7 @@ test('nouvelle partie après progression — reset et rejoue l intro', async ({ 
     await expect(page.locator('#ecran-histoire-cutscene')).toHaveClass(/actif/, {
         timeout: 10000,
     });
-    await expect(page.locator('#texte-narration-cutscene')).toContainText(/juste un jeu/i);
+    await expect(page.locator('#texte-narration-cutscene')).toContainText(/Des blocs tombent/i);
 
     await passerCutsceneHistoire(page);
     await expect(page.locator('#canvas-histoire-map')).toBeVisible();

@@ -3,8 +3,8 @@ import { expect } from '@playwright/test';
 import { avancerCutsceneUneLigne } from './helpers-narratif-core.mjs';
 import { CUTSCENES_ENTREE } from '../js/histoire-textes/cutscenes-entree.js';
 
-/** La transition de chapitre partage le meme decor : seul le nombre de repliques les distingue. */
-const NB_LIGNES_ENTREE_LAVE = CUTSCENES_ENTREE.monde_lave.lignes.length;
+/** La transition de chapitre partage le même décor : la première réplique les distingue. */
+const DEBUT_ENTREE_LAVE = CUTSCENES_ENTREE.monde_lave.lignes[0].texte.slice(0, 11);
 
 /** @param {import('@playwright/test').Page} page @param {number} [max=80] */
 export async function avancerFluxPostVictoire(page, max = 80) {
@@ -52,8 +52,7 @@ export async function avancerFluxPostVictoire(page, max = 80) {
                 .getElementById('btn-histoire-carte')
                 ?.classList.contains('element-masque'),
             scene: window.__NEO_TEST__?.obtenirSceneCutsceneActive?.() ?? null,
-            progres:
-                document.getElementById('histoire-cutscene-progress')?.textContent?.trim() ?? '',
+            texte: document.getElementById('texte-dialogue-cutscene')?.textContent ?? '',
             partieHistoire:
                 document.body.classList.contains('partie-active') &&
                 document.body.classList.contains('histoire-active'),
@@ -65,9 +64,20 @@ export async function avancerFluxPostVictoire(page, max = 80) {
         if (
             etat.cutscene &&
             etat.scene === 'seuil_brasier' &&
-            etat.progres.endsWith(`/ ${NB_LIGNES_ENTREE_LAVE}`)
+            etat.texte.replace(/\s/g, ' ').startsWith(DEBUT_ENTREE_LAVE)
         )
             return 'cutscene_lave';
+        // La réplique s'écrit lettre à lettre : on attend d'en voir assez pour la reconnaître.
+        const debutVu = etat.texte.replace(/\s/g, ' ');
+        if (
+            etat.cutscene &&
+            debutVu.length > 0 &&
+            debutVu.length < DEBUT_ENTREE_LAVE.length &&
+            DEBUT_ENTREE_LAVE.startsWith(debutVu)
+        ) {
+            await page.waitForTimeout(60);
+            continue;
+        }
 
         if (etat.recapVisible) {
             await page.locator('#btn-recap-continuer').click({ force: true });

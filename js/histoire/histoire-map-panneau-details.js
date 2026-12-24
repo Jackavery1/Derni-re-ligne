@@ -1,12 +1,24 @@
 ﻿import { t } from '../i18n/langue.js';
 import { JOURNAUX_VERA } from '../histoire/histoire-donnees-exports.js';
 import { BIOMES } from '../config/biomes.js';
-import { obtenirEtatMonde, seuilCompletion } from './histoire-mondes.js';
+import { obtenirEtatMonde } from './histoire-mondes.js';
 import { modeDevActif } from '../logique/mode-dev-etat.js';
-import { obtenirEtoilesPersistees } from '../logique/gestionnaire-difficulte.js';
+import {
+    configDifficultePourMonde,
+    libelleObjectifPrincipal,
+    obtenirEtoilesPersistees,
+} from '../logique/gestionnaire-difficulte.js';
+import { etapeAtteinte } from '../logique/etapes-monde.js';
 import { definirTexteUi } from '../logique/texte-jeu.js';
 import { obtenirGuideMondeSecret } from './conditions-secrets.js';
 import { obtenirBriefingMecaniqueBoss } from './histoire-map-briefings-boss.js';
+
+function libelleObjectifMonde(mondeId) {
+    const config = configDifficultePourMonde(mondeId);
+    const etape = etapeAtteinte(mondeId, config.etapes?.length ?? 0);
+    if (etape) return t('REPRISE À L’ÉTAPE {0} SUR {1}', etape + 1, config.etapes.length);
+    return t('OBJECTIF : {0}', libelleObjectifPrincipal(config).toUpperCase());
+}
 
 function _mettreAJourGuideEtAvertissement(monde, etatMonde, estBoss) {
     const elGuide = document.getElementById('histoire-detail-guide');
@@ -95,8 +107,7 @@ export function mettreAJourPanneauDetails(etatCarte, monde, etatHist, lancerMond
             if (estBoss) {
                 elStatut.textContent = t('OBJECTIF : VAINCRE LE BOSS');
             } else {
-                const seuil = seuilCompletion(monde.biomeId);
-                elStatut.textContent = t('OBJECTIF : {0} LIGNES', seuil);
+                elStatut.textContent = libelleObjectifMonde(monde.id);
             }
             elStatut.classList.remove('histoire-detail-statut-complete');
             elStatut.classList.add('histoire-detail-statut-dim');

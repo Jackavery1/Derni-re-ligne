@@ -24,7 +24,22 @@
     "VITESSE_PLANCHER_MS": 120,
     "DIFFICULTE_MONDES": {
         "monde_prologue": {
-            "objectifLignes": 10,
+            "objectifLignes": 18,
+            "etapes": [
+                {
+                    "lignes": 5
+                },
+                {
+                    "lignes": 6
+                },
+                {
+                    "lignes": 7,
+                    "defi": {
+                        "type": "multi",
+                        "valeur": 1
+                    }
+                }
+            ],
             "profilVitesse": [
                 {
                     "a": 0,
@@ -44,7 +59,20 @@
             }
         },
         "monde_lave": {
-            "objectifLignes": 12,
+            "objectifLignes": 28,
+            "etapes": [
+                {
+                    "lignes": 8
+                },
+                {
+                    "lignes": 10,
+                    "dossier": true
+                },
+                {
+                    "lignes": 10,
+                    "maree": 10
+                }
+            ],
             "profilVitesse": [
                 {
                     "a": 0,
@@ -78,7 +106,23 @@
             }
         },
         "monde_rouille": {
-            "objectifLignes": 11,
+            "objectifLignes": 28,
+            "etapes": [
+                {
+                    "lignes": 8
+                },
+                {
+                    "lignes": 10,
+                    "dossier": true
+                },
+                {
+                    "lignes": 10,
+                    "defi": {
+                        "type": "multi",
+                        "valeur": 2
+                    }
+                }
+            ],
             "profilVitesse": [
                 {
                     "a": 0,
@@ -99,7 +143,7 @@
             ],
             "etoile2": {
                 "type": "pieces_max",
-                "valeur": 48
+                "valeur": 122
             },
             "etoile3": {
                 "type": "combo",
@@ -121,7 +165,20 @@
             }
         },
         "monde_ocean": {
-            "objectifLignes": 12,
+            "objectifLignes": 28,
+            "etapes": [
+                {
+                    "lignes": 8
+                },
+                {
+                    "lignes": 10,
+                    "dossier": true
+                },
+                {
+                    "lignes": 10,
+                    "maree": 10
+                }
+            ],
             "profilVitesse": [
                 {
                     "a": 0,
@@ -146,7 +203,7 @@
             },
             "etoile3": {
                 "type": "pieces_max",
-                "valeur": 52
+                "valeur": 121
             },
             "mission": {
                 "type": "sauver",
@@ -155,7 +212,23 @@
             }
         },
         "monde_foret": {
-            "objectifLignes": 12,
+            "objectifLignes": 30,
+            "etapes": [
+                {
+                    "lignes": 9
+                },
+                {
+                    "lignes": 11,
+                    "dossier": true
+                },
+                {
+                    "lignes": 10,
+                    "defi": {
+                        "type": "pile_basse",
+                        "valeur": 20
+                    }
+                }
+            ],
             "profilVitesse": [
                 {
                     "a": 0,
@@ -189,7 +262,20 @@
             }
         },
         "monde_glace": {
-            "objectifLignes": 12,
+            "objectifLignes": 31,
+            "etapes": [
+                {
+                    "lignes": 9
+                },
+                {
+                    "lignes": 11,
+                    "dossier": true
+                },
+                {
+                    "lignes": 11,
+                    "maree": 10
+                }
+            ],
             "profilVitesse": [
                 {
                     "a": 0,
@@ -227,7 +313,23 @@
             }
         },
         "monde_desert": {
-            "objectifLignes": 16,
+            "objectifLignes": 32,
+            "etapes": [
+                {
+                    "lignes": 9
+                },
+                {
+                    "lignes": 12,
+                    "dossier": true
+                },
+                {
+                    "lignes": 11,
+                    "defi": {
+                        "type": "refrain",
+                        "valeur": 4
+                    }
+                }
+            ],
             "profilVitesse": [
                 {
                     "a": 0,
@@ -252,7 +354,7 @@
             },
             "etoile3": {
                 "type": "pieces_max",
-                "valeur": 66
+                "valeur": 132
             },
             "mission": {
                 "type": "sauver",
@@ -261,7 +363,24 @@
             }
         },
         "monde_eclipse": {
-            "objectifLignes": 14,
+            "objectifLignes": 31,
+            "etapes": [
+                {
+                    "lignes": 9
+                },
+                {
+                    "lignes": 11,
+                    "dossier": true
+                },
+                {
+                    "lignes": 11,
+                    "defi": {
+                        "type": "sauver",
+                        "valeur": 6,
+                        "grille": ["D........D", "xDx....xDx", "xxDx..xDxx"]
+                    }
+                }
+            ],
             "profilVitesse": [
                 {
                     "a": 0,
@@ -294,7 +413,20 @@
             }
         },
         "monde_cyber": {
-            "objectifLignes": 14,
+            "objectifLignes": 32,
+            "etapes": [
+                {
+                    "lignes": 9
+                },
+                {
+                    "lignes": 12,
+                    "dossier": true
+                },
+                {
+                    "lignes": 11,
+                    "maree": 9
+                }
+            ],
             "profilVitesse": [
                 {
                     "a": 0,
@@ -341,7 +473,23 @@
             }
         },
         "monde_fuochi": {
-            "objectifLignes": 14,
+            "objectifLignes": 33,
+            "etapes": [
+                {
+                    "lignes": 9
+                },
+                {
+                    "lignes": 12,
+                    "dossier": true
+                },
+                {
+                    "lignes": 12,
+                    "defi": {
+                        "type": "multi",
+                        "valeur": 3
+                    }
+                }
+            ],
             "profilVitesse": [
                 {
                     "a": 0,
@@ -378,7 +526,20 @@
             }
         },
         "monde_cosmos": {
-            "objectifLignes": 16,
+            "objectifLignes": 34,
+            "etapes": [
+                {
+                    "lignes": 10
+                },
+                {
+                    "lignes": 12,
+                    "dossier": true
+                },
+                {
+                    "lignes": 12,
+                    "maree": 9
+                }
+            ],
             "profilVitesse": [
                 {
                     "a": 0,
@@ -403,7 +564,7 @@
             },
             "etoile3": {
                 "type": "pieces_max",
-                "valeur": 66
+                "valeur": 140
             },
             "mission": {
                 "type": "sauver",
@@ -412,7 +573,23 @@
             }
         },
         "monde_vide": {
-            "objectifLignes": 14,
+            "objectifLignes": 32,
+            "etapes": [
+                {
+                    "lignes": 9
+                },
+                {
+                    "lignes": 12,
+                    "dossier": true
+                },
+                {
+                    "lignes": 11,
+                    "defi": {
+                        "type": "multi",
+                        "valeur": 3
+                    }
+                }
+            ],
             "profilVitesse": [
                 {
                     "a": 0,
@@ -462,7 +639,24 @@
             }
         },
         "monde_miroir": {
-            "objectifLignes": 14,
+            "objectifLignes": 33,
+            "etapes": [
+                {
+                    "lignes": 9
+                },
+                {
+                    "lignes": 12,
+                    "dossier": true
+                },
+                {
+                    "lignes": 12,
+                    "defi": {
+                        "type": "sauver",
+                        "valeur": 6,
+                        "grille": ["D........D", "xxD....Dxx", "xDxx..xxDx"]
+                    }
+                }
+            ],
             "profilVitesse": [
                 {
                     "a": 0,
@@ -490,7 +684,23 @@
             }
         },
         "monde_trame": {
-            "objectifLignes": 14,
+            "objectifLignes": 34,
+            "etapes": [
+                {
+                    "lignes": 10
+                },
+                {
+                    "lignes": 12,
+                    "maree": 9
+                },
+                {
+                    "lignes": 12,
+                    "defi": {
+                        "type": "pile_basse",
+                        "valeur": 26
+                    }
+                }
+            ],
             "profilVitesse": [
                 {
                     "a": 0,

@@ -5,13 +5,21 @@ import { etat, store } from '../etat/store-jeu.js';
 import { ecouter } from '../etat/bus-jeu.js';
 import { modeArchiEnCours, modeCoopEnCours } from '../etat/registre-modes.js';
 import { modeHistoireEnCours } from '../etat/mode-histoire.js';
+import { obtenirEtatHistoirePersiste, persisterEtatHistoire } from '../histoire/histoire-etat.js';
+import { cleSignal } from '../histoire/histoire-carnet.js';
 import { chargerHistoireTextes } from '../io/charger-histoire-textes.js';
-import { libelleCourtMission } from '../config/mission-config.js';
+import { libelleCourtMission, libelleMission } from '../config/mission-config.js';
 import { hauteurEmpilement } from '../logique/boss-attaques.js';
 import { afficherNotificationNiveau } from './ui-notifications.js';
 import { annoncer } from './annonces.js';
 
 const DUREE_AFFICHAGE_MS = 3600;
+/** Un message de VERA se lit en jouant : il reste plus longtemps, selon sa longueur. */
+const DUREE_PAR_LETTRE_MS = 65;
+const DUREE_RADIO_MIN_MS = 2400;
+const LETTRES_PAR_BULLE = 48;
+const ATTENTE_PAUSE_MS = 300;
+const NOMS = { robo: 'ROBO', systeme: 'TERMINAL', vera: 'VERA', distorsion: '???' };
 /** Silence minimal avant une phrase ordinaire, puis avant une phrase importante. */
 const SILENCE_MS = 14000;
 const SILENCE_IMPORTANT_MS = 5000;
@@ -27,6 +35,12 @@ let _enDanger = false;
 let _trous = 0;
 /** @type {ReturnType<typeof setTimeout> | null} */
 let _timer = null;
+/** Suite d'un message radio en cours. @type {[string, string][]} */
+let _radio = [];
+/** Signal en cours : il ne compte comme lu qu'à sa dernière bulle. @type {string | null} */
+let _signalEnCours = null;
+/** @type {[string, string] | null} */
+let _bulleRadio = null;
 /** @type {Record<string, number[]>} */
 const _pioches = {};
 
@@ -58,28 +72,114 @@ function _peutParler() {
     return !(modeHistoireEnCours() && store.histoire.boss.actif);
 }
 
-function _afficher([qui, texte]) {
+function _afficher([qui, texte], dureeMin = DUREE_AFFICHAGE_MS) {
     const zone = document.getElementById('notif-replique');
     const elQui = document.getElementById('notif-replique-qui');
     const elTexte = document.getElementById('notif-replique-texte');
     if (!zone || !elQui || !elTexte) return;
     zone.dataset.qui = qui;
-    elQui.textContent = qui === 'systeme' ? 'TERMINAL' : 'ROBO';
+    elQui.textContent = NOMS[qui] ?? 'ROBO';
     elTexte.textContent = texte;
     zone.classList.add('visible');
     if (_timer) clearTimeout(_timer);
-    _timer = setTimeout(_masquer, DUREE_AFFICHAGE_MS);
+    const duree = Math.max(dureeMin, texte.length * DUREE_PAR_LETTRE_MS);
+    _timer = setTimeout(_signalEnCours ? _suiteRadio : _masquer, duree);
+}
+
+function _suiteRadio() {
+    if (etat.estEnPause) {
+        // En pause, l'écran cache la bulle : on la remontre à la reprise.
+        if (_bulleRadio) _radio.unshift(_bulleRadio);
+        _bulleRadio = null;
+        _timer = setTimeout(_suiteRadio, ATTENTE_PAUSE_MS);
+        return;
+    }
+    _bulleRadio = _radio.shift() ?? null;
+    if (!_bulleRadio || !_peutParler()) return _masquer();
+    if (!_radio.length && _signalEnCours) _noterSignalLu(_signalEnCours);
+    _derniereMs = Date.now();
+    _afficher(_bulleRadio, DUREE_RADIO_MIN_MS);
+}
+
+function _noterSignalLu(cle) {
+    const etatHist = obtenirEtatHistoirePersiste();
+    etatHist.fragmentsVusIds = [...new Set([...(etatHist.fragmentsVusIds ?? []), cle])];
+    persisterEtatHistoire(etatHist);
+}
+
+/** Coupe un message en bouts lisibles d'un coup d'œil, entre deux groupes de mots. @param {string} texte */
+export function decouperRadio(texte) {
+    const bouts = [''];
+    for (const groupe of texte.split(/(?<=[.,!?:]) /)) {
+        const suite = `${bouts.at(-1)} ${groupe}`.trim();
+        if (bouts.at(-1) && suite.length > LETTRES_PAR_BULLE) bouts.push(groupe);
+        else bouts[bouts.length - 1] = suite;
+    }
+    return bouts;
+}
+
+/** Message de VERA capté pendant la partie, une seule fois par monde. */
+function _capterSignal(mondeId) {
+    const cle = cleSignal(mondeId);
+    const lignes = _textes?.FRAGMENTS_VERA_SIGNAL?.[cle];
+    const etatHist = obtenirEtatHistoirePersiste();
+    if (!lignes?.length || etatHist.fragmentsVusIds?.includes(cle) || !_peutParler()) return false;
+    _signalEnCours = cle;
+    // Le lecteur d'écran lit les messages de VERA ; les petites phrases, non.
+    document.getElementById('notif-replique')?.setAttribute('aria-live', 'polite');
+    _radio = lignes.flatMap(({ personnage, texte }) =>
+        decouperRadio(texte).map((bout) => /** @type {[string, string]} */ ([personnage, bout]))
+    );
+    _suiteRadio();
+    return true;
+}
+
+function _titreEtape(suivi) {
+    const { etapes } = suivi.config;
+    const etape = etapes[suivi.etape];
+    const numero = t('ÉTAPE {0} SUR {1}', suivi.etape + 1, etapes.length);
+    if (etape.maree) return t('{0} : LA GRILLE MONTE', numero);
+    if (etape.dossier) return t('{0} : PARTIE ABANDONNÉE', numero);
+    return etape.defi ? t('{0} : DÉFI', numero) : numero;
+}
+
+function _annoncerEtape() {
+    const suivi = store.histoire.difficulte;
+    if (!suivi?.config?.etapes) return;
+    const titre = _titreEtape(suivi);
+    afficherNotificationNiveau(titre);
+    const defi = suivi.mission ? libelleMission(suivi.mission) : '';
+    annoncer(defi ? `${titre}. ${defi}` : titre);
+}
+
+function _estDerniereEtape(suivi) {
+    return suivi.etape === suivi.config.etapes.length - 1;
+}
+
+function _surEtape({ mondeId }) {
+    _trous = compterTrous(etat.plateau);
+    _enDanger = false;
+    _rafraichirHudMission();
+    _annoncerEtape();
+    if (_estDerniereEtape(store.histoire.difficulte) && _capterSignal(mondeId)) return;
+    _dire('etape', true);
 }
 
 function _masquer() {
+    _radio = [];
+    _bulleRadio = null;
+    _signalEnCours = null;
     if (_timer) clearTimeout(_timer);
     _timer = null;
-    document.getElementById('notif-replique')?.classList.remove('visible');
+    const zone = document.getElementById('notif-replique');
+    zone?.classList.remove('visible');
+    zone?.setAttribute('aria-live', 'off');
 }
 
 /** @param {string} cle @param {boolean} [important] */
 function _dire(cle, important = false) {
-    if (!_peutParler()) return;
+    // Rien ne coupe un message de VERA : le Terminal a promis.
+    if (!_peutParler() || _signalEnCours) return;
     const ecart = Date.now() - _derniereMs;
     if (ecart < (important ? SILENCE_IMPORTANT_MS : SILENCE_MS)) return;
     const replique = _piocher(cle);
@@ -95,6 +195,11 @@ function _surDebutPartie() {
     _masquer();
     void chargerHistoireTextes().then((textes) => {
         _textes = textes;
+        const suivi = modeHistoireEnCours() ? store.histoire.difficulte : null;
+        const enEtapes = Boolean(suivi?.config?.etapes);
+        if (enEtapes) _annoncerEtape();
+        const signalPossible = suivi && !suivi.boss && (!enEtapes || _estDerniereEtape(suivi));
+        if (signalPossible && _capterSignal(suivi.mondeId)) return;
         _dire('debut', true);
     });
 }
@@ -129,12 +234,18 @@ function _surPiecePosee({ type }) {
 function _rafraichirHudMission() {
     const zone = document.getElementById('hud-mission');
     if (!zone) return;
-    const mission = modeHistoireEnCours() ? store.histoire.difficulte?.mission : null;
-    zone.classList.toggle('element-masque', !mission);
-    if (!mission) return;
-    zone.classList.toggle('hud-mission-accomplie', mission.accomplie);
+    const suivi = modeHistoireEnCours() ? store.histoire.difficulte : null;
+    const mission = suivi?.mission;
+    zone.classList.toggle('element-masque', !mission && !suivi?.maree);
+    zone.classList.toggle('hud-mission-accomplie', Boolean(mission?.accomplie));
     const libelle = document.getElementById('hud-mission-libelle');
     const valeur = document.getElementById('hud-mission-valeur');
+    if (suivi?.maree && !mission) {
+        if (libelle) libelle.textContent = t('LA GRILLE MONTE');
+        if (valeur) valeur.textContent = t('DANS {0}', suivi.maree.reste);
+        return;
+    }
+    if (!mission) return;
     if (libelle) libelle.textContent = libelleCourtMission(mission);
     if (valeur) {
         valeur.textContent = mission.accomplie
@@ -148,14 +259,19 @@ function _surMissionProgres({ avant, progres, valeur }) {
     if (avant < valeur / 2 && progres >= valeur / 2) _dire('mission');
 }
 
-function _surMissionAccomplie({ mondeId, lignesOffertes }) {
+function _surMissionAccomplie({ mondeId, lignesOffertes, dossier }) {
     _rafraichirHudMission();
     const gain = lignesOffertes > 0 ? t(' −{0} LIGNES', lignesOffertes) : '';
+    if (!dossier) {
+        afficherNotificationNiveau(t('DÉFI RÉUSSI !{0}', gain));
+        annoncer(t('Défi réussi'));
+        return;
+    }
     afficherNotificationNiveau(t('DOSSIER CLOS !{0}', gain));
     annoncer(t('Mission accomplie, dossier clos'));
     void import('../codex.js').then((m) => m.planifierVerifierCodex());
     const replique = _textes?.REPLIQUES_DOSSIERS?.[mondeId];
-    if (!replique) return;
+    if (!replique || _signalEnCours) return;
     _derniereMs = Date.now();
     _afficher(replique);
 }
@@ -177,5 +293,7 @@ export function initialiserRepliquesPartie() {
     });
     ecouter('mission:progres', _surMissionProgres);
     ecouter('mission:accomplie', _surMissionAccomplie);
+    ecouter('monde:etape', _surEtape);
+    ecouter('maree:compte', _rafraichirHudMission);
     ecouter('partie:finie', _masquer);
 }

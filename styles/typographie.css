@@ -68,10 +68,7 @@
 
 .stat-label {
     font-size: var(--typo-hud-micro);
-    font-weight: 600;
     letter-spacing: 2px;
-    color: var(--texte-dim);
-    text-transform: uppercase;
 }
 
 /* Surcharges typographiques par biome */

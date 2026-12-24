@@ -208,8 +208,6 @@ test('intro — changement de scene entre lignes d une cutscene', async ({ page 
     await attendreSceneCutsceneActive(page, 'observatoire');
     await avancerCutsceneJusquaPivot(page, /tombent ici, dans la Trame/i, 'trame');
     await attendreSceneCutsceneActive(page, 'trame');
-    await avancerCutsceneJusquaPivot(page, /JOURNAL DE BORD/i);
-    await attendreSceneCutsceneActive(page, 'fragmentation');
     await avancerCutsceneJusquaPivot(page, /Jour 2 191/i, 'fragmentation');
     await attendreSceneCutsceneActive(page, 'fragmentation');
 });

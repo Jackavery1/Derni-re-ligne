@@ -13,10 +13,9 @@ import {
 } from './helpers-narratif.mjs';
 import { preparerEtatPremiereCompletionFragment } from './helpers-narratif-fragments.mjs';
 import { FRAGMENTS_VERA_SIGNAL } from '../js/histoire-textes/journaux.js';
-import { CUTSCENES_POST_MONDE } from '../js/histoire-textes/cutscenes-post-monde.js';
-import { pivotReplique } from './helpers-narratif-donnees.mjs';
+import { pivotReplique, SCENES_APRES_MONDE } from './helpers-narratif-donnees.mjs';
 
-const MONDES_POST_MONDE = Object.keys(CUTSCENES_POST_MONDE);
+const MONDES_POST_MONDE = Object.keys(SCENES_APRES_MONDE);
 
 const MONDES_AVEC_TRANSITION_CHAPITRE = new Set([
     'monde_prologue',
@@ -104,7 +103,7 @@ for (const mondeId of MONDES_POST_MONDE) {
     });
 }
 
-test('post-monde — prologue humeur ROBO content (audit D)', async ({ page }) => {
+test('post-monde — prologue humeur ROBO excite (audit D)', async ({ page }) => {
     test.setTimeout(120000);
     await ouvrirCarteHistoire(page, etatPourPostMonde('monde_prologue'));
     await declencherPostMonde(page, 'monde_prologue');
@@ -116,9 +115,9 @@ test('post-monde — prologue humeur ROBO content (audit D)', async ({ page }) =
         .toBe('labo');
     await avancerCutsceneJusquaPivot(
         page,
-        pivotReplique(CUTSCENES_POST_MONDE.monde_prologue, 'robo', 'content')
+        pivotReplique(SCENES_APRES_MONDE.monde_prologue, 'robo', 'excite')
     );
-    await assertHumeurPortraitCutscene(page, 'robo', 'content');
+    await assertHumeurPortraitCutscene(page, 'robo', 'excite');
     await viderOverlaysHistoireRapide(page, 16);
 });
 
@@ -128,7 +127,7 @@ test('post-monde — paradoxe humeur VERA douce (audit D)', async ({ page }) => 
     await declencherPostMonde(page, 'monde_paradoxe');
     await avancerCutsceneJusquaPivot(
         page,
-        pivotReplique(CUTSCENES_POST_MONDE.monde_paradoxe, 'vera', 'douce')
+        pivotReplique(SCENES_APRES_MONDE.monde_paradoxe, 'vera', 'douce')
     );
     await assertHumeurPortraitCutscene(page, 'vera', 'douce');
     await viderOverlaysHistoireRapide(page, 16);

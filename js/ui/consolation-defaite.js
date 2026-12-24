@@ -79,12 +79,14 @@ export function afficherConsolationDefaite(victoire) {
     }
     _defaites++;
     const coince = _defaites >= DEFAITES_AVANT_CONSEIL && modeDifficulte().id !== 'facile';
-    _ecrire(
-        'go-conseil',
-        coince
-            ? t(
-                  'Trop dur ? La difficulté se change depuis la carte, sans rien perdre de l’histoire.'
-              )
-            : ''
-    );
+    const conseils = [];
+    if (suivi.etape > 0) {
+        conseils.push(t('Reprise à l’étape {0} : ce qui est fait reste fait.', suivi.etape + 1));
+    }
+    if (coince) {
+        conseils.push(
+            t('Trop dur ? La difficulté se change depuis la carte, sans rien perdre de l’histoire.')
+        );
+    }
+    _ecrire('go-conseil', conseils.join(' '));
 }

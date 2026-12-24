@@ -7,11 +7,7 @@ export const CUTSCENES_POST_MONDE_FINALE = {
                 texte: 'Quand la dernière ligne est partie, les voix se sont tues. Dix secondes, peut-être.',
                 humeur: 'neutre',
             },
-            {
-                personnage: 'robo',
-                texte: "J'ai entendu quelqu'un soupirer. Comme quand on pose un sac très lourd.",
-                humeur: 'triste',
-            },
+
             {
                 personnage: 'robo',
                 texte: 'Je ne veux plus me battre contre elle.',
@@ -53,29 +49,20 @@ export const CUTSCENES_POST_MONDE_FINALE = {
                 texte: "J'ai lu l'étiquette. Dossier numéro un. V., huit ans.",
                 humeur: 'neutre',
             },
-            {
-                personnage: 'vera',
-                texte: "...Ah. Il fallait bien que quelqu'un la retrouve.",
-                humeur: 'inquiete',
-            },
+
             {
                 personnage: 'vera',
                 texte: "C'étaient les vacances. On m'appelait pour monter en voiture. J'ai dit « je reviens », et j'ai oublié. On oublie, à huit ans.",
                 humeur: 'douce',
             },
             { personnage: 'vera', texte: 'Elle, non.', humeur: 'inquiete' },
-            {
-                personnage: 'robo',
-                texte: "C'est pour ça que tu répares, depuis sept ans ?",
-                humeur: 'neutre',
-            },
+
             {
                 personnage: 'vera',
                 texte: "Je cherchais comment dire pardon. J'ai trouvé un tournevis. Ce n'est pas pareil.",
                 humeur: 'douce',
             },
 
-            { personnage: 'robo', texte: "C'était votre fenêtre.", humeur: 'content' },
             {
                 personnage: 'vera',
                 texte: 'Il faudra la finir un jour. Mais pas sans elle.',

@@ -35,7 +35,7 @@ test('gameplay difficulty — palier lave monte apres seuil 35% (audit B)', asyn
     const resultat = await page.evaluate(async () => {
         const api = window.__NEO_TEST__;
         if (!api?.evaluerPalierDifficulteMonde) return null;
-        return api.evaluerPalierDifficulteMonde('monde_lave', 5);
+        return api.evaluerPalierDifficulteMonde('monde_lave', 18);
     });
 
     expect(resultat).not.toBeNull();
@@ -52,7 +52,7 @@ test('gameplay difficulty — palier lave monte apres seuil 65% (audit B)', asyn
     const resultat = await page.evaluate(async () => {
         const api = window.__NEO_TEST__;
         if (!api?.evaluerPalierDifficulteMonde) return null;
-        return api.evaluerPalierDifficulteMonde('monde_lave', 8);
+        return api.evaluerPalierDifficulteMonde('monde_lave', 32);
     });
 
     expect(resultat).not.toBeNull();
@@ -117,7 +117,7 @@ test('gameplay difficulty — palier ocean monte apres seuil 40% (audit B)', asy
     const resultat = await page.evaluate(async () => {
         const api = window.__NEO_TEST__;
         if (!api?.evaluerPalierDifficulteMonde) return null;
-        return api.evaluerPalierDifficulteMonde('monde_ocean', 5);
+        return api.evaluerPalierDifficulteMonde('monde_ocean', 20);
     });
 
     expect(resultat).not.toBeNull();

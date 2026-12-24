@@ -44,7 +44,7 @@ Délai de réponse visé : **7 jours ouvrés**.
 - Pas d'`innerHTML` sur des données utilisateur (DOM via `createElement` / `textContent`)
 - `npm audit --audit-level=moderate` en CI
 - Analyse CodeQL sur le dépôt
-- Journal d'erreurs local (`sessionStorage`, mode debug via `?debug=1`)
+- Journal d'erreurs local (`localStorage`, mode debug via `?debug=1`)
 - API E2E `__NEO_TEST__` conditionnée (`js/moteur/neo-test-api.js`) — absente sur le déploiement public par défaut
 
 ## Données utilisateur

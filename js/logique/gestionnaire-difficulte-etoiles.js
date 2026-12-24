@@ -33,28 +33,28 @@ export function calculerEtoiles(mondeId, etatHist) {
     return [true, etoile2, etoile3];
 }
 
-/** @param {object} def @param {typeof store.histoire.difficulte.suiviEtoiles} suivi @param {import('../histoire/histoire-donnees-exports.js').ETAT_HISTOIRE_VIDE | null} hist @param {string} mondeId */
+/** Une partie reprise en cours de monde n'a pas tout joué : ces étoiles demandent un parcours entier. */
+const mondeEntier = () => !store.histoire.difficulte?.reprise;
+
+/**
+ * @type {Record<string, (def: any, suivi: any, hist: any, mondeId: string) => boolean>}
+ */
+const DEFIS_ETOILE = {
+    sans_topout: (_def, suivi) => mondeEntier() && !suivi.topout,
+    sans_continue: (_def, _suivi, hist, mondeId) => !hist?.continuesParBoss?.[mondeId],
+    tetris: (def, suivi) => suivi.tetris >= (def.valeur ?? 1),
+    tetris_triple: (def, suivi) => suivi.triples >= (def.valeur ?? 3),
+    combo: (def, suivi) => suivi.comboMax >= (def.valeur ?? 2),
+    pieces_max: (def, suivi) => mondeEntier() && suivi.pieces <= (def.valeur ?? 999),
+    tops_volontaires: (def, _suivi, hist) =>
+        (hist?.conditionsParadoxe?.topsVolontairesPrologue ?? 0) >= (def.valeur ?? 3),
+    attente_sans_effacer: (_def, _suivi, hist) =>
+        hist?.conditionsTrame?.actionDistorsionFaite === true,
+};
+
+/** @param {any} def @param {any} suivi @param {any} hist @param {string} mondeId */
 function evaluerDefiEtoile(def, suivi, hist, mondeId) {
-    switch (def.type) {
-        case 'sans_topout':
-            return !suivi.topout;
-        case 'sans_continue':
-            return (hist?.continuesParBoss?.[mondeId] ?? 0) === 0;
-        case 'tetris':
-            return suivi.tetris >= (def.valeur ?? 1);
-        case 'tetris_triple':
-            return suivi.triples >= (def.valeur ?? 3);
-        case 'combo':
-            return suivi.comboMax >= (def.valeur ?? 2);
-        case 'pieces_max':
-            return suivi.pieces <= (def.valeur ?? 999);
-        case 'tops_volontaires':
-            return (hist?.conditionsParadoxe?.topsVolontairesPrologue ?? 0) >= (def.valeur ?? 3);
-        case 'attente_sans_effacer':
-            return hist?.conditionsTrame?.actionDistorsionFaite === true;
-        default:
-            return false;
-    }
+    return DEFIS_ETOILE[def.type]?.(def, suivi, hist, mondeId) ?? false;
 }
 
 /** @param {import('../histoire/histoire-donnees-exports.js').ETAT_HISTOIRE_VIDE} etatHist @param {string} mondeId @param {[boolean, boolean, boolean]} etoiles */
@@ -105,6 +105,9 @@ export function libelleEtoile(def) {
 export function libelleObjectifPrincipal(config, bossInfo) {
     if (config.boss && bossInfo) {
         return t('Videz la jauge — {0} PV', bossInfo.pvMax ?? '?');
+    }
+    if (config.etapes?.length) {
+        return t('{0} étapes, {1} lignes', config.etapes.length, config.objectifLignes);
     }
     return t('Effacez {0} lignes', config.objectifLignes ?? 0);
 }

@@ -41,7 +41,7 @@ async function jouerDansLaPage({ mondeId, parties, reflexion, erreurs }) {
     const { ecouter } = await import('/js/etat/bus-jeu.js');
     const { lignes: L, colonnes: C } = CONFIG;
     const PAS_MS = 16;
-    const DUREE_MAX_MS = 12 * 60000;
+    const DUREE_MAX_MS = 25 * 60000;
 
     // L'horloge du jeu avance avec la simulation, pas avec la montre.
     window.requestAnimationFrame = () => 1;
@@ -188,7 +188,8 @@ async function jouerDansLaPage({ mondeId, parties, reflexion, erreurs }) {
             victoire,
             secondes: temps / 1000,
             pieces,
-            lignes: suivi?.lignesEffacees ?? 0,
+            lignes: etat.lignes,
+            etape: (suivi?.etape ?? 0) + 1,
             objectif: suivi?.config?.objectifLignes ?? 0,
             mission,
             avecMission: Boolean(suivi?.mission),
@@ -226,6 +227,9 @@ async function simulerMonde(mondeId) {
         'durée (s)': Math.round(mediane((gagnees.length ? gagnees : bilan).map((p) => p.secondes))),
         pièces: mediane(bilan.map((p) => p.pieces)),
         lignes: `${mediane(bilan.map((p) => p.lignes))}/${bilan[0].objectif || 'gardien'}`,
+        étapes: [1, 2, 3]
+            .map((n) => bilan.filter((p) => !p.victoire && p.etape === n).length)
+            .join('/'),
         'mission %': bilan[0].avecMission ? Math.round((reussies.length / bilan.length) * 100) : '',
         'à la ligne': reussies.length ? mediane(reussies.map((p) => p.mission)) : '',
     };

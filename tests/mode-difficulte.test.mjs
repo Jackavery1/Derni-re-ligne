@@ -16,8 +16,6 @@ import { activerModeHistoire, desactiverModeHistoire } from '../js/etat/mode-his
 import {
     demarrerSuiviMonde,
     arreterSuiviMonde,
-    enregistrerProgression,
-    victoireObjectifDeclenchee,
     vitesseHistoireMs,
 } from '../js/logique/gestionnaire-difficulte.js';
 import { seuilCompletion } from '../js/histoire/histoire-mondes.js';
@@ -75,13 +73,15 @@ describe('modes de difficulté', () => {
         }
     });
 
-    it("l'objectif du monde et le seuil de réussite restent identiques dans chaque mode", () => {
+    it('chaque mode allonge les étapes, et le total du monde reste leur somme', () => {
         for (const mode of ORDRE_MODES_DIFFICULTE) {
             definirModeDifficulte(mode);
             demarrerSuiviMonde('monde_lave');
-            expect(store.histoire.difficulte.lignesObjectif).toBe(seuilCompletion('lave'));
-            enregistrerProgression({ nbLignes: seuilCompletion('lave') - 1 });
-            expect(victoireObjectifDeclenchee()).toBe(false);
+            const { config, lignesObjectif } = store.histoire.difficulte;
+            expect(lignesObjectif).toBe(config.etapes[0].lignes);
+            expect(config.objectifLignes).toBe(config.etapes.reduce((t, e) => t + e.lignes, 0));
+            expect(Math.abs(config.objectifLignes - seuilCompletion('lave'))).toBeLessThan(2);
+            expect(config.etapes[2].maree).toBeGreaterThanOrEqual(5);
         }
     });
 

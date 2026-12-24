@@ -134,7 +134,7 @@ describe('scenes-cutscene — assets et registre', () => {
         const scenesInterlude = new Set(
             Object.values(SCENE_DEFAUT_INTERLUDE).filter((scene) => scene.startsWith('interlude_'))
         );
-        expect(scenesInterlude.size).toBe(3);
+        expect(scenesInterlude.size).toBe(2);
         for (const scene of Object.values(SCENE_DEFAUT_TRANSITION_CHAPITRE)) {
             expect(scenesInterlude.has(scene)).toBe(false);
         }

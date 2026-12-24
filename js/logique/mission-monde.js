@@ -25,13 +25,23 @@ export function poserGrilleAbandonnee(grille) {
     });
 }
 
+/** Partie abandonnée du monde (elle ouvre une fiche) ou simple défi de l'étape en cours. */
+function _missionDeLEtape(suivi) {
+    if (suivi.boss) return { mission: null, dossier: false };
+    const etape = suivi.config?.etapes?.[suivi.etape];
+    if (!etape) return { mission: suivi.config?.mission, dossier: true };
+    return etape.dossier
+        ? { mission: suivi.config.mission, dossier: true }
+        : { mission: etape.defi, dossier: false };
+}
+
 /** À appeler une fois le plateau vide créé et le suivi du monde démarré. */
 export function demarrerMission() {
     _brancher();
     const suivi = modeHistoireEnCours() ? store.histoire.difficulte : null;
     if (!suivi) return;
-    const mission = suivi.boss ? null : suivi.config?.mission;
-    suivi.mission = mission ? { ...mission, progres: 0, accomplie: false } : null;
+    const { mission, dossier } = _missionDeLEtape(suivi);
+    suivi.mission = mission ? { ...mission, dossier, progres: 0, accomplie: false } : null;
     if (mission?.grille) poserGrilleAbandonnee(mission.grille);
 }
 
@@ -64,7 +74,7 @@ function _accomplir(mission) {
     suivi.lignesObjectif = Math.max(suivi.lignesEffacees + 1, avant - lignesOffertes(avant));
 
     const etatHist = obtenirEtatHistoirePersiste();
-    if (!etatHist.dossiersClos.includes(suivi.mondeId)) {
+    if (mission.dossier && !etatHist.dossiersClos.includes(suivi.mondeId)) {
         etatHist.dossiersClos.push(suivi.mondeId);
         persisterEtatHistoire(etatHist);
         statsGlobales.dossiersHistoire = [...etatHist.dossiersClos];
@@ -73,6 +83,7 @@ function _accomplir(mission) {
     emettre('mission:accomplie', {
         mondeId: suivi.mondeId,
         lignesOffertes: Math.max(0, avant - suivi.lignesObjectif),
+        dossier: mission.dossier,
     });
 }
 

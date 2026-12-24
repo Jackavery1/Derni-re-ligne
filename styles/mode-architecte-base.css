@@ -28,8 +28,6 @@ body.archi-active #conteneur-principal-archi {
     display: flex;
 }
 
-body.partie-active.archi-active #controles-mobile,
-body.partie-active.archi-active #controles-paysage,
 body.archi-active #controles-mobile,
 body.archi-active #controles-paysage {
     display: none !important;

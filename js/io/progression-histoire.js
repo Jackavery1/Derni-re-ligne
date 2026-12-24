@@ -136,6 +136,7 @@ export function chargerEtatHistoire() {
         fragmentsVusIds: parsed.fragmentsVusIds ?? [],
         interludesVusIds: parsed.interludesVusIds ?? [],
         outroVue: parsed.outroVue ?? false,
+        etapesAtteintes: parsed.etapesAtteintes ?? {},
         etoilesParMonde: parsed.etoilesParMonde ?? {},
         continuesParBoss: parsed.continuesParBoss ?? {},
         conditionsMiroir: {

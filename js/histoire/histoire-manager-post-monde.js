@@ -17,39 +17,19 @@ import { logger } from '../io/logger.js';
 import { modeHistoireEnCours } from '../etat/mode-histoire.js';
 import { creerFile } from './file-narrative.js';
 import { extraireLignesCutscene } from './histoire-cutscene-moteur.js';
-import { SCENE_DEFAUT_INTERLUDE, SCENE_DEFAUT_POST_MONDE } from './histoire-narratif-scenes.js';
+import { SCENE_DEFAUT_INTERLUDE } from './histoire-narratif-scenes.js';
 import { JOURNAUX_VERA } from '../histoire/histoire-donnees-exports.js';
-const INTERLUDES_PAR_MONDE = {
+export const INTERLUDES_PAR_MONDE = {
     monde_prologue: 'interlude_terminal',
     monde_lave: 'interlude_dossiers',
     monde_rouille: 'interlude_gardiens',
     monde_ocean: 'interlude_chanson',
     monde_foret: 'interlude_coquillettes',
     monde_glace: 'interlude_ailleurs',
-    monde_desert: 'interlude_desert',
     monde_eclipse: 'interlude_elle',
     monde_cyber: 'interlude_tasse',
     monde_fuochi: 'interlude_canal',
     monde_cosmos: 'interlude_regle_quatre',
-    monde_vide: 'interlude_veille',
-};
-
-export const CLE_FRAGMENT_PAR_MONDE = {
-    monde_prologue: 'apres_prologue',
-    monde_ocean: 'apres_ocean',
-    monde_foret: 'apres_foret',
-    monde_glace: 'apres_glace',
-    monde_desert: 'apres_desert',
-    monde_eclipse: 'apres_eclipse',
-    monde_lave: 'apres_lave',
-    monde_rouille: 'apres_rouille',
-    monde_cyber: 'apres_cyber',
-    monde_fuochi: 'apres_fuochi',
-    monde_cosmos: 'apres_cosmos',
-    monde_vide: 'apres_vide',
-    monde_miroir: 'apres_miroir',
-    monde_trame: 'apres_trame',
-    monde_paradoxe: 'apres_paradoxe',
 };
 
 function obtenirEtatHistoire() {
@@ -81,49 +61,6 @@ function _preparerDecouverteLabo(etatHist) {
         sauvegarderEtatHistoire(etatHist);
         store.histoire.etat = etatHist;
         store.histoire.dernierJournal = j7;
-    }
-}
-
-function _conditionFragment(mondeId) {
-    const cleFragment = CLE_FRAGMENT_PAR_MONDE[mondeId];
-    if (!cleFragment) return false;
-    try {
-        const { FRAGMENTS_VERA_SIGNAL } = obtenirHistoireTextesSync();
-        if (!FRAGMENTS_VERA_SIGNAL[cleFragment]) return false;
-    } catch {
-        return false;
-    }
-    const etatHist = obtenirEtatHistoire();
-    return !etatHist.fragmentsVusIds?.includes(cleFragment);
-}
-
-function _executerFragmentVera(mondeId, suivant) {
-    const cleFragment = CLE_FRAGMENT_PAR_MONDE[mondeId];
-    const { FRAGMENTS_VERA_SIGNAL } = obtenirHistoireTextesSync();
-    const etatHist = obtenirEtatHistoire();
-    if (!etatHist.fragmentsVusIds) etatHist.fragmentsVusIds = [];
-    etatHist.fragmentsVusIds.push(cleFragment);
-    sauvegarderEtatHistoire(etatHist);
-    store.histoire.etat = etatHist;
-
-    const fragment = FRAGMENTS_VERA_SIGNAL[cleFragment];
-    const scene = SCENE_DEFAUT_POST_MONDE[mondeId] ?? 'labo';
-    const lignes = Array.isArray(fragment)
-        ? fragment.map((l) => (l?.scene ? l : { ...l, scene }))
-        : fragment;
-    const entree = Array.isArray(fragment) ? { scene, lignes } : fragment;
-    try {
-        void import('./histoire-manager-ui.js')
-            .then(({ afficherCutsceneHistoire }) => {
-                afficherCutsceneHistoire(entree, null, suivant);
-            })
-            .catch((err) => {
-                logger.warn('[histoire] fragment VERA indisponible :', err);
-                suivant();
-            });
-    } catch (err) {
-        logger.warn('[histoire] erreur fragment VERA :', err);
-        suivant();
     }
 }
 
@@ -251,12 +188,6 @@ export function declencherNarratifPostMonde(monde, etatHist, premiereCompletion,
                     suivant();
                 });
         },
-    });
-
-    file.ajouter({
-        id: 'fragment',
-        condition: () => _conditionFragment(monde.id),
-        executer: (suivant) => _executerFragmentVera(monde.id, suivant),
     });
 
     file.ajouter({

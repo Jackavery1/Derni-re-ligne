@@ -5,20 +5,20 @@ import { store } from '../etat/store-jeu.js';
 import { lignesSelonMode } from '../logique/mode-difficulte.js';
 
 export const SEUILS_COMPLETION = {
-    classique: 10,
-    lave: 12,
-    rouille: 11,
-    ocean: 12,
-    foret: 12,
-    glace: 12,
-    desert: 16,
-    eclipse: 14,
-    cyber: 14,
-    fuochi: 14,
-    cosmos: 16,
-    vide: 14,
-    miroir: 14,
-    trame: 14,
+    classique: 18,
+    lave: 28,
+    rouille: 28,
+    ocean: 28,
+    foret: 30,
+    glace: 31,
+    desert: 32,
+    eclipse: 31,
+    cyber: 32,
+    fuochi: 33,
+    cosmos: 34,
+    vide: 32,
+    miroir: 33,
+    trame: 34,
 };
 
 /** Lignes à effacer pour réussir un monde, dans le mode de difficulté choisi. @param {string} biomeId */

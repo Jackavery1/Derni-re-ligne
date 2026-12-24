@@ -24,10 +24,15 @@
                     <span>🌍</span>
                     <span id="histoire-prog-mondes">0/17 MONDES</span>
                 </div>
-                <div class="histoire-prog-item">
-                    <span>📔</span>
+                <button
+                    type="button"
+                    class="histoire-prog-item histoire-prog-trame-btn"
+                    id="btn-histoire-carnet"
+                    title="Relire le carnet et les signaux de VERA"
+                >
+                    <span aria-hidden="true">📔</span>
                     <span id="histoire-prog-journaux">0/9 TRANSMISSIONS</span>
-                </div>
+                </button>
                 <button
                     type="button"
                     class="histoire-prog-item histoire-prog-trame-btn"
@@ -196,10 +201,36 @@
         </div>
         <div class="histoire-journal-titre" id="histoire-journal-titre"></div>
         <div class="histoire-journal-ss-titre" id="histoire-journal-soustitre"></div>
-        <div id="histoire-journal-texte" class="histoire-journal-texte-wrap"></div>
-        <button class="bouton" type="button" id="btn-journal-fermer" aria-label="Fermer le journal">
-            ✕ FERMER
-        </button>
+        <div id="histoire-journal-texte" class="histoire-journal-texte-wrap" tabindex="0"></div>
+        <div class="histoire-journal-pied">
+            <div id="histoire-journal-pages" class="histoire-journal-pages element-masque">
+                <button
+                    class="bouton"
+                    type="button"
+                    id="btn-journal-avant"
+                    aria-label="Page précédente"
+                >
+                    ◀
+                </button>
+                <span id="histoire-journal-position" aria-live="polite"></span>
+                <button
+                    class="bouton"
+                    type="button"
+                    id="btn-journal-apres"
+                    aria-label="Page suivante"
+                >
+                    ▶
+                </button>
+            </div>
+            <button
+                class="bouton"
+                type="button"
+                id="btn-journal-fermer"
+                aria-label="Fermer le journal"
+            >
+                ✕ FERMER
+            </button>
+        </div>
     </div>
 </div>
 

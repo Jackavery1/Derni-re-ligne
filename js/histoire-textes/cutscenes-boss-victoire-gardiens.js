@@ -11,19 +11,6 @@ export const CUTSCENES_VICTOIRE_BOSS_GARDIENS = {
             texte: "Ah... C'est donc ça, s'arrêter.",
             humeur: 'vacillant',
         },
-        { personnage: 'robo', scene: 'seuil_brasier', texte: 'Ça fait mal ?', humeur: 'neutre' },
-        {
-            personnage: 'brasier_voix',
-            scene: 'seuil_brasier',
-            texte: "Non. C'est tiède. J'aime bien, tiède.",
-            humeur: 'vacillant',
-        },
-        {
-            personnage: 'systeme',
-            scene: 'seuil_brasier',
-            texte: "TEMPÉRATURE : 38 °C. C'EST CELLE D'UN BAIN. JE NE PRENDS PAS DE BAINS. JE CONSTATE.",
-            humeur: 'content',
-        },
 
         {
             personnage: 'brasier_voix',
@@ -31,12 +18,7 @@ export const CUTSCENES_VICTOIRE_BOSS_GARDIENS = {
             texte: "La femme au casque est passée, l'autre jour. Elle voulait m'éteindre. Elle n'a pas réussi, alors elle s'est assise et elle m'a raconté sa journée.",
             humeur: 'vacillant',
         },
-        {
-            personnage: 'robo',
-            scene: 'seuil_brasier',
-            texte: "Ça lui ressemble. Enfin, je crois. On ne s'est parlé que deux minutes.",
-            humeur: 'content',
-        },
+
         {
             personnage: 'brasier_voix',
             scene: 'seuil_brasier',
@@ -51,18 +33,6 @@ export const CUTSCENES_VICTOIRE_BOSS_GARDIENS = {
     ],
 
     sentinelle: [
-        {
-            personnage: 'sentinelle',
-            scene: 'seuil_sentinelle',
-            texte: 'Vous bougez encore. Vous devriez être cassé.',
-            humeur: 'vacillant',
-        },
-        {
-            personnage: 'robo',
-            scene: 'seuil_sentinelle',
-            texte: "J'ai une rayure. Là. C'est tout.",
-            humeur: 'content',
-        },
         {
             personnage: 'sentinelle',
             scene: 'seuil_sentinelle',
@@ -86,28 +56,11 @@ export const CUTSCENES_VICTOIRE_BOSS_GARDIENS = {
             texte: "...C'est moi qui les empêchais de pousser.",
             humeur: 'vacillant',
         },
-        {
-            personnage: 'robo',
-            scene: 'seuil_sentinelle',
-            texte: 'Vous vouliez les protéger.',
-            humeur: 'triste',
-        },
+
         {
             personnage: 'sentinelle',
             scene: 'seuil_sentinelle',
             texte: "Si tu retrouves la dame au casque, dis-lui que j'avais tort. Et dis-lui que c'est joli.",
-            humeur: 'vacillant',
-        },
-        {
-            personnage: 'robo',
-            scene: 'seuil_sentinelle',
-            texte: "Et vous, qu'est-ce que vous allez faire, maintenant ?",
-            humeur: 'neutre',
-        },
-        {
-            personnage: 'sentinelle',
-            scene: 'seuil_sentinelle',
-            texte: "Je l'ignore. Le règlement s'arrête ici. Je suppose que... je vais regarder pousser.",
             humeur: 'vacillant',
         },
 
@@ -131,41 +84,21 @@ export const CUTSCENES_VICTOIRE_BOSS_GARDIENS = {
             texte: 'Pardon. Je vais vous aider à ramasser.',
             humeur: 'triste',
         },
-        {
-            personnage: 'archiviste',
-            scene: 'seuil_archiviste',
-            texte: "Vous... Personne ne l'a jamais proposé.",
-            humeur: 'vacillant',
-        },
+
         {
             personnage: 'archiviste',
             scene: 'seuil_archiviste',
             texte: "Tenez. Dossier « ROBO ». Elle m'avait demandé de ne vous le donner que si vous étiez aimable.",
             humeur: 'calme',
         },
-        {
-            personnage: 'narrateur',
-            scene: 'labo',
-            texte: 'Sur la première page, il y a une liste, de la main de VERA.',
-        },
+
         {
             personnage: 'robo',
             scene: 'labo',
             texte: "« Ce que je voudrais qu'il soit : curieux, poli, têtu. Et meilleur que moi pour les au revoir. »",
             humeur: 'neutre',
         },
-        {
-            personnage: 'robo',
-            scene: 'labo',
-            texte: "C'est moi. Mais c'était écrit avant moi.",
-            humeur: 'triste',
-        },
-        {
-            personnage: 'archiviste',
-            scene: 'labo',
-            texte: "Je rectifie. Elle a écrit une liste. Tout le reste, vous l'avez fait vous-même. C'est noté au dossier.",
-            humeur: 'calme',
-        },
+
         {
             personnage: 'archiviste',
             texte: 'Une chose encore. Il me manque un dossier. Le numéro un. Emprunté il y a sept ans, jamais rendu.',
@@ -198,12 +131,7 @@ export const CUTSCENES_VICTOIRE_BOSS_GARDIENS = {
             texte: "C'est bon signe. Ceux qui se sentent prêts foncent, et après, c'est moi qui ramasse.",
             humeur: 'calme',
         },
-        {
-            personnage: 'robo',
-            scene: 'seuil_avantgarde',
-            texte: 'Tu ne viens pas avec moi ?',
-            humeur: 'neutre',
-        },
+
         {
             personnage: 'avantgarde',
             scene: 'seuil_avantgarde',
@@ -220,23 +148,6 @@ export const CUTSCENES_VICTOIRE_BOSS_GARDIENS = {
             personnage: 'avantgarde',
             scene: 'seuil_avantgarde',
             texte: 'Elle dit bonjour.',
-            humeur: 'calme',
-        },
-        {
-            personnage: 'narrateur',
-            scene: 'seuil_avantgarde',
-            texte: 'Robo reste planté devant la porte. Ses yeux clignent deux fois.',
-        },
-        {
-            personnage: 'robo',
-            scene: 'seuil_avantgarde',
-            texte: 'Tu peux lui dire bonjour de ma part ?',
-            humeur: 'content',
-        },
-        {
-            personnage: 'avantgarde',
-            scene: 'seuil_avantgarde',
-            texte: 'Va le lui dire toi-même.',
             humeur: 'calme',
         },
     ],

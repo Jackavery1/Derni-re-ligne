@@ -81,7 +81,11 @@ describe('missions des mondes', () => {
         expect(fini).not.toHaveBeenCalled();
         effacer(CONFIG.lignes - 1);
         expect(etat.plateau.flat()).not.toContain(COULEUR_DOSSIER);
-        expect(fini).toHaveBeenCalledWith({ mondeId: 'monde_lave', lignesOffertes: 4 });
+        expect(fini).toHaveBeenCalledWith({
+            mondeId: 'monde_lave',
+            lignesOffertes: 4,
+            dossier: true,
+        });
         expect(suivi.lignesObjectif).toBe(20 - lignesOffertes(20));
         expect(store.histoire.etat.dossiersClos).toEqual(['monde_lave']);
     });

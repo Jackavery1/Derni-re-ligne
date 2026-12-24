@@ -239,6 +239,13 @@ body.partie-active .notif-replique[data-qui='systeme'].visible {
     color: var(--terminal-vert);
 }
 
+/* Un signal capté pendant la partie : VERA, ou quelqu'un d'autre */
+body.partie-active .notif-replique:is([data-qui='vera'], [data-qui='distorsion']).visible {
+    border: 1px solid currentcolor;
+    background: var(--terminal-fond);
+    color: var(--radio-vera);
+}
+
 /* En pause, plus personne ne parle */
 body.partie-active:has(#ecran-pause.actif) .notif-replique.visible {
     display: none;

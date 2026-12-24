@@ -6,7 +6,6 @@ import {
     passerFluxLancementMonde,
     elementAClasse,
     attendreApplicationPrete,
-    ETAT_HISTOIRE_BOSS_BRASIER,
     ETAT_CYBER_LABO_PRET,
     ETAT_AVANT_DESERT,
 } from './helpers.mjs';
@@ -19,7 +18,7 @@ import {
 
 test('post-monde monde lave — fond scene seuil_brasier', async ({ page }) => {
     test.setTimeout(90000);
-    await ouvrirCarteHistoire(page, ETAT_HISTOIRE_BOSS_BRASIER);
+    await ouvrirCarteHistoire(page, preparerEtatPremiereCompletionFragment('monde_lave'));
     await page.evaluate(async () => {
         await window.__NEO_TEST__?.declencherPostMondeNarratif?.('monde_lave');
     });
@@ -42,7 +41,7 @@ test('post-monde monde lave — fond scene seuil_brasier', async ({ page }) => {
 test('post-monde — audio narratif_cutscene sur mondes representatifs', async ({ page }) => {
     test.setTimeout(180000);
     const cas = [
-        { mondeId: 'monde_lave', etat: ETAT_HISTOIRE_BOSS_BRASIER },
+        { mondeId: 'monde_lave', etat: preparerEtatPremiereCompletionFragment('monde_lave') },
         { mondeId: 'monde_ocean', etat: preparerEtatPremiereCompletionFragment('monde_ocean') },
         { mondeId: 'monde_cyber', etat: ETAT_CYBER_LABO_PRET },
     ];
@@ -88,10 +87,6 @@ test('interlude rouille — gardiens detectes', async ({ page }) => {
     await expect(page.locator('#ecran-histoire-cutscene')).toHaveClass(/actif/, {
         timeout: 10000,
     });
-    await passerCutsceneEntiere(page);
-    await expect(page.locator('#ecran-histoire-cutscene')).toHaveClass(/actif/, {
-        timeout: 10000,
-    });
     await expect
         .poll(async () => {
             const t = await page.evaluate(
@@ -114,22 +109,18 @@ test('interlude eclipse — La Distorsion laisse passer', async ({ page }) => {
     await expect(page.locator('#ecran-histoire-cutscene')).toHaveClass(/actif/, {
         timeout: 10000,
     });
-    await passerCutsceneEntiere(page);
-    await expect(page.locator('#ecran-histoire-cutscene')).toHaveClass(/actif/, {
-        timeout: 10000,
-    });
     await expect
         .poll(async () => {
             const t = await page.evaluate(
                 () => document.getElementById('ecran-histoire-cutscene')?.textContent ?? ''
             );
-            return /Ailleurs|centre de la Trame|Laissez-le passer|61% DES FRAGMENTS/i.test(t);
+            return /centre\sde\sla\sTrame/i.test(t);
         })
         .toBe(true);
     await assertScenePngCutsceneChargee(page, 'interlude_elle');
 });
 
-test('interlude vide — veille avant la finale', async ({ page }) => {
+test('après le vide : le dossier n° 1, à la veille de la finale', async ({ page }) => {
     test.setTimeout(60000);
     const etat = preparerEtatInterludePremiereCompletion('monde_vide');
     await ouvrirCarteHistoire(page, etat);
@@ -140,16 +131,12 @@ test('interlude vide — veille avant la finale', async ({ page }) => {
     await expect(page.locator('#ecran-histoire-cutscene')).toHaveClass(/actif/, {
         timeout: 10000,
     });
-    await passerCutsceneEntiere(page);
-    await expect(page.locator('#ecran-histoire-cutscene')).toHaveClass(/actif/, {
-        timeout: 10000,
-    });
     await expect
         .poll(async () => {
             const t = await page.evaluate(
                 () => document.getElementById('ecran-histoire-cutscene')?.textContent ?? ''
             );
-            return /Au seuil de la Finale|Deux silhouettes|renvoie-le/i.test(t);
+            return /TOUT PREMIER/i.test(t);
         })
         .toBe(true);
     await assertScenePngCutsceneChargee(page, 'interlude_veille');

@@ -1,6 +1,7 @@
 import { PALIERS_VITESSE_MS, VITESSE_PLANCHER_MS } from '../io/difficulte-mondes-chargement.js';
 import { modeDifficulte } from './mode-difficulte.js';
 import { store } from '../etat/store-jeu.js';
+import { fractionMonde, passerEtapeSuivante } from './etapes-monde.js';
 import { logger } from '../io/logger.js';
 import { emettre, ecouter } from '../etat/bus-jeu.js';
 import { obtenirSuiviDifficulte, palierSelonMode } from './gestionnaire-difficulte-etat.js';
@@ -85,7 +86,7 @@ export function enregistrerProgression(params) {
     const config = d.config;
     if (!config || config.boss) return;
 
-    const fraction = d.lignesObjectif > 0 ? d.lignesEffacees / d.lignesObjectif : 0;
+    const fraction = fractionMonde(d);
     const vagues = config.profilVitesse ?? [];
 
     for (let i = 0; i < vagues.length; i++) {
@@ -98,6 +99,7 @@ export function enregistrerProgression(params) {
     }
 
     if (!d.zen && d.lignesEffacees >= d.lignesObjectif) {
+        if (passerEtapeSuivante(d)) return;
         d.victoireDeclenchee = true;
         emettre('monde:objectif-atteint', { mondeId: d.mondeId });
         setTimeout(() => {

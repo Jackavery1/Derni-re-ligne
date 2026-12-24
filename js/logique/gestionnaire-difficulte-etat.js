@@ -2,6 +2,7 @@
 import { SEQUENCE_HISTOIRE } from '../histoire/histoire-donnees-exports.js';
 import { seuilCompletion } from '../histoire/histoire-mondes.js';
 import { adapterConfigMonde, modeDifficulte } from './mode-difficulte.js';
+import { etapeAtteinte, fractionMonde, reglerEtape } from './etapes-monde.js';
 import { emettre } from '../etat/bus-jeu.js';
 import { store } from '../etat/store-jeu.js';
 import { logger } from '../io/logger.js';
@@ -14,6 +15,11 @@ export function creerEtatDifficulteVide() {
         palierCourant: 5,
         lignesObjectif: 10,
         lignesEffacees: 0,
+        /** Étape en cours (0 = la première) et reprise après une défaite. */
+        etape: 0,
+        reprise: false,
+        /** @type {{ intervalle: number, reste: number } | null} */
+        maree: null,
         vaguesAppliquees: /** @type {number[]} */ ([]),
         phasesBossAppliquees: /** @type {number[]} */ ([]),
         suiviEtoiles: {
@@ -29,7 +35,7 @@ export function creerEtatDifficulteVide() {
         victoireDeclenchee: false,
         ecouteurSurtension: /** @type {(() => void) | null} */ (null),
         config: null,
-        /** @type {(import('../config/mission-config.js').MissionMonde & { progres: number, accomplie: boolean }) | null} */
+        /** @type {(import('../config/mission-config.js').MissionMonde & { progres: number, accomplie: boolean, dossier: boolean }) | null} */
         mission: null,
     };
 }
@@ -55,6 +61,18 @@ export function palierSelonMode(palier, zen = false) {
     return Math.min(dernier, palier + modeDifficulte().palier);
 }
 
+/** Vitesse prévue par le profil au point atteint ; note les vagues déjà passées. @param {any} d */
+function palierALaFraction(d) {
+    const fraction = fractionMonde(d);
+    let palier = d.palierCourant;
+    (d.config.profilVitesse ?? []).forEach((/** @type {any} */ vague, /** @type {number} */ i) => {
+        if (vague.a > fraction) return;
+        if (!d.vaguesAppliquees.includes(i)) d.vaguesAppliquees.push(i);
+        palier = palierSelonMode(vague.palier, d.zen);
+    });
+    return palier;
+}
+
 /** @param {string} mondeId */
 export function demarrerSuiviMonde(mondeId) {
     const config = configDifficultePourMonde(mondeId);
@@ -72,6 +90,12 @@ export function demarrerSuiviMonde(mondeId) {
     } else if (config.profilVitesse?.length) {
         d.palierCourant = palierSelonMode(config.profilVitesse[0].palier, d.zen);
         d.vaguesAppliquees.push(0);
+    }
+
+    if (config.etapes?.length) {
+        reglerEtape(d, etapeAtteinte(mondeId, config.etapes.length));
+        d.reprise = d.etape > 0;
+        d.palierCourant = palierALaFraction(d);
     }
 
     store.histoire.difficulte = d;
