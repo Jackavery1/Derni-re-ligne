@@ -22,6 +22,7 @@ import { calculerPositionsNoeuds } from './histoire-map-layout.js';
 import { mettreAJourVisibiliteCarte } from './histoire-map-visibilite.js';
 import { attacherScrollCarte } from './histoire-map-scroll.js';
 import { mettreAJourCameraCarte } from './histoire-map-focus.js';
+import { initialiserBoutonCarnet } from './histoire-carnet.js';
 import { coordsCanvas, noeudSousCurseur } from './histoire-map-pick.js';
 
 const etatCarte = {
@@ -95,6 +96,7 @@ export function initialiserCarteMonde() {
     }
     lierBoutonJouerSuivant();
     lierBoutonDifficulte();
+    initialiserBoutonCarnet();
     mettreAJourEnteteHistoire();
     initialiserModalTrameCarte();
     mettreAJourSelectMondesClavier(etatCarte, traiterSelectionCarte);

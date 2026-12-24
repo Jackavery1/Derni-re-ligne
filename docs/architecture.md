@@ -175,7 +175,7 @@ flowchart TB
 ## Gestion des erreurs
 
 - **Handlers globaux** — `main.js` capture `error` et `unhandledrejection` → `logger.js` + bannière `#banniere-erreur`.
-- **Journal session** — 10 dernières entrées warn/error en `sessionStorage` ; bouton « Copier rapport » exporte JSON (`formaterRapportErreurs()`).
+- **Journal des erreurs** — 10 dernières entrées warn/error en `localStorage` ; bouton « Copier rapport » exporte JSON (`formaterRapportErreurs()`).
 - **Chargement écrans** — `charger-ecrans.js` : 3 tentatives fetch avec backoff exponentiel avant échec fatal.
 - **Boucle de jeu** — `rendu/boucle-jeu.js` suspend après 5 erreurs consécutives de rendu.
 - **Debug** — `?debug=1` active logs `debug`/`info` et stack traces détaillées.

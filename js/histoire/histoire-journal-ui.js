@@ -49,7 +49,10 @@ function _remplirEtAfficherJournal(journal, onFermer) {
     const elNum = document.getElementById('histoire-journal-numero');
     const canvas = obtenirCanvas('canvas-journal-illust');
 
-    if (elNum) elNum.textContent = t('TRANSMISSION {0}', String(journal.numero).padStart(2, '0'));
+    if (elNum) {
+        elNum.textContent =
+            journal.entete ?? t('TRANSMISSION {0}', String(journal.numero).padStart(2, '0'));
+    }
     if (elTitre) elTitre.textContent = journal.titre;
     if (elSsTitre) elSsTitre.textContent = journal.sousTitre;
 
@@ -76,6 +79,8 @@ function _remplirEtAfficherJournal(journal, onFermer) {
         });
     }
 
+    // La page des signaux n'a pas d'image : la radio n'a que du son.
+    canvas?.classList.toggle('element-masque', !journal.illustration);
     if (canvas) {
         const ctx2d = canvas.getContext('2d');
         if (ctx2d) {
@@ -109,10 +114,31 @@ function _remplirEtAfficherJournal(journal, onFermer) {
         elDommage.classList.toggle('element-masque', !journal.estEndommage);
     }
 
+    _reglerPages(journal.navigation);
     journalCallbackFermer = onFermer ?? null;
 
     _lierBoutonJournalFermer();
     void afficherEcranHistoire(ECRANS.HISTOIRE_JOURNAL);
+}
+
+/** Tourner les pages n'a de sens que dans le carnet ouvert depuis la carte. */
+function _reglerPages(navigation) {
+    document
+        .getElementById('histoire-journal-pages')
+        ?.classList.toggle('element-masque', !navigation);
+    if (!navigation) return;
+    const position = document.getElementById('histoire-journal-position');
+    if (position) position.textContent = navigation.position;
+    for (const [id, aller] of [
+        ['btn-journal-avant', navigation.avant],
+        ['btn-journal-apres', navigation.apres],
+    ]) {
+        const btn = /** @type {HTMLButtonElement | null} */ (document.getElementById(id));
+        if (!btn) continue;
+        btn.disabled = !aller;
+        btn.onclick = aller;
+    }
+    document.getElementById('histoire-journal-texte')?.scrollTo?.(0, 0);
 }
 
 function illustrationFallback(ctx2d, w, h) {

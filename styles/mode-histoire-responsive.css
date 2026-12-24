@@ -98,3 +98,10 @@
         right: auto;
     }
 }
+
+@media (max-width: 480px) {
+    .histoire-prog-trame-btn {
+        padding: 8px;
+        letter-spacing: 0;
+    }
+}

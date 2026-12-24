@@ -124,6 +124,11 @@
     border-color: var(--rgba-255-45-120-0-6);
 }
 
+.histoire-prog-trame-btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
 .histoire-detail-briefing {
     width: 100%;
     margin-bottom: 8px;

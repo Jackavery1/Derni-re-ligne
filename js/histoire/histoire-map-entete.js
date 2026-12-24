@@ -5,6 +5,7 @@ import {
     obtenirProgressionGlobale,
 } from './histoire-mondes.js';
 import { modeDifficulte } from '../logique/mode-difficulte.js';
+import { carnetVide } from './histoire-carnet.js';
 import { obtenirResumeConditionsTrame } from './conditions-secrets.js';
 
 function mettreAJourBoutonJouerSuivant() {
@@ -28,6 +29,8 @@ export function mettreAJourEnteteHistoire() {
     if (elMondes) elMondes.textContent = t('{0}/{1} MONDES', prog.nbCompletes, prog.nbTotal);
     if (elJournaux) {
         elJournaux.textContent = t('{0}/{1} TRANSMISSIONS', prog.nbJournaux, prog.nbJournauxTotal);
+        const btn = /** @type {HTMLButtonElement | null} */ (elJournaux.closest('button'));
+        if (btn) btn.disabled = carnetVide();
     }
 
     const etatHist = obtenirEtatHistoire();

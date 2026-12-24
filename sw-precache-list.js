@@ -186,6 +186,7 @@ const FICHIERS_A_CACHER = [
     './js/histoire/histoire-assurer-actions.js',
     './js/histoire/histoire-boss-continue.js',
     './js/histoire/histoire-boutons-carte.js',
+    './js/histoire/histoire-carnet.js',
     './js/histoire/histoire-completion-suivi.js',
     './js/histoire/histoire-cutscene-config.js',
     './js/histoire/histoire-cutscene-fonds-animes.js',

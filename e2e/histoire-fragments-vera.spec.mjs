@@ -49,10 +49,18 @@ for (const { mondeId, cleFragment, textes } of CAS_FRAGMENTS_VERA) {
         });
         await expect.poll(async () => textes[1].startsWith(await bulle.textContent())).toBe(true);
         await expect(page.locator('#ecran-histoire-cutscene')).not.toHaveClass(/actif/);
-        const vus = await page.evaluate(
-            () => JSON.parse(localStorage.getItem('derniereLigne_histoire')).fragmentsVusIds
-        );
-        expect(vus).toContain(cleFragment);
+        // Le signal compte comme lu à sa dernière bulle, pas avant.
+        await expect
+            .poll(
+                () =>
+                    page.evaluate(
+                        () =>
+                            JSON.parse(localStorage.getItem('derniereLigne_histoire'))
+                                .fragmentsVusIds
+                    ),
+                { timeout: 40000 }
+            )
+            .toContain(cleFragment);
     });
 }
 

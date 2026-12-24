@@ -6,6 +6,7 @@ import { ecouter } from '../etat/bus-jeu.js';
 import { modeArchiEnCours, modeCoopEnCours } from '../etat/registre-modes.js';
 import { modeHistoireEnCours } from '../etat/mode-histoire.js';
 import { obtenirEtatHistoirePersiste, persisterEtatHistoire } from '../histoire/histoire-etat.js';
+import { cleSignal } from '../histoire/histoire-carnet.js';
 import { chargerHistoireTextes } from '../io/charger-histoire-textes.js';
 import { libelleCourtMission, libelleMission } from '../config/mission-config.js';
 import { hauteurEmpilement } from '../logique/boss-attaques.js';
@@ -17,6 +18,7 @@ const DUREE_AFFICHAGE_MS = 3600;
 const DUREE_PAR_LETTRE_MS = 65;
 const DUREE_RADIO_MIN_MS = 2400;
 const LETTRES_PAR_BULLE = 48;
+const ATTENTE_PAUSE_MS = 300;
 const NOMS = { robo: 'ROBO', systeme: 'TERMINAL', vera: 'VERA', distorsion: '???' };
 /** Silence minimal avant une phrase ordinaire, puis avant une phrase importante. */
 const SILENCE_MS = 14000;
@@ -35,6 +37,10 @@ let _trous = 0;
 let _timer = null;
 /** Suite d'un message radio en cours. @type {[string, string][]} */
 let _radio = [];
+/** Signal en cours : il ne compte comme lu qu'à sa dernière bulle. @type {string | null} */
+let _signalEnCours = null;
+/** @type {[string, string] | null} */
+let _bulleRadio = null;
 /** @type {Record<string, number[]>} */
 const _pioches = {};
 
@@ -77,14 +83,28 @@ function _afficher([qui, texte], dureeMin = DUREE_AFFICHAGE_MS) {
     zone.classList.add('visible');
     if (_timer) clearTimeout(_timer);
     const duree = Math.max(dureeMin, texte.length * DUREE_PAR_LETTRE_MS);
-    _timer = setTimeout(_radio.length ? _suiteRadio : _masquer, duree);
+    _timer = setTimeout(_signalEnCours ? _suiteRadio : _masquer, duree);
 }
 
 function _suiteRadio() {
-    const suite = _radio.shift();
-    if (!suite || !_peutParler()) return _masquer();
+    if (etat.estEnPause) {
+        // En pause, l'écran cache la bulle : on la remontre à la reprise.
+        if (_bulleRadio) _radio.unshift(_bulleRadio);
+        _bulleRadio = null;
+        _timer = setTimeout(_suiteRadio, ATTENTE_PAUSE_MS);
+        return;
+    }
+    _bulleRadio = _radio.shift() ?? null;
+    if (!_bulleRadio || !_peutParler()) return _masquer();
+    if (!_radio.length && _signalEnCours) _noterSignalLu(_signalEnCours);
     _derniereMs = Date.now();
-    _afficher(suite, DUREE_RADIO_MIN_MS);
+    _afficher(_bulleRadio, DUREE_RADIO_MIN_MS);
+}
+
+function _noterSignalLu(cle) {
+    const etatHist = obtenirEtatHistoirePersiste();
+    etatHist.fragmentsVusIds = [...new Set([...(etatHist.fragmentsVusIds ?? []), cle])];
+    persisterEtatHistoire(etatHist);
 }
 
 /** Coupe un message en bouts lisibles d'un coup d'œil, entre deux groupes de mots. @param {string} texte */
@@ -100,12 +120,13 @@ export function decouperRadio(texte) {
 
 /** Message de VERA capté pendant la partie, une seule fois par monde. */
 function _capterSignal(mondeId) {
-    const cle = String(mondeId).replace('monde_', 'apres_');
+    const cle = cleSignal(mondeId);
     const lignes = _textes?.FRAGMENTS_VERA_SIGNAL?.[cle];
     const etatHist = obtenirEtatHistoirePersiste();
     if (!lignes?.length || etatHist.fragmentsVusIds?.includes(cle) || !_peutParler()) return false;
-    etatHist.fragmentsVusIds = [...(etatHist.fragmentsVusIds ?? []), cle];
-    persisterEtatHistoire(etatHist);
+    _signalEnCours = cle;
+    // Le lecteur d'écran lit les messages de VERA ; les petites phrases, non.
+    document.getElementById('notif-replique')?.setAttribute('aria-live', 'polite');
     _radio = lignes.flatMap(({ personnage, texte }) =>
         decouperRadio(texte).map((bout) => /** @type {[string, string]} */ ([personnage, bout]))
     );
@@ -131,27 +152,34 @@ function _annoncerEtape() {
     annoncer(defi ? `${titre}. ${defi}` : titre);
 }
 
-function _surEtape({ mondeId, etape }) {
+function _estDerniereEtape(suivi) {
+    return suivi.etape === suivi.config.etapes.length - 1;
+}
+
+function _surEtape({ mondeId }) {
     _trous = compterTrous(etat.plateau);
     _enDanger = false;
     _rafraichirHudMission();
     _annoncerEtape();
-    const derniere = etape === store.histoire.difficulte.config.etapes.length - 1;
-    if (derniere && _capterSignal(mondeId)) return;
+    if (_estDerniereEtape(store.histoire.difficulte) && _capterSignal(mondeId)) return;
     _dire('etape', true);
 }
 
 function _masquer() {
     _radio = [];
+    _bulleRadio = null;
+    _signalEnCours = null;
     if (_timer) clearTimeout(_timer);
     _timer = null;
-    document.getElementById('notif-replique')?.classList.remove('visible');
+    const zone = document.getElementById('notif-replique');
+    zone?.classList.remove('visible');
+    zone?.setAttribute('aria-live', 'off');
 }
 
 /** @param {string} cle @param {boolean} [important] */
 function _dire(cle, important = false) {
     // Rien ne coupe un message de VERA : le Terminal a promis.
-    if (!_peutParler() || _radio.length) return;
+    if (!_peutParler() || _signalEnCours) return;
     const ecart = Date.now() - _derniereMs;
     if (ecart < (important ? SILENCE_IMPORTANT_MS : SILENCE_MS)) return;
     const replique = _piocher(cle);
@@ -168,8 +196,10 @@ function _surDebutPartie() {
     void chargerHistoireTextes().then((textes) => {
         _textes = textes;
         const suivi = modeHistoireEnCours() ? store.histoire.difficulte : null;
-        if (suivi?.config?.etapes) _annoncerEtape();
-        else if (suivi && !suivi.boss && _capterSignal(suivi.mondeId)) return;
+        const enEtapes = Boolean(suivi?.config?.etapes);
+        if (enEtapes) _annoncerEtape();
+        const signalPossible = suivi && !suivi.boss && (!enEtapes || _estDerniereEtape(suivi));
+        if (signalPossible && _capterSignal(suivi.mondeId)) return;
         _dire('debut', true);
     });
 }
@@ -241,7 +271,7 @@ function _surMissionAccomplie({ mondeId, lignesOffertes, dossier }) {
     annoncer(t('Mission accomplie, dossier clos'));
     void import('../codex.js').then((m) => m.planifierVerifierCodex());
     const replique = _textes?.REPLIQUES_DOSSIERS?.[mondeId];
-    if (!replique || _radio.length) return;
+    if (!replique || _signalEnCours) return;
     _derniereMs = Date.now();
     _afficher(replique);
 }

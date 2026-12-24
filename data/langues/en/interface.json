@@ -1248,7 +1248,7 @@
     "{0} étapes, {1} lignes": "{0} stages, {1} lines",
     "ÉTAPE 2 : UNE PARTIE ABANDONNÉE À FINIR": "STAGE 2: AN ABANDONED GAME TO FINISH",
     "Reprise à l’étape {0} : ce qui est fait reste fait.": "Resuming at stage {0}: what's done stays done.",
-    "Page du carnet de VERA trouvée. Elle vous attend dans le journal.": "A page of VERA's notebook found. It's waiting for you in the journal.",
+    "Page du carnet de VERA trouvée. Elle se lit depuis la carte.": "A page of VERA's notebook found. You can read it from the map.",
     "ÉTAPE {0} SUR {1}": "STAGE {0} OF {1}",
     "{0} : LA GRILLE MONTE": "{0}: THE GRID RISES",
     "{0} : PARTIE ABANDONNÉE": "{0}: ABANDONED GAME",
@@ -1258,5 +1258,11 @@
     "DÉFI RÉUSSI !{0}": "CHALLENGE DONE!{0}",
     "Défi réussi": "Challenge completed",
     "ÉTAPE {0}/{1}": "STAGE {0}/{1}",
-    "COPIÉ !": "COPIED!"
+    "COPIÉ !": "COPIED!",
+    "RADIO": "RADIO",
+    "SIGNAUX CAPTÉS": "SIGNALS RECEIVED",
+    "Ce que VERA disait pendant que vous jouiez": "What VERA was saying while you played",
+    "Relire le carnet et les signaux de VERA": "Reread VERA's notebook and signals",
+    "Page précédente": "Previous page",
+    "Page suivante": "Next page"
 }

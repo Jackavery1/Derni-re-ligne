@@ -169,10 +169,7 @@ function _annoncerJournalTrouve() {
     store.histoire.dernierJournal = null;
     _el('recap-journal')?.classList.toggle('element-masque', !journal);
     if (journal) {
-        _texte(
-            'recap-journal',
-            t('Page du carnet de VERA trouvée. Elle vous attend dans le journal.')
-        );
+        _texte('recap-journal', t('Page du carnet de VERA trouvée. Elle se lit depuis la carte.'));
     }
 }
 

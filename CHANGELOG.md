@@ -68,8 +68,8 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 ### Moins de dialogues
 
 - Entre deux parties, il ne reste qu'une petite scène, puis deux à huit répliques d'entrée. Avant le deuxième monde, on passe de 57 répliques à 25.
-- Les signaux de VERA ne coupent plus le jeu : ils se lisent dans une bulle, par petits bouts, pendant la dernière étape du monde.
-- Les pages de carnet ne s'ouvrent plus toutes seules : le récapitulatif annonce la page, elle se lit dans le journal.
+- Les signaux de VERA ne coupent plus le jeu : ils se lisent dans une bulle, par petits bouts, pendant la dernière étape du monde. La pause les met en attente, une défaite ne les fait pas perdre.
+- Les pages de carnet ne s'ouvrent plus toutes seules : le récapitulatif annonce la page, et le bouton 📔 de la carte ouvre le carnet, avec les signaux de VERA à relire.
 
 ### Plus de jeu
 
