@@ -72,7 +72,7 @@ export const BIOMES = {
         },
         textes: {
             score: 'CHALEUR',
-            lignes: 'ÉRUPTIONS',
+            lignes: 'COULÉES',
             niveau: 'STRATE',
             hold: 'MAGMA',
             next: 'FUSION',
@@ -313,7 +313,7 @@ export const BIOMES = {
         textes: {
             score: 'ÉCLATS',
             lignes: 'FUSÉES',
-            niveau: 'INTENSITÉ',
+            niveau: 'FORCE',
             hold: 'CHARGEUR',
             next: 'MÈCHE',
             gameOver: 'ÉTEINT',
@@ -353,7 +353,7 @@ export const BIOMES = {
         textes: {
             score: 'ÉNERGIE',
             lignes: 'ORBITES',
-            niveau: 'DIMENSION',
+            niveau: 'GALAXIE',
             hold: 'STASE',
             next: 'NEXUS',
             gameOver: 'SINGULARITÉ',

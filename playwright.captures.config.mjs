@@ -13,7 +13,7 @@ export default defineConfig({
     webServer: config.webServer,
     use: {
         baseURL: config.use?.baseURL,
-        locale: config.use?.locale,
+        locale: process.env.CAPTURES_LANGUE ?? config.use?.locale,
         launchOptions: executablePath ? { executablePath } : launchOptions,
     },
     projects: [

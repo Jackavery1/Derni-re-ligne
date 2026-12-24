@@ -223,7 +223,7 @@ export const BIOMES_HISTOIRE = {
             bordurePanneau: 'rgba(100,0,255,0.3)',
         },
         textes: {
-            score: 'RÉSONANCE',
+            score: 'ÉCHOS',
             lignes: 'FILS TISSÉS',
             niveau: 'COUCHE',
             hold: 'STASE',

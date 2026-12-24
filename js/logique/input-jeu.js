@@ -10,39 +10,35 @@ function attacher(idBouton, action, avecRepetition = false) {
     attacherRepetitionBouton(document.getElementById(idBouton), action, avecRepetition);
 }
 
-/** @param {ReturnType<typeof obtenirTouches>} touches @param {string} code @param {() => ReturnType<typeof obtenirActions>} actions */
-function traiterToucheClavier(touches, code, actions) {
-    const a = actions();
-    switch (code) {
-        case touches.gauche:
-            a.deplacerGauche?.();
-            break;
-        case touches.droite:
-            a.deplacerDroite?.();
-            break;
-        case touches.bas:
-            a.deplacerBas?.();
-            break;
-        case touches.tournerH:
-        case 'KeyZ':
-            if (!etat.pieceActuelle?.reliqueForme) a.tourner?.(1);
-            break;
-        case touches.tournerAH:
-            if (!etat.pieceActuelle?.reliqueForme) a.tourner?.(-1);
-            break;
-        case touches.chute:
-            a.chuteRapide?.();
-            break;
-        case touches.hold:
-        case 'ShiftLeft':
-        case 'ShiftRight':
-            a.utiliserReserve?.();
-            break;
-        case touches.pause:
-        case 'Escape':
-            a.basculerPause?.();
-            break;
-    }
+/** Une relique a sa propre forme : elle ne tourne pas. @param {number} sens */
+function tournerPiece(sens) {
+    if (!etat.pieceActuelle?.reliqueForme) obtenirActions().tourner?.(sens);
+}
+
+/** Touches toujours valables, en plus de celles choisies dans les options. @type {Record<string, string>} */
+const TOUCHES_FIXES = {
+    KeyZ: 'tournerH',
+    ShiftLeft: 'hold',
+    ShiftRight: 'hold',
+    Escape: 'pause',
+};
+
+/** @type {Record<string, () => void>} */
+const ACTIONS_CLAVIER = {
+    gauche: () => obtenirActions().deplacerGauche?.(),
+    droite: () => obtenirActions().deplacerDroite?.(),
+    bas: () => obtenirActions().deplacerBas?.(),
+    tournerH: () => tournerPiece(1),
+    tournerAH: () => tournerPiece(-1),
+    chute: () => obtenirActions().chuteRapide?.(),
+    hold: () => obtenirActions().utiliserReserve?.(),
+    pause: () => obtenirActions().basculerPause?.(),
+};
+
+/** @param {Record<string, string>} touches @param {string} code */
+function traiterToucheClavier(touches, code) {
+    const choisie = Object.keys(ACTIONS_CLAVIER).find((nom) => touches[nom] === code);
+    ACTIONS_CLAVIER[choisie ?? TOUCHES_FIXES[code]]?.();
 }
 
 let inputInitialise = false;
@@ -50,7 +46,6 @@ let inputInitialise = false;
 export function initialiserInput() {
     if (inputInitialise) return;
     inputInitialise = true;
-    const actions = () => obtenirActions();
 
     document.addEventListener('keydown', (e) => {
         if (partieSpecialiseeActive()) return;
@@ -63,7 +58,7 @@ export function initialiserInput() {
         }
 
         if (e.code === touches.decrire && etat.estEnCours) annoncerPlateau();
-        else traiterToucheClavier(touches, e.code, actions);
+        else traiterToucheClavier(touches, e.code);
 
         if (e.code === touches.chute) {
             e.preventDefault();
@@ -82,12 +77,8 @@ export function initialiserInput() {
 /** Les boutons arrivent avec l'écran de partie, bien après le démarrage : on les branche à ce moment-là. */
 export function attacherBoutonsTactiles() {
     const actions = () => obtenirActions();
-    const tournerCw = () => {
-        if (!etat.pieceActuelle?.reliqueForme) actions().tourner?.(1);
-    };
-    const tournerCcw = () => {
-        if (!etat.pieceActuelle?.reliqueForme) actions().tourner?.(-1);
-    };
+    const tournerCw = () => tournerPiece(1);
+    const tournerCcw = () => tournerPiece(-1);
 
     attacher('btn-gauche', () => actions().deplacerGauche?.(), true);
     attacher('btn-droite', () => actions().deplacerDroite?.(), true);

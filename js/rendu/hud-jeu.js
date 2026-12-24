@@ -83,6 +83,28 @@ function _texteLignesEtape(suivi) {
     return nb ? `${t('ÉTAPE {0}/{1}', suivi.etape + 1, nb)}\n${lignes}` : lignes;
 }
 
+/** Ce qu'il reste à faire, en toutes lettres et en part de barre (0 à 1). @param {any} suivi */
+function _avancement(suivi) {
+    if (modeHistoireEnCours()) {
+        if (!suivi?.actif || suivi.boss || suivi.zen) return { texte: '', part: 0 };
+        return {
+            texte: _texteLignesEtape(suivi),
+            part: suivi.lignesEffacees / Math.max(1, suivi.lignesObjectif),
+        };
+    }
+    const objectif = objectifLignesLibre();
+    if (objectif > 0) {
+        const faites = Math.min(etat.lignes, objectif);
+        return { texte: t('{0} / {1} LIGNES', faites, objectif), part: faites / objectif };
+    }
+    const parNiveau = CONFIG.lignesParNiveau;
+    const faites = etat.lignes % parNiveau;
+    return {
+        texte: t('{0} ▸ NIV.{1}', parNiveau - faites, etat.niveau + 1),
+        part: faites / parNiveau,
+    };
+}
+
 export function rafraichirStats() {
     const score = obtenirScoreAffiche();
     const suiviHistoire = modeHistoireEnCours() ? obtenirSuiviDifficulte() : null;
@@ -110,44 +132,12 @@ export function rafraichirStats() {
 
     _annoncerStats(score, suiviHistoire);
 
-    const lignesParNiveau = CONFIG.lignesParNiveau;
-    const modNiveau = etat.lignes % lignesParNiveau;
-    const lignesRestantes = modNiveau === 0 ? lignesParNiveau : lignesParNiveau - modNiveau;
-    const suiviLignes =
-        suiviHistoire?.actif && !suiviHistoire.boss && !suiviHistoire.zen ? suiviHistoire : null;
-    const objectifLibre = objectifLignesLibre();
+    const { texte, part } = _avancement(suiviHistoire);
     const elRestant = document.getElementById('affichage-restant');
-    if (elRestant) {
-        if (modeHistoireEnCours()) {
-            elRestant.textContent = suiviLignes ? _texteLignesEtape(suiviLignes) : '';
-        } else if (objectifLibre > 0) {
-            elRestant.textContent = t(
-                '{0} / {1} LIGNES',
-                Math.min(etat.lignes, objectifLibre),
-                objectifLibre
-            );
-        } else {
-            elRestant.textContent = t('{0} ▸ NIV.{1}', lignesRestantes, etat.niveau + 1);
-        }
-    }
-
-    const elBarre = document.getElementById('barre-progression-fill');
-    if (elBarre) {
-        if (modeHistoireEnCours()) {
-            const part = suiviLignes
-                ? suiviLignes.lignesEffacees / Math.max(1, suiviLignes.lignesObjectif)
-                : 0;
-            elBarre.style.setProperty('--barre-progression-pct', `${Math.min(100, part * 100)}%`);
-        } else if (objectifLibre > 0) {
-            const part = Math.min(1, etat.lignes / objectifLibre);
-            elBarre.style.setProperty('--barre-progression-pct', `${part * 100}%`);
-        } else {
-            elBarre.style.setProperty(
-                '--barre-progression-pct',
-                `${(modNiveau / lignesParNiveau) * 100}%`
-            );
-        }
-    }
+    if (elRestant) elRestant.textContent = texte;
+    document
+        .getElementById('barre-progression-fill')
+        ?.style.setProperty('--barre-progression-pct', `${Math.min(1, part) * 100}%`);
 
     if (modeHistoireEnCours()) {
         void import('../ui/ui-objectifs-hud.js').then(({ rafraichirHudObjectifsHistoire }) =>

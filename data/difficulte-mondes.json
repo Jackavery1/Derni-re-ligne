@@ -273,13 +273,13 @@
                 },
                 {
                     "lignes": 11,
-                    "maree": 10
+                    "maree": 14
                 }
             ],
             "profilVitesse": [
                 {
                     "a": 0,
-                    "palier": 6
+                    "palier": 5
                 },
                 {
                     "a": 0.45,
@@ -287,7 +287,7 @@
                 },
                 {
                     "a": 0.75,
-                    "palier": 7
+                    "palier": 6
                 }
             ],
             "etoile2": {
@@ -424,7 +424,7 @@
                 },
                 {
                     "lignes": 11,
-                    "maree": 9
+                    "maree": 14
                 }
             ],
             "profilVitesse": [
@@ -442,7 +442,7 @@
                 },
                 {
                     "a": 0.75,
-                    "palier": 8
+                    "palier": 7
                 },
                 {
                     "a": 0.92,
@@ -660,15 +660,15 @@
             "profilVitesse": [
                 {
                     "a": 0,
-                    "palier": 10
+                    "palier": 9
                 },
                 {
                     "a": 0.45,
-                    "palier": 11
+                    "palier": 9
                 },
                 {
                     "a": 0.8,
-                    "palier": 12
+                    "palier": 10
                 }
             ],
             "etoile2": {
@@ -684,17 +684,20 @@
             }
         },
         "monde_trame": {
-            "objectifLignes": 34,
+            "objectifLignes": 28,
             "etapes": [
                 {
-                    "lignes": 10
+                    "lignes": 8
                 },
                 {
-                    "lignes": 12,
-                    "maree": 9
+                    "lignes": 10,
+                    "defi": {
+                        "type": "multi",
+                        "valeur": 2
+                    }
                 },
                 {
-                    "lignes": 12,
+                    "lignes": 10,
                     "defi": {
                         "type": "pile_basse",
                         "valeur": 26

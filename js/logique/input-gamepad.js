@@ -1,60 +1,76 @@
+/** Manette : elle pilote le jeu solo comme le clavier, répétition comprise. */
 import { obtenirTouches } from './touches-config.js';
-
-/** @type {Record<number, boolean>} */
-const etatBoutons = {};
+import { etat, touchesActives } from '../etat/store-jeu.js';
+import { reinitialiserDas } from './piece-jeu.js';
 
 const SEUIL_STICK = 0.45;
+const BOUTON_PAUSE = 9;
+
+/** @type {Record<string, boolean>} */
+const _appuis = {};
+
+/** Première manette branchée : la place 0 peut rester vide. */
+function _manette() {
+    if (typeof navigator === 'undefined' || !navigator.getGamepads) return null;
+    return [...navigator.getGamepads()].find(Boolean) ?? null;
+}
+
+/** @param {string} nom @param {boolean} appuye @returns {boolean} vrai au moment de l'appui */
+function _vientDAppuyer(nom, appuye) {
+    const nouveau = appuye && !_appuis[nom];
+    _appuis[nom] = appuye;
+    return nouveau;
+}
+
+/** Une direction gardée se répète comme une touche du clavier. */
+function _suivreDirection(code, appuye, action) {
+    const nom = `direction:${code}`;
+    const tenue = _appuis[nom] === true;
+    if (_vientDAppuyer(nom, appuye)) {
+        touchesActives[code] = true;
+        reinitialiserDas(code);
+        action?.();
+    } else if (tenue && !appuye) {
+        delete touchesActives[code];
+        reinitialiserDas(code);
+    }
+}
 
 /** @param {() => ReturnType<typeof import('./actions-jeu.js').obtenirActions>} obtenirActions */
 export function mettreAJourGamepad(obtenirActions) {
-    if (typeof navigator === 'undefined' || !navigator.getGamepads) return;
-    const pads = navigator.getGamepads();
-    const gp = pads?.[0];
-    if (!gp) return;
+    const manette = _manette();
+    if (!manette) return;
 
     const actions = obtenirActions();
     const touches = obtenirTouches();
+    const appuye = (/** @type {number} */ i) => manette.buttons[i]?.pressed === true;
+    const [axeX = 0, axeY = 0] = manette.axes;
 
-    const pressions = [
-        { idx: 14, fn: actions.deplacerGauche, code: touches.gauche },
-        { idx: 15, fn: actions.deplacerDroite, code: touches.droite },
-        { idx: 13, fn: actions.deplacerBas, code: touches.bas },
-        { idx: 12, fn: () => actions.tourner?.(1), code: touches.tournerH },
-        { idx: 2, fn: () => actions.tourner?.(-1), code: touches.tournerAH },
-        { idx: 0, fn: actions.chuteRapide, code: touches.chute },
-        { idx: 1, fn: actions.utiliserReserve, code: touches.hold },
-        { idx: 9, fn: actions.basculerPause, code: touches.pause },
+    _suivreDirection(touches.gauche, appuye(14) || axeX <= -SEUIL_STICK, actions.deplacerGauche);
+    _suivreDirection(touches.droite, appuye(15) || axeX >= SEUIL_STICK, actions.deplacerDroite);
+    _suivreDirection(touches.bas, appuye(13) || axeY >= SEUIL_STICK, actions.deplacerBas);
+
+    const tourner = (/** @type {number} */ sens) => () => {
+        if (!etat.pieceActuelle?.reliqueForme) actions.tourner?.(sens);
+    };
+    /** @type {[number, (() => void) | undefined][]} */
+    const boutons = [
+        [0, actions.chuteRapide],
+        [1, actions.utiliserReserve],
+        [2, tourner(-1)],
+        [3, tourner(1)],
+        [12, tourner(1)],
+        [BOUTON_PAUSE, actions.basculerPause],
     ];
-
-    for (const { idx, fn, code } of pressions) {
-        const appuye = gp.buttons[idx]?.pressed === true;
-        const etaitAppuye = etatBoutons[idx] === true;
-        if (appuye && !etaitAppuye) fn?.();
-        etatBoutons[idx] = appuye;
-        void code;
+    for (const [i, action] of boutons) {
+        if (_vientDAppuyer(`bouton:${i}`, appuye(i))) action?.();
     }
+}
 
-    const axeX = gp.axes[0] ?? 0;
-    const axeY = gp.axes[1] ?? 0;
-
-    if (axeX <= -SEUIL_STICK && !etatBoutons['stick-g']) {
-        actions.deplacerGauche?.();
-        etatBoutons['stick-g'] = true;
-    } else if (axeX > -SEUIL_STICK) {
-        etatBoutons['stick-g'] = false;
-    }
-
-    if (axeX >= SEUIL_STICK && !etatBoutons['stick-d']) {
-        actions.deplacerDroite?.();
-        etatBoutons['stick-d'] = true;
-    } else if (axeX < SEUIL_STICK) {
-        etatBoutons['stick-d'] = false;
-    }
-
-    if (axeY >= SEUIL_STICK && !etatBoutons['stick-b']) {
-        actions.deplacerBas?.();
-        etatBoutons['stick-b'] = true;
-    } else if (axeY < SEUIL_STICK) {
-        etatBoutons['stick-b'] = false;
-    }
+/** En pause, seul Start répond : il relance la partie. */
+export function reprendreALaManette(obtenirActions) {
+    const manette = _manette();
+    if (!manette) return;
+    const start = manette.buttons[BOUTON_PAUSE]?.pressed === true;
+    if (_vientDAppuyer(`bouton:${BOUTON_PAUSE}`, start)) obtenirActions().basculerPause?.();
 }

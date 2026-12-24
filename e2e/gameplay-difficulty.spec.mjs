@@ -163,7 +163,7 @@ test('gameplay difficulty — prologue sans mort precoce < 30s (audit B G3)', as
     expect(resultat.framesAvantPremierPicDifficulte).toBeGreaterThanOrEqual(120);
 });
 
-test('gameplay difficulty — respiration miroir paliers 10-12 (audit B G4)', async ({ page }) => {
+test('gameplay difficulty — respiration miroir paliers 9-10 (audit B G4)', async ({ page }) => {
     await preparerPageSansSw(page);
     await page.goto('/?neoTest=1');
     await attendreApplicationPrete(page);
@@ -175,7 +175,7 @@ test('gameplay difficulty — respiration miroir paliers 10-12 (audit B G4)', as
     });
 
     expect(resultat).not.toBeNull();
-    expect(resultat.paliers).toEqual([10, 11, 12]);
+    expect(resultat.paliers).toEqual([9, 9, 10]);
     const paliers = resultat.paliers.filter((p) => typeof p === 'number');
     for (let i = 1; i < paliers.length; i++) {
         expect(paliers[i] - paliers[i - 1]).toBeLessThanOrEqual(2);

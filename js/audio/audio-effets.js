@@ -1,308 +1,171 @@
 import { jouerEffetBossProcedural } from './audio-effets-boss-fallback.js';
 import { jouerSfxJuiceScore } from './audio-effets-score.js';
 
+/**
+ * @typedef {object} RecetteEffet
+ * @property {OscillatorType} onde
+ * @property {number[]} [freqs] hauteurs fixes, en hertz
+ * @property {number[]} [degres] hauteurs dans la gamme du monde, à la place de freqs
+ * @property {number} [glisse] hauteur visée, en hertz
+ * @property {number} [dureeGlisse]
+ * @property {number} [ecart] temps entre deux notes, en secondes
+ * @property {number} volume
+ * @property {number} [attaque] sans attaque, la note part à plein volume
+ * @property {number} fin extinction, en secondes
+ * @property {boolean} [ensemble] toutes les notes s'éteignent en même temps
+ * @property {number} [filtre] coupe-haut, en hertz
+ */
+
+/** @type {Record<string, RecetteEffet>} */
+const EFFETS = {
+    deplacement: { onde: 'sine', freqs: [440], volume: 0.06, fin: 0.04 },
+    rotation: {
+        onde: 'sine',
+        freqs: [330],
+        glisse: 550,
+        dureeGlisse: 0.06,
+        volume: 0.08,
+        fin: 0.07,
+    },
+    verrou: { onde: 'sawtooth', freqs: [100], filtre: 300, volume: 0.18, fin: 0.09 },
+    ligne_1: {
+        onde: 'triangle',
+        freqs: [261, 329, 392],
+        ecart: 0.02,
+        volume: 0.14,
+        attaque: 0.02,
+        fin: 0.3,
+        ensemble: true,
+    },
+    ligne_2: {
+        onde: 'triangle',
+        freqs: [261, 329, 392, 523],
+        ecart: 0.02,
+        volume: 0.16,
+        attaque: 0.02,
+        fin: 0.4,
+        ensemble: true,
+    },
+    ligne_3: {
+        onde: 'triangle',
+        freqs: [261, 329, 392, 523, 659],
+        ecart: 0.025,
+        volume: 0.18,
+        attaque: 0.02,
+        fin: 0.5,
+        ensemble: true,
+    },
+    niveau: {
+        onde: 'square',
+        degres: [0, 5, 12],
+        ecart: 0.1,
+        volume: 0.2,
+        attaque: 0.02,
+        fin: 0.18,
+    },
+    accalmie: {
+        onde: 'triangle',
+        degres: [12, 5, 0],
+        ecart: 0.12,
+        volume: 0.16,
+        attaque: 0.03,
+        fin: 0.22,
+    },
+    game_over: {
+        onde: 'sawtooth',
+        degres: [7, 5, 3, 1, -1],
+        ecart: 0.15,
+        volume: 0.18,
+        attaque: 0.02,
+        fin: 0.28,
+    },
+    hold: { onde: 'sine', freqs: [800], glisse: 300, dureeGlisse: 0.1, volume: 0.1, fin: 0.12 },
+    relique: {
+        onde: 'sine',
+        degres: [0, 7, 12],
+        ecart: 0.12,
+        volume: 0.15,
+        attaque: 0.03,
+        fin: 0.25,
+    },
+    menu_hover: { onde: 'sine', freqs: [880], volume: 0.06, fin: 0.03 },
+    menu_select: { onde: 'sine', freqs: [880], volume: 0.06, fin: 0.03 },
+    chute: { onde: 'sine', freqs: [160], volume: 0.08, fin: 0.06 },
+};
+
+const MARGE_ARRET = 0.02;
+
+/**
+ * @param {AudioContext} ctx @param {AudioNode} sortie @param {RecetteEffet} recette
+ * @param {number} freq @param {number} debut @param {number} fin @param {number} volume
+ */
+function _jouerNote(ctx, sortie, recette, freq, debut, fin, volume) {
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = recette.onde;
+    o.frequency.setValueAtTime(freq, debut);
+    if (recette.glisse) {
+        o.frequency.linearRampToValueAtTime(recette.glisse, debut + (recette.dureeGlisse ?? 0));
+    }
+
+    g.gain.setValueAtTime(recette.attaque ? 0 : volume, debut);
+    if (recette.attaque) g.gain.linearRampToValueAtTime(volume, debut + recette.attaque);
+    g.gain.linearRampToValueAtTime(0, fin);
+
+    if (recette.filtre) {
+        const f = ctx.createBiquadFilter();
+        f.type = 'lowpass';
+        f.frequency.value = recette.filtre;
+        o.connect(f);
+        f.connect(g);
+    } else {
+        o.connect(g);
+    }
+    g.connect(sortie);
+    o.start(debut);
+    o.stop(fin + MARGE_ARRET);
+}
+
+/** Quatre lignes : la dernière note tient plus longtemps que les autres. */
+function _jouerQuadruple(ctx, sortie, volume, versFreq) {
+    const recette = /** @type {RecetteEffet} */ ({ onde: 'triangle', volume: 0, attaque: 0.03 });
+    [0, 4, 7, 12].forEach((degre, i) => {
+        const debut = ctx.currentTime + i * 0.06;
+        const fin = debut + (i === 3 ? 0.6 : 0.22);
+        _jouerNote(ctx, sortie, recette, versFreq(degre), debut, fin, 0.22 * volume);
+    });
+}
+
 export function creerMethodesEffets({ noteVersFreq, obtenirBiomeActif, obtenirMultEffets }) {
-    const multEffets = () => (typeof obtenirMultEffets === 'function' ? obtenirMultEffets() : 1);
+    const multEffets = () => obtenirMultEffets();
     return {
         son(type) {
             if (!this.ctx || !this.gainEffets || this.muet) return;
             if (this.ctx.state === 'suspended') this.ctx.resume();
 
-            const ctx = this.ctx;
+            const { ctx, gainEffets: sortie, volumeEffets } = this;
             const t = ctx.currentTime;
             const mult = multEffets();
 
-            if (
-                typeof this.jouerEffetBossSample === 'function' &&
-                this.jouerEffetBossSample(type, mult)
-            ) {
-                return;
-            }
-            if (jouerEffetBossProcedural(ctx, this.gainEffets, type, t, this.volumeEffets, mult)) {
-                return;
-            }
+            if (this.jouerEffetBossSample?.(type, mult)) return;
+            if (jouerEffetBossProcedural(ctx, sortie, type, t, volumeEffets, mult)) return;
 
             const biomeId = obtenirBiomeActif();
-            if (
-                jouerSfxJuiceScore(
-                    ctx,
-                    this.gainEffets,
-                    this.volumeEffets,
-                    mult,
-                    t,
-                    type,
-                    noteVersFreq,
-                    biomeId
-                )
-            ) {
-                return;
-            }
+            const juice = [ctx, sortie, volumeEffets, mult, t, type, noteVersFreq, biomeId];
+            if (jouerSfxJuiceScore(.../** @type {any} */ (juice))) return;
 
-            switch (type) {
-                case 'deplacement': {
-                    const o = ctx.createOscillator();
-                    const g = ctx.createGain();
-                    o.type = 'sine';
-                    o.frequency.value = 440;
-                    g.gain.setValueAtTime(0.06 * this.volumeEffets * multEffets(), t);
-                    g.gain.linearRampToValueAtTime(0, t + 0.04);
-                    o.connect(g);
-                    g.connect(this.gainEffets);
-                    o.start(t);
-                    o.stop(t + 0.05);
-                    break;
-                }
-                case 'rotation': {
-                    const o = ctx.createOscillator();
-                    const g = ctx.createGain();
-                    o.type = 'sine';
-                    o.frequency.setValueAtTime(330, t);
-                    o.frequency.linearRampToValueAtTime(550, t + 0.06);
-                    g.gain.setValueAtTime(0.08 * this.volumeEffets * multEffets(), t);
-                    g.gain.linearRampToValueAtTime(0, t + 0.07);
-                    o.connect(g);
-                    g.connect(this.gainEffets);
-                    o.start(t);
-                    o.stop(t + 0.08);
-                    break;
-                }
-                case 'verrou': {
-                    const o = ctx.createOscillator();
-                    const g = ctx.createGain();
-                    const f = ctx.createBiquadFilter();
-                    o.type = 'sawtooth';
-                    o.frequency.value = 100;
-                    f.type = 'lowpass';
-                    f.frequency.value = 300;
-                    g.gain.setValueAtTime(0.18 * this.volumeEffets * multEffets(), t);
-                    g.gain.linearRampToValueAtTime(0, t + 0.09);
-                    o.connect(f);
-                    f.connect(g);
-                    g.connect(this.gainEffets);
-                    o.start(t);
-                    o.stop(t + 0.1);
-                    break;
-                }
-                case 'ligne_1':
-                    [261, 329, 392].forEach((freq, i) => {
-                        const o = ctx.createOscillator();
-                        const g = ctx.createGain();
-                        o.type = 'triangle';
-                        o.frequency.value = freq;
-                        g.gain.setValueAtTime(0, t + i * 0.02);
-                        g.gain.linearRampToValueAtTime(
-                            0.14 * this.volumeEffets * multEffets(),
-                            t + i * 0.02 + 0.02
-                        );
-                        g.gain.linearRampToValueAtTime(0, t + 0.3);
-                        o.connect(g);
-                        g.connect(this.gainEffets);
-                        o.start(t + i * 0.02);
-                        o.stop(t + 0.35);
-                    });
-                    break;
-                case 'ligne_2':
-                    [261, 329, 392, 523].forEach((freq, i) => {
-                        const o = ctx.createOscillator();
-                        const g = ctx.createGain();
-                        o.type = 'triangle';
-                        o.frequency.value = freq;
-                        g.gain.setValueAtTime(0, t + i * 0.02);
-                        g.gain.linearRampToValueAtTime(
-                            0.16 * this.volumeEffets * multEffets(),
-                            t + i * 0.02 + 0.02
-                        );
-                        g.gain.linearRampToValueAtTime(0, t + 0.4);
-                        o.connect(g);
-                        g.connect(this.gainEffets);
-                        o.start(t + i * 0.02);
-                        o.stop(t + 0.45);
-                    });
-                    break;
-                case 'ligne_3':
-                    [261, 329, 392, 523, 659].forEach((freq, i) => {
-                        const o = ctx.createOscillator();
-                        const g = ctx.createGain();
-                        o.type = 'triangle';
-                        o.frequency.value = freq;
-                        g.gain.setValueAtTime(0, t + i * 0.025);
-                        g.gain.linearRampToValueAtTime(
-                            0.18 * this.volumeEffets * multEffets(),
-                            t + i * 0.025 + 0.02
-                        );
-                        g.gain.linearRampToValueAtTime(0, t + 0.5);
-                        o.connect(g);
-                        g.connect(this.gainEffets);
-                        o.start(t + i * 0.025);
-                        o.stop(t + 0.55);
-                    });
-                    break;
-                case 'tetris': {
-                    const freqsTetris = [
-                        noteVersFreq(0, 0, biomeId),
-                        noteVersFreq(4, 0, biomeId),
-                        noteVersFreq(7, 0, biomeId),
-                        noteVersFreq(12, 0, biomeId),
-                    ];
-                    freqsTetris.forEach((freq, i) => {
-                        const o = ctx.createOscillator();
-                        const g = ctx.createGain();
-                        o.type = 'triangle';
-                        o.frequency.value = freq;
-                        const ti = t + i * 0.06;
-                        g.gain.setValueAtTime(0, ti);
-                        g.gain.linearRampToValueAtTime(
-                            0.22 * this.volumeEffets * multEffets(),
-                            ti + 0.03
-                        );
-                        g.gain.linearRampToValueAtTime(
-                            i === 3 ? 0.15 * this.volumeEffets * multEffets() : 0,
-                            ti + 0.22
-                        );
-                        if (i === 3) g.gain.linearRampToValueAtTime(0, ti + 0.6);
-                        o.connect(g);
-                        g.connect(this.gainEffets);
-                        o.start(ti);
-                        o.stop(ti + 0.65);
-                    });
-                    break;
-                }
-                case 'niveau':
-                    [
-                        noteVersFreq(0, 0, biomeId),
-                        noteVersFreq(5, 0, biomeId),
-                        noteVersFreq(12, 0, biomeId),
-                    ].forEach((freq, i) => {
-                        const o = ctx.createOscillator();
-                        const g = ctx.createGain();
-                        o.type = 'square';
-                        o.frequency.value = freq;
-                        const ti = t + i * 0.1;
-                        g.gain.setValueAtTime(0, ti);
-                        g.gain.linearRampToValueAtTime(
-                            0.2 * this.volumeEffets * multEffets(),
-                            ti + 0.02
-                        );
-                        g.gain.linearRampToValueAtTime(0, ti + 0.18);
-                        o.connect(g);
-                        g.connect(this.gainEffets);
-                        o.start(ti);
-                        o.stop(ti + 0.2);
-                    });
-                    break;
-                case 'accalmie':
-                    [
-                        noteVersFreq(12, 0, biomeId),
-                        noteVersFreq(5, 0, biomeId),
-                        noteVersFreq(0, 0, biomeId),
-                    ].forEach((freq, i) => {
-                        const o = ctx.createOscillator();
-                        const g = ctx.createGain();
-                        o.type = 'triangle';
-                        o.frequency.value = freq;
-                        const ti = t + i * 0.12;
-                        g.gain.setValueAtTime(0, ti);
-                        g.gain.linearRampToValueAtTime(
-                            0.16 * this.volumeEffets * multEffets(),
-                            ti + 0.03
-                        );
-                        g.gain.linearRampToValueAtTime(0, ti + 0.22);
-                        o.connect(g);
-                        g.connect(this.gainEffets);
-                        o.start(ti);
-                        o.stop(ti + 0.24);
-                    });
-                    break;
-                case 'game_over':
-                    [
-                        noteVersFreq(7, 0, biomeId),
-                        noteVersFreq(5, 0, biomeId),
-                        noteVersFreq(3, 0, biomeId),
-                        noteVersFreq(1, 0, biomeId),
-                        noteVersFreq(-1, 0, biomeId),
-                    ].forEach((freq, i) => {
-                        const o = ctx.createOscillator();
-                        const g = ctx.createGain();
-                        o.type = 'sawtooth';
-                        o.frequency.value = freq;
-                        const ti = t + i * 0.15;
-                        g.gain.setValueAtTime(0, ti);
-                        g.gain.linearRampToValueAtTime(
-                            0.18 * this.volumeEffets * multEffets(),
-                            ti + 0.02
-                        );
-                        g.gain.linearRampToValueAtTime(0, ti + 0.28);
-                        o.connect(g);
-                        g.connect(this.gainEffets);
-                        o.start(ti);
-                        o.stop(ti + 0.3);
-                    });
-                    break;
-                case 'hold': {
-                    const o = ctx.createOscillator();
-                    const g = ctx.createGain();
-                    o.type = 'sine';
-                    o.frequency.setValueAtTime(800, t);
-                    o.frequency.linearRampToValueAtTime(300, t + 0.1);
-                    g.gain.setValueAtTime(0.1 * this.volumeEffets * multEffets(), t);
-                    g.gain.linearRampToValueAtTime(0, t + 0.12);
-                    o.connect(g);
-                    g.connect(this.gainEffets);
-                    o.start(t);
-                    o.stop(t + 0.13);
-                    break;
-                }
-                case 'relique':
-                    [
-                        noteVersFreq(0, 0, biomeId),
-                        noteVersFreq(7, 0, biomeId),
-                        noteVersFreq(12, 0, biomeId),
-                    ].forEach((freq, i) => {
-                        const o = ctx.createOscillator();
-                        const g = ctx.createGain();
-                        o.type = 'sine';
-                        o.frequency.value = freq;
-                        const ti = t + i * 0.12;
-                        g.gain.setValueAtTime(0, ti);
-                        g.gain.linearRampToValueAtTime(
-                            0.15 * this.volumeEffets * multEffets(),
-                            ti + 0.03
-                        );
-                        g.gain.linearRampToValueAtTime(0, ti + 0.25);
-                        o.connect(g);
-                        g.connect(this.gainEffets);
-                        o.start(ti);
-                        o.stop(ti + 0.28);
-                    });
-                    break;
-                case 'menu_hover':
-                case 'menu_select': {
-                    const o = ctx.createOscillator();
-                    const g = ctx.createGain();
-                    o.type = 'sine';
-                    o.frequency.value = 880;
-                    g.gain.setValueAtTime(0.06 * this.volumeEffets * multEffets(), t);
-                    g.gain.linearRampToValueAtTime(0, t + 0.03);
-                    o.connect(g);
-                    g.connect(this.gainEffets);
-                    o.start(t);
-                    o.stop(t + 0.04);
-                    break;
-                }
-                case 'chute': {
-                    const o = ctx.createOscillator();
-                    const g = ctx.createGain();
-                    o.type = 'sine';
-                    o.frequency.value = 160;
-                    g.gain.setValueAtTime(0.08 * this.volumeEffets * multEffets(), t);
-                    g.gain.linearRampToValueAtTime(0, t + 0.06);
-                    o.connect(g);
-                    g.connect(this.gainEffets);
-                    o.start(t);
-                    o.stop(t + 0.07);
-                    break;
-                }
-            }
+            const versFreq = (/** @type {number} */ degre) => noteVersFreq(degre, 0, biomeId);
+            const volume = volumeEffets * mult;
+            if (type === 'tetris') return _jouerQuadruple(ctx, sortie, volume, versFreq);
+
+            const recette = EFFETS[type];
+            if (!recette) return;
+            const freqs = recette.freqs ?? (recette.degres ?? []).map(versFreq);
+            freqs.forEach((freq, i) => {
+                const debut = t + i * (recette.ecart ?? 0);
+                const fin = (recette.ensemble ? t : debut) + recette.fin;
+                _jouerNote(ctx, sortie, recette, freq, debut, fin, recette.volume * volume);
+            });
         },
     };
 }

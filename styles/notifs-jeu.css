@@ -221,6 +221,8 @@ body.partie-active .infobulle-contexte-texte {
 
 body.partie-active .notif-replique.visible {
     display: block;
+    overflow-wrap: anywhere;
+    hyphens: auto;
     padding: var(--space-2) calc(var(--space-2) + 4px);
     border-radius: 12px;
     background: var(--bulle-robo-fond);

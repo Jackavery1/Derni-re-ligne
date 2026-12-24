@@ -113,11 +113,11 @@ export const DIFFICULTE_MONDES = {
     },
     monde_glace: {
         objectifLignes: 31,
-        etapes: [{ lignes: 9 }, { lignes: 11, dossier: true }, { lignes: 11, maree: 10 }],
+        etapes: [{ lignes: 9 }, { lignes: 11, dossier: true }, { lignes: 11, maree: 14 }],
         profilVitesse: [
-            { a: 0, palier: 6 },
+            { a: 0, palier: 5 },
             { a: 0.45, palier: 4 },
-            { a: 0.75, palier: 7 },
+            { a: 0.75, palier: 6 },
         ],
         etoile2: { type: 'sans_topout' },
         etoile3: { type: 'combo', valeur: 5 },
@@ -176,12 +176,12 @@ export const DIFFICULTE_MONDES = {
     },
     monde_cyber: {
         objectifLignes: 32,
-        etapes: [{ lignes: 9 }, { lignes: 12, dossier: true }, { lignes: 11, maree: 9 }],
+        etapes: [{ lignes: 9 }, { lignes: 12, dossier: true }, { lignes: 11, maree: 14 }],
         profilVitesse: [
             { a: 0, palier: 5 },
             { a: 0.35, palier: 7 },
             { a: 0.55, palier: 5 },
-            { a: 0.75, palier: 8 },
+            { a: 0.75, palier: 7 },
             { a: 0.92, palier: 6 },
         ],
         etoile2: { type: 'tetris', valeur: 1 },
@@ -273,20 +273,20 @@ export const DIFFICULTE_MONDES = {
             },
         ],
         profilVitesse: [
-            { a: 0, palier: 10 },
-            { a: 0.45, palier: 11 },
-            { a: 0.8, palier: 12 },
+            { a: 0, palier: 9 },
+            { a: 0.45, palier: 9 },
+            { a: 0.8, palier: 10 },
         ],
         etoile2: { type: 'tetris', valeur: 1 },
         etoile3: { type: 'sans_topout' },
         mission: { type: 'refrain', valeur: 6 },
     },
     monde_trame: {
-        objectifLignes: 34,
+        objectifLignes: 28,
         etapes: [
-            { lignes: 10 },
-            { lignes: 12, maree: 9 },
-            { lignes: 12, defi: { type: 'pile_basse', valeur: 26 } },
+            { lignes: 8 },
+            { lignes: 10, defi: { type: 'multi', valeur: 2 } },
+            { lignes: 10, defi: { type: 'pile_basse', valeur: 26 } },
         ],
         profilVitesse: [
             { a: 0, palier: 9 },

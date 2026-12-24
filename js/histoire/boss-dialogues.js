@@ -213,44 +213,36 @@ export function notifierTransitionPhaseBoss(phaseAvant, phaseApres) {
 /** @param {number} pctRestant */
 export function notifierSeuilsPvBoss(pctRestant) {
     if (!modeHistoireEnCours()) return;
-    const bossId = store.histoire.boss.actif?.id;
-    const dialogues = bossId ? _dialoguesBoss(bossId) : undefined;
-    if (!dialogues?.phases?.length) return;
-
     const boss = store.histoire.boss.actif;
+    const phrases = boss?.id ? _dialoguesBoss(boss.id)?.phases : undefined;
+    if (!phrases?.length) return;
+
     const d = _etatDialogues();
+    // Un gardien à phases partage ses phrases avec les changements de phase : on ne les redit pas.
+    const aPhases = Boolean(boss.phases?.length);
+    const dire = (/** @type {number} */ i) => {
+        if (aPhases) d.phasesVues.push(i);
+        enqueueDialogueBoss(phrases[i]);
+        notifierPhaseBossPortrait();
+    };
 
-    if (boss?.phases?.length) {
-        if (bossId === 'distorsion' && pctRestant <= SEUIL_DISTORSION_PHASE_3) {
-            const idx = 2;
-            if (dialogues.phases[idx] && !d.phasesVues.includes(idx)) {
-                d.phasesVues.push(idx);
-                enqueueDialogueBoss(dialogues.phases[idx]);
-                notifierPhaseBossPortrait();
-            }
-        }
-
-        for (let i = 0; i < SEUILS_PHASE_CLASSIQUES.length; i++) {
-            const seuil = SEUILS_PHASE_CLASSIQUES[i];
-            if (!dialogues.phases[i] || d.phasesVues.includes(i)) continue;
-            if (pctRestant <= seuil && !d.seuilsPvVus.includes(seuil)) {
-                d.seuilsPvVus.push(seuil);
-                d.phasesVues.push(i);
-                enqueueDialogueBoss(dialogues.phases[i]);
-                notifierPhaseBossPortrait();
-            }
-        }
-        return;
+    const derniere = 2;
+    if (
+        aPhases &&
+        boss.id === 'distorsion' &&
+        pctRestant <= SEUIL_DISTORSION_PHASE_3 &&
+        phrases[derniere] &&
+        !d.phasesVues.includes(derniere)
+    ) {
+        dire(derniere);
     }
 
-    for (let i = 0; i < SEUILS_PHASE_CLASSIQUES.length; i++) {
-        const seuil = SEUILS_PHASE_CLASSIQUES[i];
-        if (pctRestant <= seuil && !d.seuilsPvVus.includes(seuil) && dialogues.phases[i]) {
-            d.seuilsPvVus.push(seuil);
-            enqueueDialogueBoss(dialogues.phases[i]);
-            notifierPhaseBossPortrait();
-        }
-    }
+    SEUILS_PHASE_CLASSIQUES.forEach((seuil, i) => {
+        if (!phrases[i] || pctRestant > seuil || d.seuilsPvVus.includes(seuil)) return;
+        if (aPhases && d.phasesVues.includes(i)) return;
+        d.seuilsPvVus.push(seuil);
+        dire(i);
+    });
 }
 
 export function notifierTetrisBoss() {

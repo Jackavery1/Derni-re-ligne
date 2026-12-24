@@ -6,6 +6,7 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 
 | Version    | Date       | En bref                                                                                                  |
 | ---------- | ---------- | -------------------------------------------------------------------------------------------------------- |
+| **2.18.0** | 2026-12-24 | Glace, Miroir, Cyber et Trame moins punitifs, manette utilisable de bout en bout, code simplifié         |
 | **2.17.0** | 2026-12-24 | Beaucoup moins de dialogues, trois étapes par monde, reprise à l'étape atteinte, grille qui monte        |
 | **2.16.0** | 2026-12-24 | Personnages qui parlent vraiment, récit bien placé, plateau plus grand au téléphone, débuts simplifiés   |
 | **2.15.0** | 2026-12-24 | Rotations justes, icônes redessinées, l'histoire se souvient des parties finies, démarrage plus léger    |
@@ -62,6 +63,31 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 | **2.0.0**  | 2026-06-04 | Jeu complet : 7-bag, SRS, hold, FX, Web Audio                                                            |
 
 ---
+
+## [2.18.0] — 2026-12-24
+
+### Équilibrage
+
+- Glace, Miroir, Cyber et Trame étaient nettement plus durs que les autres mondes depuis les trois étapes. La grille monte moins souvent dans Glace et Cyber, les pointes de vitesse baissent dans Glace, Miroir et Cyber.
+- La Trame passe de 34 à 28 lignes. Sa grille ne monte plus : la deuxième étape demande un double ou mieux. La vitesse accélère toujours jusqu'à la fin.
+
+### Manette
+
+- Une direction maintenue se répète, comme au clavier.
+- Start met en pause et relance la partie.
+- Le bouton Y tourne la pièce ; une manette branchée en deuxième est reconnue.
+
+### Affichage et fiche de store
+
+- Sur petit téléphone, des mots comme « BRANCHES » étaient coupés dans la colonne des scores. Les plus longs sont raccourcis, les autres tiennent dans leur case, en français comme en anglais.
+- Sur l'écran de fin, « TEMPÉRATURE MAX » et cinq autres records débordaient sur la case voisine. Les longs mots du Terminal passent à la ligne dans sa bulle.
+- Une page de crédits donne la licence des quatre polices.
+- Captures refaites, versions anglaises et bannière 1024 × 500 dans `store/` (`npm run captures`, puis avec `CAPTURES_LANGUE=en-US`).
+
+### Technique
+
+- Dix fonctions compliquées sont remplacées par des tables ou découpées, sans changer le jeu.
+- Quatre tests couvrent la manette, qui n'en avait aucun.
 
 ## [2.17.0] — 2026-12-24
 

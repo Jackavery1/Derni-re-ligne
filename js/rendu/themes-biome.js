@@ -59,6 +59,8 @@ export function appliquerTextesBiome(biomeId) {
             el.textContent = `★ ${valeur}`;
         } else {
             el.textContent = valeur;
+            // Sur téléphone, un mot long (« BRANCHES ») dépassait de sa colonne.
+            el.classList.toggle('mot-long', valeur.length > 7 && !valeur.includes(' '));
         }
     }
 }

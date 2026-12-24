@@ -67,24 +67,28 @@ function _fusionnerLegacyHistoire(etat) {
     }
 }
 
+const LISTES_HISTOIRE = [
+    'bossVaincus',
+    'journauxTrouves',
+    'mondesCompletes',
+    'toutesFinObtenues',
+    'mondesCachesDebloques',
+    'dossiersClos',
+];
+const OBJETS_HISTOIRE = [
+    'etoilesParMonde',
+    'continuesParBoss',
+    'conditionsMiroir',
+    'conditionsTrame',
+    'conditionsParadoxe',
+];
+
 /** @param {import('../histoire/histoire-donnees-exports.js').EtatHistoire} etat */
 function _reconcilierFlagsHistoire(etat) {
-    if (!Array.isArray(etat.bossVaincus)) etat.bossVaincus = [];
-    if (!Array.isArray(etat.journauxTrouves)) etat.journauxTrouves = [];
-    if (!Array.isArray(etat.mondesCompletes)) etat.mondesCompletes = [];
-    if (!Array.isArray(etat.toutesFinObtenues)) etat.toutesFinObtenues = [];
-    if (!Array.isArray(etat.mondesCachesDebloques)) etat.mondesCachesDebloques = [];
-    if (!Array.isArray(etat.dossiersClos)) etat.dossiersClos = [];
-    if (!etat.etoilesParMonde) etat.etoilesParMonde = {};
-    if (!etat.continuesParBoss) etat.continuesParBoss = {};
-    if (!etat.conditionsMiroir) {
-        etat.conditionsMiroir = { ...ETAT_HISTOIRE_VIDE.conditionsMiroir };
-    }
-    if (!etat.conditionsTrame) {
-        etat.conditionsTrame = { ...ETAT_HISTOIRE_VIDE.conditionsTrame };
-    }
-    if (!etat.conditionsParadoxe) {
-        etat.conditionsParadoxe = { ...ETAT_HISTOIRE_VIDE.conditionsParadoxe };
+    const e = /** @type {any} */ (etat);
+    for (const cle of LISTES_HISTOIRE) if (!Array.isArray(e[cle])) e[cle] = [];
+    for (const cle of OBJETS_HISTOIRE) {
+        if (!e[cle]) e[cle] = { .../** @type {any} */ (ETAT_HISTOIRE_VIDE)[cle] };
     }
 
     if (etat.bossVaincus.includes('archiviste')) {

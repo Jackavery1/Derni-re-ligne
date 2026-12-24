@@ -65,6 +65,16 @@ export function enregistrerPosePiece() {
     consommerPalierEnAttentePosePiece();
 }
 
+/** Change de vitesse aux points prévus par le profil du monde. @param {any} d @param {any[]} vagues */
+function _franchirVagues(d, vagues) {
+    const fraction = fractionMonde(d);
+    vagues.forEach((vague, i) => {
+        if (i === 0 || fraction < vague.a || d.vaguesAppliquees.includes(i)) return;
+        d.vaguesAppliquees.push(i);
+        planifierPalier(palierSelonMode(vague.palier, d.zen));
+    });
+}
+
 /**
  * @param {{ nbLignes?: number, estTetris?: boolean, combo?: number }} params
  */
@@ -72,10 +82,7 @@ export function enregistrerProgression(params) {
     const d = store.histoire.difficulte;
     if (!d?.actif || d.victoireDeclenchee) return;
 
-    const nbLignes = params.nbLignes ?? 0;
-    const estTetris = params.estTetris ?? false;
-    const combo = params.combo ?? 0;
-
+    const { nbLignes = 0, estTetris = false, combo = 0 } = params;
     if (nbLignes <= 0) return;
 
     d.lignesEffacees += nbLignes;
@@ -86,17 +93,7 @@ export function enregistrerProgression(params) {
     const config = d.config;
     if (!config || config.boss) return;
 
-    const fraction = fractionMonde(d);
-    const vagues = config.profilVitesse ?? [];
-
-    for (let i = 0; i < vagues.length; i++) {
-        if (i === 0) continue;
-        const vague = vagues[i];
-        if (fraction >= vague.a && !d.vaguesAppliquees.includes(i)) {
-            d.vaguesAppliquees.push(i);
-            planifierPalier(palierSelonMode(vague.palier, d.zen));
-        }
-    }
+    _franchirVagues(d, config.profilVitesse ?? []);
 
     if (!d.zen && d.lignesEffacees >= d.lignesObjectif) {
         if (passerEtapeSuivante(d)) return;

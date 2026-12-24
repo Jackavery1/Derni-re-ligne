@@ -16,7 +16,7 @@ import {
 import { emettre } from '../etat/bus-jeu.js';
 import { mettreAJourMeteo } from './meteo.js';
 import { mettreAJourDas, estPositionValide, mettreAJourIndicateurRelique } from './piece-jeu.js';
-import { mettreAJourGamepad } from './input-gamepad.js';
+import { mettreAJourGamepad, reprendreALaManette } from './input-gamepad.js';
 import { obtenirActions } from './actions-jeu.js';
 import { partieSpecialiseeActive } from '../etat/registre-modes.js';
 import { modeHistoireEnCours } from '../etat/mode-histoire.js';
@@ -53,6 +53,11 @@ function mettreAJourGravitePiece(deltaTemps) {
     }
     definirLockDelayRestant(obtenirLockDelayRestant() - deltaTemps);
     if (obtenirLockDelayRestant() <= 0) verrouillerPiece();
+}
+
+/** En pause le jeu est figé, mais la manette doit pouvoir le relancer. */
+export function ecouterManetteEnPause() {
+    if (etat.estEnCours && etat.estEnPause) reprendreALaManette(obtenirActions);
 }
 
 /** Tick logique gameplay (hors rendu canvas). */

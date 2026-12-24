@@ -18,7 +18,7 @@ export const SEUILS_COMPLETION = {
     cosmos: 34,
     vide: 32,
     miroir: 33,
-    trame: 34,
+    trame: 28,
 };
 
 /** Lignes à effacer pour réussir un monde, dans le mode de difficulté choisi. @param {string} biomeId */
