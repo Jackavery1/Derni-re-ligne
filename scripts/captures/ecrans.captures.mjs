@@ -8,11 +8,14 @@ import {
 import { attendreApplicationPrete, preparerPageSansSw } from '../../e2e/helpers-page.mjs';
 import { lancerMondeBossBrasier, ouvrirCarteHistoire } from '../../e2e/helpers-histoire.mjs';
 
+/** En anglais (`CAPTURES_LANGUE=en-US`), les images vont dans `store/` : le manifeste garde les françaises. */
+const DOSSIER = process.env.CAPTURES_LANGUE ? 'store/captures-en' : 'assets/captures';
+
 /** @param {import('@playwright/test').Page} page @param {string} nom */
 async function capturer(page, nom) {
     const format = test.info().project.name;
     await page.screenshot({
-        path: `assets/captures/${nom}-${format}.jpg`,
+        path: `${DOSSIER}/${nom}-${format}.jpg`,
         type: 'jpeg',
         quality: 86,
     });

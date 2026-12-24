@@ -50,7 +50,7 @@ test('monde caché Trame jouable une fois débloqué', async ({ page }) => {
     await ouvrirCarteHistoire(page, ETAT_TRAME_DEBLOQUE);
     await lancerMondeDepuisCarte(page, 'monde_trame');
     await passerFluxLancementMonde(page);
-    await expect(page.locator('#interface-jeu [data-label="score"]')).toHaveText('RÉSONANCE');
+    await expect(page.locator('#interface-jeu [data-label="score"]')).toHaveText('ÉCHOS');
 });
 
 test('monde caché Paradoxe affiche sa cutscene puis revient à la carte', async ({ page }) => {

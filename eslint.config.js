@@ -28,7 +28,7 @@ export default [
         rules: {
             'no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
             'no-console': 'off',
-            complexity: ['warn', 25],
+            complexity: ['warn', 24],
             'max-lines': ['warn', { max: 450, skipBlankLines: true, skipComments: true }],
         },
     },

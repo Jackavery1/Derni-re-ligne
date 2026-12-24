@@ -85,34 +85,24 @@ function _ratioHauteurPile() {
     return 0;
 }
 
+/** Une humeur passagère attend son tour : après une plus importante, et pas trop vite. */
+function _peutChangerHumeur(priorite, maintenant) {
+    const occupee = _humeurPersistante || _timerRetourNeutre !== null;
+    if (priorite < _prioriteCourante && occupee) return false;
+    if (priorite === _prioriteCourante) _humeurPersistante = false;
+    return priorite >= 4 || maintenant - _dernierChangementMs >= COOLDOWN_MS;
+}
+
 /**
  * @param {string} humeur
  * @param {number} priorite
  * @param {{ dureeRetour?: number, persistant?: boolean, etatContinu?: boolean, compterStats?: boolean }} [options]
  */
 function _appliquerReaction(humeur, priorite, options = {}) {
-    const etatContinu = options.etatContinu === true;
-    const persistant = options.persistant === true || etatContinu;
+    const persistant = options.persistant === true || options.etatContinu === true;
 
-    if (
-        !persistant &&
-        priorite < _prioriteCourante &&
-        (_humeurPersistante || _timerRetourNeutre !== null)
-    ) {
-        return false;
-    }
-    if (
-        !persistant &&
-        priorite === _prioriteCourante &&
-        _humeurPersistante &&
-        etatContinu !== true
-    ) {
-        _humeurPersistante = false;
-    }
     const now = Date.now();
-    if (!persistant && priorite < 4 && now - _dernierChangementMs < COOLDOWN_MS) {
-        return false;
-    }
+    if (!persistant && !_peutChangerHumeur(priorite, now)) return false;
 
     if (options.compterStats !== false && humeur !== 'neutre') {
         majStatsReactionRobo(humeur);
@@ -122,7 +112,7 @@ function _appliquerReaction(humeur, priorite, options = {}) {
     }
 
     _humeurLogiqueCourante = humeur;
-    _prioriteCourante = persistant ? priorite : priorite;
+    _prioriteCourante = priorite;
     _dernierChangementMs = now;
     etat.humeur = humeur;
     _humeurPersistante = persistant;

@@ -9,16 +9,7 @@ import { dessinerEtoileFond } from './histoire-map-fond-etoiles.js';
 
 export { invaliderDonneesEtoilesHistoire };
 
-export function dessinerEtoilesFond(etatCarte, timestamp) {
-    const { canvasCarte, ctxCarte } = etatCarte;
-    if (!canvasCarte || !ctxCarte) return;
-    const w = largeurCss(canvasCarte);
-    const h = hauteurCss(canvasCarte);
-    const t = timestamp / 1000;
-
-    const { etoiles, constellations, nebuleuses, planetes } = obtenirCouchesFondHistoire(w, h);
-    const offsetNeb = (etatCarte.camera?.y ?? 0) * 0.15;
-
+function _dessinerNebuleuses(ctxCarte, nebuleuses, offsetNeb, h) {
     for (const neb of nebuleuses) {
         const ny = neb.y - offsetNeb;
         if (ny < -neb.ry || ny > h + neb.ry) continue;
@@ -35,8 +26,9 @@ export function dessinerEtoilesFond(etatCarte, timestamp) {
             c.fill();
         });
     }
+}
 
-    const offsetPlan = (etatCarte.camera?.y ?? 0) * 0.08;
+function _dessinerPlanetes(ctxCarte, planetes, offsetPlan, h) {
     for (const plan of planetes) {
         const py = plan.y - offsetPlan;
 
@@ -62,15 +54,9 @@ export function dessinerEtoilesFond(etatCarte, timestamp) {
             disque(r, gradCorps);
         });
     }
+}
 
-    const offsetEt = (etatCarte.camera?.y ?? 0) * 0.05;
-
-    for (const et of etoiles) {
-        const ey = et.y - offsetEt;
-        if (ey < -20 || ey > h + 20) continue;
-        dessinerEtoileFond(ctxCarte, et, et.x, ey, t);
-    }
-
+function _dessinerConstellations(ctxCarte, constellations, offsetEt, h, t) {
     for (const constel of constellations) {
         let visible = false;
         const ptsEcran = constel.points.map((pt) => {
@@ -98,4 +84,24 @@ export function dessinerEtoilesFond(etatCarte, timestamp) {
             dessinerEtoileFond(ctxCarte, pt, pt.x, ey, t);
         }
     }
+}
+
+export function dessinerEtoilesFond(etatCarte, timestamp) {
+    const { canvasCarte, ctxCarte } = etatCarte;
+    if (!canvasCarte || !ctxCarte) return;
+    const h = hauteurCss(canvasCarte);
+    const t = timestamp / 1000;
+    const couches = obtenirCouchesFondHistoire(largeurCss(canvasCarte), h);
+    const cameraY = etatCarte.camera?.y ?? 0;
+
+    _dessinerNebuleuses(ctxCarte, couches.nebuleuses, cameraY * 0.15, h);
+    _dessinerPlanetes(ctxCarte, couches.planetes, cameraY * 0.08, h);
+
+    const offsetEt = cameraY * 0.05;
+    for (const et of couches.etoiles) {
+        const ey = et.y - offsetEt;
+        if (ey < -20 || ey > h + 20) continue;
+        dessinerEtoileFond(ctxCarte, et, et.x, ey, t);
+    }
+    _dessinerConstellations(ctxCarte, couches.constellations, offsetEt, h, t);
 }

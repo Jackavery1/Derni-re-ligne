@@ -183,6 +183,12 @@ body.contraste-eleve .btn-cutscene-passer {
         margin-bottom: 1px;
     }
 
+    #interface-jeu .stat-label.mot-long {
+        margin-inline: -20px;
+        font-size: calc(10px / var(--iface-scale, 1)) !important;
+        letter-spacing: -0.5px;
+    }
+
     :is(#interface-jeu, #interface-jeu-archi) .panneau .stat .stat-valeur,
     #interface-jeu-archi .stat-valeur {
         font-family: var(--font-ui);

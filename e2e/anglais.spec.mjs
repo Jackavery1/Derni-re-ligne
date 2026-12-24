@@ -65,7 +65,7 @@ test.describe('Version anglaise', () => {
     test('une partie se joue en anglais, du plateau à la fin', async ({ page }) => {
         await ouvrirTitre(page);
         await page.evaluate(() => window.__NEO_TEST__?.demarrerPartieLibre?.('lave'));
-        await expect(page.locator('#conteneur-principal')).toContainText('ERUPTIONS');
+        await expect(page.locator('#conteneur-principal')).toContainText('FLOWS');
         await verifierAucunFrancais(page);
         await page.evaluate(() => window.__NEO_TEST__?.terminerPartie?.(true, { immediat: true }));
         await expect(page.locator('#ecran-game-over')).toContainText('PLAY AGAIN');

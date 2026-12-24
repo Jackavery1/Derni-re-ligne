@@ -30,6 +30,7 @@ import { dessinerFrameSolo } from './tick-rendu-solo.js';
 import {
     mettreAJourTickPartieActive,
     mettreAJourTimersEffets,
+    ecouterManetteEnPause,
     effetsVisuelsActifs,
 } from '../logique/boucle-jeu-tick.js';
 import { enregistrerControleBoucle } from '../logique/boucle-controle.js';
@@ -131,6 +132,8 @@ function boucleJeu(timestamp) {
             if (enPartie) {
                 mettreAJourTickPartieActive(deltaTemps, timestamp);
                 surveillerCadenceJeu(canvasPlateau, timestamp);
+            } else {
+                ecouterManetteEnPause();
             }
 
             if (obtenirTransitionAlpha() < 1) mettreAJourTransition();

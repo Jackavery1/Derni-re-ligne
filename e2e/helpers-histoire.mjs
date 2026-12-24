@@ -69,9 +69,12 @@ export async function ouvrirCarteHistoire(page, etatHistoire = ETAT_HISTOIRE_BOS
         await choisirDifficulte(page);
     }
     await expect(page.locator('#ecran-histoire-map')).toHaveClass(/actif/);
-    await expect(page.locator('#histoire-prog-mondes')).toContainText(/\d+\/\d+\s+MONDES/i, {
-        timeout: 15000,
-    });
+    await expect(page.locator('#histoire-prog-mondes')).toContainText(
+        /\d+\/\d+\s+(MONDES|WORLDS)/i,
+        {
+            timeout: 15000,
+        }
+    );
 }
 
 /** @param {import('@playwright/test').Page} page */

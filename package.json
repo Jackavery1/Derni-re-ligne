@@ -1,6 +1,6 @@
 {
     "name": "derniere-ligne",
-    "version": "2.17.0",
+    "version": "2.18.0",
     "type": "module",
     "description": "Dernière Ligne — Jeu de blocs narratif, PWA hors-ligne",
     "private": true,
