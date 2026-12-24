@@ -199,13 +199,10 @@ body.effets-reduits .panneau-detail-progression-fill {
     }
     .panneau-detail-corps {
         top: auto;
-        right: 0;
         left: 0;
-        bottom: 0;
         width: 100%;
         max-height: min(72dvh, calc(100dvh - var(--safe-top) - var(--safe-bottom)));
         padding-bottom: max(24px, var(--safe-bottom));
-        overflow-y: auto;
         overscroll-behavior: contain;
         border-radius: 12px 12px 0 0;
         transform: translateY(105%);

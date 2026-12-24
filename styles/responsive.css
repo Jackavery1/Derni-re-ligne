@@ -34,7 +34,6 @@ body.contraste-eleve .btn-cutscene-passer {
         height: 56px;
         min-width: 72px;
         min-height: 56px;
-        font-size: var(--typo-ui-caption);
     }
     .btn-tactile.large {
         width: 100px;
@@ -75,7 +74,6 @@ body.contraste-eleve .btn-cutscene-passer {
     .stat-label {
         font-family: var(--font-ui);
         letter-spacing: 1px;
-        font-size: var(--typo-hud-micro);
         margin-bottom: 0;
     }
     .stat-valeur {
@@ -123,7 +121,6 @@ body.contraste-eleve .btn-cutscene-passer {
         grid-column: 1 / -1;
         margin-top: 2px;
         padding-top: 4px;
-        gap: var(--space-1);
     }
 
     #section-progression #affichage-restant {
@@ -287,8 +284,6 @@ body.contraste-eleve .btn-cutscene-passer {
 }
 
 /* Archi / coop : barre solo masquée — contrôles dédiés (#controles-archi, HUD coop). */
-body.archi-active #controles-mobile,
-body.archi-active #controles-paysage,
 body.coop-active #controles-mobile,
 body.coop-active #controles-paysage {
     display: none !important;

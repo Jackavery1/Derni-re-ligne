@@ -14,7 +14,6 @@
     }
 
     #histoire-map-footer {
-        bottom: calc(16px + var(--safe-bottom));
         left: max(18px, var(--safe-left));
         right: max(18px, var(--safe-right));
     }
@@ -40,10 +39,6 @@
     #histoire-map-header {
         padding-top: max(10px, var(--safe-top));
         padding-bottom: 8px;
-    }
-
-    .histoire-progression {
-        font-size: var(--typo-ui-mini);
     }
 
     #histoire-monde-details {

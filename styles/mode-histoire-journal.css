@@ -61,22 +61,21 @@
     text-align: left;
 }
 
-.histoire-journal-pied {
+.histoire-journal-pied,
+.histoire-journal-pages {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: var(--space-2) var(--space-4);
     flex-shrink: 0;
+}
+
+.histoire-journal-pied {
     margin-top: auto;
 }
 
 .histoire-journal-pages {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-4);
-    flex-shrink: 0;
     font-size: var(--typo-ui-mini);
     color: var(--texte);
 }
@@ -85,11 +84,6 @@
     min-width: 48px;
     min-height: 48px;
     padding: 8px 14px;
-}
-
-.histoire-journal-pages .bouton:disabled {
-    opacity: 0.35;
-    cursor: default;
 }
 
 #btn-journal-fermer {
@@ -141,14 +135,7 @@
         font-size: 12px;
     }
 
-    #btn-journal-fermer {
-        min-width: 48px;
-        min-height: 48px;
-        height: 48px;
-    }
-
     #histoire-fin-contenu {
-        max-height: calc(90dvh - var(--safe-top) - var(--safe-bottom));
         padding: max(32px, calc(16px + var(--safe-top))) 24px
             max(32px, calc(16px + var(--safe-bottom)));
     }
