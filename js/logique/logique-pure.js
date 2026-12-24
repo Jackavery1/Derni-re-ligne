@@ -14,8 +14,9 @@ export function obtenirEssaisKick(type, rotationActuelle, rotationCible) {
     const table = type === 'I' ? TABLE_KICK_I : TABLE_KICK_STANDARD;
     const sens = (rotationCible - rotationActuelle + 4) % 4;
     if (sens !== 1 && sens !== 3) return [[0, 0]];
-    const index = sens === 1 ? rotationActuelle : (rotationActuelle + 3) % 4;
-    return table[index];
+    if (sens === 1) return table[rotationActuelle];
+    // Sens inverse : on défait la rotation horaire, donc les mêmes décalages en négatif.
+    return table[rotationCible].map(([dx, dy]) => [0 - dx, 0 - dy]);
 }
 
 export function estPositionValidePlateau(plateau, piece, forme, dx = 0, dy = 0) {
@@ -103,6 +104,14 @@ function _coinOccupe(plateau, x, y, forme, piece) {
     return plateau[y][x] !== 0;
 }
 
+/** Coins (haut gauche, haut droite, bas gauche, bas droite) de part et d'autre de la pointe. */
+const COINS_POINTE_T = [
+    [0, 1],
+    [1, 3],
+    [2, 3],
+    [0, 2],
+];
+
 /**
  * Détecte un T-Spin (guideline simplifiée : 3 coins sur 4 remplis après rotation).
  * @param {(number | string)[][]} plateau
@@ -123,10 +132,10 @@ export function detecterTSpin(plateau, piece, forme) {
     ];
     const remplis = coins.filter(([x, y]) => _coinOccupe(plateau, x, y, forme, piece)).length;
     if (remplis < 3) return null;
-    const avant = coins
-        .slice(0, 2)
-        .filter(([x, y]) => _coinOccupe(plateau, x, y, forme, piece)).length;
-    return avant === 2 ? 'full' : 'mini';
+    // Les deux coins qui comptent sont ceux du côté de la pointe du T.
+    const pointe = COINS_POINTE_T[(((piece.rotation ?? 0) % 4) + 4) % 4];
+    const avant = pointe.every((i) => _coinOccupe(plateau, ...coins[i], forme, piece));
+    return avant ? 'full' : 'mini';
 }
 
 /** @param {null | 'mini' | 'full'} type @param {number} nbLignes @param {number} niveau */

@@ -3,7 +3,7 @@ import {
     ACTIONS_TOUCHES,
     LIBELLES_ACTIONS,
     obtenirTouches,
-    sauvegarderTouches,
+    attribuerTouche,
     reinitialiserTouches,
     formaterCodeTouche,
 } from '../logique/touches-config.js';
@@ -101,7 +101,8 @@ function initialiserRebindingControles() {
         if (!panneau?.classList.contains('actif')) return;
         e.preventDefault();
         e.stopPropagation();
-        sauvegarderTouches({ [actionEnAttente]: e.code });
+        // Échap annule : la touche reste toujours libre pour la pause.
+        if (e.code !== 'Escape') attribuerTouche(actionEnAttente, e.code);
         actionEnAttente = null;
         rafraichirPanneauControles();
     });

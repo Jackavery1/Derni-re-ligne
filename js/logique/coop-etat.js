@@ -30,7 +30,7 @@ export const coop = {
     lignesEnAttenteJ2: -1,
     flashSynchro: 0,
     combo: 0,
-    dernierEtaitTetris: false,
+    dernierEtaitGrosCoup: false,
 };
 
 export function coop_rafraichirStats() {

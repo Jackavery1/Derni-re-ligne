@@ -45,6 +45,10 @@ export const LAYOUT = {
     hauteurControles: 132,
 };
 
+/**
+ * Décalages essayés quand une pièce tourne contre un mur ou le tas (règle SRS), sens horaire,
+ * par orientation de départ. y descend, comme sur le plateau.
+ */
 export const TABLE_KICK_STANDARD = [
     [
         [0, 0],
@@ -81,29 +85,29 @@ export const TABLE_KICK_I = [
         [0, 0],
         [-2, 0],
         [1, 0],
-        [-2, -1],
-        [1, 2],
+        [-2, 1],
+        [1, -2],
     ],
     [
         [0, 0],
         [-1, 0],
         [2, 0],
-        [-1, 2],
-        [2, -1],
-    ],
-    [
-        [0, 0],
-        [2, 0],
-        [-1, 0],
-        [2, 1],
         [-1, -2],
+        [2, 1],
+    ],
+    [
+        [0, 0],
+        [2, 0],
+        [-1, 0],
+        [2, -1],
+        [-1, 2],
     ],
     [
         [0, 0],
         [1, 0],
         [-2, 0],
-        [1, -2],
-        [-2, 1],
+        [1, 2],
+        [-2, -1],
     ],
 ];
 
@@ -275,4 +279,5 @@ export const TOUCHES_DEFAUT = {
     chute: 'Space',
     hold: 'KeyC',
     pause: 'KeyP',
+    decrire: 'KeyL',
 };

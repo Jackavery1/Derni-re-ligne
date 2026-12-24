@@ -141,7 +141,7 @@ export function reinitialiserEtatCoop() {
     coop.lignesEnAttenteJ1 = -1;
     coop.lignesEnAttenteJ2 = -1;
     coop.combo = 0;
-    coop.dernierEtaitTetris = false;
+    coop.dernierEtaitGrosCoup = false;
     reinitialiserDasCoop();
 
     etat.plateau = creerPlateau();

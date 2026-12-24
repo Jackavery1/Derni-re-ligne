@@ -499,6 +499,7 @@ const FICHIERS_A_CACHER = [
     './js/ui/charger-feuille-style.js',
     './js/ui/choix-difficulte.js',
     './js/ui/deblocage-ui.js',
+    './js/ui/description-plateau.js',
     './js/ui/dialog-confirmation.js',
     './js/ui/ecran-chargement.js',
     './js/ui/ecrans-config.js',

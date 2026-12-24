@@ -66,7 +66,7 @@
  * @property {boolean} estEnCours
  * @property {boolean} estEnPause
  * @property {number} combo
- * @property {boolean} dernierEtaitTetris
+ * @property {boolean} dernierEtaitGrosCoup
  * @property {string} humeur
  * @property {number | null} tempsDebut
  * @property {number} tempsPauseAccumule

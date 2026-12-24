@@ -2,13 +2,13 @@ import { describe, it, expect } from 'vitest';
 import { appliquerScoreLignes } from '../js/logique/score-partie.js';
 
 function etatPartie() {
-    return { score: 0, lignes: 0, niveau: 1, combo: 0, dernierEtaitTetris: false };
+    return { score: 0, lignes: 0, niveau: 1, combo: 0, dernierEtaitGrosCoup: false };
 }
 
 describe('score-partie', () => {
     it('applique un Tetris et le back-to-back', () => {
         const etat = etatPartie();
-        etat.dernierEtaitTetris = true;
+        etat.dernierEtaitGrosCoup = true;
         const result = appliquerScoreLignes(etat, 4);
         expect(result.tetris).toBe(true);
         expect(result.backToBack).toBe(true);

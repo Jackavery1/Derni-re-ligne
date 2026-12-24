@@ -95,6 +95,112 @@ describe('logique-pure', () => {
         expect(detecterTSpin(plateau, piece, forme)).toBe('full');
     });
 
+    it.each([
+        [
+            'T',
+            0,
+            1,
+            [
+                [0, 0],
+                [-1, 0],
+                [-1, -1],
+                [0, 2],
+                [-1, 2],
+            ],
+        ],
+        [
+            'T',
+            1,
+            0,
+            [
+                [0, 0],
+                [1, 0],
+                [1, 1],
+                [0, -2],
+                [1, -2],
+            ],
+        ],
+        [
+            'T',
+            0,
+            3,
+            [
+                [0, 0],
+                [1, 0],
+                [1, -1],
+                [0, 2],
+                [1, 2],
+            ],
+        ],
+        [
+            'T',
+            3,
+            2,
+            [
+                [0, 0],
+                [-1, 0],
+                [-1, 1],
+                [0, -2],
+                [-1, -2],
+            ],
+        ],
+        [
+            'I',
+            0,
+            1,
+            [
+                [0, 0],
+                [-2, 0],
+                [1, 0],
+                [-2, 1],
+                [1, -2],
+            ],
+        ],
+        [
+            'I',
+            1,
+            0,
+            [
+                [0, 0],
+                [2, 0],
+                [-1, 0],
+                [2, -1],
+                [-1, 2],
+            ],
+        ],
+        [
+            'I',
+            0,
+            3,
+            [
+                [0, 0],
+                [-1, 0],
+                [2, 0],
+                [-1, -2],
+                [2, 1],
+            ],
+        ],
+    ])('SRS : %s de %i vers %i essaie les bons décalages', (type, de, vers, attendu) => {
+        expect(obtenirEssaisKick(type, de, vers)).toEqual(attendu);
+    });
+
+    it('detecterTSpin juge la pointe du T selon son orientation', () => {
+        const plateau = Array.from({ length: CONFIG.lignes }, () => Array(CONFIG.colonnes).fill(0));
+        const piece = { type: 'T', rotation: 2, x: 4, y: 16 };
+        const forme = [
+            [0, 0, 0],
+            [1, 1, 1],
+            [0, 1, 0],
+        ];
+        plateau[16][4] = '#fff';
+        plateau[18][4] = '#fff';
+        plateau[18][6] = '#fff';
+        expect(detecterTSpin(plateau, piece, forme)).toBe('full');
+        plateau[16][6] = '#fff';
+        plateau[18][6] = 0;
+        expect(detecterTSpin(plateau, piece, forme)).toBe('mini');
+    });
+
     it('calculerPointsTSpin applique un bonus niveau', () => {
         expect(calculerPointsTSpin('full', 1, 2)).toBe(1600);
         expect(calculerPointsTSpin('mini', 0, 3)).toBe(300);

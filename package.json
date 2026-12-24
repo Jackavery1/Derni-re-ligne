@@ -85,6 +85,10 @@
     "devDependencies": {
         "@axe-core/playwright": "^4.11.3",
         "@eslint/js": "^9.17.0",
+        "@fontsource/crimson-pro": "^5.2.5",
+        "@fontsource/orbitron": "^5.2.5",
+        "@fontsource/press-start-2p": "^5.2.5",
+        "@fontsource/rajdhani": "^5.2.5",
         "@playwright/test": "^1.49.0",
         "@vitest/coverage-v8": "^4.1.8",
         "esbuild": "^0.28.1",
@@ -94,12 +98,9 @@
         "lint-staged": "^15.4.3",
         "madge": "^8.0.0",
         "prettier": "^3.4.2",
+        "rolldown": "^1.5.1",
         "serve": "^14.2.4",
         "sharp": "^0.35.6",
-        "@fontsource/crimson-pro": "^5.2.5",
-        "@fontsource/orbitron": "^5.2.5",
-        "@fontsource/press-start-2p": "^5.2.5",
-        "@fontsource/rajdhani": "^5.2.5",
         "typescript": "^5.7.3",
         "vitest": "^4.1.8"
     }

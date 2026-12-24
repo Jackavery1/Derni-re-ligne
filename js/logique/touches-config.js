@@ -16,6 +16,7 @@ export const ACTIONS_TOUCHES = [
     'chute',
     'hold',
     'pause',
+    'decrire',
 ];
 
 /** @type {Record<keyof MappingTouches, string>} */
@@ -28,6 +29,7 @@ export const LIBELLES_ACTIONS = {
     chute: t('Chute rapide'),
     hold: t('Réserve'),
     pause: t('Pause'),
+    decrire: t('Décrire le plateau (lecteur d’écran)'),
 };
 
 /** @returns {MappingTouches} */
@@ -40,6 +42,17 @@ export function obtenirTouches() {
     } catch {
         return { ...TOUCHES_DEFAUT };
     }
+}
+
+/**
+ * Donne une touche à une action. Si une autre action l'utilisait, les deux échangent leurs touches.
+ * @param {keyof MappingTouches} action
+ * @param {string} code
+ */
+export function attribuerTouche(action, code) {
+    const touches = obtenirTouches();
+    const autre = ACTIONS_TOUCHES.find((a) => a !== action && touches[a] === code);
+    sauvegarderTouches({ [action]: code, ...(autre ? { [autre]: touches[action] } : {}) });
 }
 
 /** @param {Partial<MappingTouches>} touches */

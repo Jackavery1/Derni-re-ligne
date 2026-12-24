@@ -53,7 +53,7 @@ describe('coop-logique', () => {
         coop.score = 0;
         coop.lignes = 0;
         coop.combo = 0;
-        coop.dernierEtaitTetris = false;
+        coop.dernierEtaitGrosCoup = false;
         coop_calculerScore(4);
         const scoreTetris = coop.score;
         coop_calculerScore(4);
