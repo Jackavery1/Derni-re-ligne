@@ -35,6 +35,23 @@ const LAYOUT_ARCHI = {
     hauteurControles: LAYOUT.hauteurControles,
 };
 
+/** Téléphone debout : panneaux étroits et marges réduites, pour donner la largeur au plateau. */
+const LAYOUT_TELEPHONE_DEBOUT = {
+    largeurMax: 600,
+    panneauLargeur: 90,
+    gap: 5,
+    margeScale: 8,
+    /** Au-dessus du plateau les messages, en dessous les répliques des gardiens. */
+    reserveVerticale: 100,
+};
+
+/** @param {number} largeur @param {number} hauteur */
+export function mesuresInterface(largeur, hauteur) {
+    const T = LAYOUT_TELEPHONE_DEBOUT;
+    if (hauteur > largeur && largeur <= T.largeurMax) return T;
+    return { ...LAYOUT, reserveVerticale: 0 };
+}
+
 function estPaysageCompact() {
     const { largeur, hauteur } = obtenirDimensionsViewport();
     return hauteur <= SEUIL_PAYSAGE_COMPACT && largeur > hauteur && largeur <= 900;
@@ -169,7 +186,10 @@ export function adapterInterface() {
     iface.style.flexDirection = 'row';
     iface.style.alignItems = 'flex-start';
     iface.style.justifyContent = 'center';
-    const largeurTotale = LAYOUT.panneauLargeur * 2 + LAYOUT.gap * 2 + LAYOUT.plateauLargeur;
+    const mesures = mesuresInterface(largeur, hauteur);
+    const largeurTotale = mesures.panneauLargeur * 2 + mesures.gap * 2 + LAYOUT.plateauLargeur;
+    iface.style.setProperty('--panneau-largeur', `${mesures.panneauLargeur}px`);
+    iface.style.setProperty('--panneau-ecart', `${mesures.gap}px`);
     const hauteurTotale = obtenirHauteurInterface();
 
     const scale = calculerEchelleInterface(
@@ -178,8 +198,8 @@ export function adapterInterface() {
         largeurTotale,
         hauteurTotale,
         {
-            margeScale: LAYOUT.margeScale,
-            hauteurControles: hauteurBas,
+            margeScale: mesures.margeScale,
+            hauteurControles: hauteurBas + mesures.reserveVerticale,
             scaleMax: 2.2,
         }
     );

@@ -202,7 +202,14 @@ function _dessinerNeige(ctx, t, effetsReduits) {
  * @param {Record<string, number | boolean | number[]> | null | undefined} params
  */
 export function dessinerPortraitSentinelleCanon(ctx, w, h, t, params) {
-    const { tAnim, effetsReduits, echelle, params: p } = lireParamsGardien(params, t);
+    const {
+        tAnim,
+        effetsReduits,
+        echelle,
+        params: p,
+        parole,
+        regardX,
+    } = lireParamsGardien(params, t);
     const etat = etatBossDepuisParams(p);
     const P = PALETTE_SENTINELLE;
 
@@ -212,6 +219,9 @@ export function dessinerPortraitSentinelleCanon(ctx, w, h, t, params) {
     _dessinerCape(ctx, tAnim);
     _dessinerArmure(ctx);
     _dessinerLance(ctx, tAnim, etat);
+    // Pas de bouche sous la visière : le casque s'anime et les yeux brillent plus fort.
+    ctx.save();
+    ctx.translate(0, -2.5 * parole);
     _dessinerCasque(ctx, etat);
     dessinerYeux(ctx, 90, 88, {
         ecart: 15,
@@ -220,9 +230,11 @@ export function dessinerPortraitSentinelleCanon(ctx, w, h, t, params) {
         couleur: P.YEUX,
         fond: P.VISIERE,
         regard: regardDepuisEtat(etat),
+        regardX,
         ouverture: effetsReduits ? 1 : clignement(tAnim, 1.3),
-        lueur: 10 * Number(p?.glow ?? 1),
+        lueur: (10 + 16 * parole) * Number(p?.glow ?? 1),
     });
+    ctx.restore();
     if (etat === 'vacillant') _dessinerFleur(ctx, tAnim);
     _dessinerNeige(ctx, tAnim, effetsReduits);
     ctx.restore();

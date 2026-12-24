@@ -11,47 +11,13 @@ export const CLES = {
 /** @type {{ titre: string, lignes: string[], avecControles?: boolean }[]} */
 export const SLIDES_PROLOGUE = [
     {
-        titre: t('BIENVENUE DANS DERNIÈRE LIGNE'),
+        titre: t('LES PIÈCES TOMBENT. VOUS RANGEZ.'),
         lignes: [
             t(
-                'Parcourez la carte des mondes (souris ou liste clavier) et suivez ROBO à travers l’histoire.'
-            ),
-            t(
-                'Molette ou pincement pour zoomer, clic-glisser pour déplacer. Sur mobile : glissez un doigt.'
+                'Une ligne remplie d’un bord à l’autre disparaît. Si la pile touche le plafond, ROBO recommence le monde.'
             ),
         ],
         avecControles: true,
-    },
-    {
-        titre: t('OBJECTIFS, BOSS ET MONDES'),
-        lignes: [
-            t(
-                'Chaque monde se termine après un quota de lignes ou un combat de boss — visez ★★★ pour les secrets.'
-            ),
-            t(
-                'Les boss changent de phase quand leur jauge baisse ; le palier de vitesse monte en partie.'
-            ),
-            t(
-                'Une pièce qui touche le sol peut encore glisser un court instant avant de se figer. Profitez-en.'
-            ),
-            t(
-                'Chaque monde a ses propres règles (météo, blocs vivants, reliques…). Elles s’affichent sous l’objectif.'
-            ),
-        ],
-    },
-    {
-        titre: t('RELIQUES ET ORACLE'),
-        lignes: [
-            t(
-                'Toutes les 15 à 20 pièces, une relique tombe : une pièce spéciale, propre à chaque monde.'
-            ),
-            t(
-                "L'Oracle (débloqué plus tard) suggère un placement : suivez-le ou défiez-le pour multiplier le score."
-            ),
-            t(
-                'Amusez-vous — les modes Coop, Architecte et Oracle ont leur propre tutoriel au premier lancement.'
-            ),
-        ],
     },
 ];
 
@@ -108,6 +74,14 @@ export const CONTROLES_CLAVIER = [
     { touche: t('ESPACE'), action: t('Chute rapide') },
     { touche: 'C / ⇧', action: t('Réserve (hold)') },
     { touche: t('P / Échap'), action: 'Pause' },
+];
+
+/** @type {{ touche: string, action: string }[]} */
+export const CONTROLES_TACTILES = [
+    { touche: t('Glisser de côté'), action: t('Déplacer') },
+    { touche: t('Toucher'), action: t('Tourner') },
+    { touche: t('Glisser vers le bas'), action: t('Descendre') },
+    { touche: t('Lancer vers le haut'), action: t('Lâcher d’un coup') },
 ];
 
 /** @type {Record<'coop' | 'architecte' | 'oracle' | 'distorsion', { titre: string, lignes: string[] }>} */

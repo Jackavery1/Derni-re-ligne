@@ -44,14 +44,14 @@ body.partie-active #conteneur-principal {
 #interface-jeu {
     display: flex;
     align-items: flex-start;
-    gap: 10px;
+    gap: var(--panneau-ecart, 10px);
 }
 
 .panneau {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    width: 128px;
+    width: var(--panneau-largeur, 128px);
     min-width: 0;
     overflow-x: hidden;
 }

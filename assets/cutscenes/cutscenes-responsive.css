@@ -2,9 +2,9 @@
 @media (max-width: 768px), (max-height: 600px) {
     #ecran-histoire-cutscene.ecran.actif {
         grid-template-rows:
-            clamp(72px, 14vh, 140px)
+            clamp(8px, 4vh, 48px)
             minmax(0, 1fr)
-            clamp(96px, 18vh, 160px)
+            minmax(clamp(96px, 18vh, 160px), auto)
             auto;
     }
 
@@ -70,9 +70,9 @@
 @media (max-height: 768px) and (orientation: landscape) {
     #ecran-histoire-cutscene.ecran.actif {
         grid-template-rows:
-            clamp(56px, 12vh, 100px)
+            clamp(8px, 3vh, 24px)
             minmax(0, 1fr)
-            clamp(80px, 16vh, 130px)
+            minmax(clamp(80px, 16vh, 130px), auto)
             auto;
     }
 
@@ -160,9 +160,8 @@
 
         grid-template-columns: minmax(0, 1fr);
         justify-items: stretch;
-        grid-template-rows: auto minmax(0, 1fr) auto;
+        grid-template-rows: minmax(0, 1fr) auto;
         grid-template-areas:
-            'narrateur'
             'scene'
             'barre';
     }
@@ -172,7 +171,11 @@
     }
 
     #zone-narration-cutscene {
-        padding-top: 16px;
+        grid-area: scene;
+        align-self: end;
+        min-height: 72px;
+        padding: 8px 20px;
+        margin-bottom: 10px;
     }
 
     #rangee-portraits-cutscene,
@@ -183,6 +186,14 @@
     #canvas-portrait-gauche,
     #canvas-portrait-droite {
         width: var(--largeur-portrait);
+    }
+
+    /* La bulle occupe le bas du milieu : le Terminal se tient au-dessus d'elle. */
+    #canvas-portrait-terminal {
+        align-self: flex-start;
+        width: auto;
+        height: calc(100% - 112px);
+        transform-origin: 50% 0;
     }
 
     #zone-dialogue-cutscene {

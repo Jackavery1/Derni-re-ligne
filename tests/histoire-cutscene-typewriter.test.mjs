@@ -41,6 +41,16 @@ describe('histoire-cutscene-typewriter', () => {
         expect(typewriterEstActif()).toBe(false);
     });
 
+    it('rattrape les lettres en retard quand l’appareil a pris du retard', () => {
+        demarrerTypewriter(el, 'ABCDEFGH', 20);
+        const reelle = performance.now.bind(performance);
+        const horloge = vi.spyOn(performance, 'now').mockImplementation(() => reelle() + 80);
+        vi.advanceTimersByTime(20);
+        expect(el.textContent).toBe('ABCDEF');
+        horloge.mockRestore();
+        arreterMachineAEcrire();
+    });
+
     it('arreterMachineAEcrire coupe la machine en cours', () => {
         demarrerTypewriter(el, 'Bonjour', 40);
         expect(el.textContent).toBe('B');

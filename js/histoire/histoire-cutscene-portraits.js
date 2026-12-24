@@ -19,6 +19,9 @@ import {
     reinitExpressionsCutscene,
     expressionsCutsceneActives,
 } from '../rendu/expressions-cutscene.js';
+import { calculerVieDialogue } from '../rendu/animation-parole.js';
+import { obtenirEffetsAccessibiliteReduits } from '../ui/accessibilite.js';
+import { typewriterEstActif } from './histoire-cutscene-typewriter.js';
 import { store } from '../etat/store-jeu.js';
 
 /** Interlocuteurs physiquement présents : visibles avant même leur première réplique. */
@@ -87,14 +90,24 @@ function _portraitsPourLigne(personnageActuel, personnages, indexLigne) {
  * @param {boolean} parle
  * @param {number} ts
  * @param {{ humeur?: string } | null | undefined} ligneCourante
+ * @param {'gauche'|'droite'|'centre'} cote
+ * @param {boolean} aDeux un interlocuteur est visible en face
  */
-function _dessinerPortrait(canvas, ctx, personnageId, parle, ts, ligneCourante) {
+function _dessinerPortrait(canvas, ctx, personnageId, parle, ts, ligneCourante, cote, aDeux) {
     if (!ctx || !canvas || !personnageId) return;
     const w = canvas.width;
     const h = canvas.height;
     ctx.clearRect(0, 0, w, h);
 
     const idRendu = idPortraitRendu(personnageId);
+    const vie = calculerVieDialogue({
+        parle,
+        texteEnCours: typewriterEstActif(),
+        cote,
+        aDeux,
+        t: ts / 1000,
+        effetsReduits: obtenirEffetsAccessibiliteReduits(),
+    });
     const expressionsActives = expressionsCutsceneActives() && store.histoire.cutscene.enCours;
 
     const humeur = expressionsActives
@@ -118,13 +131,13 @@ function _dessinerPortrait(canvas, ctx, personnageId, parle, ts, ligneCourante) 
                 convertirHumeurVersCanvas(humeurRobo)
             ),
             ts / 1000,
-            { fondTransparent: true }
+            { fondTransparent: true, ...vie }
         );
         return;
     }
 
     const params = expressionsActives
-        ? obtenirParamsExpressionPortrait(personnageId, humeur, ts)
+        ? { ...obtenirParamsExpressionPortrait(personnageId, humeur, ts), ...vie }
         : null;
 
     try {
@@ -190,6 +203,7 @@ export function mettreAJourPortraitsCutscene(
     }
 
     const visuel = _etatVisuelPortraits(personnageActuel, personnages, indexLigne, sequenceLignes);
+    const aDeux = Boolean(visuel.gauche && visuel.droite);
     canvasGauche.className = visuel.clsG;
     canvasDroite.className = visuel.clsD;
     if (visuel.gauche) canvasGauche.dataset.personnage = visuel.gauche;
@@ -207,7 +221,9 @@ export function mettreAJourPortraitsCutscene(
                 'systeme',
                 visuel.clsT === 'parle',
                 ts,
-                visuel.ligneTerminal
+                visuel.ligneTerminal,
+                'centre',
+                false
             );
         }
     }
@@ -219,7 +235,9 @@ export function mettreAJourPortraitsCutscene(
             visuel.gauche,
             !visuel.enEcoute && visuel.parleGauche,
             ts,
-            visuel.ligneGauche
+            visuel.ligneGauche,
+            'gauche',
+            aDeux
         );
     }
     if (visuel.droite) {
@@ -229,7 +247,9 @@ export function mettreAJourPortraitsCutscene(
             visuel.droite,
             !visuel.enEcoute && !visuel.parleGauche,
             ts,
-            visuel.ligneDroite
+            visuel.ligneDroite,
+            'droite',
+            aDeux
         );
     }
 

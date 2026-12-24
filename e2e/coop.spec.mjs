@@ -77,6 +77,7 @@ test('codex sans violations accessibilité critiques', async ({ page }) => {
     await preparerPageSansSw(page, ETAT_DEBLOCAGE_META_RAPIDE);
     await page.goto('/');
     await page.locator('#btn-codex').click();
+    await expect(page.locator('#ecran-codex')).toHaveClass(/actif/, { timeout: 10000 });
     const result = await new AxeBuilder({ page }).include('#ecran-codex').analyze();
     expect(filtrerViolationsCritiques(result.violations)).toEqual([]);
 });

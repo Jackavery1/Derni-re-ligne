@@ -1,3 +1,5 @@
+import { SEUIL_BOUCHE_OUVERTE } from './animation-parole.js';
+
 /** Cadrage, regards et bouches partagés par les portraits des gardiens. */
 
 /** @typedef {'neutre'|'colere'|'triste'|'curieux'|'heureux'} Regard */
@@ -29,12 +31,12 @@ export function clignement(t, phase = 0) {
  * @param {CanvasRenderingContext2D} ctx
  * @param {number} cx
  * @param {number} cy
- * @param {{ ecart: number, rx: number, ry: number, couleur: string, fond: string, regard: Regard, ouverture?: number, lueur?: number }} o
+ * @param {{ ecart: number, rx: number, ry: number, couleur: string, fond: string, regard: Regard, ouverture?: number, lueur?: number, regardX?: number }} o
  */
 export function dessinerYeux(ctx, cx, cy, o) {
     const ouverture = o.ouverture ?? 1;
     for (const cote of [-1, 1]) {
-        const x = cx + cote * o.ecart;
+        const x = cx + cote * o.ecart + (o.regardX ?? 0) * o.rx * 0.5;
         const facteur = o.regard === 'curieux' && cote === 1 ? 1.35 : 1;
         const rx = o.rx * facteur;
         const ry = o.ry * facteur * ouverture;
@@ -82,8 +84,9 @@ export function dessinerYeux(ctx, cx, cy, o) {
  * @param {number} largeur
  * @param {'ligne'|'sourire'|'moue'|'cri'} forme
  * @param {string} couleur
+ * @param {number} [parole] ouverture pendant la parole, de 0 à 1
  */
-export function dessinerBouche(ctx, cx, cy, largeur, forme, couleur) {
+export function dessinerBouche(ctx, cx, cy, largeur, forme, couleur, parole = 0) {
     ctx.save();
     ctx.strokeStyle = couleur;
     ctx.fillStyle = couleur;
@@ -91,7 +94,12 @@ export function dessinerBouche(ctx, cx, cy, largeur, forme, couleur) {
     ctx.lineCap = 'round';
     ctx.beginPath();
     if (forme === 'cri') {
-        ctx.ellipse(cx, cy + 2, largeur * 0.7, largeur * 0.52, 0, 0, Math.PI * 2);
+        const cri = largeur * (0.52 + 0.3 * parole);
+        ctx.ellipse(cx, cy + 2, largeur * 0.7, cri, 0, 0, Math.PI * 2);
+        ctx.fill();
+    } else if (parole > SEUIL_BOUCHE_OUVERTE) {
+        const rx = Math.max(4, largeur * (0.85 - 0.25 * parole));
+        ctx.ellipse(cx, cy + 1, rx, 1.5 + 6 * parole, 0, 0, Math.PI * 2);
         ctx.fill();
     } else {
         const courbe = forme === 'sourire' ? 8 : forme === 'moue' ? -6 : 0;
@@ -129,5 +137,7 @@ export function lireParamsGardien(params, t) {
         tAnim: effetsReduits ? 0.6 : t * /** @type {number} */ (p.vitesseAnim ?? 1),
         echelle: /** @type {number} */ (p.echelle ?? 1),
         params: p,
+        parole: /** @type {number} */ (p.parole ?? 0),
+        regardX: /** @type {number} */ (p.regardX ?? 0),
     };
 }

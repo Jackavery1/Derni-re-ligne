@@ -42,12 +42,12 @@
     justify-content: center;
     justify-items: stretch;
     grid-template-rows:
-        clamp(96px, 18vh, 180px)
+        clamp(12px, 5vh, 56px)
         minmax(0, 1fr)
-        clamp(120px, 22vh, 200px)
+        minmax(clamp(120px, 22vh, 200px), auto)
         auto;
     grid-template-areas:
-        'narrateur'
+        '.'
         'portraits'
         'dialogue'
         'barre';
@@ -61,16 +61,21 @@
 }
 
 #zone-narration-cutscene {
-    grid-area: narrateur;
+    /* Même place que la bulle : le regard ne saute pas du haut au bas de l'écran. */
+    grid-area: dialogue;
+    align-self: start;
+    justify-self: center;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    width: 100%;
-    min-height: 0;
+    width: min(760px, calc(100% - 24px));
+    min-height: 110px;
     text-align: center;
     z-index: 3;
-    padding: 0 clamp(16px, 4vw, 24px);
+    padding: 12px clamp(16px, 4vw, 28px);
+    border-radius: 3px;
+    background: var(--rgba-4-4-18-0-9);
     pointer-events: none;
 }
 

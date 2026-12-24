@@ -53,7 +53,9 @@ export function dessinerPortraitVeraCanon(ctx, w, h, t, params) {
         ctx,
         expression,
         effetsReduits ? 1 : clignement(tAnim, 1.9),
-        effetsReduits ? 0 : Math.sin(tAnim * 0.7) * 1.4
+        (effetsReduits ? 0 : Math.sin(tAnim * 0.7) * 1.4) +
+            2 * /** @type {number} */ (p.regardX ?? 0),
+        /** @type {number} */ (p.parole ?? 0)
     );
     dessinerCasqueVera(ctx);
     ctx.restore();

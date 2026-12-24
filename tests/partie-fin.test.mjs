@@ -67,6 +67,7 @@ vi.mock('../js/ui/profil-jeu.js', () => ({
 }));
 
 vi.mock('../js/logique/gestionnaire-difficulte.js', () => ({
+    obtenirSuiviDifficulte: vi.fn(() => null),
     enregistrerTopOut: vi.fn(),
     arreterSuiviMonde: vi.fn(),
 }));

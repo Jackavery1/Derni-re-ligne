@@ -1,4 +1,5 @@
 import { PALETTE_ROBO, RATIOS_ROBO as R, VISAGE_ROBO as VISAGE } from './rendu-robo-donnees.js';
+import { SEUIL_BOUCHE_OUVERTE } from './animation-parole.js';
 import { rectArrondiRobo } from './rendu-robo-geometrie.js';
 
 const C = PALETTE_ROBO;
@@ -102,7 +103,7 @@ function doitCligner(t, humeur) {
 /**
  * @param {CanvasRenderingContext2D} ctx
  * @param {boolean} clignementInactif
- * @param {{ reflet?: boolean }} [opts]
+ * @param {{ reflet?: boolean, parole?: number, regardX?: number }} [opts]
  */
 export function dessinerVisageRobo(
     ctx,
@@ -154,8 +155,27 @@ export function dessinerVisageRobo(
             dessinerGlyphOeil(ctx, cx + ox, yOeilBase, eyeW, eyeH, humeur, cote, E, scaleYClign);
         });
     };
-    dessinerOeil(-w * R.OEIL_ECART * 0.5, 'g');
-    dessinerOeil(w * R.OEIL_ECART * 0.5, 'd');
+    const regard = (opts.regardX ?? 0) * eyeW * 0.35;
+    dessinerOeil(-w * R.OEIL_ECART * 0.5 + regard, 'g');
+    dessinerOeil(w * R.OEIL_ECART * 0.5 + regard, 'd');
+
+    // Une petite bouche lumineuse n'apparaît que lorsqu'il parle.
+    const parole = opts.parole ?? 0;
+    if (parole > SEUIL_BOUCHE_OUVERTE) {
+        ctx.fillStyle = C.GLYPHE;
+        ctx.beginPath();
+        const yBouche = y + eh * 0.8;
+        ctx.ellipse(
+            cx + regard,
+            yBouche,
+            w * 0.07,
+            eh * 0.02 + eh * 0.06 * parole,
+            0,
+            0,
+            Math.PI * 2
+        );
+        ctx.fill();
+    }
 
     ctx.restore();
 }

@@ -83,7 +83,7 @@ test('audit B — tutoriel libre avant premiere partie (G3)', async ({ page }) =
     await expect(page.locator('#overlay-tutoriel')).toHaveClass(/element-masque/);
 });
 
-test('audit B — tutoriel histoire prologue 3 slides (G3)', async ({ page }) => {
+test('audit B — tutoriel histoire prologue en une page (G3)', async ({ page }) => {
     test.setTimeout(90000);
     await preparerPageTutorielHistoireActif(page);
     await page.goto('/');
@@ -114,13 +114,9 @@ test('audit B — tutoriel histoire prologue 3 slides (G3)', async ({ page }) =>
     }
 
     await expect(page.locator('#overlay-tutoriel')).not.toHaveClass(/element-masque/);
-    await expect(page.locator('#tutoriel-titre')).toContainText(/BIENVENUE/i);
-    await expect(page.locator('#tutoriel-indicateur')).toContainText('1 / 3');
+    await expect(page.locator('#tutoriel-titre')).toContainText(/LES PIÈCES TOMBENT/i);
+    await expect(page.locator('#tutoriel-indicateur')).toBeHidden();
 
-    await page.locator('#btn-tutoriel-fermer').click();
-    await expect(page.locator('#tutoriel-indicateur')).toContainText('2 / 3');
-    await page.locator('#btn-tutoriel-fermer').click();
-    await expect(page.locator('#tutoriel-indicateur')).toContainText('3 / 3');
     await page.locator('#btn-tutoriel-fermer').click();
 
     await expect(page.locator('#overlay-tutoriel')).toHaveClass(/element-masque/);

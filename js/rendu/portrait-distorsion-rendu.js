@@ -166,6 +166,7 @@ export function dessinerPortraitDistorsion(ctx, w, h, t, params) {
         couleur: couleurYeux,
         fond: P.VISAGE,
         regard: /** @type {import('./portrait-visage-utils.js').Regard} */ (regards[humeur]),
+        regardX: /** @type {number} */ (p.regardX ?? 0),
         ouverture: effetsReduits ? 1 : clignement(tAnim, 0.4),
         lueur: 14,
     });
@@ -175,7 +176,8 @@ export function dessinerPortraitDistorsion(ctx, w, h, t, params) {
         126,
         largeurs[humeur],
         /** @type {'ligne'|'sourire'|'moue'|'cri'} */ (bouches[humeur]),
-        couleurYeux
+        couleurYeux,
+        /** @type {number} */ (p.parole ?? 0)
     );
     if (humeur === 'souffrante' && !effetsReduits) _dessinerLarme(ctx, tAnim);
     ctx.restore();

@@ -6,6 +6,7 @@ import {
     SLIDES_PROLOGUE,
     SLIDES_LIBRE,
     CONTROLES_CLAVIER,
+    CONTROLES_TACTILES,
     CONTENUS,
 } from './tutoriel-contenus.js';
 
@@ -30,6 +31,21 @@ export function reinitialiserTutoriels() {
     } catch {
         /* ignore */
     }
+}
+
+/** @param {{ touche: string, action: string }[]} controles @param {string} classe */
+function creerGuide(controles, classe) {
+    const dl = document.createElement('dl');
+    dl.className = `guide guide-options tutoriel-guide ${classe}`;
+    for (const { touche, action } of controles) {
+        const dt = document.createElement('dt');
+        dt.textContent = touche;
+        const dd = document.createElement('dd');
+        dd.textContent = action;
+        dl.appendChild(dt);
+        dl.appendChild(dd);
+    }
+    return dl;
 }
 
 /** @param {{ titre: string, lignes: string[] }} contenu @param {boolean} [avecControles] */
@@ -58,23 +74,12 @@ function remplirContenu(contenu, avecControles = false) {
             intro.textContent = t('CONTRÔLES');
             blocControles.appendChild(intro);
 
-            const dl = document.createElement('dl');
-            dl.className = 'guide guide-options tutoriel-guide';
-            for (const { touche, action } of CONTROLES_CLAVIER) {
-                const dt = document.createElement('dt');
-                dt.textContent = touche;
-                const dd = document.createElement('dd');
-                dd.textContent = action;
-                dl.appendChild(dt);
-                dl.appendChild(dd);
-            }
-            blocControles.appendChild(dl);
+            blocControles.appendChild(creerGuide(CONTROLES_CLAVIER, 'tutoriel-guide-clavier'));
+            blocControles.appendChild(creerGuide(CONTROLES_TACTILES, 'tutoriel-guide-tactile'));
 
             const mobile = document.createElement('p');
             mobile.className = 'tutoriel-controles-mobile';
-            mobile.textContent = t(
-                'Au doigt : des boutons entourent le plateau. Vous pouvez aussi glisser sur le plateau pour déplacer, toucher pour tourner, et lancer vers le haut pour lâcher.'
-            );
+            mobile.textContent = t('Les boutons autour du plateau font la même chose.');
             blocControles.appendChild(mobile);
         } else {
             blocControles.classList.add('element-masque');
@@ -138,7 +143,7 @@ function afficherSlide(slides, index) {
 
     const indicateur = document.getElementById('tutoriel-indicateur');
     if (indicateur) {
-        indicateur.textContent = `${index + 1} / ${slides.length}`;
+        indicateur.textContent = slides.length > 1 ? `${index + 1} / ${slides.length}` : '';
     }
 
     const btnFermer = document.getElementById('btn-tutoriel-fermer');

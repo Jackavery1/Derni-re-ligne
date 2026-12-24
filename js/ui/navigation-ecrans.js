@@ -5,7 +5,7 @@ import { FRAGMENTS_REQUIS_PAR_ECRAN } from './ecrans-config.js';
 import { assurerFragmentsEcran } from './charger-ecrans.js';
 import { demarrerAnimationMenu, arreterAnimationMenu } from '../rendu/menu-fond.js';
 import { cacherBanniereVivant } from '../logique/vivant.js';
-import { mettreAJourAffichageRecord } from '../rendu/hud-jeu.js';
+import { afficherCompteurNiveau, mettreAJourAffichageRecord } from '../rendu/hud-jeu.js';
 import { appliquerTextesBiome } from '../rendu/themes-biome.js';
 import { annoncer } from './annonces.js';
 import { mettreAJourVisibiliteModesDebloques } from './deblocage-ui.js';
@@ -218,9 +218,9 @@ async function _afficherEcranAvecFragments(idEcran) {
         const elN = document.getElementById('pause-niveau');
         if (elS) elS.textContent = etat.score.toLocaleString(LOCALE);
         if (elL) elL.textContent = String(etat.lignes);
-        if (elN) elN.textContent = String(etat.niveau);
         // Restaure les mots du monde (le mode Architecte les remplace par les siens).
         appliquerTextesBiome(obtenirBiomeActif());
+        afficherCompteurNiveau('#ecran-pause', elN);
         document
             .getElementById('btn-pause-carte')
             ?.classList.toggle('element-masque', !modeHistoireEnCours() || modeArchiActif());
