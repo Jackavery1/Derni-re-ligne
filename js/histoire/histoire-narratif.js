@@ -27,19 +27,26 @@ function _importerUi() {
     return import('./histoire-manager-ui.js');
 }
 
+/** Le dernier combat se rejoue : les personnages se souviennent de ce qui s'est déjà passé. */
+function _cleEntreeFinale(etatHist) {
+    if (etatHist.mondesCompletes.includes('monde_trame')) return 'monde_finale_trame';
+    if (etatHist.toutesFinObtenues?.length) return 'monde_finale_retour';
+    if (etatHist.mondesCompletes.includes('monde_miroir')) return 'monde_finale_miroir';
+    return 'monde_finale';
+}
+
 export function obtenirCutsceneEntree(mondeId, premiereVisite) {
     if (mondeId === 'monde_finale') {
-        const etatHist = _obtenirEtatHistoireLocal();
-        const cleEntree = etatHist.mondesCompletes.includes('monde_miroir')
-            ? 'monde_finale_miroir'
-            : 'monde_finale';
-        const entreeFinale = _textes().CUTSCENES_ENTREE[cleEntree];
+        const entreeFinale =
+            _textes().CUTSCENES_ENTREE[_cleEntreeFinale(_obtenirEtatHistoireLocal())];
         const lignesFinale = extraireLignesCutscene(entreeFinale);
         if (!lignesFinale.length) return null;
         return Array.isArray(entreeFinale) ? { lignes: entreeFinale } : entreeFinale;
     }
     if (!premiereVisite) return null;
-    const entree = _textes().CUTSCENES_ENTREE[mondeId];
+    const dejaFini =
+        mondeId === 'monde_trame' && _obtenirEtatHistoireLocal().toutesFinObtenues?.length;
+    const entree = _textes().CUTSCENES_ENTREE[dejaFini ? 'monde_trame_apres_fin' : mondeId];
     const lignes = extraireLignesCutscene(entree);
     if (!lignes.length) return null;
     return Array.isArray(entree) ? { lignes: entree } : entree;

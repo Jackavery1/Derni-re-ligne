@@ -6,6 +6,7 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 
 | Version    | Date       | En bref                                                                                                  |
 | ---------- | ---------- | -------------------------------------------------------------------------------------------------------- |
+| **2.15.0** | 2026-12-24 | Rotations justes, icônes redessinées, l'histoire se souvient des parties finies, démarrage plus léger    |
 | **2.14.0** | 2026-12-24 | Chargement deux fois plus rapide, carte lisible sur téléphone, écran de victoire doré, Fusée réparée     |
 | **2.13.0** | 2026-12-24 | Version anglaise complète, choisie toute seule selon le navigateur ou dans les options                   |
 | **2.12.0** | 2026-12-23 | Plateau net, noms des mondes lisibles, profil vide allégé, options en français, fin de partie en paysage |
@@ -59,6 +60,35 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 | **2.0.0**  | 2026-06-04 | Jeu complet : 7-bag, SRS, hold, FX, Web Audio                                                            |
 
 ---
+
+## [2.15.0] — 2026-12-24
+
+### Jeu
+
+- **Rotations** : la barre, et toutes les pièces tournées vers la gauche, se décalaient mal contre un mur ou une pile. Elles suivent maintenant les règles habituelles du genre.
+- **Gros coups** : quatre lignes d'un coup ou une rotation réussie dans un trou, deux fois de suite, rapportent moitié plus.
+- **Touches** : choisir une touche déjà prise échange les deux actions. Échap annule.
+
+### Histoire
+
+- Rejouer la finale après une fin n'efface plus la mémoire des personnages : La Distorsion, VERA et le Terminal savent que la partie s'est relancée, et VERA explique pourquoi.
+- Les cinq gardiens ont de nouvelles phrases quand on perd et quand on revient. ROBO et le Terminal ont 24 répliques de plus en partie.
+
+### Images
+
+- Les 53 icônes sont redessinées : on reconnaît le volcan, le poisson, le cactus, la couronne.
+- Cyber, Arctique, Désert, Rouille, Éclipse et Miroir ont des pièces plus faciles à distinguer. Les textes trop sombres de certains mondes sont éclaircis.
+- Les noms des mondes s'affichent aussi sur téléphone tenu debout, et la carte se cadre mieux sur téléphone couché.
+
+### Accessibilité
+
+- La touche L décrit le plateau aux lecteurs d'écran, même en pause.
+- Le chrono de niveau ne parle plus chaque seconde : une seule alerte, à 30 secondes. Un coup n'est plus annoncé deux fois.
+
+### Performances
+
+- Le JavaScript passe de 634 à environ 565 Ko, et le démarrage tient en deux fichiers. Lighthouse mobile en local : 98 à 99.
+- Le ciel de la carte est peint à part, vingt fois par seconde.
 
 ## [2.14.0] — 2026-12-24
 

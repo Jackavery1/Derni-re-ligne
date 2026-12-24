@@ -18,6 +18,9 @@ const DELAI_FUSION_FILE_MS = 2000;
 const SEUILS_PHASE_CLASSIQUES = [50, 25];
 const SEUIL_DISTORSION_PHASE_3 = 33;
 
+/** Défaites face à chaque gardien depuis l'ouverture du jeu : ils ne se répètent pas. @type {Map<string, number>} */
+const _defaites = new Map();
+
 /** @returns {typeof import('../histoire-textes.js').DIALOGUES_COMBAT_BOSS[string] | undefined} */
 function _dialoguesBoss(bossId) {
     if (!modeHistoireEnCours()) return undefined;
@@ -152,7 +155,11 @@ export function demarrerPresentationBoss(bossId) {
 function _afficherDebutCombat(bossId) {
     notifierDebutCombatBossPortrait();
     const dialogues = _dialoguesBoss(bossId);
-    if (dialogues?.debut) enqueueDialogueBoss(dialogues.debut);
+    const defaites = _defaites.get(bossId) ?? 0;
+    const retours = dialogues?.retour ?? [];
+    const texte =
+        defaites && retours.length ? retours[(defaites - 1) % retours.length] : dialogues?.debut;
+    if (texte) enqueueDialogueBoss(texte);
 }
 
 /** @param {number} dt */
@@ -279,7 +286,10 @@ export function notifierQuasiVaincuBoss(pctRestant) {
 export function obtenirRepliqueGameOverBoss(bossId) {
     if (!bossId) return '';
     try {
-        return obtenirHistoireTextesSync().DIALOGUES_COMBAT_BOSS?.[bossId]?.gameOver ?? '';
+        const dialogues = obtenirHistoireTextesSync().DIALOGUES_COMBAT_BOSS?.[bossId];
+        if (!dialogues) return '';
+        const phrases = [dialogues.gameOver, ...(dialogues.gameOverSuite ?? [])];
+        return phrases[(_defaites.get(bossId) ?? 0) % phrases.length] ?? '';
     } catch {
         return '';
     }
@@ -293,6 +303,7 @@ export function appliquerRepliqueGameOverBoss(visible, bossId) {
     const texte = visible ? obtenirRepliqueGameOverBoss(bossId) : '';
     el.textContent = texte;
     el.classList.toggle('element-masque', !texte);
+    if (visible && bossId) _defaites.set(bossId, (_defaites.get(bossId) ?? 0) + 1);
     if (visible) notifierGameOverBossPortrait();
 }
 

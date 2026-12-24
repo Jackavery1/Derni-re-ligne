@@ -18,7 +18,7 @@
         "distKo": 3290.3,
         "metafileInDistKo": 0,
         "precacheProdKo": 1174.8,
-        "plafondBudgetKo": 635
+        "plafondBudgetKo": 600
     },
-    "notes": "2.8.0 : plafond 620→635 (623 Ko : missions, répliques en partie, dossiers, image à partager). 2.7.0 : plafond 595→620 (608 Ko : portrait du Terminal, modes, sections musicales). Plafond CI 588→595 (HEAD déjà 593). metafile hors dist (−379 Ko deploy). SW prod: cutscenes.css sans partials manquants. Peel allowlist logique→rendu inchangé fonctionnellement."
+    "notes": "2.15.0 : plafond 635→600 (modules de démarrage regroupés par scripts/regrouper-js.mjs). 2.8.0 : plafond 620→635 (623 Ko : missions, répliques en partie, dossiers, image à partager). 2.7.0 : plafond 595→620 (608 Ko : portrait du Terminal, modes, sections musicales). Plafond CI 588→595 (HEAD déjà 593). metafile hors dist (−379 Ko deploy). SW prod: cutscenes.css sans partials manquants. Peel allowlist logique→rendu inchangé fonctionnellement."
 }

@@ -27,7 +27,7 @@ Commande : `npm run test:e2e -- e2e/a11y.spec.mjs`
 
 ## Limites connues
 
-- **Canvas Tetris** : pas de grille DOM cellule par cellule ; le ghost et le hold sont visuels uniquement.
+- **Canvas Tetris** : pas de grille DOM cellule par cellule. La touche L (modifiable) décrit la pièce, ses colonnes, la hauteur de chaque colonne, les trous et la pièce suivante, même en pause (`js/ui/description-plateau.js`). Les coups sont annoncés par `js/ui/annonces.js`. Jamais essayé par une personne qui utilise un lecteur d'écran.
 - **Effets visuels** : particules et portraits peuvent être réduits via Options → Accessibilité.
 - **GitHub Pages** : pas de personnalisation d’en-têtes HTTP (voir [SECURITY.md](../SECURITY.md)).
 

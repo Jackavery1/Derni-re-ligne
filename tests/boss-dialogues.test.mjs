@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { DIALOGUES_COMBAT_BOSS } from '../js/histoire-textes/dialogues-boss.js';
 import { store } from '../js/etat/store-jeu.js';
 import {
+    appliquerRepliqueGameOverBoss,
     enqueueDialogueBoss,
     notifierTetrisBoss,
     notifierQuasiVaincuBoss,
@@ -33,6 +34,17 @@ describe('boss-dialogues', () => {
     it('expose les répliques game over par boss', () => {
         expect(obtenirRepliqueGameOverBoss('brasier')).toBe(DIALOGUES_COMBAT_BOSS.brasier.gameOver);
         expect(obtenirRepliqueGameOverBoss('inconnu')).toBe('');
+    });
+
+    it('ne répète pas la même phrase quand on perd deux fois de suite', () => {
+        const replique = { textContent: '', classList: { toggle: vi.fn() } };
+        document.getElementById = vi.fn((id) => (id === 'go-boss-replique' ? replique : null));
+        const vues = [1, 2, 3].map(() => {
+            appliquerRepliqueGameOverBoss(true, 'archiviste');
+            return replique.textContent;
+        });
+        const { gameOver, gameOverSuite } = DIALOGUES_COMBAT_BOSS.archiviste;
+        expect(vues).toEqual([gameOver, ...gameOverSuite]);
     });
 
     it('n affiche pas de dialogue hors mode histoire', () => {

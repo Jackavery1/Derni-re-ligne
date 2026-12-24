@@ -120,6 +120,166 @@ export const CUTSCENES_ENTREE_FINALE = {
         ],
     },
 
+    monde_finale_retour: {
+        scene: 'antre_distorsion',
+        lignes: [
+            { personnage: 'robo', texte: 'Bonjour. Encore.', humeur: 'content' },
+            {
+                personnage: 'distorsion',
+                texte: '...Encore toi. On avait fait un pari, là-dedans. La moitié disait que tu reviendrais.',
+                humeur: 'curieuse',
+            },
+            { personnage: 'robo', texte: "Et l'autre moitié ?", humeur: 'neutre' },
+            { personnage: 'distorsion', texte: "L'autre moitié boude.", humeur: 'curieuse' },
+            {
+                personnage: 'distorsion',
+                texte: "On a déjà fait tout ça, pas vrai ? Je m'en souviens comme d'un rêve. Tu disais bonjour.",
+                humeur: 'curieuse',
+            },
+            { personnage: 'robo', texte: 'Je dis toujours bonjour.', humeur: 'content' },
+            {
+                personnage: 'distorsion',
+                texte: "La partie s'est relancée, et tout est revenu à sa place. Elle est là, et je la serre encore trop fort.",
+                humeur: 'souffrante',
+            },
+            {
+                personnage: 'systeme',
+                texte: "JE CONFIRME. J'AI UNE FIN AU DOSSIER, ET LE DOSSIER EST OUVERT. C'EST TRÈS IRRÉGULIER.",
+                humeur: 'neutre',
+            },
+            {
+                personnage: 'robo',
+                texte: 'Alors on recommence. Je ne suis pas pressé.',
+                humeur: 'neutre',
+            },
+            {
+                personnage: 'distorsion',
+                texte: "Joue, petit gardien. Et s'il te plaît, ne t'arrête pas au milieu.",
+                humeur: 'souffrante',
+            },
+        ],
+    },
+    monde_finale_trame: {
+        scene: 'antre_distorsion',
+        lignes: [
+            {
+                personnage: 'robo',
+                texte: 'Bonjour. Je reviens de la Trame Primordiale.',
+                humeur: 'content',
+            },
+            {
+                personnage: 'distorsion',
+                texte: "Je sais. J'écoutais. Vous parliez de moi.",
+                humeur: 'curieuse',
+            },
+            {
+                personnage: 'vera',
+                texte: "Devant toi. C'est autorisé, maintenant.",
+                humeur: 'douce',
+            },
+            {
+                personnage: 'systeme',
+                texte: "RÈGLE N° 4 SUPPRIMÉE. JE L'AI MÊME BARRÉE DEUX FOIS.",
+                humeur: 'neutre',
+            },
+            {
+                personnage: 'distorsion',
+                texte: "Et la ligne avec le trou... Vous n'y avez pas touché. J'ai vérifié.",
+                humeur: 'curieuse',
+            },
+            { personnage: 'robo', texte: "On n'allait pas la finir sans toi.", humeur: 'neutre' },
+            {
+                personnage: 'distorsion',
+                texte: "Les autres ont peur. Quand elles ont peur, elles frappent. Pardon d'avance.",
+                humeur: 'souffrante',
+            },
+            { personnage: 'robo', texte: 'On reste. Tous.', humeur: 'content' },
+            {
+                personnage: 'distorsion',
+                texte: "Tu dis ça à chaque fois. Et le plus étrange, c'est qu'à chaque fois, c'est vrai.",
+                humeur: 'curieuse',
+            },
+            {
+                personnage: 'distorsion',
+                texte: 'Alors joue, petit gardien. Et après, on ira la voir, cette ligne.',
+                humeur: 'curieuse',
+            },
+        ],
+    },
+    monde_trame_apres_fin: {
+        scene: 'trame_primordiale',
+        lignes: [
+            {
+                personnage: 'narrateur',
+                texte: "Sous tous les mondes, il y a la Trame Primordiale. Et quelqu'un est assis au milieu.",
+            },
+            {
+                personnage: 'vera',
+                texte: 'Tiens, te revoilà. Tu en as mis, du temps.',
+                humeur: 'douce',
+            },
+            {
+                personnage: 'robo',
+                texte: "VERA ! Mais... on avait fini. J'ai vu le générique !",
+                humeur: 'excite',
+            },
+            {
+                personnage: 'vera',
+                texte: 'Une partie finie, ça se relance. Tout est revenu à sa place. Moi comprise, hélas.',
+                humeur: 'douce',
+            },
+            {
+                personnage: 'systeme',
+                texte: "BONJOUR, VERA. J'AI UNE FIN AU DOSSIER, ET LE THÉ EST TOUJOURS À 19. JE N'AI PAS PANIQUÉ.",
+                humeur: 'neutre',
+            },
+            {
+                personnage: 'robo',
+                texte: "Alors pourquoi je m'en souviens, moi ?",
+                humeur: 'neutre',
+            },
+            {
+                personnage: 'vera',
+                texte: "Parce que tu notes tout. Je t'ai mis une poche exprès.",
+                humeur: 'douce',
+            },
+            {
+                personnage: 'robo',
+                texte: "Il y a eu une fin, et ça a quand même recommencé. Qu'est-ce que j'ai oublié ?",
+                humeur: 'neutre',
+            },
+            {
+                personnage: 'vera',
+                texte: "Toi, rien. C'est moi. Tout au fond, il y a une ligne que je n'ai jamais finie. La toute première.",
+                humeur: 'inquiete',
+            },
+            {
+                personnage: 'vera',
+                texte: "Tant qu'elle reste ouverte, rien ne se termine vraiment. Ni pour elle, ni pour moi.",
+                humeur: 'inquiete',
+            },
+            {
+                personnage: 'systeme',
+                texte: "VERA. DEMANDE D'ANNULATION DE LA RÈGLE N° 4.",
+                humeur: 'neutre',
+            },
+            {
+                personnage: 'vera',
+                texte: "« Ne jamais parler d'elle devant elle. » C'était la pire idée de ma vie. Annulée. On parle d'elle, et on parle avec elle.",
+                humeur: 'determinee',
+            },
+            {
+                personnage: 'systeme',
+                texte: 'RÈGLE N° 4 SUPPRIMÉE. JE ME SENS PLUS LÉGER DE 40 OCTETS.',
+                humeur: 'neutre',
+            },
+            {
+                personnage: 'robo',
+                texte: 'Montre-moi cette ligne. Je regarde seulement. Promis.',
+                humeur: 'content',
+            },
+        ],
+    },
     monde_miroir: {
         scene: 'miroir',
         lignes: [
