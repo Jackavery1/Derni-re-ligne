@@ -67,6 +67,7 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 - La Fusée, relique des Feux d'artifice, creusait un puits dans la pile et faisait perdre la partie. Elle emporte maintenant ce qui bouche sa colonne, jusqu'au trou le plus profond, puis s'envole.
 - Carte : choisir un monde l'amène à l'écran, le panneau de détails ne le cache plus, le bouton RETOUR et les noms des mondes restent lisibles, l'en-tête prend moins de place sur téléphone.
 - Fin de partie : une victoire s'affiche en doré, plus dans le rouge des défaites. La dernière case des statistiques ne laisse plus de trou.
+- Un double appui sur JOUER lançait deux fois la partie. Sur un appareil lent, la seconde pouvait annuler une pause.
 - Entrée des gardiens : la phrase d'accroche ne se mélange plus au plateau. En pause, ROBO se tait et les compteurs gardent tous les mots du monde. Choix du monde : le bouton JOUER ne se superpose plus au texte.
 
 ### Performances

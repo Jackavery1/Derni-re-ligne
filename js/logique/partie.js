@@ -39,8 +39,15 @@ export async function confirmerRecommencer() {
     demarrerJeu();
 }
 
+let _demarrageEnCours = false;
+
+/** Deux demandes rapprochées (double appui sur JOUER) ne lancent qu'une partie. */
 export function demarrerJeu() {
-    void _demarrerJeuApresPrep();
+    if (_demarrageEnCours) return;
+    _demarrageEnCours = true;
+    void _demarrerJeuApresPrep().finally(() => {
+        _demarrageEnCours = false;
+    });
 }
 
 async function _demarrerJeuApresPrep() {
