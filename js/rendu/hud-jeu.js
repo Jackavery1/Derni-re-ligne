@@ -77,6 +77,12 @@ function _annoncerStats(score, suiviHistoire) {
     );
 }
 
+function _texteLignesEtape(suivi) {
+    const lignes = t('{0} / {1} LIGNES', suivi.lignesEffacees, suivi.lignesObjectif);
+    const nb = suivi.config?.etapes?.length;
+    return nb ? `${t('ÉTAPE {0}/{1}', suivi.etape + 1, nb)}\n${lignes}` : lignes;
+}
+
 export function rafraichirStats() {
     const score = obtenirScoreAffiche();
     const suiviHistoire = modeHistoireEnCours() ? obtenirSuiviDifficulte() : null;
@@ -113,9 +119,7 @@ export function rafraichirStats() {
     const elRestant = document.getElementById('affichage-restant');
     if (elRestant) {
         if (modeHistoireEnCours()) {
-            elRestant.textContent = suiviLignes
-                ? t('{0} / {1} LIGNES', suiviLignes.lignesEffacees, suiviLignes.lignesObjectif)
-                : '';
+            elRestant.textContent = suiviLignes ? _texteLignesEtape(suiviLignes) : '';
         } else if (objectifLibre > 0) {
             elRestant.textContent = t(
                 '{0} / {1} LIGNES',

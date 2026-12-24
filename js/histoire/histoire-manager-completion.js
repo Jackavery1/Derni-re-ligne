@@ -1,9 +1,9 @@
-﻿import { JOURNAUX_VERA, SEQUENCE_HISTOIRE } from '../histoire/histoire-donnees-exports.js';
+import { JOURNAUX_VERA, SEQUENCE_HISTOIRE } from '../histoire/histoire-donnees-exports.js';
 import { seuilCompletion } from './histoire-mondes.js';
 import { store } from '../etat/store-jeu.js';
 import { obtenirEtatHistoirePersiste } from './histoire-etat.js';
 import { sauvegarderEtatHistoire } from '../io/progression.js';
-import { statsGlobales, sauvegarderStats, verifierAchievements } from '../achievements.js';
+import { verifierAchievements } from '../achievements.js';
 import {
     onMiroirComplete,
     verifierDeblocageTrame,
@@ -13,6 +13,7 @@ import {
     enregistrerPrecisionMiroir,
     flushProuessesHistoire,
 } from '../achievements/achievements-histoire.js';
+import { oublierEtapeAtteinte } from '../logique/etapes-monde.js';
 import { reagirRoboContinueBoss } from '../ui/mascotte-robo.js';
 import { modeHistoireEnCours } from '../etat/mode-histoire.js';
 import {
@@ -21,6 +22,11 @@ import {
     fusionnerEtoilesPersistees,
     estMondeZenActif,
 } from '../logique/gestionnaire-difficulte.js';
+import {
+    verifierJournalBiome,
+    mettreAJourStatsCodexHistoire,
+    verifierTetrisTriplesCyber,
+} from './histoire-completion-suivi.js';
 
 export { SEUILS_COMPLETION } from './histoire-mondes.js';
 
@@ -165,6 +171,14 @@ export function devCompleterMondeHistoire(mondeId) {
     return { suivant: _obtenirMondeSuivant(mondeId), dejaComplete };
 }
 
+/** En partie, seul le suivi décide ; sans suivi (monde zen, simulation), le nombre de lignes. */
+function _objectifRempli(mondeId, lignes, seuil) {
+    if (victoireObjectifDeclenchee()) return true;
+    const suivi = store.histoire.difficulte;
+    const partieSuivie = suivi?.actif && suivi.mondeId === mondeId && !estMondeZenActif();
+    return !partieSuivie && lignes >= seuil;
+}
+
 export function surFinDeMondeHistoire(lignes, score, options = {}) {
     void score;
     if (!modeHistoireEnCours()) return;
@@ -178,14 +192,15 @@ export function surFinDeMondeHistoire(lignes, score, options = {}) {
     const seuil = seuilCompletion(monde.biomeId);
     const estComplete = monde.estBoss
         ? store.histoire.boss.vaincu === true
-        : victoireObjectifDeclenchee() ||
-          lignes >= seuil ||
-          (estMondeZenActif() && lignes >= seuil);
+        : _objectifRempli(mondeId, lignes, seuil);
+    // Un monde repris à l'étape 3 a bien demandé toutes ses lignes, sur plusieurs parties.
+    if (estComplete && !monde.estBoss) lignes = Math.max(lignes, seuil);
 
     let journalDebloque = null;
     let premiereCompletionCeMonde = false;
 
     if (estComplete) {
+        oublierEtapeAtteinte(mondeId);
         const etoiles = calculerEtoiles(mondeId, etatHist);
         fusionnerEtoilesPersistees(etatHist, mondeId, etoiles);
         sauvegarderEtatHistoire(etatHist);
@@ -244,44 +259,3 @@ export {
     peutContinuerBossGratuit,
     utiliserContinueGratuitDistorsion,
 } from './histoire-boss-continue.js';
-
-function verifierJournalBiome(biomeId, lignes, etatHist) {
-    const journal = JOURNAUX_VERA.find((j) => {
-        if (j.biomeId !== biomeId) return false;
-        if (etatHist.journauxTrouves.includes(j.id)) return false;
-        if (j.condition === 'effacer_10_lignes_biome' && lignes < 10) return false;
-        if (j.condition === 'effacer_8_lignes_biome' && lignes < 8) return false;
-        if (j.condition === 'effacer_12_lignes_biome' && lignes < 12) return false;
-        if (j.condition === 'debloquer_apres_boss_sentinelle') return false;
-        if (j.condition === 'trouver_laboratoire_vera') return false;
-        return true;
-    });
-    return journal ?? null;
-}
-
-function mettreAJourStatsCodexHistoire(monde) {
-    if (monde.biomeId && !statsGlobales.biomesJoues.has(monde.biomeId)) {
-        statsGlobales.biomesJoues.add(monde.biomeId);
-    }
-    if (monde.estBoss && monde.bossId) {
-        if (!statsGlobales.bossHistoireVaincus) {
-            statsGlobales.bossHistoireVaincus = [];
-        }
-        if (!statsGlobales.bossHistoireVaincus.includes(monde.bossId)) {
-            statsGlobales.bossHistoireVaincus.push(monde.bossId);
-        }
-    }
-    const etatHist = obtenirEtatHistoire();
-    statsGlobales.journauxHistoire = etatHist.journauxTrouves ?? [];
-    statsGlobales.toutesFinHistoire = etatHist.toutesFinObtenues ?? [];
-    statsGlobales.mondesHistoireCompletes = [...(etatHist.mondesCompletes ?? [])];
-    statsGlobales.mondesCachesDebloques = [...(etatHist.mondesCachesDebloques ?? [])];
-    sauvegarderStats();
-}
-
-function verifierTetrisTriplesCyber(etatHist) {
-    const tetrisTriples = store.histoire.mecaniques.cyberTetrisConsecutifs ?? 0;
-    if (tetrisTriples >= 3) {
-        etatHist.conditionsMiroir.tetrisTriplesCyber = tetrisTriples;
-    }
-}

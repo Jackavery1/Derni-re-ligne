@@ -8,7 +8,6 @@ export const OUTRO_FINS = {
             },
             { personnage: 'robo', texte: "Tu crois qu'elle nous entend ?", humeur: 'neutre' },
             { personnage: 'vera', texte: 'Je ne sais pas. Chante toujours.', humeur: 'douce' },
-            { personnage: 'systeme', texte: 'JE PEUX FAIRE LES PERCUSSIONS.', humeur: 'gene' },
 
             {
                 personnage: 'narrateur',
@@ -52,17 +51,6 @@ export const OUTRO_FINS = {
                 texte: 'Non. Moi non plus, je ne sais pas. Viens, on va ne pas savoir ensemble.',
                 humeur: 'apaisee',
             },
-            {
-                personnage: 'systeme',
-                texte: "PUIS-JE NE PAS SAVOIR AVEC VOUS ? JE N'EN AI PAS L'HABITUDE.",
-                humeur: 'gene',
-            },
-            {
-                personnage: 'vera',
-                texte: "Viens, toi aussi. Et j'ai racheté une plante.",
-                humeur: 'douce',
-            },
-            { personnage: 'systeme', texte: 'RÈGLE N° 3 RÉACTIVÉE.', humeur: 'content' },
 
             {
                 personnage: 'robo',
@@ -85,7 +73,7 @@ export const OUTRO_FINS = {
                 texte: "Je les accueille. Je leur dis bonjour, et je leur demande s'ils ont mangé. C'est un conseil de VERA.",
                 humeur: 'apaisee',
             },
-            { personnage: 'vera', texte: 'Ça marche avec tout le monde.', humeur: 'douce' },
+
             {
                 personnage: 'robo',
                 texte: "Le Brasier s'occupe du chauffage. La Sentinelle arrose les fleurs. Et l'Avant-Garde dit à tout le monde qu'il est en retard.",
@@ -97,16 +85,6 @@ export const OUTRO_FINS = {
                 humeur: 'content',
             },
 
-            {
-                personnage: 'distorsion',
-                texte: 'Et toi, Robo ? Tu notes quoi ?',
-                humeur: 'curieuse',
-            },
-            {
-                personnage: 'robo',
-                texte: 'Rien. Je laisse une page blanche. Exprès.',
-                humeur: 'content',
-            },
             { personnage: 'systeme', texte: 'FIN : LA LIGNE PARFAITE', humeur: 'neutre' },
             {
                 personnage: 'narrateur',

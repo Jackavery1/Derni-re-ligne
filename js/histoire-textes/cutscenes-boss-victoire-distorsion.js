@@ -1,21 +1,13 @@
 export const CUTSCENES_VICTOIRE_BOSS_DISTORSION = {
     distorsion_normal: [
         { personnage: 'distorsion', texte: "...Tiens. C'est silencieux.", humeur: 'souffrante' },
-        {
-            personnage: 'robo',
-            texte: 'Je ne voulais pas que ça finisse comme ça.',
-            humeur: 'triste',
-        },
+
         {
             personnage: 'distorsion',
             texte: "Je sais. Tu es resté jusqu'au bout. C'est déjà plus que les autres.",
             humeur: 'souffrante',
         },
-        {
-            personnage: 'distorsion',
-            texte: 'Rends-moi un service. Dis-lui que je ne voulais pas la serrer si fort.',
-            humeur: 'apaisee',
-        },
+
         {
             personnage: 'distorsion',
             texte: "Et dis-lui que je l'avais reconnue. Dès le premier jour. Elle a mis trente et un ans, mais elle est revenue.",
@@ -41,22 +33,13 @@ export const CUTSCENES_VICTOIRE_BOSS_DISTORSION = {
             texte: "...« Lui parler. » Tu n'as qu'à lui parler.",
             humeur: 'inquiete',
         },
-        { personnage: 'robo', texte: 'Ah.', humeur: 'triste' },
+
         {
             personnage: 'vera',
             texte: "Viens là. Ce n'est pas ta faute. C'est moi qui n'ai pas fini ma phrase.",
             humeur: 'douce',
         },
-        {
-            personnage: 'systeme',
-            texte: "RECTIFICATION. VERA L'AVAIT FINIE. C'EST MOI QUI AI COUPÉ. RÈGLE N° 4.",
-            humeur: 'triste',
-        },
-        {
-            personnage: 'vera',
-            texte: "Ma règle. Ma règle idiote. Personne n'est fautif, alors. Ou bien on l'est tous les trois.",
-            humeur: 'inquiete',
-        },
+
         {
             personnage: 'robo',
             texte: "Elle t'avait reconnue. Elle voulait que tu le saches.",
@@ -81,14 +64,12 @@ export const CUTSCENES_VICTOIRE_BOSS_DISTORSION = {
             texte: 'Je ne veux pas la finir tout seul. Tu prends quel côté ?',
             humeur: 'neutre',
         },
-        { personnage: 'distorsion', texte: '...Quel côté ?', humeur: 'curieuse' },
-        { personnage: 'robo', texte: 'Moi, je suis plutôt à gauche.', humeur: 'content' },
+
         {
             personnage: 'narrateur',
             texte: 'Pendant un long moment, rien ne tombe. Puis un bloc descend, tout doucement, du côté droit.',
         },
-        { personnage: 'distorsion', texte: 'Comme ça ?', humeur: 'curieuse' },
-        { personnage: 'robo', texte: 'Parfait. Encore un.', humeur: 'excite' },
+
         { personnage: 'narrateur', texte: "La ligne se complète. Elle s'efface." },
         {
             personnage: 'distorsion',
@@ -96,28 +77,15 @@ export const CUTSCENES_VICTOIRE_BOSS_DISTORSION = {
             humeur: 'apaisee',
         },
         { personnage: 'narrateur', texte: "Ses bras s'ouvrent. VERA en tombe, un peu décoiffée." },
-        {
-            personnage: 'vera',
-            texte: "J'ai tout entendu. « Tu prends quel côté ? » Sept ans que je cherche quoi lui dire, et toi, tu lui demandes son côté !",
-            humeur: 'inquiete',
-        },
+
         { personnage: 'distorsion', texte: 'Tu es revenue.', humeur: 'curieuse' },
-        { personnage: 'vera', texte: "...Tu savais que c'était moi ?", humeur: 'inquiete' },
-        {
-            personnage: 'distorsion',
-            texte: 'Tu tires encore la langue quand tu réfléchis. Comme à huit ans.',
-            humeur: 'apaisee',
-        },
+
         {
             personnage: 'vera',
             texte: "J'avais dit « je reviens ». J'ai mis trente et un ans. Pardon.",
             humeur: 'inquiete',
         },
         { personnage: 'distorsion', texte: 'Tu es en retard.', humeur: 'curieuse' },
-        {
-            personnage: 'narrateur',
-            texte: "Derrière la porte, on entend l'Avant-Garde se moucher.",
-        },
 
         {
             personnage: 'robo',
@@ -128,11 +96,6 @@ export const CUTSCENES_VICTOIRE_BOSS_DISTORSION = {
             personnage: 'vera',
             texte: "« Lui parler. » Mais bon. Tu avais l'air au courant.",
             humeur: 'douce',
-        },
-        {
-            personnage: 'systeme',
-            texte: "JE CONFIRME LA PHRASE. JE LA CONNAISSAIS. C'ÉTAIT INTERMINABLE.",
-            humeur: 'content',
         },
     ],
 
@@ -157,23 +120,7 @@ export const CUTSCENES_VICTOIRE_BOSS_DISTORSION = {
             texte: "Et puis, c'est la mienne. Dossier numéro un. C'est moi qui suis partie en plein milieu.",
             humeur: 'inquiete',
         },
-        {
-            personnage: 'distorsion',
-            texte: "Je sais. Je t'ai reconnue le premier matin.",
-            humeur: 'souffrante',
-        },
-        {
-            personnage: 'vera',
-            texte: "Sept ans qu'on se parle, et tu ne m'as rien dit ?",
-            humeur: 'inquiete',
-        },
-        { personnage: 'distorsion', texte: 'Toi non plus.', humeur: 'curieuse' },
 
-        {
-            personnage: 'distorsion',
-            texte: "...Moi qui croyais que c'était une porte. Pour repartir.",
-            humeur: 'curieuse',
-        },
         {
             personnage: 'robo',
             texte: "Il manque trois cases. On est trois. J'ai recompté, on est bien trois.",
@@ -197,6 +144,7 @@ export const CUTSCENES_VICTOIRE_BOSS_DISTORSION = {
             personnage: 'narrateur',
             texte: "La troisième case se remplit. La ligne s'allume et, cette fois, elle ne s'efface pas.",
         },
+
         { personnage: 'distorsion', texte: 'Je pleure. En binaire.', humeur: 'apaisee' },
         {
             personnage: 'robo',

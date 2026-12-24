@@ -38,18 +38,6 @@ test('victoire Brasier — transition seuil_brasier → labo (audit D)', async (
     await parcourirVictoireBossJusquaPivot(page, 'brasier');
 });
 
-test('victoire Brasier — humeur ROBO neutre (audit D)', async ({ page }) => {
-    test.setTimeout(45000);
-    await ouvrirCarteHistoire(page, ETAT_HISTOIRE_BOSS_BRASIER);
-    await simulerVictoireBossHistoire(page, 'monde_boss_1');
-    await attendreCutsceneVictoireBoss(page);
-    await avancerCutsceneJusquaPivot(
-        page,
-        pivotReplique(CUTSCENES_VICTOIRE_BOSS.brasier, 'robo', 'neutre')
-    );
-    await assertHumeurPortraitCutscene(page, 'robo', 'neutre');
-});
-
 test('entree prologue — scene PNG labo chargee (audit D/C5)', async ({ page }) => {
     test.setTimeout(45000);
     await ouvrirCarteHistoire(page, ETAT_HISTOIRE_VIDE);
@@ -233,13 +221,6 @@ test('intro Jour 2 554 — humeur VERA inquiete (audit D)', async ({ page }) => 
     await ouvrirIntroHistoire(page);
     await avancerCutsceneJusquaPivot(page, pivotReplique(INTRO_HISTOIRE, 'vera', 'inquiete'));
     await assertHumeurPortraitCutscene(page, 'vera', 'inquiete');
-});
-
-test('intro Jour 2 554 — humeur VERA determinee (audit D)', async ({ page }) => {
-    test.setTimeout(45000);
-    await ouvrirIntroHistoire(page);
-    await avancerCutsceneJusquaPivot(page, pivotReplique(INTRO_HISTOIRE, 'vera', 'determinee'));
-    await assertHumeurPortraitCutscene(page, 'vera', 'determinee');
 });
 
 test('entree cosmos — humeur distorsion menacante (audit D)', async ({ page }) => {

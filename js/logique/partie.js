@@ -18,6 +18,7 @@ import { emettre } from '../etat/bus-jeu.js';
 import { AudioMoteur } from '../audio/audio.js';
 import { annulerTimersVivant } from './vivant.js';
 import { arreterSuiviMonde, demarrerSuiviMonde } from './gestionnaire-difficulte.js';
+import { initialiserEtapes, oublierEtapeAtteinte } from './etapes-monde.js';
 import { demarrerMission } from './mission-monde.js';
 import { initialiserEtatPartie } from './partie-etat.js';
 import { quitterVersMenu, quitterVersCarteHistoire } from './partie-arret.js';
@@ -31,8 +32,9 @@ export { initialiserCanvas, assurerCanvasPartie } from './partie-canvas.js';
 export { quitterVersMenu, quitterVersCarteHistoire };
 
 export async function confirmerRecommencer() {
-    // En campagne, recommencer remet aussi à zéro les lignes et la mission du monde.
+    // En campagne, recommencer remet aussi à zéro les étapes et la mission du monde.
     if (modeHistoireEnCours() && store.histoire.mondeActuel) {
+        oublierEtapeAtteinte(store.histoire.mondeActuel);
         arreterSuiviMonde();
         demarrerSuiviMonde(store.histoire.mondeActuel);
     }
@@ -75,6 +77,7 @@ async function _demarrerJeuApresPrep() {
         arreterBoss();
     }
 
+    initialiserEtapes();
     demarrerMission();
     initialiserUIPartie();
     emettre('fond-biome:demarrer', { biomeId: obtenirIdBiomeFond() });

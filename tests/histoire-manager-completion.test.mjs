@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { definirModeDifficulte } from '../js/logique/mode-difficulte.js';
+import { arreterSuiviMonde, demarrerSuiviMonde } from '../js/logique/gestionnaire-difficulte.js';
 import { store } from '../js/etat/store-jeu.js';
 import { ETAT_HISTOIRE_VIDE } from '../js/histoire/histoire-donnees-exports.js';
 import { persisterEtatHistoire } from '../js/histoire/histoire-etat.js';
@@ -48,14 +49,26 @@ describe('histoire-manager-completion', () => {
     });
 
     it('expose les seuils de completion par biome', () => {
-        expect(SEUILS_COMPLETION.classique).toBe(10);
-        expect(SEUILS_COMPLETION.lave).toBe(12);
-        expect(SEUILS_COMPLETION.miroir).toBe(14);
+        expect(SEUILS_COMPLETION.classique).toBe(18);
+        expect(SEUILS_COMPLETION.lave).toBe(28);
+        expect(SEUILS_COMPLETION.miroir).toBe(33);
     });
 
     it('marque le monde complété quand le seuil de lignes est atteint', () => {
-        surFinDeMondeHistoire(10, 1200);
+        surFinDeMondeHistoire(18, 1200);
         expect(store.histoire.etat.mondesCompletes).toContain('monde_prologue');
+    });
+
+    it('une défaite reste une défaite, même avec beaucoup de lignes', () => {
+        demarrerSuiviMonde('monde_prologue');
+        surFinDeMondeHistoire(60, 9000);
+        expect(store.histoire.etat.mondesCompletes).not.toContain('monde_prologue');
+        store.histoire.difficulte.victoireDeclenchee = true;
+        store.histoire.etat.etapesAtteintes = { monde_prologue: 2 };
+        surFinDeMondeHistoire(7, 900);
+        expect(store.histoire.etat.mondesCompletes).toContain('monde_prologue');
+        expect(store.histoire.etat.etapesAtteintes).toEqual({});
+        arreterSuiviMonde();
     });
 
     it('n incrémente pas les continues sur échec d un monde normal', async () => {

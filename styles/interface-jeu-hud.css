@@ -23,6 +23,7 @@
 }
 
 #affichage-restant {
+    white-space: pre-line;
     font-size: var(--typo-hud-micro);
     color: var(--vert);
     letter-spacing: 1px;

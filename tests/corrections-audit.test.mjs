@@ -24,6 +24,7 @@ import {
     HUMEURS_POST_MONDE_PIVOT,
     HUMEURS_ENTREE_PIVOT,
 } from '../e2e/helpers-narratif.mjs';
+import { SCENES_APRES_MONDE } from '../e2e/helpers-narratif-donnees.mjs';
 import { chargerDonneesCodex, codexDebloque, verifierCodex } from '../js/codex.js';
 import { statsGlobales } from '../js/achievements.js';
 import { meteo } from '../js/logique/meteo.js';
@@ -102,9 +103,9 @@ describe('corrections audit', () => {
         });
 
         it('pivots humeur portrait E2E — couverture ROBO/VERA par monde', () => {
-            const mondesAvecHumeur = Object.keys(CUTSCENES_POST_MONDE)
+            const mondesAvecHumeur = Object.keys(SCENES_APRES_MONDE)
                 .filter((id) =>
-                    CUTSCENES_POST_MONDE[id].lignes?.some(
+                    extraireLignesCutscene(SCENES_APRES_MONDE[id]).some(
                         (l) => l.humeur && (l.personnage === 'robo' || l.personnage === 'vera')
                     )
                 )
@@ -138,8 +139,8 @@ describe('corrections audit', () => {
         }
 
         for (const [mondeId, marqueurs] of Object.entries(MARQUEURS_NARRATIFS_POST_MONDE)) {
-            it(`${mondeId} — marqueurs présents dans CUTSCENES_POST_MONDE`, () => {
-                const entree = CUTSCENES_POST_MONDE[mondeId];
+            it(`${mondeId} — marqueurs présents dans la scène d’après monde`, () => {
+                const entree = SCENES_APRES_MONDE[mondeId];
                 expect(entree, mondeId).toBeTruthy();
                 const corpus = extraireCorpus(entree);
                 for (const re of marqueurs) {
@@ -166,8 +167,8 @@ describe('corrections audit', () => {
         for (const [mondeId, marqueurs] of Object.entries(MARQUEURS_NARRATIFS_CAMPAGNE)) {
             it(`${mondeId} — marqueurs campagne dans le corpus narratif`, () => {
                 const parties = [];
-                if (CUTSCENES_POST_MONDE[mondeId]) {
-                    parties.push(extraireCorpus(CUTSCENES_POST_MONDE[mondeId]));
+                if (SCENES_APRES_MONDE[mondeId]) {
+                    parties.push(extraireCorpus(SCENES_APRES_MONDE[mondeId]));
                 }
                 const cleTransition = TRANSITION_PAR_MONDE[mondeId];
                 if (cleTransition && TRANSITIONS_CHAPITRE[cleTransition]) {
@@ -309,7 +310,7 @@ describe('corrections audit', () => {
 
     describe('polish narratif éditorial', () => {
         it('fil rouge : la phrase coupée de VERA trouve sa fin dans les trois issues', () => {
-            const debut = TRANSITIONS_CHAPITRE.vers_chapitre_1.map((l) => l.texte).join(' ');
+            const debut = CUTSCENES_ENTREE.monde_prologue.map((l) => l.texte).join(' ');
             expect(debut).toMatch(/tu n'as qu'à/i);
             for (const cle of ['distorsion_normal', 'distorsion_vrai']) {
                 const corpus = CUTSCENES_VICTOIRE_BOSS[cle].map((l) => l.texte).join(' ');

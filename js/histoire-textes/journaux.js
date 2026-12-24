@@ -1,17 +1,11 @@
 export const DECOUVERTE_LABO = [
-    { personnage: 'narrateur', scene: 'labo', texte: "Le verrou saute. Un écran s'allume." },
     {
         personnage: 'vera',
         scene: 'labo',
         texte: "Quatre lignes d'un coup, trois fois. Je savais que tu y arriverais. Bon. J'espérais.",
         humeur: 'douce',
     },
-    {
-        personnage: 'vera',
-        scene: 'labo',
-        texte: "Assieds-toi, si tu sais t'asseoir. J'ai oublié de vérifier.",
-        humeur: 'determinee',
-    },
+
     {
         personnage: 'vera',
         scene: 'labo',
@@ -35,12 +29,6 @@ export const DECOUVERTE_LABO = [
         scene: 'labo',
         texte: "Je pars la voir. Je reviens, d'accord ? Ne m'attends pas pour manger. Enfin, tu ne manges pas. Tu vois ce que je veux dire.",
         humeur: 'determinee',
-    },
-    {
-        personnage: 'robo',
-        scene: 'labo',
-        texte: 'Elle fait des blagues quand elle a peur. Je le note.',
-        humeur: 'triste',
     },
 ];
 

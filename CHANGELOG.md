@@ -6,6 +6,7 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 
 | Version    | Date       | En bref                                                                                                  |
 | ---------- | ---------- | -------------------------------------------------------------------------------------------------------- |
+| **2.17.0** | 2026-12-24 | Beaucoup moins de dialogues, trois étapes par monde, reprise à l'étape atteinte, grille qui monte        |
 | **2.16.0** | 2026-12-24 | Personnages qui parlent vraiment, récit bien placé, plateau plus grand au téléphone, débuts simplifiés   |
 | **2.15.0** | 2026-12-24 | Rotations justes, icônes redessinées, l'histoire se souvient des parties finies, démarrage plus léger    |
 | **2.14.0** | 2026-12-24 | Chargement deux fois plus rapide, carte lisible sur téléphone, écran de victoire doré, Fusée réparée     |
@@ -61,6 +62,27 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 | **2.0.0**  | 2026-06-04 | Jeu complet : 7-bag, SRS, hold, FX, Web Audio                                                            |
 
 ---
+
+## [2.17.0] — 2026-12-24
+
+### Moins de dialogues
+
+- Entre deux parties, il ne reste qu'une petite scène, puis deux à huit répliques d'entrée. Avant le deuxième monde, on passe de 57 répliques à 25.
+- Les signaux de VERA ne coupent plus le jeu : ils se lisent dans une bulle, par petits bouts, pendant la dernière étape du monde.
+- Les pages de carnet ne s'ouvrent plus toutes seules : le récapitulatif annonce la page, elle se lit dans le journal.
+
+### Plus de jeu
+
+- Chaque monde se joue en trois étapes enchaînées : échauffement, partie abandonnée, puis un défi ou une grille qui monte.
+- Après une défaite, on reprend à l'étape atteinte. « Recommencer » repart du début du monde.
+- Les étoiles « sans toucher le plafond » et « en tant de pièces » demandent toujours un monde joué d'une traite.
+
+### Corrections et technique
+
+- Une défaite avec beaucoup de lignes ne compte plus comme une victoire dans les modes moyen, dur et hardcore.
+- Le rapport d'erreur survit à la fermeture du jeu et indique la version, le monde, l'étape et la difficulté.
+- Cinq fichiers trop longs sont découpés ; les règles des étoiles tiennent dans une table.
+- La mise en ligne supporte d'être relancée après un raté de GitHub.
 
 ## [2.16.0] — 2026-12-24
 

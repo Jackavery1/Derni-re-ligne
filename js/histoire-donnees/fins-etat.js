@@ -7,6 +7,7 @@
  * @property {string[]} bossVaincus
  * @property {string[]} journauxTrouves
  * @property {string[]} mondesCachesDebloques
+ * @property {Record<string, number>} etapesAtteintes étape où reprendre après une défaite
  * @property {string[]} dossiersClos mondes dont la mission est accomplie
  * @property {{ bossArchivisteVaincu: boolean, tetrisTriplesCyber: number }} conditionsMiroir
  * @property {{ miroirComplete: boolean, tousJournauxTrouves: boolean, tousBossSansContinue: boolean, actionDistorsionFaite: boolean }} conditionsTrame
@@ -34,6 +35,7 @@ export const ETAT_HISTOIRE_VIDE = {
     journauxTrouves: [],
     mondesCachesDebloques: [],
     dossiersClos: [],
+    etapesAtteintes: {},
     conditionsMiroir: {
         bossArchivisteVaincu: false,
         tetrisTriplesCyber: 0,

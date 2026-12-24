@@ -17,7 +17,7 @@ import { FRAGMENTS_VERA_SIGNAL } from '../js/histoire-textes/journaux.js';
 import { SEQUENCE_HISTOIRE } from '../js/histoire/histoire-donnees-exports.js';
 import { HUMEURS_PERSONNAGES } from '../js/rendu/expressions-cutscene.js';
 import { idPortraitRendu } from '../js/histoire/histoire-cutscene-config.js';
-import { CLE_FRAGMENT_PAR_MONDE } from '../js/histoire/histoire-manager-post-monde.js';
+import { INTERLUDES_PAR_MONDE } from '../js/histoire/histoire-manager-post-monde.js';
 import {
     SCENE_DEFAUT_POST_MONDE,
     SCENE_DEFAUT_VICTOIRE_BOSS,
@@ -103,10 +103,9 @@ describe('histoire-textes — cohérence portraits', () => {
         expect(DIALOGUES_COMBAT_BOSS.distorsion.phases).toHaveLength(3);
     });
 
-    it('INTERLUDES contient gardiens, elle et veille', () => {
+    it('INTERLUDES contient gardiens et elle', () => {
         expect(extraireLignesCutscene(INTERLUDES.interlude_gardiens).length).toBeGreaterThan(3);
         expect(extraireLignesCutscene(INTERLUDES.interlude_elle).length).toBeGreaterThan(3);
-        expect(extraireLignesCutscene(INTERLUDES.interlude_veille).length).toBeGreaterThan(3);
     });
 
     it('monde_boss_1 inclut le dialogue du Brasier', () => {
@@ -209,19 +208,33 @@ describe('histoire-textes — cohérence portraits', () => {
         expect(entreeTrame.some((l) => l.scene === 'trame_primordiale')).toBe(true);
     });
 
-    it('CLE_FRAGMENT_PAR_MONDE couvre chaque fragment narratif', () => {
-        for (const cle of Object.values(CLE_FRAGMENT_PAR_MONDE)) {
+    it('chaque monde sans gardien a un signal à capter en jouant', () => {
+        for (const { id } of SEQUENCE_HISTOIRE.filter((m) => !m.estBoss)) {
+            const cle = id.replace('monde_', 'apres_');
             expect(FRAGMENTS_VERA_SIGNAL[cle]?.length, cle).toBeGreaterThan(0);
         }
-        expect(CLE_FRAGMENT_PAR_MONDE.monde_vide).toBe('apres_vide');
     });
 
-    it('chaque monde narratif visible a une cutscene post-monde', () => {
-        const mondes = SEQUENCE_HISTOIRE.filter((m) => !m.estBoss && !m.estCache);
-        for (const monde of mondes) {
-            const entree = CUTSCENES_POST_MONDE[monde.id];
-            const nb = extraireLignesCutscene(entree).length;
-            expect(nb, monde.id).toBeGreaterThan(0);
+    it('après une victoire, une seule scène : le post-monde ou la halte, jamais les deux', () => {
+        const mondes = SEQUENCE_HISTOIRE.filter((m) => !m.estBoss);
+        for (const { id } of mondes) {
+            const postMonde = extraireLignesCutscene(CUTSCENES_POST_MONDE[id]).length;
+            const halte = extraireLignesCutscene(INTERLUDES[INTERLUDES_PAR_MONDE[id]]).length;
+            expect(Math.min(postMonde, halte), id).toBe(0);
+            expect(postMonde + halte, id).toBeGreaterThan(0);
+        }
+    });
+
+    it('peu de texte entre deux parties : le joueur est venu jouer', () => {
+        const nb = (entree) => extraireLignesCutscene(entree).length;
+        for (const { id, estBoss } of SEQUENCE_HISTOIRE) {
+            expect(nb(CUTSCENES_ENTREE[id]), `entrée ${id}`).toBeLessThanOrEqual(8);
+            if (estBoss) continue;
+            const apres = nb(CUTSCENES_POST_MONDE[id]) + nb(INTERLUDES[INTERLUDES_PAR_MONDE[id]]);
+            expect(apres, `après ${id}`).toBeLessThanOrEqual(8);
+        }
+        for (const [cle, transition] of Object.entries(TRANSITIONS_CHAPITRE)) {
+            expect(nb(transition), cle).toBeLessThanOrEqual(5);
         }
     });
 
@@ -299,13 +312,6 @@ describe('histoire-textes — cohérence portraits', () => {
             }
         }
         expect(sansHumeur, sansHumeur.join('\n')).toEqual([]);
-    });
-
-    it('fragments VERA ont une scene post-monde associee (audit D5)', () => {
-        for (const [mondeId, cleFragment] of Object.entries(CLE_FRAGMENT_PAR_MONDE)) {
-            expect(SCENE_DEFAUT_POST_MONDE[mondeId], `${mondeId} → ${cleFragment}`).toBeTruthy();
-            expect(FRAGMENTS_VERA_SIGNAL[cleFragment]?.length, cleFragment).toBeGreaterThan(0);
-        }
     });
 
     it('humeurs intro et transitions chapitre sont valides', () => {

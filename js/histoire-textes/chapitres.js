@@ -8,11 +8,7 @@ export const EPILOGUES = {
             },
             { personnage: 'vera', texte: 'Tu as sauvé tout le monde, tu sais.', humeur: 'douce' },
             { personnage: 'robo', texte: 'Presque tout le monde.', humeur: 'triste' },
-            {
-                personnage: 'vera',
-                texte: "Il y aura d'autres parties abandonnées. Un jour, une autre voix se mettra à parler, au fond.",
-                humeur: 'douce',
-            },
+
             {
                 personnage: 'robo',
                 texte: 'Alors je laisserai une lumière allumée. Au cas où.',
@@ -43,17 +39,6 @@ export const EPILOGUES = {
             {
                 personnage: 'systeme',
                 texte: 'FICHE CONFIRMÉE. MOTIF : HEUREUX.',
-                humeur: 'content',
-            },
-
-            {
-                personnage: 'vera',
-                texte: "Je n'avais pas prévu ça. Je n'avais rien prévu de tout ça, en fait. Je faisais semblant.",
-                humeur: 'douce',
-            },
-            {
-                personnage: 'robo',
-                texte: "Je sais. C'est écrit dans les archives.",
                 humeur: 'content',
             },
         ],
@@ -108,11 +93,6 @@ export const TRANSITIONS_CHAPITRE = {
     vers_chapitre_1: [
         {
             personnage: 'robo',
-            texte: "« Quand tu la verras, tu n'as qu'à... » De qui elle parlait ? Et je n'ai qu'à quoi ?",
-            humeur: 'neutre',
-        },
-        {
-            personnage: 'robo',
             texte: "Bon. Je retrouve VERA, et elle finira sa phrase elle-même. C'est un plan. C'est mon premier plan !",
             humeur: 'content',
         },
@@ -123,12 +103,6 @@ export const TRANSITIONS_CHAPITRE = {
         },
 
         { personnage: 'systeme', texte: 'CHAPITRE I : LE FEU DES ORIGINES', humeur: 'neutre' },
-        {
-            personnage: 'systeme',
-            texte: 'TEMPÉRATURE EXTÉRIEURE : 900 °C. PRUDENCE RECOMMANDÉE.',
-            humeur: 'alerte',
-        },
-        { personnage: 'robo', texte: 'Il commence fort, mon premier plan.', humeur: 'alerte' },
     ],
 
     vers_chapitre_2: [
@@ -142,14 +116,7 @@ export const TRANSITIONS_CHAPITRE = {
             texte: "« Bravo, petit. S'il s'est calmé, c'est que tu l'as écouté. Moi, j'avais apporté un extincteur. Continue vers le bas. V. »",
             humeur: 'neutre',
         },
-        { personnage: 'robo', texte: 'Elle avait apporté un extincteur !', humeur: 'excite' },
-        {
-            personnage: 'systeme',
-            texte: "IL MANQUE EN EFFET UN EXTINCTEUR À L'INVENTAIRE. AFFAIRE CLASSÉE.",
-            humeur: 'content',
-        },
 
-        { personnage: 'robo', texte: 'Elle est descendue. Donc je descends.', humeur: 'neutre' },
         { personnage: 'narrateur', texte: 'CHAPITRE II : LE SILENCE DES PROFONDEURS' },
     ],
 
@@ -164,22 +131,11 @@ export const TRANSITIONS_CHAPITRE = {
             texte: "Elle m'a confié un message pour VERA. Un vrai message ! Je me le répète pour ne pas l'oublier.",
             humeur: 'content',
         },
-        { personnage: 'robo', texte: 'Ça me fait deux raisons de la retrouver.', humeur: 'neutre' },
+
         { personnage: 'narrateur', texte: 'CHAPITRE III : LA MÉMOIRE PERDUE' },
     ],
 
     vers_chapitre_4: [
-        {
-            personnage: 'robo',
-            texte: "J'ai lu les archives. Toutes. Même les notes de bas de page.",
-            humeur: 'neutre',
-        },
-        {
-            personnage: 'systeme',
-            texte: 'MOI AUSSI. LA NOTE 212 EST UNE RECETTE DE TARTE.',
-            humeur: 'neutre',
-        },
-
         {
             personnage: 'robo',
             texte: "Pendant des années, VERA a parlé à La Distorsion à travers un trou. Elle n'osait pas entrer. Elle avait trop peur.",
@@ -198,16 +154,6 @@ export const TRANSITIONS_CHAPITRE = {
         {
             personnage: 'robo',
             texte: "Mais j'y vais quand même. Il paraît que c'est de famille.",
-            humeur: 'content',
-        },
-        {
-            personnage: 'systeme',
-            texte: "JE N'AI PAS DE FAMILLE. JE VIENS QUAND MÊME.",
-            humeur: 'gene',
-        },
-        {
-            personnage: 'robo',
-            texte: "Si. Tu as un petit mot jaune. C'est pareil.",
             humeur: 'content',
         },
 
@@ -229,11 +175,6 @@ export const TRANSITIONS_CHAPITRE = {
             personnage: 'robo',
             texte: "À quoi ? VERA ? Il va vraiment falloir qu'elle apprenne à finir ses phrases.",
             humeur: 'alerte',
-        },
-        {
-            personnage: 'systeme',
-            texte: "CETTE FOIS, C'EST ELLE. RÈGLE N° 5. JE N'Y SUIS POUR RIEN.",
-            humeur: 'gene',
         },
 
         { personnage: 'narrateur', texte: 'FINALE : LA RÉSOLUTION' },

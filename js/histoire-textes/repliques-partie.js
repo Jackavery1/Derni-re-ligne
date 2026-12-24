@@ -88,6 +88,14 @@ export const REPLIQUES_PARTIE = {
         ['robo', "Quelqu'un attendait ça depuis longtemps."],
         ['systeme', "ENCORE UN EFFORT. J'AI DÉJÀ SORTI LE TAMPON."],
     ],
+    etape: [
+        ['robo', 'Une étape de moins ! Ou une de plus. Je compte dans les deux sens.'],
+        ['systeme', 'GRILLE VIDÉE. NE VOUS HABITUEZ PAS À CE CONFORT.'],
+        ['robo', 'On garde le même monde, mais en plus propre.'],
+        ['systeme', 'ÉTAPE VALIDÉE. TAMPON APPLIQUÉ. DE TRAVERS, MAIS APPLIQUÉ.'],
+        ['robo', "Si on tombe maintenant, on reprend ici. J'ai demandé au Terminal."],
+        ['systeme', "J'AI NOTÉ OÙ VOUS EN ÊTES. PAR PRUDENCE."],
+    ],
     niveau: [
         ['robo', 'Plus vite ? Bon. Plus vite.'],
         ['systeme', "LA VITESSE AUGMENTE. JE N'Y SUIS POUR RIEN."],

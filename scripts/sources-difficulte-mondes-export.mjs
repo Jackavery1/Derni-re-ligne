@@ -29,12 +29,15 @@ export const VITESSE_PLANCHER_MS = 120;
 /**
  * mission : partie abandonnée à finir (js/logique/mission-monde.js) ; dans une grille, D = bloc à
  * sauver, x = bloc ordinaire, . = case vide.
+ * objectifLignes : total du monde. etapes : même total, découpé ; dossier = la mission s'y joue,
+ * defi = petite mission sans fiche, maree = une rangée monte toutes les n pièces.
  * profilVitesse : vagues { a: fraction objectif, palier: n } — le palier peut monter ou descendre.
  * Boss : phasePaliers[i] → phase i+1. objectifLignes = SEUILS_COMPLETION existants.
  */
 export const DIFFICULTE_MONDES = {
     monde_prologue: {
-        objectifLignes: 10,
+        objectifLignes: 18,
+        etapes: [{ lignes: 5 }, { lignes: 6 }, { lignes: 7, defi: { type: 'multi', valeur: 1 } }],
         profilVitesse: [
             { a: 0, palier: 1 },
             { a: 0.55, palier: 2 },
@@ -43,7 +46,8 @@ export const DIFFICULTE_MONDES = {
         etoile3: { type: 'tops_volontaires', valeur: 3 },
     },
     monde_lave: {
-        objectifLignes: 12,
+        objectifLignes: 28,
+        etapes: [{ lignes: 8 }, { lignes: 10, dossier: true }, { lignes: 10, maree: 10 }],
         profilVitesse: [
             { a: 0, palier: 3 },
             { a: 0.35, palier: 4 },
@@ -55,14 +59,19 @@ export const DIFFICULTE_MONDES = {
         mission: { type: 'sauver', valeur: 4, grille: ['xx.....xDx', 'xDxx..xxxx', 'xxDx..xDxx'] },
     },
     monde_rouille: {
-        objectifLignes: 11,
+        objectifLignes: 28,
+        etapes: [
+            { lignes: 8 },
+            { lignes: 10, dossier: true },
+            { lignes: 10, defi: { type: 'multi', valeur: 2 } },
+        ],
         profilVitesse: [
             { a: 0, palier: 3 },
             { a: 0.35, palier: 4 },
             { a: 0.5, palier: 5 },
             { a: 0.85, palier: 6 },
         ],
-        etoile2: { type: 'pieces_max', valeur: 48 },
+        etoile2: { type: 'pieces_max', valeur: 122 },
         etoile3: { type: 'combo', valeur: 4 },
         mission: { type: 'pile_basse', valeur: 26 },
     },
@@ -73,7 +82,8 @@ export const DIFFICULTE_MONDES = {
         etoile3: { type: 'sans_continue' },
     },
     monde_ocean: {
-        objectifLignes: 12,
+        objectifLignes: 28,
+        etapes: [{ lignes: 8 }, { lignes: 10, dossier: true }, { lignes: 10, maree: 10 }],
         profilVitesse: [
             { a: 0, palier: 4 },
             { a: 0.25, palier: 5 },
@@ -81,11 +91,16 @@ export const DIFFICULTE_MONDES = {
             { a: 0.9, palier: 6 },
         ],
         etoile2: { type: 'tetris', valeur: 1 },
-        etoile3: { type: 'pieces_max', valeur: 52 },
+        etoile3: { type: 'pieces_max', valeur: 121 },
         mission: { type: 'sauver', valeur: 6, grille: ['D........D', 'xD..xx..Dx', 'xxDxxD.xxx'] },
     },
     monde_foret: {
-        objectifLignes: 12,
+        objectifLignes: 30,
+        etapes: [
+            { lignes: 9 },
+            { lignes: 11, dossier: true },
+            { lignes: 10, defi: { type: 'pile_basse', valeur: 20 } },
+        ],
         profilVitesse: [
             { a: 0, palier: 4 },
             { a: 0.25, palier: 5 },
@@ -97,7 +112,8 @@ export const DIFFICULTE_MONDES = {
         mission: { type: 'sauver', valeur: 6, grille: ['D........D', 'xDx....xDx', 'xxD.xxDxxx'] },
     },
     monde_glace: {
-        objectifLignes: 12,
+        objectifLignes: 31,
+        etapes: [{ lignes: 9 }, { lignes: 11, dossier: true }, { lignes: 11, maree: 10 }],
         profilVitesse: [
             { a: 0, palier: 6 },
             { a: 0.45, palier: 4 },
@@ -114,7 +130,12 @@ export const DIFFICULTE_MONDES = {
         etoile3: { type: 'sans_continue' },
     },
     monde_desert: {
-        objectifLignes: 16,
+        objectifLignes: 32,
+        etapes: [
+            { lignes: 9 },
+            { lignes: 12, dossier: true },
+            { lignes: 11, defi: { type: 'refrain', valeur: 4 } },
+        ],
         profilVitesse: [
             { a: 0, palier: 6 },
             { a: 0.35, palier: 7 },
@@ -122,7 +143,7 @@ export const DIFFICULTE_MONDES = {
             { a: 0.85, palier: 10 },
         ],
         etoile2: { type: 'tetris', valeur: 1 },
-        etoile3: { type: 'pieces_max', valeur: 66 },
+        etoile3: { type: 'pieces_max', valeur: 132 },
         mission: {
             type: 'sauver',
             valeur: 8,
@@ -130,7 +151,19 @@ export const DIFFICULTE_MONDES = {
         },
     },
     monde_eclipse: {
-        objectifLignes: 14,
+        objectifLignes: 31,
+        etapes: [
+            { lignes: 9 },
+            { lignes: 11, dossier: true },
+            {
+                lignes: 11,
+                defi: {
+                    type: 'sauver',
+                    valeur: 6,
+                    grille: ['D........D', 'xDx....xDx', 'xxDx..xDxx'],
+                },
+            },
+        ],
         profilVitesse: [
             { a: 0, palier: 7 },
             { a: 0.3, palier: 9 },
@@ -142,7 +175,8 @@ export const DIFFICULTE_MONDES = {
         mission: { type: 'multi', valeur: 2 },
     },
     monde_cyber: {
-        objectifLignes: 14,
+        objectifLignes: 32,
+        etapes: [{ lignes: 9 }, { lignes: 12, dossier: true }, { lignes: 11, maree: 9 }],
         profilVitesse: [
             { a: 0, palier: 5 },
             { a: 0.35, palier: 7 },
@@ -161,7 +195,12 @@ export const DIFFICULTE_MONDES = {
         etoile3: { type: 'sans_continue' },
     },
     monde_fuochi: {
-        objectifLignes: 14,
+        objectifLignes: 33,
+        etapes: [
+            { lignes: 9 },
+            { lignes: 12, dossier: true },
+            { lignes: 12, defi: { type: 'multi', valeur: 3 } },
+        ],
         profilVitesse: [
             { a: 0, palier: 5 },
             { a: 0.3, palier: 7 },
@@ -174,7 +213,8 @@ export const DIFFICULTE_MONDES = {
         mission: { type: 'refrain', valeur: 4 },
     },
     monde_cosmos: {
-        objectifLignes: 16,
+        objectifLignes: 34,
+        etapes: [{ lignes: 10 }, { lignes: 12, dossier: true }, { lignes: 12, maree: 9 }],
         profilVitesse: [
             { a: 0, palier: 9 },
             { a: 0.4, palier: 10 },
@@ -182,7 +222,7 @@ export const DIFFICULTE_MONDES = {
             { a: 0.8, palier: 11 },
         ],
         etoile2: { type: 'tetris', valeur: 1 },
-        etoile3: { type: 'pieces_max', valeur: 66 },
+        etoile3: { type: 'pieces_max', valeur: 140 },
         mission: {
             type: 'sauver',
             valeur: 8,
@@ -190,7 +230,12 @@ export const DIFFICULTE_MONDES = {
         },
     },
     monde_vide: {
-        objectifLignes: 14,
+        objectifLignes: 32,
+        etapes: [
+            { lignes: 9 },
+            { lignes: 12, dossier: true },
+            { lignes: 11, defi: { type: 'multi', valeur: 3 } },
+        ],
         profilVitesse: [
             { a: 0, palier: 8 },
             { a: 0.45, palier: 10 },
@@ -214,7 +259,19 @@ export const DIFFICULTE_MONDES = {
         etoile3: { type: 'attente_sans_effacer', valeur: 30 },
     },
     monde_miroir: {
-        objectifLignes: 14,
+        objectifLignes: 33,
+        etapes: [
+            { lignes: 9 },
+            { lignes: 12, dossier: true },
+            {
+                lignes: 12,
+                defi: {
+                    type: 'sauver',
+                    valeur: 6,
+                    grille: ['D........D', 'xxD....Dxx', 'xDxx..xxDx'],
+                },
+            },
+        ],
         profilVitesse: [
             { a: 0, palier: 10 },
             { a: 0.45, palier: 11 },
@@ -225,7 +282,12 @@ export const DIFFICULTE_MONDES = {
         mission: { type: 'refrain', valeur: 6 },
     },
     monde_trame: {
-        objectifLignes: 14,
+        objectifLignes: 34,
+        etapes: [
+            { lignes: 10 },
+            { lignes: 12, maree: 9 },
+            { lignes: 12, defi: { type: 'pile_basse', valeur: 26 } },
+        ],
         profilVitesse: [
             { a: 0, palier: 9 },
             { a: 0.3, palier: 10 },

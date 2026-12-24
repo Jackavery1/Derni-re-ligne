@@ -16,7 +16,7 @@ export function creerHandlersDifficulte() {
             activerModeHistoire();
             demarrerSuiviMonde('monde_prologue');
             const debut = vitesseHistoireMs();
-            enregistrerProgression({ nbLignes: 6, estTetris: false, combo: 1 });
+            for (let i = 0; i < 10; i++) enregistrerProgression({ nbLignes: 1, combo: 1 });
             enregistrerPosePiece();
             return {
                 debut,
@@ -40,7 +40,7 @@ export function creerHandlersDifficulte() {
             demarrerSuiviMonde(mondeId);
             const palierInitial = store.histoire.difficulte?.palierCourant ?? null;
             const vitesseInit = vitesseHistoireMs();
-            enregistrerProgression({ nbLignes: lignes, estTetris: false, combo: 1 });
+            for (let i = 0; i < lignes; i++) enregistrerProgression({ nbLignes: 1, combo: 1 });
             enregistrerPosePiece();
             return {
                 mondeId,
@@ -56,20 +56,18 @@ export function creerHandlersDifficulte() {
             await chargerDifficulteMondes();
             const { demarrerSuiviMonde, enregistrerProgression, enregistrerPosePiece } =
                 await import('../logique/gestionnaire-difficulte.js');
+            const { fractionMonde } = await import('../logique/etapes-monde.js');
             activerModeHistoire();
             demarrerSuiviMonde(mondeId);
             const profil = DIFFICULTE_MONDES[mondeId]?.profilVitesse ?? [];
-            const objectif = DIFFICULTE_MONDES[mondeId]?.objectifLignes ?? 12;
 
             const palierActuel = () => store.histoire.difficulte?.palierCourant ?? null;
 
             const avancerJusquaFraction = (fractionCible) => {
                 const d = store.histoire.difficulte;
                 if (!d) return;
-                const cibleLignes = Math.min(objectif - 1, Math.ceil(objectif * fractionCible));
-                const delta = cibleLignes - d.lignesEffacees;
-                if (delta > 0) {
-                    enregistrerProgression({ nbLignes: delta, estTetris: false, combo: 1 });
+                while (fractionMonde(d) < fractionCible && !d.victoireDeclenchee) {
+                    enregistrerProgression({ nbLignes: 1, combo: 1 });
                     enregistrerPosePiece();
                 }
             };

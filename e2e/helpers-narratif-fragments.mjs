@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ETAT_HISTOIRE_VIDE } from '../js/histoire/histoire-donnees-exports.js';
 import { ETAT_HISTOIRE_BOSS_BRASIER } from './etats-histoire-base.mjs';
-import { CLE_FRAGMENT_PAR_MONDE } from '../js/histoire/histoire-manager-post-monde.js';
+import { INTERLUDES_PAR_MONDE } from '../js/histoire/histoire-manager-post-monde.js';
 import { FRAGMENTS_VERA_SIGNAL } from '../js/histoire-textes/journaux.js';
 
 const { SEQUENCE_HISTOIRE } = JSON.parse(
@@ -13,30 +13,17 @@ const { SEQUENCE_HISTOIRE } = JSON.parse(
     )
 );
 
-const INTERLUDES_PAR_MONDE = {
-    monde_rouille: 'interlude_gardiens',
-    monde_eclipse: 'interlude_elle',
-    monde_vide: 'interlude_veille',
-};
-
-/** @param {string} texte */
-function texteVersMarqueur(texte) {
-    const extrait = texte.replace(/^>\s*/, '').slice(0, 40);
-    const echappe = extrait.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    // Certaines espaces deviennent insécables à l'affichage.
-    return new RegExp(echappe.replace(/ /g, '\\s'), 'i');
-}
+/** Signal de VERA capté pendant chaque monde sans gardien. */
+const CLE_FRAGMENT_PAR_MONDE = Object.fromEntries(
+    SEQUENCE_HISTOIRE.filter((m) => !m.estBoss).map((m) => [m.id, m.id.replace('monde_', 'apres_')])
+);
 
 export const CAS_FRAGMENTS_VERA = Object.entries(CLE_FRAGMENT_PAR_MONDE).map(
-    ([mondeId, cleFragment]) => {
-        const fragment = FRAGMENTS_VERA_SIGNAL[cleFragment];
-        const premiereLigne = fragment?.[0]?.texte ?? '';
-        return {
-            mondeId,
-            cleFragment,
-            marqueur: texteVersMarqueur(premiereLigne),
-        };
-    }
+    ([mondeId, cleFragment]) => ({
+        mondeId,
+        cleFragment,
+        textes: FRAGMENTS_VERA_SIGNAL[cleFragment].map((l) => l.texte),
+    })
 );
 
 /**

@@ -14,13 +14,11 @@ export const SCENE_DEFAUT_INTERLUDE = {
     interlude_chanson: 'observatoire',
     interlude_coquillettes: 'fragmentation',
     interlude_ailleurs: 'trame_primordiale',
-    interlude_desert: 'observatoire',
     interlude_tasse: 'labo',
     interlude_canal: 'seuil_brasier',
     interlude_regle_quatre: 'observatoire',
     interlude_gardiens: 'interlude_gardiens',
     interlude_elle: 'interlude_elle',
-    interlude_veille: 'interlude_veille',
 };
 
 /** Scènes PNG par défaut post-victoire (données pures — sans import UI). */

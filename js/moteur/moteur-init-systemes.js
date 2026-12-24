@@ -1,4 +1,5 @@
-import { copierRapportErreurs } from '../io/logger.js';
+import { t } from '../i18n/langue.js';
+import { brancherContextePartie, copierRapportErreurs } from '../io/logger.js';
 import { configurerMeteo } from '../logique/meteo.js';
 import { configurerReliques } from '../logique/reliques.js';
 import { AudioMoteur, configurerAudioMoteur } from '../audio/audio.js';
@@ -12,8 +13,10 @@ import {
     biomeEstDebloque,
     migrerClesLocalStorage,
 } from '../io/progression.js';
+import { modeDifficulte } from '../logique/mode-difficulte.js';
 import {
     etat,
+    store,
     definirBiomeActif,
     obtenirBiomeActif,
     obtenirNiveauGlobal,
@@ -80,6 +83,14 @@ export function initialiserSystemesMoteur() {
         creerParticulesExplosion,
     });
 
+    brancherContextePartie(() => ({
+        enCours: etat.estEnCours,
+        monde: store.histoire.mondeActuel ?? obtenirBiomeActif(),
+        etape: (store.histoire.difficulte?.etape ?? 0) + 1,
+        difficulte: modeDifficulte().id,
+        lignes: etat.lignes,
+    }));
+
     document.getElementById('btn-recharger-erreur')?.addEventListener('click', () => {
         window.location.reload();
     });
@@ -89,9 +100,9 @@ export function initialiserSystemesMoteur() {
         try {
             const ok = await copierRapportErreurs();
             if (ok && btn) {
-                btn.textContent = 'COPIE !';
+                btn.textContent = t('COPIÉ !');
                 setTimeout(() => {
-                    btn.textContent = 'COPIER RAPPORT';
+                    btn.textContent = t('COPIER RAPPORT');
                 }, 2000);
             }
         } catch {

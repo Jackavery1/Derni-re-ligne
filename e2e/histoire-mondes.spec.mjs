@@ -14,6 +14,7 @@ import {
     ETAT_ENTREE_VIDE,
     ETAT_ENTREE_TRAME,
 } from './etats-histoire.mjs';
+import { preparerEtatPremiereEntree } from './etats-histoire-entrees.mjs';
 import { ETAT_HISTOIRE_VIDE } from '../js/histoire/histoire-donnees-exports.js';
 
 const ETAT_MIROIR_DEBLOQUE = {
@@ -152,12 +153,8 @@ test('cutscene entree monde trame — fond scene trame', async ({ page }) => {
 });
 
 test('cutscene narration active le mode voix off', async ({ page }) => {
-    const etatPremiereVisiteBoss = {
-        ...ETAT_HISTOIRE_BOSS_BRASIER,
-        mondesDejaMontres: [],
-    };
-    await ouvrirCarteHistoire(page, etatPremiereVisiteBoss);
-    await lancerMondeDepuisCarte(page, 'monde_boss_1');
+    await ouvrirCarteHistoire(page, preparerEtatPremiereEntree('monde_foret'));
+    await lancerMondeDepuisCarte(page, 'monde_foret');
     await expect(page.locator('#ecran-histoire-cutscene')).toHaveClass(/actif/, { timeout: 10000 });
     await expect(page.locator('#ecran-histoire-cutscene')).toHaveClass(/cutscene-mode-narration/);
     await expect(page.locator('#texte-narration-cutscene')).toBeVisible();

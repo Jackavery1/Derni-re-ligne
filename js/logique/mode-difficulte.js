@@ -128,9 +128,18 @@ function _defiSelonMode(defi) {
  */
 export function adapterConfigMonde(config) {
     if (!config || config.zen) return config;
+    const etapes = config.etapes?.map((/** @type {any} */ e) => ({
+        ...e,
+        lignes: lignesSelonMode(e.lignes),
+        ...(e.maree ? { maree: Math.max(5, e.maree - modeDifficulte().palier / 2) } : {}),
+    }));
+    const base = config.objectifLignes ? lignesSelonMode(config.objectifLignes) : undefined;
     return {
         ...config,
-        objectifLignes: config.objectifLignes ? lignesSelonMode(config.objectifLignes) : undefined,
+        etapes,
+        objectifLignes: etapes
+            ? etapes.reduce((/** @type {number} */ total, e) => total + e.lignes, 0)
+            : base,
         etoile2: _defiSelonMode(config.etoile2),
         etoile3: _defiSelonMode(config.etoile3),
     };

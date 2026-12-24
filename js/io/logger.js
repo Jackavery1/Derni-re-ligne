@@ -57,40 +57,63 @@ function serialiserErreur(valeur) {
     return valeur;
 }
 
-function enregistrerErreurJournal(niveau, args) {
-    if (typeof sessionStorage === 'undefined') return;
+/** Le journal survit à la fermeture : un plantage signalé le lendemain garde sa trace. */
+function lireJournal() {
     try {
-        const brut = sessionStorage.getItem(JOURNAL_ERREURS_CLE);
-        const journal = brut ? JSON.parse(brut) : [];
-        journal.push({
-            niveau,
-            sessionId,
-            horodatage: new Date().toISOString(),
-            ecran: obtenirContexteLog(),
-            details: args.map(serialiserErreur),
-        });
-        sessionStorage.setItem(
-            JOURNAL_ERREURS_CLE,
-            JSON.stringify(journal.slice(-JOURNAL_ERREURS_MAX))
-        );
-    } catch {
-        /* sessionStorage indisponible */
-    }
-}
-
-function obtenirJournalErreurs() {
-    if (typeof sessionStorage === 'undefined') return [];
-    try {
-        const brut = sessionStorage.getItem(JOURNAL_ERREURS_CLE);
-        return brut ? JSON.parse(brut) : [];
+        const journal = JSON.parse(localStorage.getItem(JOURNAL_ERREURS_CLE) ?? '[]');
+        return Array.isArray(journal) ? journal : [];
     } catch {
         return [];
     }
 }
 
+/** Où en était la partie : c'est la première question quand un joueur signale un problème. */
+let _decrirePartie = () => /** @type {unknown} */ (null);
+
+/** @param {() => unknown} decrire */
+export function brancherContextePartie(decrire) {
+    _decrirePartie = decrire;
+}
+
+function enregistrerErreurJournal(niveau, args) {
+    try {
+        const journal = lireJournal();
+        const details = args.map(serialiserErreur);
+        const horodatage = new Date().toISOString();
+        const derniere = journal.at(-1);
+        // Une erreur répétée à chaque image ne doit pas chasser les autres du journal.
+        if (derniere && JSON.stringify(derniere.details) === JSON.stringify(details)) {
+            derniere.fois = (derniere.fois ?? 1) + 1;
+            derniere.horodatage = horodatage;
+        } else {
+            journal.push({
+                niveau,
+                sessionId,
+                horodatage,
+                ecran: obtenirContexteLog(),
+                partie: _decrirePartie(),
+                details,
+            });
+        }
+        localStorage.setItem(
+            JOURNAL_ERREURS_CLE,
+            JSON.stringify(journal.slice(-JOURNAL_ERREURS_MAX))
+        );
+    } catch {
+        /* stockage indisponible, ou partie indescriptible : l'erreur reste dans la console */
+    }
+}
+
+function lireVersion() {
+    if (typeof document === 'undefined') return '';
+    const src = document.querySelector?.('script[src*="?v="]')?.getAttribute('src') ?? '';
+    return src.split('?v=')[1] ?? '';
+}
+
 export function formaterRapportErreurs() {
     return JSON.stringify(
         {
+            version: lireVersion(),
             sessionId,
             horodatage: new Date().toISOString(),
             url: typeof window !== 'undefined' && window.location ? window.location.href : '',
@@ -99,7 +122,7 @@ export function formaterRapportErreurs() {
                 typeof window !== 'undefined'
                     ? `${window.innerWidth}×${window.innerHeight} @${window.devicePixelRatio ?? 1}`
                     : '',
-            journal: obtenirJournalErreurs(),
+            journal: lireJournal(),
         },
         null,
         2

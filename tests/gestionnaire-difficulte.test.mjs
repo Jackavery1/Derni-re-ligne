@@ -25,11 +25,17 @@ import {
 import { ETAT_HISTOIRE_VIDE } from '../js/histoire/histoire-donnees-exports.js';
 import { PALIERS_VITESSE_MS, DIFFICULTE_MONDES } from '../js/io/difficulte-mondes-chargement.js';
 
+/** Efface des lignes une à une, comme en partie. */
+function avancer(nb) {
+    for (let i = 0; i < nb; i++) enregistrerProgression({ nbLignes: 1, combo: 1 });
+}
+
 describe('gestionnaire-difficulte', () => {
     beforeEach(() => {
         // Le mode facile correspond aux réglages de base des données.
         definirModeDifficulte('facile');
         reinitialiserBusJeu();
+        store.histoire.etat = structuredClone(ETAT_HISTOIRE_VIDE);
         desactiverModeHistoire();
         activerModeHistoire();
         arreterSuiviMonde();
@@ -42,16 +48,18 @@ describe('gestionnaire-difficulte', () => {
 
     it('montee de vague a 55% puis pose piece suivante', () => {
         demarrerSuiviMonde('monde_prologue');
-        enregistrerProgression({ nbLignes: 6, estTetris: false, combo: 1 });
+        avancer(10);
         expect(store.histoire.difficulte?.palierCourant).toBe(1);
         expect(store.histoire.difficulte?.palierEnAttente).toBe(2);
         enregistrerPosePiece();
         expect(store.histoire.difficulte?.palierCourant).toBe(2);
     });
 
-    it('declenche victoire objectif a 10 lignes prologue', () => {
+    it('ne declenche la victoire qu a la fin de la derniere etape', () => {
         demarrerSuiviMonde('monde_prologue');
-        enregistrerProgression({ nbLignes: 10, estTetris: false, combo: 1 });
+        avancer(17);
+        expect(store.histoire.difficulte?.victoireDeclenchee).toBe(false);
+        avancer(1);
         expect(store.histoire.difficulte?.victoireDeclenchee).toBe(true);
     });
 
@@ -116,7 +124,7 @@ describe('gestionnaire-difficulte', () => {
         demarrerSuiviMonde('monde_prologue');
         expect(suiviDifficulteActif()).toBe(true);
         expect(victoireObjectifDeclenchee()).toBe(false);
-        enregistrerProgression({ nbLignes: 10, estTetris: false, combo: 1 });
+        avancer(18);
         expect(victoireObjectifDeclenchee()).toBe(true);
         expect(obtenirSuiviDifficulte()?.mondeId).toBe('monde_prologue');
     });
@@ -157,7 +165,7 @@ describe('gestionnaire-difficulte', () => {
     it('retarde la montee de palier en surtension jusqu a musique:section', () => {
         demarrerSuiviMonde('monde_prologue');
         store.surtensionActive = true;
-        enregistrerProgression({ nbLignes: 6, estTetris: false, combo: 1 });
+        avancer(10);
         expect(store.histoire.difficulte?.palierEnAttente).toBeNull();
         emettre('musique:section');
         expect(store.histoire.difficulte?.palierEnAttente).toBe(2);
@@ -166,7 +174,7 @@ describe('gestionnaire-difficulte', () => {
     it('arreterSuiviMonde detache l ecouteur surtension', () => {
         demarrerSuiviMonde('monde_prologue');
         store.surtensionActive = true;
-        enregistrerProgression({ nbLignes: 6, estTetris: false, combo: 1 });
+        avancer(10);
         expect(store.histoire.difficulte?.ecouteurSurtension).toBeTruthy();
         arreterSuiviMonde();
         emettre('musique:section');

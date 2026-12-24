@@ -46,6 +46,19 @@ Après toute modification de contenu narratif, exécuter `npm run sync:data` ava
 
 Carte → cutscene (si 1ère visite) → partie → boss éventuel → journal / transition → sauvegarde.
 
+## Étapes d'un monde
+
+Un monde sans gardien se joue en trois étapes enchaînées, sans dialogue entre elles (`js/logique/etapes-monde.js`, données `etapes` dans `scripts/sources-difficulte-mondes-export.mjs`) :
+
+- `lignes` : lignes à effacer dans l'étape ; leur somme est `objectifLignes`.
+- `dossier: true` : la partie abandonnée du monde (`mission`) s'y joue et ouvre sa fiche du Codex.
+- `defi` : une petite mission sans fiche.
+- `maree: n` : une rangée monte toutes les `n` pièces (moins dans les modes difficiles).
+
+L'étape atteinte est gardée dans `etapesAtteintes` et effacée à la victoire ou par « Recommencer ».
+
+Côté récit, une victoire ne déclenche qu'une scène : le post-monde **ou** la halte (`INTERLUDES_PAR_MONDE`), jamais les deux. `tests/histoire-textes.test.mjs` limite le nombre de répliques.
+
 ## Mondes secrets
 
 | Monde    | Condition (résumé)                          |
@@ -54,7 +67,7 @@ Carte → cutscene (si 1ère visite) → partie → boss éventuel → journal /
 | Trame    | Miroir + tous journaux + boss sans continue |
 | Paradoxe | Fin secrète + tops volontaires prologue     |
 
-Les conditions Trame sont visibles dans le HUD pendant une run (`mecaniques-histoire.js`). Les fragments signal VERA après chaque biome narratif préparent la rampe vers Miroir et Trame.
+Les conditions Trame sont visibles dans le HUD pendant une run (`mecaniques-histoire.js`). Les signaux de VERA, captés en jouant pendant la dernière étape de chaque monde, préparent la rampe vers Miroir et Trame.
 
 ## Rampe narrative
 

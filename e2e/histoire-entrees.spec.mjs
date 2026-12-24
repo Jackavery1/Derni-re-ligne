@@ -61,12 +61,12 @@ const ENTREES_SECRETS = [
     {
         mondeId: 'monde_miroir',
         etat: ETAT_ENTREE_MIROIR,
-        marqueur: /De l'autre côté du Miroir/i,
+        marqueur: /Le haut est en bas/i,
     },
     {
         mondeId: 'monde_trame',
         etat: ETAT_ENTREE_TRAME,
-        marqueur: /Trame Primordiale/i,
+        marqueur: /Tu en as mis, du temps/i,
     },
     {
         mondeId: 'monde_paradoxe',

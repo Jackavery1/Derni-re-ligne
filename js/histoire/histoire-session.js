@@ -184,18 +184,9 @@ export async function retournerACarte() {
     const { afficherBoutonCarteGameOver } = await import('./histoire-manager-ui.js');
     afficherBoutonCarteGameOver(false);
 
-    if (store.histoire.dernierJournal) {
-        const journal = store.histoire.dernierJournal;
-        store.histoire.dernierJournal = null;
-        const { afficherJournalVera } = await import('./histoire-narratif.js');
-        afficherJournalVera(journal, () => {
-            activerModeHistoire();
-            afficherEcranDiffere(ECRANS.HISTOIRE_MAP);
-        });
-    } else {
-        activerModeHistoire();
-        afficherEcranDiffere(ECRANS.HISTOIRE_MAP);
-    }
+    store.histoire.dernierJournal = null;
+    activerModeHistoire();
+    afficherEcranDiffere(ECRANS.HISTOIRE_MAP);
 }
 
 export function relancerMondeActuel() {

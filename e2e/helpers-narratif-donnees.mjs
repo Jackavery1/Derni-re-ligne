@@ -2,7 +2,17 @@ import { CUTSCENES_POST_MONDE } from '../js/histoire-textes/cutscenes-post-monde
 import { CUTSCENES_VICTOIRE_BOSS } from '../js/histoire-textes/cutscenes-boss-victoire.js';
 import { CUTSCENES_ENTREE } from '../js/histoire-textes/cutscenes-entree.js';
 import { SCENE_DEFAUT_POST_MONDE } from '../js/histoire/histoire-narratif.js';
+import { INTERLUDES } from '../js/histoire-textes/interludes.js';
+import { INTERLUDES_PAR_MONDE } from '../js/histoire/histoire-manager-post-monde.js';
 import { MONDES_CAMPAGNE_PRINCIPALE } from './etats-histoire-base.mjs';
+
+/** La scène jouée après chaque monde : son post-monde, ou la halte qui le remplace. */
+export const SCENES_APRES_MONDE = {
+    ...Object.fromEntries(
+        Object.entries(INTERLUDES_PAR_MONDE).map(([id, cle]) => [id, INTERLUDES[cle]])
+    ),
+    ...CUTSCENES_POST_MONDE,
+};
 
 /** @param {unknown} cutscene */
 function obtenirSceneEntreeCutscene(cutscene) {
@@ -30,9 +40,8 @@ export const SCENES_ENTREE_SECRETS = Object.fromEntries(
 
 /** @param {string} mondeId */
 export function obtenirScenePostMonde(mondeId) {
-    const entree = CUTSCENES_POST_MONDE[mondeId];
-    if (!entree) return SCENE_DEFAUT_POST_MONDE[mondeId] ?? null;
-    return entree.scene ?? SCENE_DEFAUT_POST_MONDE[mondeId] ?? null;
+    const scene = obtenirSceneEntreeCutscene(SCENES_APRES_MONDE[mondeId]);
+    return scene ?? SCENE_DEFAUT_POST_MONDE[mondeId] ?? null;
 }
 
 /**
@@ -75,7 +84,7 @@ function motifsExtremites(cutscene) {
 
 /** Marqueurs texte post-victoire par monde (audit D — 15 mondes). */
 export const MARQUEURS_NARRATIFS_POST_MONDE = Object.fromEntries(
-    Object.entries(CUTSCENES_POST_MONDE).map(([id, entree]) => [id, motifsExtremites(entree)])
+    Object.entries(SCENES_APRES_MONDE).map(([id, entree]) => [id, motifsExtremites(entree)])
 );
 
 /** Marqueurs narratifs attendus dans le flux post-victoire (audit D15). */
@@ -99,9 +108,9 @@ export const SCENES_VICTOIRE_BOSS = {
 
 /** Pivot humeur portrait — première réplique ROBO/VERA avec humeur explicite (audit D). */
 export const HUMEURS_POST_MONDE_PIVOT = Object.fromEntries(
-    Object.entries(CUTSCENES_POST_MONDE)
+    Object.entries(SCENES_APRES_MONDE)
         .map(([mondeId, entree]) => {
-            const ligne = entree.lignes?.find(
+            const ligne = extraireLignesCutsceneDonnees(entree).find(
                 (l) => l.humeur && (l.personnage === 'robo' || l.personnage === 'vera')
             );
             if (!ligne) return null;
