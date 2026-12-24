@@ -91,6 +91,20 @@
     max-width: 100%;
 }
 
+/* Une victoire ne porte pas les couleurs d'une défaite */
+.go-gagnee .go-contenu {
+    --rose: var(--or-ui);
+
+    border-color: color-mix(in srgb, var(--or-ui) 55%, transparent);
+    box-shadow:
+        0 0 30px color-mix(in srgb, var(--or-ui) 18%, transparent),
+        0 0 80px color-mix(in srgb, var(--cyan) 10%, transparent);
+}
+.go-gagnee .go-titre {
+    animation: none;
+    text-shadow: 0 0 18px color-mix(in srgb, var(--or-ui) 60%, transparent);
+}
+
 /* Pièces décoratives en haut du game over */
 .go-deco {
     display: flex;
@@ -118,13 +132,16 @@
 
 /* Grille des statistiques */
 .go-stats {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: var(--space-2);
     width: 100%;
 }
 
+/* La dernière case d'un nombre impair prend toute la ligne, sans trou à côté */
 .go-stat {
+    flex: 1 1 36%;
+    min-width: 0;
     background: var(--rgba-255-255-255-0-03);
     border: 1px solid var(--bordure);
     padding: calc(var(--space-2) + 2px) var(--space-2);
@@ -253,11 +270,8 @@
         overflow-x: hidden;
     }
 
-    .go-stats {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: var(--space-2);
-        width: 100%;
+    .go-stat {
+        flex-basis: 28%;
     }
 
     .go-boutons {
@@ -281,8 +295,8 @@
         display: none;
     }
 
-    .go-stats {
-        grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+    .go-stat {
+        flex: 1 1 104px;
     }
 
     .go-boutons .bouton {

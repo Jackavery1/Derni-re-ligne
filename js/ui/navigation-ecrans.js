@@ -1,11 +1,12 @@
-﻿import { LOCALE, t } from '../i18n/langue.js';
+﻿import { LOCALE } from '../i18n/langue.js';
 import { AudioMoteur } from '../audio/audio.js';
-import { ECRANS, etat, definirEcranActuel } from '../etat/store-jeu.js';
+import { ECRANS, etat, definirEcranActuel, obtenirBiomeActif } from '../etat/store-jeu.js';
 import { FRAGMENTS_REQUIS_PAR_ECRAN } from './ecrans-config.js';
 import { assurerFragmentsEcran } from './charger-ecrans.js';
 import { demarrerAnimationMenu, arreterAnimationMenu } from '../rendu/menu-fond.js';
 import { cacherBanniereVivant } from '../logique/vivant.js';
 import { mettreAJourAffichageRecord } from '../rendu/hud-jeu.js';
+import { appliquerTextesBiome } from '../rendu/themes-biome.js';
 import { annoncer } from './annonces.js';
 import { mettreAJourVisibiliteModesDebloques } from './deblocage-ui.js';
 import { modeHistoireEnCours } from '../etat/mode-histoire.js';
@@ -218,11 +219,8 @@ async function _afficherEcranAvecFragments(idEcran) {
         if (elS) elS.textContent = etat.score.toLocaleString(LOCALE);
         if (elL) elL.textContent = String(etat.lignes);
         if (elN) elN.textContent = String(etat.niveau);
-        // Restaure les libelles solo (le mode Architecte les remplace par les siens).
-        const labelLignes = document.querySelector('#ecran-pause [data-label="lignes"]');
-        if (labelLignes) labelLignes.textContent = t('LIGNES');
-        const labelNiveau = document.querySelector('#ecran-pause [data-label="niveau"]');
-        if (labelNiveau) labelNiveau.textContent = t('NIVEAU');
+        // Restaure les mots du monde (le mode Architecte les remplace par les siens).
+        appliquerTextesBiome(obtenirBiomeActif());
         document
             .getElementById('btn-pause-carte')
             ?.classList.toggle('element-masque', !modeHistoireEnCours() || modeArchiActif());

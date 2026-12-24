@@ -9,6 +9,7 @@ import {
 import { modeDevActif } from '../logique/mode-dev-etat.js';
 import { definirTexteUi } from '../logique/texte-jeu.js';
 import { mettreAJourPanneauDetails } from './histoire-map-panneau-details.js';
+import { degagerMondeChoisi } from './histoire-map-focus.js';
 import { precharger } from '../rendu/scenes-cutscene.js';
 
 const MONDES_PRECHARGE_VIDE_ERRANCE = new Set(['monde_vide', 'monde_cosmos']);
@@ -158,6 +159,7 @@ export function traiterSelectionNoeud(etatCarte, noeud, doubleTap, lancerMondeDe
         obtenirEtatHistoire(),
         lancerMondeDepuisCarte
     );
+    degagerMondeChoisi(etatCarte, noeud.id);
     const select = /** @type {HTMLSelectElement | null} */ (
         document.getElementById('histoire-monde-clavier')
     );

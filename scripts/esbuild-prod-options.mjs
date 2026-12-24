@@ -22,6 +22,8 @@ export const optionsCommunesProd = {
     minify: true,
     target: ['es2022'],
     legalComments: 'none',
+    // Les modules sont toujours lus en UTF-8 : écrire « é » plutôt que « \u00E9 » allège les textes.
+    charset: 'utf8',
     drop: ['console', 'debugger'],
     define: {
         __NEO_PROD__: 'true',

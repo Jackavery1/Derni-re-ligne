@@ -68,6 +68,9 @@ export function initialiserPartieFinEffets() {
 
             const elTitre = document.querySelector('#ecran-game-over .go-titre');
             if (elTitre && titreGo) elTitre.textContent = titreGo;
+            document
+                .getElementById('ecran-game-over')
+                ?.classList.toggle('go-gagnee', Boolean(victoire));
 
             appliquerStatsOracleFinPartie(scoreFinal);
             mettreAJourAffichageRecord();

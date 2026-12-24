@@ -212,13 +212,13 @@
 .histoire-detail-nom {
     font-size: var(--typo-ui-compact);
     letter-spacing: 3px;
-    color: var(--detail-couleur, var(--cyan));
+    color: color-mix(in srgb, var(--detail-couleur, var(--cyan)) 65%, white);
     text-shadow: 0 0 8px var(--detail-couleur, var(--cyan));
 }
 .histoire-detail-type {
     font-size: var(--typo-hud-micro);
     letter-spacing: 2px;
-    color: var(--detail-couleur, var(--texte-dim));
+    color: color-mix(in srgb, var(--detail-couleur, var(--texte-dim)) 65%, white);
 }
 .histoire-detail-statut {
     font-size: var(--typo-hud-micro);
@@ -235,7 +235,7 @@
 }
 .histoire-detail-journal {
     font-size: var(--typo-hud-micro);
-    color: var(--violet);
+    color: color-mix(in srgb, var(--violet) 55%, white);
     letter-spacing: 1px;
     min-height: 1em;
 }
@@ -258,6 +258,10 @@
 }
 #histoire-map-footer > * {
     pointer-events: auto;
+}
+/* La carte défile derrière : le bouton doit rester lisible */
+#btn-histoire-retour {
+    background: var(--rgba-6-6-22-0-9);
 }
 /* Le panneau d'un monde a déjà son propre bouton JOUER */
 #histoire-monde-details:not(.histoire-panneau-masque) ~ #histoire-map-footer .bouton-jouer-suivant {

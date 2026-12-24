@@ -55,7 +55,7 @@ function appliquerExplosion(piece, forme, plateau) {
     }
 }
 
-/** La Bulle remonte à la surface et s'envole : elle n'encombre jamais le plateau. */
+/** La pièce s'envole (Bulle, Fusée) : elle n'encombre jamais le plateau. */
 function appliquerFlottaison(piece, forme, plateau) {
     for (let l = 0; l < forme.length; l++) {
         for (let c = 0; c < forme[l].length; c++) {
@@ -159,13 +159,18 @@ function appliquerHack(plateau) {
         });
 }
 
+/** La Fusée repart avec ce qui bouche sa colonne : sans trou dessous, elle n'y creuse pas de puits. */
 function appliquerColonne(piece, forme, plateau) {
+    appliquerFlottaison(piece, forme, plateau);
     const cx = piece.x + Math.floor(forme[0].length / 2);
-    for (let l = 0; l < CONFIG.lignes; l++) {
-        if (plateau[l][cx] !== 0) {
-            deps.creerParticulesExplosion(cx, l, plateau[l][cx]);
-            plateau[l][cx] = 0;
-        }
+    const sommet = plateau.findIndex((rangee) => rangee[cx] !== 0);
+    if (sommet === -1) return;
+    let fond = CONFIG.lignes - 1;
+    while (fond > sommet && plateau[fond][cx] !== 0) fond--;
+    for (let l = sommet; l < fond; l++) {
+        if (plateau[l][cx] === 0) continue;
+        deps.creerParticulesExplosion(cx, l, plateau[l][cx]);
+        plateau[l][cx] = 0;
     }
 }
 

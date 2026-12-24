@@ -4,7 +4,7 @@
 
 | Version | Supportée |
 | ------- | --------- |
-| 2.13.x  | Oui       |
+| 2.14.x  | Oui       |
 | < 2.11  | Non       |
 
 ## Signaler une vulnérabilité

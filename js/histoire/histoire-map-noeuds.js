@@ -180,6 +180,12 @@ function _dessinerLabelNoeud(
             c.textBaseline = 'middle';
             c.fillStyle = encre;
             c.fillText(monde.nomAffiche, ancre, 0);
+            if (encre !== couleur) return;
+            // Un voile blanc éclaircit les teintes sombres, illisibles sur le ciel.
+            c.globalAlpha = 0.45;
+            c.fillStyle = '#ffffff';
+            c.fillText(monde.nomAffiche, ancre, 0);
+            c.globalAlpha = 1;
         }
     );
 }

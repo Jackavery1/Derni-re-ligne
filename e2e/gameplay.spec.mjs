@@ -130,6 +130,7 @@ test('sprint 40L termine en victoire', async ({ page }) => {
     expect(victoire).toBe(true);
     await expect(page.locator('#ecran-game-over')).toHaveClass(/actif/, { timeout: 5000 });
     await expect(page.locator('#ecran-game-over .go-titre').first()).toHaveText('VICTOIRE !');
+    await expect(page.locator('#ecran-game-over')).toHaveClass(/go-gagnee/);
 });
 
 test('mascotte ROBO dessine pendant une partie', async ({ page }) => {

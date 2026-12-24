@@ -77,3 +77,31 @@ describe('relique Bulle', () => {
         expect(plateau.flat().filter((c) => c !== 0)).toEqual(['b', 'b', 'b', 'b', 'b']);
     });
 });
+
+describe('relique Fusée', () => {
+    const piece = { x: 2, y: BAS - 6 };
+    const colonne = () => plateau.map((rangee) => rangee[3]);
+
+    it('emporte ce qui bouche sa colonne, jusqu’au trou le plus profond', () => {
+        for (let l = BAS - 3; l <= BAS; l++) plateau[l].fill('a');
+        plateau[BAS - 1][3] = 0;
+        jouer('fuochi', piece);
+        expect(colonne().slice(BAS - 3)).toEqual([0, 0, 0, 'a']);
+    });
+
+    it('ne creuse pas de puits dans une colonne pleine', () => {
+        for (let l = BAS - 3; l <= BAS; l++) plateau[l].fill('a', 0, 9);
+        jouer('fuochi', piece);
+        expect(colonne().slice(BAS - 3)).toEqual(['a', 'a', 'a', 'a']);
+    });
+
+    it('ne laisse pas ses propres blocs sur le plateau', () => {
+        RELIQUES.fuochi.forme.forEach((ligne, l) =>
+            ligne.forEach((v, c) => {
+                if (v) plateau[piece.y + l][piece.x + c] = 'a';
+            })
+        );
+        jouer('fuochi', piece);
+        expect(plateau.flat().every((c) => c === 0)).toBe(true);
+    });
+});

@@ -239,6 +239,11 @@ body.partie-active .notif-replique[data-qui='systeme'].visible {
     color: var(--terminal-vert);
 }
 
+/* En pause, plus personne ne parle */
+body.partie-active:has(#ecran-pause.actif) .notif-replique.visible {
+    display: none;
+}
+
 .notif-replique-qui {
     margin-right: 6px;
     font-size: 12px;
