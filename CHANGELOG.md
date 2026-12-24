@@ -80,6 +80,7 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 ### Affichage et fiche de store
 
 - Sur petit téléphone, des mots comme « BRANCHES » étaient coupés dans la colonne des scores. Les plus longs sont raccourcis, les autres tiennent dans leur case, en français comme en anglais.
+- Sur l'écran de fin, « TEMPÉRATURE MAX » et cinq autres records débordaient sur la case voisine. Les longs mots du Terminal passent à la ligne dans sa bulle.
 - Une page de crédits donne la licence des quatre polices.
 - Captures refaites, versions anglaises et bannière 1024 × 500 dans `store/` (`npm run captures`, puis avec `CAPTURES_LANGUE=en-US`).
 
