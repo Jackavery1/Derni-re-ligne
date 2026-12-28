@@ -7,18 +7,11 @@ export const SCENE_DEFAUT_TRANSITION_CHAPITRE = {
     vers_finale: 'antre_distorsion',
 };
 
-/** Scène d'ouverture de chaque interlude (trois ont leur propre décor). */
+/** Scène de chaque interlude (après la Rouille, l'Éclipse et le Vide). */
 export const SCENE_DEFAUT_INTERLUDE = {
-    interlude_terminal: 'labo',
-    interlude_dossiers: 'seuil_brasier',
-    interlude_chanson: 'observatoire',
-    interlude_coquillettes: 'fragmentation',
-    interlude_ailleurs: 'trame_primordiale',
-    interlude_tasse: 'labo',
-    interlude_canal: 'seuil_brasier',
-    interlude_regle_quatre: 'observatoire',
     interlude_gardiens: 'interlude_gardiens',
     interlude_elle: 'interlude_elle',
+    interlude_veille: 'interlude_veille',
 };
 
 /** Scènes PNG par défaut post-victoire (données pures — sans import UI). */

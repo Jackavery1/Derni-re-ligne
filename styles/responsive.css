@@ -228,35 +228,6 @@ body.contraste-eleve .btn-cutscene-passer {
         flex-direction: column;
         align-items: center;
     }
-
-    body.partie-active :is(.codex-notif-icone-wrap, .codex-notif-chapitre, .ach-badge) {
-        display: none;
-    }
-
-    body.partie-active :is(#notif-codex, #notif-achievement, #banniere-meteo, #banniere-vivant) {
-        padding: 6px 8px;
-    }
-
-    body.partie-active :is(.codex-notif-label, .ach-entete) {
-        letter-spacing: 0;
-        font-size: 12px;
-    }
-}
-
-/* Téléphone debout : le plateau est plus grand, les messages tiennent dans la bande au-dessus. */
-@media (max-width: 600px) and (orientation: portrait) {
-    body.partie-active :is(.codex-notif-icone-wrap, .codex-notif-chapitre, .ach-badge) {
-        display: none;
-    }
-
-    body.partie-active :is(#notif-codex, #notif-achievement, #banniere-meteo, #banniere-vivant) {
-        padding: 6px 8px;
-    }
-
-    body.partie-active :is(.codex-notif-label, .ach-entete) {
-        letter-spacing: 0;
-        font-size: 12px;
-    }
 }
 
 #controles-paysage {

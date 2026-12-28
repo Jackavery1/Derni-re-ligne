@@ -6,6 +6,7 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 
 | Version    | Date       | En bref                                                                                                  |
 | ---------- | ---------- | -------------------------------------------------------------------------------------------------------- |
+| **2.19.0** | 2026-12-28 | Dialogues d'origine, annonces en haut, attaques annoncées, fin de niveau claire, téléphone moins chaud   |
 | **2.18.0** | 2026-12-24 | Glace, Miroir, Cyber et Trame moins punitifs, manette utilisable de bout en bout, code simplifié         |
 | **2.17.0** | 2026-12-24 | Beaucoup moins de dialogues, trois étapes par monde, reprise à l'étape atteinte, grille qui monte        |
 | **2.16.0** | 2026-12-24 | Personnages qui parlent vraiment, récit bien placé, plateau plus grand au téléphone, débuts simplifiés   |
@@ -63,6 +64,41 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 | **2.0.0**  | 2026-06-04 | Jeu complet : 7-bag, SRS, hold, FX, Web Audio                                                            |
 
 ---
+
+## [2.19.0] — 2026-12-28
+
+D'après les premiers essais en jeu.
+
+### Histoire
+
+- Les dialogues redeviennent ceux de la 2.6, d'avant l'allongement de l'histoire. Les interludes du campement disparaissent.
+- La voix off s'affiche en haut de l'écran.
+
+### Annonces
+
+- Succès, Codex, vitesse, météo, reliques, Oracle et répliques de ROBO passent par une seule zone, au-dessus du plateau, un message à la fois. Rien ne s'affiche pendant une cinématique ou un bilan.
+
+### Objectifs et fin de niveau
+
+- Chaque étape s'ouvre sur « ÉTAPE 1 SUR 3 » et le nombre de lignes à effacer ; le compteur dit combien il en reste.
+- « OBJECTIF ATTEINT ! » ou « GARDIEN VAINCU ! » s'affiche avant le bilan, et plus rien ne peut faire perdre à ce moment-là.
+- Le bilan nomme les trois étoiles et contient la mélodie créée, à écouter. Seul CONTINUER le ferme.
+- Le bilan pouvait ne jamais s'ouvrir quand la liste des succès n'avait pas fini de charger : corrigé.
+- Le panneau d'avant-partie explique la règle particulière du monde.
+
+### Gardiens
+
+- Chaque attaque est annoncée au moins 3,5 secondes avant (6,5 la première fois), avec son nom, la parade, un compte à rebours et les cases visées marquées sur le plateau.
+
+### Équilibrage
+
+- La Rouille : un bloc rouille après 28 secondes au lieu de 18, se fissure pendant dix secondes avant de tomber en poussière, et les pièces tombent moins vite.
+
+### Chauffe du téléphone
+
+- La grille de fond ne force plus à redessiner toute la page à chaque image pendant la partie.
+- Les lueurs du plateau créaient une image par nuance de couleur et les gardaient toutes : elles sont réunies en une seule, petite, et leur nombre est limité.
+- 60 images par seconde sur un écran à 120 Hz, 30 pour le décor et les portraits, décor figé en pause.
 
 ## [2.18.0] — 2026-12-24
 

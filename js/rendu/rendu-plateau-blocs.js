@@ -4,7 +4,7 @@ import { CONFIG } from '../config/config-jeu.js';
 import { etat, obtenirCtx, obtenirCanvasPlateau } from '../etat/store-jeu.js';
 import { COULEUR_DOSSIER } from '../config/mission-config.js';
 import { dessinerCellule } from './rendu-cellule.js';
-import { celluleEstRouillee } from '../histoire/mecaniques-histoire.js';
+import { celluleEstRouillee, celluleSeFissure } from '../histoire/mecaniques-histoire.js';
 
 /** @type {HTMLCanvasElement | null} */
 let cacheBlocs = null;
@@ -16,10 +16,33 @@ function calculerClePlateauVerrouille() {
         for (let c = 0; c < CONFIG.colonnes; c++) {
             const v = etat.plateau[l][c];
             if (!v) continue;
-            cle += `${c},${l},${v},${celluleEstRouillee(c, l) ? 1 : 0};`;
+            cle += `${c},${l},${v},${celluleEstRouillee(c, l) ? 1 : 0}${celluleSeFissure(c, l) ? 1 : 0};`;
         }
     }
     return cle;
+}
+
+/** Fissures claires : ce bloc tombe bientôt en poussière. */
+function dessinerFissures(ctx, c, l) {
+    const t = CONFIG.taille;
+    const x = c * t;
+    const y = l * t;
+    ctx.save();
+    ctx.fillStyle = '#1a0d00';
+    ctx.globalAlpha = 0.45;
+    ctx.fillRect(x + 1, y + 1, t - 2, t - 2);
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = '#ffd9a0';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(x + t * 0.15, y + t * 0.1);
+    ctx.lineTo(x + t * 0.5, y + t * 0.42);
+    ctx.lineTo(x + t * 0.36, y + t * 0.62);
+    ctx.lineTo(x + t * 0.7, y + t * 0.95);
+    ctx.moveTo(x + t * 0.5, y + t * 0.42);
+    ctx.lineTo(x + t * 0.9, y + t * 0.3);
+    ctx.stroke();
+    ctx.restore();
 }
 
 function dessinerOverlayRouille(ctx, c, l) {
@@ -71,6 +94,7 @@ function reconstruireCacheBlocs(w, h) {
             if (etat.plateau[l][c] === COULEUR_DOSSIER) dessinerFicheDossier(ctxCache, c, l);
             if (celluleEstRouillee(c, l)) {
                 dessinerOverlayRouille(ctxCache, c, l);
+                if (celluleSeFissure(c, l)) dessinerFissures(ctxCache, c, l);
             }
         }
     }

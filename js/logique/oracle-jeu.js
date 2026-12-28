@@ -121,6 +121,10 @@ export function obtenirScoreFinalOracle() {
     return etat.score + oracle.scoreBonus;
 }
 
+const DUREE_FEEDBACK_MS = 1200;
+/** @type {ReturnType<typeof setTimeout> | undefined} */
+let _minuterieFeedback;
+
 export function afficherFeedbackOracle(succes, multiplicateur) {
     if (typeof document === 'undefined') return;
     const notif = document.getElementById('notif-oracle');
@@ -135,9 +139,9 @@ export function afficherFeedbackOracle(succes, multiplicateur) {
         notif.classList.add('oracle-feedback-reset');
     }
 
-    notif.classList.remove('visible');
-    void notif.offsetWidth;
     notif.classList.add('visible');
+    clearTimeout(_minuterieFeedback);
+    _minuterieFeedback = setTimeout(() => notif.classList.remove('visible'), DUREE_FEEDBACK_MS);
 }
 
 export function basculerOracle() {

@@ -57,7 +57,7 @@ const fileCodexNotifs = creerFileNotifications({
         setTimeout(() => {
             notif.classList.remove('visible');
             setTimeout(terminer, 500);
-        }, 3800);
+        }, 3000);
     },
 });
 let chapitreCodexActif = 'mondes';

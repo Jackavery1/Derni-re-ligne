@@ -93,8 +93,6 @@ export function enregistrerProgression(params) {
     const config = d.config;
     if (!config || config.boss) return;
 
-    _franchirVagues(d, config.profilVitesse ?? []);
-
     if (!d.zen && d.lignesEffacees >= d.lignesObjectif) {
         if (passerEtapeSuivante(d)) return;
         d.victoireDeclenchee = true;
@@ -104,7 +102,9 @@ export function enregistrerProgression(params) {
                 obtenirActions().terminerPartie?.(true);
             });
         }, DUREE_VICTOIRE_OBJECTIF_MS);
+        return;
     }
+    _franchirVagues(d, config.profilVitesse ?? []);
 }
 
 /** @param {string} bossId @param {number} phaseIndex */

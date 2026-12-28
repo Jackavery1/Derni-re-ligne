@@ -1,4 +1,5 @@
 import { ecouter } from '../etat/bus-jeu.js';
+import { creerLimiteurImages, INTERVALLE_JEU_MS } from '../logique/cadence-images.js';
 import { flashVerrou, flashLignes, flashTopout, particules } from '../etat/store-jeu.js';
 import { coop } from '../logique/coop-logique.js';
 import { coop_mettreAJourGravite } from '../logique/coop-logique.js';
@@ -11,6 +12,7 @@ import { coop_dessinerPreview, coop_rendreFrame } from './coop-rendu.js';
 
 let idFrameCoop = null;
 let dernierTimestampCoop = 0;
+const imageAttendue = creerLimiteurImages(INTERVALLE_JEU_MS);
 
 function arreterBoucleCoop() {
     if (idFrameCoop) {
@@ -21,6 +23,10 @@ function arreterBoucleCoop() {
 
 function boucleCooperatif(timestamp) {
     if (!coop.actif) return;
+    if (!imageAttendue(timestamp)) {
+        idFrameCoop = requestAnimationFrame(boucleCooperatif);
+        return;
+    }
 
     const dt = Math.min(dernierTimestampCoop ? timestamp - dernierTimestampCoop : 0, 50);
     dernierTimestampCoop = timestamp;

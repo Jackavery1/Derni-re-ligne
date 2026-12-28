@@ -14,7 +14,6 @@ import {
     demarrerPresentationBoss,
     mettreAJourDialoguesBoss,
     reinitialiserDialoguesBoss,
-    dialogueBossActif,
 } from '../histoire/boss-dialogues.js';
 import { COULEUR_BRAISE, COULEUR_GLACE_B } from './boss-attaques.js';
 import {
@@ -23,7 +22,9 @@ import {
     mettreAJourHPBarBoss,
     mettreAJourTimerUIBoss,
 } from '../ui/boss-ui-hud.js';
+import { mettreAJourAnnonceAttaque } from '../ui/boss-annonce-ui.js';
 import {
+    annoncerAttaqueBoss,
     degelColonnesBoss,
     endommagerBossCombat,
     executerAttaqueBossCombat,
@@ -95,10 +96,12 @@ export function arreterBoss() {
     store.histoire.boss.vaincu = false;
     store.histoire.boss.timerVaincu = 0;
     store.histoire.boss.timerPortrait = 0;
+    mettreAJourAnnonceAttaque();
     afficherSectionBoss(false);
 }
 
 function reinitialiserMecaniquesBoss() {
+    store.histoire.boss.annonce = null;
     const m = store.histoire.boss.effets;
     m.colonnesGelees = [];
     m.timerDegelMs = 0;
@@ -124,7 +127,6 @@ export function mettreAJourBoss(dt) {
         if (m.timerControlesInverses <= 0) {
             m.bossControlesInverses = false;
             m.timerControlesInverses = 0;
-            if (!dialogueBossActif()) afficherTexteBoss('');
         }
     }
     if (m.timerFauxFantome > 0) {
@@ -132,7 +134,6 @@ export function mettreAJourBoss(dt) {
         if (m.timerFauxFantome <= 0) {
             m.bossFauxFantome = false;
             m.timerFauxFantome = 0;
-            if (!dialogueBossActif()) afficherTexteBoss('');
         }
     }
     if (m.timerDegelMs > 0) {
@@ -144,11 +145,11 @@ export function mettreAJourBoss(dt) {
         if (m.timerDistorsion <= 0) {
             m.decalageDistorsion = 0;
             m.timerDistorsion = 0;
-            if (!dialogueBossActif()) afficherTexteBoss('');
         }
     }
 
     store.histoire.boss.timerAttaque -= dt;
+    annoncerAttaqueBoss();
     if (store.histoire.boss.timerAttaque <= 0) {
         executerAttaqueBossCombat();
         store.histoire.boss.timerAttaque = obtenirIntervalleAttaqueBoss(boss);
@@ -162,6 +163,7 @@ export function mettreAJourBoss(dt) {
     }
 
     mettreAJourTimerUIBoss();
+    mettreAJourAnnonceAttaque();
 
     if (store.histoire.boss.actif.id === 'distorsion') {
         tickConditionTrame(dt);

@@ -14,6 +14,7 @@ import {
 } from './rendu-jeu.js';
 import { dessinerDecorations } from './decorations-jeu.js';
 import { dessinerAvertissementsVivant } from './rendu-vivant.js';
+import { dessinerAnnonceAttaque } from './rendu-attaque-boss.js';
 import { dessinerMotifsAccessibilite, dessinerMotifsPieceCourante } from './rendu-accessibilite.js';
 
 /** @type {typeof import('./boss-rendu.js') | null} */
@@ -47,6 +48,7 @@ export function dessinerFrameSolo(ctx, enPartie) {
     dessinerPlateau();
     dessinerMotifsAccessibilite(ctx, etat.plateau, CONFIG.taille);
     dessinerAvertissementsVivant();
+    dessinerAnnonceAttaque();
     dessinerFlashLignes();
     if (etat.pieceActuelle) {
         dessinerPieceFantome();

@@ -1,5 +1,6 @@
 import { t } from '../i18n/langue.js';
 import { surveillerCadenceJeu } from '../logique/canvas-net.js';
+import { creerLimiteurImages, INTERVALLE_JEU_MS } from '../logique/cadence-images.js';
 import { logger, afficherErreurUtilisateur } from '../io/logger.js';
 import {
     etat,
@@ -37,6 +38,7 @@ import { enregistrerControleBoucle } from '../logique/boucle-controle.js';
 
 const SEUIL_ERREURS_BOUCLE = 5;
 let erreursConsecutivesBoucle = 0;
+const imageAttendue = creerLimiteurImages(INTERVALLE_JEU_MS);
 
 export { SEUIL_ERREURS_BOUCLE };
 
@@ -112,6 +114,10 @@ enregistrerControleBoucle({ planifierBoucle, suspendreBoucleSolo });
 function boucleJeu(timestamp) {
     if (partieSpecialiseeActive()) {
         suspendreBoucleSolo();
+        return;
+    }
+    if (!imageAttendue(timestamp)) {
+        planifierBoucle();
         return;
     }
 

@@ -61,9 +61,10 @@
 }
 
 #zone-narration-cutscene {
-    /* Même place que la bulle : le regard ne saute pas du haut au bas de l'écran. */
-    grid-area: dialogue;
+    /* La voix off parle en haut de l'écran, les personnages en bas. */
+    grid-area: 1 / 1 / 3 / -1;
     align-self: start;
+    margin-top: clamp(12px, 5vh, 56px);
     justify-self: center;
     display: flex;
     flex-direction: column;

@@ -10,10 +10,17 @@ import { cleSignal } from '../histoire/histoire-carnet.js';
 import { chargerHistoireTextes } from '../io/charger-histoire-textes.js';
 import { libelleCourtMission, libelleMission } from '../config/mission-config.js';
 import { hauteurEmpilement } from '../logique/boss-attaques.js';
+import { SEQUENCE_HISTOIRE } from '../histoire/histoire-donnees-exports.js';
+import { afficherIntertitre } from './intertitre-ui.js';
 import { afficherNotificationNiveau } from './ui-notifications.js';
 import { annoncer } from './annonces.js';
 
 const DUREE_AFFICHAGE_MS = 3600;
+const DUREE_ETAPE_MS = 1800;
+/** Un défi demande une phrase de plus à lire. */
+const DUREE_ETAPE_DEFI_MS = 3000;
+/** Un peu plus que l'attente avant le bilan, pour ne pas revoir la grille entre les deux. */
+const DUREE_VICTOIRE_MS = 2700;
 /** Un message de VERA se lit en jouant : il reste plus longtemps, selon sa longueur. */
 const DUREE_PAR_LETTRE_MS = 65;
 const DUREE_RADIO_MIN_MS = 2400;
@@ -32,6 +39,7 @@ let _textes = null;
 let _branche = false;
 let _derniereMs = 0;
 let _enDanger = false;
+let _rouilleDite = false;
 let _trous = 0;
 /** @type {ReturnType<typeof setTimeout> | null} */
 let _timer = null;
@@ -72,7 +80,17 @@ function _peutParler() {
     return !(modeHistoireEnCours() && store.histoire.boss.actif);
 }
 
+function _annonceEnCours() {
+    return Boolean(document.querySelector?.('#zone-notifs-jeu > .visible:not(#notif-replique)'));
+}
+
 function _afficher([qui, texte], dureeMin = DUREE_AFFICHAGE_MS) {
+    if (_timer) clearTimeout(_timer);
+    // Une annonce tient déjà le haut de l'écran : la phrase attend son tour.
+    if (_annonceEnCours()) {
+        _timer = setTimeout(() => _afficher([qui, texte], dureeMin), ATTENTE_PAUSE_MS);
+        return;
+    }
     const zone = document.getElementById('notif-replique');
     const elQui = document.getElementById('notif-replique-qui');
     const elTexte = document.getElementById('notif-replique-texte');
@@ -81,7 +99,6 @@ function _afficher([qui, texte], dureeMin = DUREE_AFFICHAGE_MS) {
     elQui.textContent = NOMS[qui] ?? 'ROBO';
     elTexte.textContent = texte;
     zone.classList.add('visible');
-    if (_timer) clearTimeout(_timer);
     const duree = Math.max(dureeMin, texte.length * DUREE_PAR_LETTRE_MS);
     _timer = setTimeout(_signalEnCours ? _suiteRadio : _masquer, duree);
 }
@@ -134,22 +151,36 @@ function _capterSignal(mondeId) {
     return true;
 }
 
-function _titreEtape(suivi) {
-    const { etapes } = suivi.config;
-    const etape = etapes[suivi.etape];
-    const numero = t('ÉTAPE {0} SUR {1}', suivi.etape + 1, etapes.length);
-    if (etape.maree) return t('{0} : LA GRILLE MONTE', numero);
-    if (etape.dossier) return t('{0} : PARTIE ABANDONNÉE', numero);
-    return etape.defi ? t('{0} : DÉFI', numero) : numero;
+/** Ce que l'étape a de particulier, puis ce qu'il faut y faire. */
+function _consigneEtape(suivi) {
+    const etape = suivi.config.etapes[suivi.etape];
+    const lignes = t('EFFACEZ {0} LIGNES', suivi.lignesObjectif);
+    if (etape.maree) return `${t('LA GRILLE MONTE')}\n${lignes}`;
+    if (etape.dossier) return `${t('PARTIE ABANDONNÉE À FINIR')}\n${lignes}`;
+    return lignes;
 }
 
 function _annoncerEtape() {
     const suivi = store.histoire.difficulte;
     if (!suivi?.config?.etapes) return;
-    const titre = _titreEtape(suivi);
-    afficherNotificationNiveau(titre);
-    const defi = suivi.mission ? libelleMission(suivi.mission) : '';
-    annoncer(defi ? `${titre}. ${defi}` : titre);
+    const defi = suivi.mission ? `\n${libelleMission(suivi.mission)}` : '';
+    afficherIntertitre({
+        titre: t('ÉTAPE {0} SUR {1}', suivi.etape + 1, suivi.config.etapes.length),
+        texte: _consigneEtape(suivi) + defi,
+        dureeMs: defi ? DUREE_ETAPE_DEFI_MS : DUREE_ETAPE_MS,
+        fige: true,
+    });
+}
+
+function _surObjectifAtteint({ mondeId }) {
+    _masquer();
+    const monde = SEQUENCE_HISTOIRE.find((m) => m.id === mondeId);
+    afficherIntertitre({
+        titre: t('OBJECTIF ATTEINT !'),
+        texte: monde?.nomAffiche ?? '',
+        dureeMs: DUREE_VICTOIRE_MS,
+        victoire: true,
+    });
 }
 
 function _estDerniereEtape(suivi) {
@@ -190,6 +221,7 @@ function _dire(cle, important = false) {
 
 function _surDebutPartie() {
     _derniereMs = 0;
+    _rouilleDite = false;
     _enDanger = false;
     _trous = compterTrous(etat.plateau);
     _masquer();
@@ -211,6 +243,15 @@ function _surLignes({ nbSupprimees }) {
 
 function _surScore({ nbLignes }) {
     if (nbLignes > 0 && etat.combo >= 3) _dire('combo');
+}
+
+/** La première rouille de la partie s'explique ; ensuite les fissures parlent d'elles-mêmes. */
+function _surRouille() {
+    if (_rouilleDite) return;
+    _rouilleDite = true;
+    afficherNotificationNiveau(t('ÇA ROUILLE ! EFFACEZ CES BLOCS EN PREMIER'), {
+        couleur: 'var(--orange)',
+    });
 }
 
 function _surPiecePosee({ type }) {
@@ -293,7 +334,9 @@ export function initialiserRepliquesPartie() {
     });
     ecouter('mission:progres', _surMissionProgres);
     ecouter('mission:accomplie', _surMissionAccomplie);
+    ecouter('rouille:apparue', _surRouille);
     ecouter('monde:etape', _surEtape);
+    ecouter('monde:objectif-atteint', _surObjectifAtteint);
     ecouter('maree:compte', _rafraichirHudMission);
     ecouter('partie:finie', _masquer);
 }

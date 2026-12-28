@@ -66,7 +66,7 @@ export const fileAchievements = creerFileNotifications({
         setTimeout(() => {
             notif.classList.remove('visible');
             setTimeout(terminer, 600);
-        }, 3500);
+        }, 3000);
     },
 });
 

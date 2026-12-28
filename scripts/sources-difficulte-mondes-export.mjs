@@ -66,10 +66,9 @@ export const DIFFICULTE_MONDES = {
             { lignes: 10, defi: { type: 'multi', valeur: 2 } },
         ],
         profilVitesse: [
-            { a: 0, palier: 3 },
-            { a: 0.35, palier: 4 },
-            { a: 0.5, palier: 5 },
-            { a: 0.85, palier: 6 },
+            { a: 0, palier: 2 },
+            { a: 0.35, palier: 3 },
+            { a: 0.6, palier: 4 },
         ],
         etoile2: { type: 'pieces_max', valeur: 122 },
         etoile3: { type: 'combo', valeur: 4 },

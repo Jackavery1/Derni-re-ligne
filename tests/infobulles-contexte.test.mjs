@@ -5,7 +5,6 @@ import {
     proposerInfobulleRelique,
     proposerInfobulleModeJeu,
     proposerInfobulleOracleCoopExclusif,
-    proposerInfobulleAttaqueBoss,
     _reinitialiserInfobullesContexte,
 } from '../js/ui/infobulles-contexte.js';
 import { chargerContenuJeu } from '../js/config/contenu-jeu.js';
@@ -92,12 +91,6 @@ describe('infobulles-contexte', () => {
         proposerInfobulleOracleCoopExclusif();
         proposerInfobulleOracleCoopExclusif();
         expect(localStorage.getItem('derniereLigne_infobulleOracleCoop')).toBe('1');
-    });
-
-    it('affiche infobulle attaque boss', () => {
-        const { titre } = installerOverlayInfobulle();
-        proposerInfobulleAttaqueBoss('faux_fantome');
-        expect(titre.textContent.length).toBeGreaterThan(0);
     });
 
     it('respecte __NEO_SILENT_NOTIFS__', () => {

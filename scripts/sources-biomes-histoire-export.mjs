@@ -44,7 +44,7 @@ export const BIOMES_HISTOIRE = {
         },
         musique: { tempo: 95, gamme: 'phrygien', timbre: 'sawtooth', basse: true },
         mecaniqueSpeciale: 'rouille',
-        secondesAvantRouille: 18,
+        secondesAvantRouille: 28,
     },
 
     eclipse: {

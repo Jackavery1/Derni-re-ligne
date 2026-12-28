@@ -18,10 +18,11 @@ import { emettre } from '../etat/bus-jeu.js';
 import { obtenirActions } from './actions-jeu.js';
 import { modeHistoireEnCours } from '../etat/mode-histoire.js';
 import { sprintEnCours } from './objectif-libre.js';
-import { estMondeZenActif } from './gestionnaire-difficulte.js';
+import { estMondeZenActif, victoireEnCours } from './gestionnaire-difficulte.js';
 
 export function reinitialiserGameFeel() {
     store.areRestant = 0;
+    store.gelRestant = 0;
     store.spawnGraceRestant = 0;
     store.coyoteRestant = 0;
     store.inputBuffer = creerBufferInputVide();
@@ -37,7 +38,7 @@ export function demarrerGraceSpawn() {
 }
 
 export function areActive() {
-    return store.areRestant > 0;
+    return store.areRestant > 0 || store.gelRestant > 0 || victoireEnCours();
 }
 
 export function graceSpawnActive() {
@@ -103,6 +104,9 @@ export function mettreAJourGameFeel(deltaTemps, surCollisionSpawn) {
     if (store.areRestant > 0) {
         store.areRestant = Math.max(0, store.areRestant - deltaTemps);
     }
+    if (store.gelRestant > 0) {
+        store.gelRestant = Math.max(0, store.gelRestant - deltaTemps);
+    }
     if (store.spawnGraceRestant > 0) {
         store.spawnGraceRestant = Math.max(0, store.spawnGraceRestant - deltaTemps);
     }
@@ -118,6 +122,7 @@ export function mettreAJourGameFeel(deltaTemps, surCollisionSpawn) {
  * @param {() => void} [surCollisionSpawn] recuperation zen (monde paradoxe)
  */
 export function verifierCollisionSpawn(surCollisionSpawn) {
+    if (victoireEnCours()) return;
     if (!etat.pieceActuelle || estPositionValide(etat.pieceActuelle)) return;
     if (graceSpawnActive()) return;
     if (modeHistoireEnCours() && estMondeZenActif()) {

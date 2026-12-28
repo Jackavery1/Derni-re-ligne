@@ -1,6 +1,7 @@
 import { dessinerMotifBiome } from './rendu-motifs-biome.js';
 import { obtenirEffetsAccessibiliteReduits } from '../ui/accessibilite.js';
-import { store } from '../etat/store-jeu.js';
+import { etat, store } from '../etat/store-jeu.js';
+import { creerLimiteurImages, INTERVALLE_DECOR_MS } from '../logique/cadence-images.js';
 import { ecouter } from '../etat/bus-jeu.js';
 import { resoudreConfigFondBiome, obtenirConfigFondBiome } from './rendu-fond-biome-donnees.js';
 import {
@@ -16,6 +17,7 @@ let _particules = [];
 let _rafId = null;
 let _actif = false;
 let _busInitialise = false;
+const _imageAttendue = creerLimiteurImages(INTERVALLE_DECOR_MS);
 
 export function demarrerFondBiome(biomeId) {
     const cle = resoudreConfigFondBiome(biomeId);
@@ -105,6 +107,8 @@ function _genererCouche(config) {
 function _boucle(ts) {
     if (!_actif) return;
     _rafId = requestAnimationFrame(_boucle);
+    // En pause le décor se fige : le téléphone se repose.
+    if ((etat.estEnPause && _couche) || !_imageAttendue(ts)) return;
 
     _ajusterDimensions();
     const w = _canvas.width;

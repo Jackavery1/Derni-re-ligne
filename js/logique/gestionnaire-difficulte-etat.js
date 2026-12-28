@@ -120,6 +120,13 @@ export function suiviDifficulteActif() {
     return modeHistoireEnCours() && (store.histoire.difficulte?.actif ?? false);
 }
 
+/** Le monde est gagné, son bilan arrive : plus rien ne tombe et plus rien ne peut faire perdre. */
+export function victoireEnCours() {
+    if (!modeHistoireEnCours()) return false;
+    const { actif, vaincu } = store.histoire.boss;
+    return victoireObjectifDeclenchee() || Boolean(actif && vaincu);
+}
+
 export function victoireObjectifDeclenchee() {
     return store.histoire.difficulte?.victoireDeclenchee ?? false;
 }

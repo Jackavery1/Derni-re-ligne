@@ -243,16 +243,13 @@ describe('audit 2 — gameplay UX', () => {
             expect(source).not.toContain('infobulles-contexte');
         });
 
-        it('ne consomme pas une infobulle attaque boss si overlay absent', async () => {
-            vi.spyOn(document, 'getElementById').mockImplementation((id) => {
-                if (id === 'overlay-infobulle-contexte') return null;
-                return null;
-            });
-            const { proposerInfobulleAttaqueBoss } =
+        it('la première rencontre avec une attaque ne compte qu’une fois', async () => {
+            const { premiereRencontreAttaque, _reinitialiserInfobullesContexte } =
                 await import('../js/ui/infobulles-contexte.js');
-            proposerInfobulleAttaqueBoss('faux_fantome');
-            const raw = localStorage.getItem('derniereLigne_infobullesBoss') ?? '{}';
-            expect(JSON.parse(raw).faux_fantome).toBeUndefined();
+            _reinitialiserInfobullesContexte();
+            expect(premiereRencontreAttaque('faux_fantome')).toBe(true);
+            expect(premiereRencontreAttaque('faux_fantome')).toBe(false);
+            expect(premiereRencontreAttaque('colonne_gelee')).toBe(true);
         });
 
         it('persiste les records sprint par biome', async () => {

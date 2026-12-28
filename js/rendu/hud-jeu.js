@@ -78,7 +78,8 @@ function _annoncerStats(score, suiviHistoire) {
 }
 
 function _texteLignesEtape(suivi) {
-    const lignes = t('{0} / {1} LIGNES', suivi.lignesEffacees, suivi.lignesObjectif);
+    const reste = Math.max(0, suivi.lignesObjectif - suivi.lignesEffacees);
+    const lignes = reste === 1 ? t('ENCORE 1 LIGNE') : t('ENCORE {0} LIGNES', reste);
     const nb = suivi.config?.etapes?.length;
     return nb ? `${t('ÉTAPE {0}/{1}', suivi.etape + 1, nb)}\n${lignes}` : lignes;
 }

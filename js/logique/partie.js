@@ -17,7 +17,11 @@ import { obtenirIdBiomeFond } from '../etat/biome-fond.js';
 import { emettre } from '../etat/bus-jeu.js';
 import { AudioMoteur } from '../audio/audio.js';
 import { annulerTimersVivant } from './vivant.js';
-import { arreterSuiviMonde, demarrerSuiviMonde } from './gestionnaire-difficulte.js';
+import {
+    arreterSuiviMonde,
+    demarrerSuiviMonde,
+    victoireEnCours,
+} from './gestionnaire-difficulte.js';
 import { initialiserEtapes, oublierEtapeAtteinte } from './etapes-monde.js';
 import { demarrerMission } from './mission-monde.js';
 import { initialiserEtatPartie } from './partie-etat.js';
@@ -85,7 +89,7 @@ async function _demarrerJeuApresPrep() {
 }
 
 export function basculerPause() {
-    if (!etat.estEnCours) return;
+    if (!etat.estEnCours || victoireEnCours()) return;
 
     etat.estEnPause = !etat.estEnPause;
 

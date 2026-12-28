@@ -6,7 +6,7 @@ import {
     encombrementControles,
 } from '../logique/controles-tactiles.js';
 import { lireInsetsSafeArea } from '../logique/safe-area.js';
-import { estViewportPortrait, obtenirDimensionsViewport } from '../logique/viewport-dimensions.js';
+import { obtenirDimensionsViewport } from '../logique/viewport-dimensions.js';
 
 export { obtenirDimensionsViewport, estViewportPortrait } from '../logique/viewport-dimensions.js';
 
@@ -41,15 +41,25 @@ const LAYOUT_TELEPHONE_DEBOUT = {
     panneauLargeur: 90,
     gap: 5,
     margeScale: 8,
-    /** Au-dessus du plateau les messages, en dessous les répliques des gardiens. */
+    /** Au-dessus du plateau les annonces, en dessous les répliques des gardiens. */
     reserveVerticale: 100,
 };
+
+/** Bande gardée libre en haut de l'écran pour les annonces, au-dessus du plateau. */
+const BANDE_ANNONCES = 58;
+/** Téléphone couché : la hauteur manque, les annonces vont en haut, à côté du plateau. */
+const HAUTEUR_TELEPHONE_COUCHE = 480;
+
+/** @param {number} largeur @param {number} hauteur */
+export function hauteurBandeAnnonces(largeur, hauteur) {
+    return largeur > hauteur && hauteur <= HAUTEUR_TELEPHONE_COUCHE ? 0 : BANDE_ANNONCES;
+}
 
 /** @param {number} largeur @param {number} hauteur */
 export function mesuresInterface(largeur, hauteur) {
     const T = LAYOUT_TELEPHONE_DEBOUT;
     if (hauteur > largeur && largeur <= T.largeurMax) return T;
-    return { ...LAYOUT, reserveVerticale: 0 };
+    return { ...LAYOUT, reserveVerticale: hauteurBandeAnnonces(largeur, hauteur) };
 }
 
 function estPaysageCompact() {
@@ -97,9 +107,7 @@ export function obtenirHauteurInterface() {
     return Math.max(hGauche, hDroite, LAYOUT.plateauHauteur) + LAYOUT.paddingVertical;
 }
 
-/** Largeur minimale d'un rail lisible à côté du plateau (plus tolérante sur téléphone couché). */
-const RAIL_MIN = 128;
-const RAIL_MIN_PAYSAGE_COMPACT = 96;
+const LARGEUR_MAX_ANNONCES = 620;
 
 const VARS_NOTIF = [
     '--notif-rail-left',
@@ -108,67 +116,46 @@ const VARS_NOTIF = [
     '--notif-rail-height',
 ];
 
+/** Place la zone des annonces : en haut et au centre, jamais sur le plateau. */
 export function adapterNotifsJeu() {
     const zone = document.getElementById('zone-notifs-jeu');
     const root = document.documentElement;
-    const body = document.body;
     if (!zone) return;
-    if (!body?.classList.contains('partie-active')) {
-        zone.removeAttribute('data-layout');
-        body?.removeAttribute('data-notif-layout');
+    const { largeur, hauteur } = obtenirDimensionsViewport();
+    const bande = hauteurBandeAnnonces(largeur, hauteur);
+    root.style.setProperty('--bande-annonces', `${bande}px`);
+    if (!document.body?.classList.contains('partie-active')) {
         VARS_NOTIF.forEach((p) => root.style.removeProperty(p));
         return;
     }
     const coop = document.body.classList.contains('coop-active');
     const archi = document.body.classList.contains('archi-active');
-    const canvas = document.getElementById(
-        coop ? 'zone-jeu-coop' : archi ? 'zone-jeu-archi' : 'zone-jeu'
-    );
-    const bloc = document.getElementById(
-        coop ? 'interface-echelle-coop' : archi ? 'interface-echelle-archi' : 'interface-echelle'
-    );
+    const suffixe = coop ? '-coop' : archi ? '-archi' : '';
+    const canvas = document.getElementById(`zone-jeu${suffixe}`);
+    const bloc = document.getElementById(`interface-echelle${suffixe}`);
     if (!canvas || !bloc) return;
     const ins = lireInsetsSafeArea();
-    const cr = canvas.getBoundingClientRect();
-    const br = bloc.getBoundingClientRect();
-    const portrait = estViewportPortrait();
-    let left;
-    let top;
-    let width;
+    let left = 8;
+    let top = ins.top + 4;
+    let width = largeur - 16;
     let height;
-    let layout;
-    if (portrait) {
-        top = ins.top + 4;
-        left = cr.left;
-        width = cr.width;
-        height = Math.max(48, cr.top - top - 6);
-        layout = 'above';
+    if (bande) {
+        width = Math.min(width, LARGEUR_MAX_ANNONCES);
+        left = (largeur - width) / 2;
+        // En coop au doigt, le bandeau des scores occupe le bord de l'écran.
+        if (coop && dispositionControles() !== 'aucun') top += HAUTEUR_BANDEAU_COOP;
+        height = Math.max(bande - 8, canvas.getBoundingClientRect().top - top - 6);
     } else {
-        // Les boutons tactiles occupent les deux bords en paysage : le rail les évite.
+        // Les boutons tactiles occupent les deux bords : le rail les évite.
+        const br = bloc.getBoundingClientRect();
         const bord = encombrementControles().largeurCote;
-        const sl = br.left - ins.left - bord;
-        const sr = window.innerWidth - br.right - ins.right - bord;
-        const railMin = estPaysageCompact() ? RAIL_MIN_PAYSAGE_COMPACT : RAIL_MIN;
+        const aGauche = br.left - ins.left - bord;
+        const aDroite = largeur - br.right - ins.right - bord;
+        width = Math.max(aGauche, aDroite) - 10;
+        left = aGauche >= aDroite ? ins.left + bord + 4 : br.right + 6;
         top = Math.max(br.top, ins.top + 8);
         height = br.bottom - top;
-        if (sl >= railMin && sl >= sr) {
-            left = ins.left + bord + 4;
-            width = sl - 10;
-            layout = 'beside-left';
-        } else if (sr >= railMin) {
-            left = br.right + 6;
-            width = sr - 10;
-            layout = 'beside-right';
-        } else {
-            top = ins.top + 4;
-            left = br.left;
-            width = br.width;
-            height = Math.max(48, br.top - top - 6);
-            layout = 'above';
-        }
     }
-    zone.dataset.layout = layout;
-    body.dataset.notifLayout = layout;
     root.style.setProperty('--notif-rail-left', `${left}px`);
     root.style.setProperty('--notif-rail-top', `${top}px`);
     root.style.setProperty('--notif-rail-width', `${width}px`);
@@ -239,7 +226,7 @@ export function adapterInterfaceArchi() {
         hauteurTotale,
         {
             margeScale: LAYOUT_ARCHI.margeScale,
-            hauteurControles: hauteurBas,
+            hauteurControles: hauteurBas + hauteurBandeAnnonces(largeur, hauteur),
             scaleMax: 2.2,
         }
     );
@@ -277,7 +264,8 @@ export function adapterInterfaceCoop() {
 
     const scale = calculerEchelleInterface(largeur - cotes, hauteur, largeurTotale, hauteurTotale, {
         margeScale: LAYOUT.margeScale,
-        hauteurControles: auDoigt ? HAUTEUR_BANDEAU_COOP : 0,
+        hauteurControles:
+            (auDoigt ? HAUTEUR_BANDEAU_COOP : 0) + hauteurBandeAnnonces(largeur, hauteur),
         scaleMin: auDoigt ? 0.3 : undefined,
         scaleMax: 2.2,
     });

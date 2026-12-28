@@ -140,6 +140,10 @@
                 <div id="section-musique" class="section-musique" aria-hidden="true">
                     <span id="section-musique-libelle" class="section-musique-libelle"></span>
                 </div>
+                <div id="intertitre-jeu" class="intertitre-jeu">
+                    <strong id="intertitre-titre"></strong>
+                    <span id="intertitre-texte"></span>
+                </div>
             </div>
 
             <!-- Panneau droit : prochaine piece + mascotte -->
@@ -240,6 +244,7 @@
         <h2 class="objectif-monde-nom" id="objectif-monde-nom">L'ÉVEIL</h2>
         <p class="objectif-principal-label">OBJECTIF</p>
         <p class="objectif-principal-texte" id="objectif-principal-texte">EFFACEZ 8 LIGNES</p>
+        <p class="objectif-regle element-masque" id="objectif-regle"></p>
         <p class="objectif-reprise element-masque" id="objectif-reprise"></p>
         <div class="objectif-etoiles-liste">
             <div class="objectif-etoile-slot" id="objectif-etoile-principale">
@@ -256,7 +261,7 @@
             </div>
         </div>
         <div class="objectif-mission element-masque" id="objectif-mission">
-            <p class="objectif-mission-titre">ÉTAPE 2 : UNE PARTIE ABANDONNÉE À FINIR</p>
+            <p class="objectif-mission-titre" id="objectif-mission-titre"></p>
             <p class="objectif-mission-texte" id="objectif-mission-texte"></p>
             <p class="objectif-mission-gain" id="objectif-mission-gain"></p>
         </div>
@@ -273,7 +278,7 @@
 
 <div
     id="overlay-recap-monde"
-    class="objectif-overlay objectif-overlay-fermable element-masque"
+    class="objectif-overlay objectif-overlay-bilan element-masque"
     role="dialog"
     aria-modal="true"
     aria-labelledby="recap-monde-nom"
@@ -281,13 +286,23 @@
     <div class="objectif-panneau objectif-recap">
         <p class="objectif-recap-titre">MONDE COMPLÉTÉ</p>
         <h2 class="objectif-monde-nom" id="recap-monde-nom">MONDE</h2>
-        <div class="objectif-recap-etoiles">
-            <span id="recap-etoile-0" class="objectif-recap-etoile" aria-hidden="true">★</span>
-            <span id="recap-etoile-1" class="objectif-recap-etoile" aria-hidden="true">★</span>
-            <span id="recap-etoile-2" class="objectif-recap-etoile" aria-hidden="true">★</span>
+        <p class="objectif-recap-chiffres" id="recap-chiffres"></p>
+        <div class="objectif-etoiles-liste">
+            <div class="objectif-etoile-slot" id="recap-etoile-0">
+                <span class="objectif-etoile-icone" aria-hidden="true">★</span>
+                <span class="objectif-etoile-libelle"></span>
+            </div>
+            <div class="objectif-etoile-slot" id="recap-etoile-1">
+                <span class="objectif-etoile-icone" aria-hidden="true">★</span>
+                <span class="objectif-etoile-libelle"></span>
+            </div>
+            <div class="objectif-etoile-slot" id="recap-etoile-2">
+                <span class="objectif-etoile-icone" aria-hidden="true">★</span>
+                <span class="objectif-etoile-libelle"></span>
+            </div>
         </div>
-        <p class="objectif-recap-revelation element-masque" id="recap-etoile-3-libelle"></p>
         <p class="objectif-recap-journal element-masque" id="recap-journal"></p>
+        <div id="recap-melodie"></div>
         <button
             type="button"
             class="bouton objectif-btn-commencer"

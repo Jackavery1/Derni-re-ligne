@@ -1,5 +1,5 @@
-import { t } from '../i18n/langue.js';
-import { store } from '../etat/store-jeu.js';
+import { LOCALE, t } from '../i18n/langue.js';
+import { etat, store } from '../etat/store-jeu.js';
 import { DIFFICULTE_MONDES } from '../io/difficulte-mondes-chargement.js';
 import { adapterConfigMonde } from '../logique/mode-difficulte.js';
 import { logger } from '../io/logger.js';
@@ -159,7 +159,6 @@ export function fermerOverlayRecapMonde() {
     _el('overlay-recap-monde')?.classList.remove('objectif-overlay-visible');
     _masquer('overlay-recap-monde');
     _definirAriaOverlay('overlay-recap-monde', false);
-    _masquer('recap-etoile-3-libelle');
     _callbackRecap = null;
 }
 
@@ -173,30 +172,42 @@ function _annoncerJournalTrouve() {
     }
 }
 
+/** Chaque étoile dit ce qu'elle demandait, gagnée ou non. */
+function _remplirEtoiles(etoiles, config) {
+    const libelles = [
+        t('Objectif principal'),
+        libelleEtoile(config?.etoile2),
+        libelleEtoile(config?.etoile3),
+    ];
+    libelles.forEach((libelle, i) => {
+        const el = _el(`recap-etoile-${i}`);
+        if (!el) return;
+        el.classList.toggle('element-masque', !libelle);
+        el.classList.remove('objectif-etoile-obtenue');
+        const elLibelle = el.querySelector('.objectif-etoile-libelle');
+        if (elLibelle) elLibelle.textContent = libelle;
+        if (!etoiles[i]) return;
+        setTimeout(() => el.classList.add('objectif-etoile-obtenue'), 300 + 350 * i);
+    });
+}
+
 /** @param {[boolean, boolean, boolean]} etoiles @param {MondeHistoire} monde */
 function _afficherRecap(etoiles, monde) {
-    const config = adapterConfigMonde(DIFFICULTE_MONDES[monde.id]);
     _texte('recap-monde-nom', monde.nomAffiche ?? monde.id);
+    _texte(
+        'recap-chiffres',
+        t(
+            '{0} lignes · {1} points · {2}',
+            etat.lignes,
+            etat.score.toLocaleString(LOCALE),
+            _el('temps-final')?.textContent ?? ''
+        )
+    );
     _annoncerJournalTrouve();
-
-    const slots = ['recap-etoile-0', 'recap-etoile-1', 'recap-etoile-2'];
-    slots.forEach((id, i) => {
-        const el = _el(id);
-        if (!el) return;
-        el.classList.remove('recap-etoile-remplie', 'recap-etoile-revelation');
-        void el.offsetWidth;
-        setTimeout(() => {
-            if (etoiles[i]) {
-                el.classList.add('recap-etoile-remplie');
-                if (i === 2 && config?.etoile3) {
-                    el.classList.add('recap-etoile-revelation');
-                    const lbl = _el('recap-etoile-3-libelle');
-                    if (lbl) lbl.textContent = libelleEtoile(config.etoile3);
-                    _afficher('recap-etoile-3-libelle');
-                }
-            }
-        }, 300 * i);
-    });
+    _remplirEtoiles(etoiles, adapterConfigMonde(DIFFICULTE_MONDES[monde.id]));
+    void import('../audio/melodie.js').then(({ afficherMelodieDans }) =>
+        afficherMelodieDans('recap-melodie')
+    );
 
     ancrerOverlaysObjectifsAuBody();
     _desactiverFocusTrapRecap?.();
@@ -246,22 +257,15 @@ export function afficherRecapAvantNarratif(monde, etoiles, onFin, avantAffichage
 /** @param {(() => void)=} onFerme */
 export function fermerRecapAvecCallback(onFerme) {
     const cb = _callbackRecap ?? onFerme;
+    void import('../audio/melodie.js').then((m) => m.arreterLectureMelodie());
     fermerOverlayRecapMonde();
     cb?.();
 }
 
+/** Seul CONTINUER ferme le bilan : un doigt encore en train de jouer ne le fait plus sauter. */
 export function attacherEcouteursRecapOverlay() {
-    const recap = _el('overlay-recap-monde');
     const btnRecap = _el('btn-recap-continuer');
-    if (recap && !recap.dataset.neoRecapListener) {
-        recap.dataset.neoRecapListener = '1';
-        recap.addEventListener('click', () => fermerRecapAvecCallback());
-    }
-    if (btnRecap && !btnRecap.dataset.neoRecapListener) {
-        btnRecap.dataset.neoRecapListener = '1';
-        btnRecap.addEventListener('click', (e) => {
-            e.stopPropagation();
-            fermerRecapAvecCallback();
-        });
-    }
+    if (!btnRecap || btnRecap.dataset.neoRecapListener) return;
+    btnRecap.dataset.neoRecapListener = '1';
+    btnRecap.addEventListener('click', () => fermerRecapAvecCallback());
 }

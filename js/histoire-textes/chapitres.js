@@ -8,7 +8,11 @@ export const EPILOGUES = {
             },
             { personnage: 'vera', texte: 'Tu as sauvé tout le monde, tu sais.', humeur: 'douce' },
             { personnage: 'robo', texte: 'Presque tout le monde.', humeur: 'triste' },
-
+            {
+                personnage: 'vera',
+                texte: "Il y aura d'autres parties abandonnées. Un jour, une autre voix se mettra à parler, au fond.",
+                humeur: 'douce',
+            },
             {
                 personnage: 'robo',
                 texte: 'Alors je laisserai une lumière allumée. Au cas où.',
@@ -35,10 +39,14 @@ export const EPILOGUES = {
                 texte: "Un qui avait quitté sa partie parce que le repas était prêt. Il n'était même pas triste. Personne ne l'écoutait, c'est tout.",
                 humeur: 'apaisee',
             },
-            { personnage: 'robo', texte: 'Nino ! Les coquillettes !', humeur: 'excite' },
             {
-                personnage: 'systeme',
-                texte: 'FICHE CONFIRMÉE. MOTIF : HEUREUX.',
+                personnage: 'vera',
+                texte: "Je n'avais pas prévu ça. Je n'avais rien prévu de tout ça, en fait. Je faisais semblant.",
+                humeur: 'douce',
+            },
+            {
+                personnage: 'robo',
+                texte: "Je sais. C'est écrit dans les archives.",
                 humeur: 'content',
             },
         ],
@@ -93,16 +101,21 @@ export const TRANSITIONS_CHAPITRE = {
     vers_chapitre_1: [
         {
             personnage: 'robo',
+            texte: "« Quand tu la verras, tu n'as qu'à... » De qui elle parlait ? Et je n'ai qu'à quoi ?",
+            humeur: 'neutre',
+        },
+        {
+            personnage: 'robo',
             texte: "Bon. Je retrouve VERA, et elle finira sa phrase elle-même. C'est un plan. C'est mon premier plan !",
             humeur: 'content',
         },
+        { personnage: 'systeme', texte: 'CHAPITRE I : LE FEU DES ORIGINES', humeur: 'neutre' },
         {
             personnage: 'systeme',
-            texte: "J'AI IMPRIMÉ LE PLAN. IL FAIT UNE LIGNE.",
-            humeur: 'neutre',
+            texte: 'TEMPÉRATURE EXTÉRIEURE : 900 °C. PRUDENCE RECOMMANDÉE.',
+            humeur: 'alerte',
         },
-
-        { personnage: 'systeme', texte: 'CHAPITRE I : LE FEU DES ORIGINES', humeur: 'neutre' },
+        { personnage: 'robo', texte: 'Il commence fort, mon premier plan.', humeur: 'alerte' },
     ],
 
     vers_chapitre_2: [
@@ -116,7 +129,8 @@ export const TRANSITIONS_CHAPITRE = {
             texte: "« Bravo, petit. S'il s'est calmé, c'est que tu l'as écouté. Moi, j'avais apporté un extincteur. Continue vers le bas. V. »",
             humeur: 'neutre',
         },
-
+        { personnage: 'robo', texte: 'Elle avait apporté un extincteur !', humeur: 'excite' },
+        { personnage: 'robo', texte: 'Elle est descendue. Donc je descends.', humeur: 'neutre' },
         { personnage: 'narrateur', texte: 'CHAPITRE II : LE SILENCE DES PROFONDEURS' },
     ],
 
@@ -131,11 +145,16 @@ export const TRANSITIONS_CHAPITRE = {
             texte: "Elle m'a confié un message pour VERA. Un vrai message ! Je me le répète pour ne pas l'oublier.",
             humeur: 'content',
         },
-
+        { personnage: 'robo', texte: 'Ça me fait deux raisons de la retrouver.', humeur: 'neutre' },
         { personnage: 'narrateur', texte: 'CHAPITRE III : LA MÉMOIRE PERDUE' },
     ],
 
     vers_chapitre_4: [
+        {
+            personnage: 'robo',
+            texte: "J'ai lu les archives. Toutes. Même les notes de bas de page.",
+            humeur: 'neutre',
+        },
         {
             personnage: 'robo',
             texte: "Pendant des années, VERA a parlé à La Distorsion à travers un trou. Elle n'osait pas entrer. Elle avait trop peur.",
@@ -156,7 +175,6 @@ export const TRANSITIONS_CHAPITRE = {
             texte: "Mais j'y vais quand même. Il paraît que c'est de famille.",
             humeur: 'content',
         },
-
         { personnage: 'systeme', texte: 'CHAPITRE IV : LA FRACTURE DE LA TRAME', humeur: 'alerte' },
     ],
 
@@ -176,7 +194,6 @@ export const TRANSITIONS_CHAPITRE = {
             texte: "À quoi ? VERA ? Il va vraiment falloir qu'elle apprenne à finir ses phrases.",
             humeur: 'alerte',
         },
-
         { personnage: 'narrateur', texte: 'FINALE : LA RÉSOLUTION' },
     ],
 };

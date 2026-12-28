@@ -13,15 +13,16 @@ describe('histoire-intro', () => {
         await chargerHistoireTextes();
     });
 
-    it('expose une séquence courte avec narrateur et vera', () => {
+    it('expose une séquence courte avec narrateur, systeme et vera', () => {
         const seq = obtenirSequenceIntro();
         expect(seq).toEqual(INTRO_HISTOIRE);
         expect(seq.scene).toBe('observatoire');
         const lignes = seq.lignes ?? seq;
         expect(lignes).toHaveLength(INTRO_HISTOIRE.lignes.length);
-        expect(lignes.length).toBeLessThanOrEqual(8);
-        expect(lignes[0].texte).toMatch(/Des blocs tombent/);
+        expect(lignes.length).toBeLessThanOrEqual(15);
+        expect(lignes[0].texte).toMatch(/juste un jeu/);
         expect(lignes[0].personnage).toBe('narrateur');
+        expect(lignes.some((l) => l.personnage === 'systeme')).toBe(true);
         expect(lignes.some((l) => l.personnage === 'vera')).toBe(true);
         expect(lignes.some((l) => l.texte.includes('Jour 2 554'))).toBe(true);
     });

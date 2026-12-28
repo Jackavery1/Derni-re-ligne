@@ -2,7 +2,6 @@ import { t } from '../i18n/langue.js';
 import { BIOMES } from '../config/biomes.js';
 import { RELIQUES } from '../config/contenu-jeu.js';
 import { INFOBULLES_MODES_JEU } from '../config/contenu-jeu.js';
-import { obtenirInfobulleAttaqueBoss } from '../histoire/histoire-map-briefings-boss.js';
 import { lireStockage, ecrireStockage } from '../io/progression.js';
 import { activerFocusTrap, estFocusable } from './focus-trap.js';
 
@@ -48,6 +47,7 @@ export function fermerInfobulleContexte() {
     const overlay = document.getElementById('overlay-infobulle-contexte');
     if (!overlay) return;
     overlay.classList.add('element-masque');
+    overlay.classList.remove('visible');
     overlay.setAttribute('aria-hidden', 'true');
     clearTimeout(_timerInfobulle ?? undefined);
     _timerInfobulle = null;
@@ -73,6 +73,7 @@ function afficherInfobulle(contenu) {
     if (texte) texte.textContent = contenu.texte;
 
     overlay.classList.remove('element-masque');
+    overlay.classList.add('visible');
     overlay.setAttribute('aria-hidden', 'false');
     if (btn) btn.onclick = fermerInfobulleContexte;
 
@@ -83,7 +84,7 @@ function afficherInfobulle(contenu) {
     overlay.addEventListener('keydown', surEchap);
     _retirerEchapInfobulle = () => overlay.removeEventListener('keydown', surEchap);
 
-    // En partie, l'infobulle reste dans le rail des notifications et ne capture pas le clavier.
+    // En partie, l'infobulle n'a pas de bouton et ne capture pas le clavier.
     const enPartie = document.body?.classList?.contains?.('partie-active') === true;
     if (!enPartie && estFocusable(btn)) {
         _retirerFocusTrapInfobulle = activerFocusTrap(overlay, {
@@ -183,22 +184,18 @@ export function proposerInfobulleOracleCoopExclusif() {
     ecrireStockage(CLE_ORACLE_COOP, '1');
 }
 
-/** @param {string} typeAttaque */
-export function proposerInfobulleAttaqueBoss(typeAttaque) {
-    if (typeof window !== 'undefined' && window.__NEO_SILENT_NOTIFS__) return;
-    const contenu = obtenirInfobulleAttaqueBoss(typeAttaque);
-    if (!contenu) return;
-
+/** Vrai la première fois que le joueur rencontre ce type d'attaque. @param {string} typeAttaque */
+export function premiereRencontreAttaque(typeAttaque) {
     let vu = {};
     try {
         vu = JSON.parse(lireStockage(CLE_ATTAQUES_BOSS, '{}')) || {};
     } catch {
         vu = {};
     }
-    if (vu[typeAttaque]) return;
-    if (!afficherInfobulle(contenu)) return;
+    if (vu[typeAttaque]) return false;
     vu[typeAttaque] = true;
     ecrireStockage(CLE_ATTAQUES_BOSS, JSON.stringify(vu));
+    return true;
 }
 
 export function _reinitialiserInfobullesContexte() {

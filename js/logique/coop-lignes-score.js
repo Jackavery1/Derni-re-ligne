@@ -17,21 +17,11 @@ export function afficherNotifSynchro(nbLignes) {
         4: t('✦ QUADRUPLÉ COOP ✦'),
     };
     const msg = messages[nbLignes] || t('×{0} SYNCHRO !', nbLignes);
-    const notif = document.getElementById('notif-niveau');
-    if (!notif) return;
-    notif.textContent = msg;
-    notif.classList.remove('notif-synchro', 'notif-niveau-vert');
-    notif.classList.add('notif-synchro');
-    notif.classList.remove('visible');
-    void notif.offsetWidth;
-    notif.classList.add('visible');
+    afficherNotificationNiveau(msg);
 }
 
 export function afficherNotifNiveauCoop() {
-    afficherNotificationNiveau(t('✦ NIVEAU {0} ✦', coop.niveau), {
-        classesRetirer: ['notif-synchro'],
-        classesAjouter: ['notif-niveau-vert'],
-    });
+    afficherNotificationNiveau(t('✦ NIVEAU {0} ✦', coop.niveau));
 }
 
 export function coop_calculerScore(nbLignes, tSpin = null) {
@@ -70,21 +60,14 @@ export function coop_calculerScore(nbLignes, tSpin = null) {
 export function afficherNotifTSpinCoop(tSpin) {
     if (typeof document === 'undefined' || !tSpin) return;
     const label = tSpin === 'full' ? t('T-SPIN !') : t('T-SPIN MINI !');
-    afficherNotificationNiveau(label, {
-        classesRetirer: ['notif-synchro', 'notif-niveau-vert'],
-    });
+    afficherNotificationNiveau(label);
 }
 
 function afficherNotifLigneEnAttenteCoop(cote) {
     if (typeof document === 'undefined') return;
-    const notif = document.getElementById('notif-niveau');
-    if (!notif) return;
-    notif.textContent = cote === 'j1' ? t('J1 PRÊT — ATTENTE J2') : t('J2 PRÊT — ATTENTE J1');
-    notif.classList.remove('notif-niveau-vert');
-    notif.classList.add('notif-synchro');
-    notif.classList.remove('visible');
-    void notif.offsetWidth;
-    notif.classList.add('visible');
+    afficherNotificationNiveau(
+        cote === 'j1' ? t('J1 PRÊT — ATTENTE J2') : t('J2 PRÊT — ATTENTE J1')
+    );
 }
 
 export function coop_verifierLignes() {

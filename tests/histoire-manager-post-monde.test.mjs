@@ -75,7 +75,7 @@ describe('histoire-manager-post-monde', () => {
         );
     });
 
-    it('joue la halte du prologue avant transition chapitre I', async () => {
+    it('joue la scène du prologue avant transition chapitre I', async () => {
         const { chargerHistoireTextes } = await import('../js/io/charger-histoire-textes.js');
         await chargerHistoireTextes();
         const narratifReel = await vi.importActual('../js/histoire/histoire-narratif.js');
@@ -113,7 +113,7 @@ describe('histoire-manager-post-monde', () => {
 
         const idxPostMonde = afficherCutsceneHistoire.mock.calls.findIndex(([entree]) => {
             const lignes = Array.isArray(entree) ? entree : (entree?.lignes ?? []);
-            return lignes.some((l) => String(l.texte ?? l).includes('ERREUR FRÉQUENTE'));
+            return lignes.some((l) => String(l.texte ?? l).includes('La grille tient'));
         });
         const idxTransition = afficherTransitionChapitre.mock.invocationCallOrder[0];
         const idxPostMondeCall = afficherCutsceneHistoire.mock.invocationCallOrder[idxPostMonde];

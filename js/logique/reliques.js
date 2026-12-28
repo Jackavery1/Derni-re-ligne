@@ -4,6 +4,7 @@ import { majStatsRelique } from '../achievements.js';
 import { AudioMoteur } from '../audio/audio.js';
 import { reagirRoboRelique } from '../ui/mascotte-robo.js';
 import { proposerInfobulleRelique } from '../ui/infobulles-contexte.js';
+import { afficherNotificationNiveau } from '../ui/ui-notifications.js';
 
 const MAX_CELLULES_VIRUS = 6;
 
@@ -14,15 +15,7 @@ export function configurerReliques(dependances) {
 }
 
 function afficherAnnonceRelique(relique) {
-    const notif = document.getElementById('notif-niveau');
-    if (!notif) return;
-    notif.textContent = `${relique.icone} ${relique.nom} !`;
-    notif.style.color = relique.couleur;
-    notif.style.borderColor = relique.couleur;
-    notif.style.boxShadow = `0 0 30px ${relique.couleur}`;
-    notif.classList.remove('visible');
-    void notif.offsetWidth;
-    notif.classList.add('visible');
+    afficherNotificationNiveau(`${relique.icone} ${relique.nom} !`, { couleur: relique.couleur });
 }
 
 function appliquerDoublon(piece, relique, forme, plateau) {
