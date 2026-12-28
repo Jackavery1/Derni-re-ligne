@@ -19,7 +19,7 @@ export const OUTRO_FINS = {
             { personnage: 'systeme', texte: 'FIN : LE CYCLE', humeur: 'neutre' },
             {
                 personnage: 'systeme',
-                texte: 'DEUX AUTRES FINS RESTENT À DÉCOUVRIR.',
+                texte: "IL EXISTE D'AUTRES FINS. JE N'AI RIEN DIT.",
                 humeur: 'neutre',
             },
         ],

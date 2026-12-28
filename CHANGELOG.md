@@ -6,6 +6,7 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 
 | Version    | Date       | En bref                                                                                                  |
 | ---------- | ---------- | -------------------------------------------------------------------------------------------------------- |
+| **2.20.0** | 2026-12-28 | Inferno, Arctique, Cyber et Cosmos moins durs, Arctique bien moins gourmand, noms des gardiens lisibles  |
 | **2.19.0** | 2026-12-28 | Dialogues d'origine, annonces en haut, attaques annoncées, fin de niveau claire, téléphone moins chaud   |
 | **2.18.0** | 2026-12-24 | Glace, Miroir, Cyber et Trame moins punitifs, manette utilisable de bout en bout, code simplifié         |
 | **2.17.0** | 2026-12-24 | Beaucoup moins de dialogues, trois étapes par monde, reprise à l'étape atteinte, grille qui monte        |
@@ -64,6 +65,16 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 | **2.0.0**  | 2026-06-04 | Jeu complet : 7-bag, SRS, hold, FX, Web Audio                                                            |
 
 ---
+
+## [2.20.0] — 2026-12-28
+
+Corrections tirées de l'audit de la 2.19.0.
+
+- Inferno, Arctique, Cyber et Cosmos : la grille monte moins souvent à la dernière étape et la vitesse est un peu plus basse. Le virus du Cyber efface deux blocs au lieu de trois.
+- Chauffe : le décor du plateau est redessiné 12 fois par seconde au lieu de 60. Dans l'Arctique, la charge mesurée sur ordinateur passe de 94 % à 57 %.
+- Les noms des gardiens sont éclaircis : celui de l'Avant-Garde ne se lisait pas.
+- La première fin n'annonce plus « deux autres fins » à qui les a déjà vues, et le dossier n° 1 ne contredit plus VERA.
+- Options : le texte sur la confidentialité est recentré.
 
 ## [2.19.0] — 2026-12-28
 

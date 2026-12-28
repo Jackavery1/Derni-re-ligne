@@ -20,7 +20,9 @@ export function afficherSectionBoss(visible) {
         const elNom = document.getElementById('boss-nom-affiche');
         if (elNom) {
             elNom.textContent = store.histoire.boss.actif.nom ?? 'BOSS';
-            elNom.style.color = store.histoire.boss.actif.couleur ?? 'var(--rose)';
+            // Éclaircie : le violet de l'Avant-Garde ne se lisait pas sur le fond sombre.
+            const couleur = store.histoire.boss.actif.couleur ?? 'var(--rose)';
+            elNom.style.color = `color-mix(in srgb, ${couleur} 50%, white)`;
         }
     }
 }
