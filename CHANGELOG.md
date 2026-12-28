@@ -6,6 +6,7 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 
 | Version    | Date       | En bref                                                                                                  |
 | ---------- | ---------- | -------------------------------------------------------------------------------------------------------- |
+| **2.21.0** | 2026-12-28 | Miroir, Trame et combat final adoucis, petits téléphones mieux servis, moins de calculs à chaque image   |
 | **2.20.0** | 2026-12-28 | Inferno, Arctique, Cyber et Cosmos moins durs, Arctique bien moins gourmand, noms des gardiens lisibles  |
 | **2.19.0** | 2026-12-28 | Dialogues d'origine, annonces en haut, attaques annoncées, fin de niveau claire, téléphone moins chaud   |
 | **2.18.0** | 2026-12-24 | Glace, Miroir, Cyber et Trame moins punitifs, manette utilisable de bout en bout, code simplifié         |
@@ -65,6 +66,16 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 | **2.0.0**  | 2026-06-04 | Jeu complet : 7-bag, SRS, hold, FX, Web Audio                                                            |
 
 ---
+
+## [2.21.0] — 2026-12-28
+
+Suite des corrections de l'audit.
+
+- Miroir, Trame et La Distorsion : vitesse un peu plus basse. Le défi de la dernière étape de la Trame demande 22 pièces au lieu de 26.
+- Petits téléphones : les panneaux prennent la place libre sur les côtés, et « PROCHAINE » ou « PERPÉTUEL » ne sont plus coupés.
+- Miroir : la jauge de musique passe en bas. Elle cachait la rangée du fond, qui est en haut dans ce monde.
+- Chauffe : le compteur du Vide, l'indicateur de relique et la bordure de la Trame ne font plus recalculer la page à chaque image.
+- Options : curseurs de volume plus hauts, donc plus faciles à toucher.
 
 ## [2.20.0] — 2026-12-28
 

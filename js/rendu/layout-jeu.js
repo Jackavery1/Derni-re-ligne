@@ -62,6 +62,20 @@ export function mesuresInterface(largeur, hauteur) {
     return { ...LAYOUT, reserveVerticale: hauteurBandeAnnonces(largeur, hauteur) };
 }
 
+/**
+ * Téléphone court : la hauteur limite l'échelle et il reste de la place sur les côtés.
+ * Les panneaux la prennent, sinon « PROCHAINE » ou « PERPÉTUEL » sont coupés.
+ * @param {{ panneauLargeur: number, gap: number, margeScale: number }} mesures
+ * @param {number} largeur
+ * @param {number} scale
+ */
+export function elargirPanneau(mesures, largeur, scale) {
+    if (mesures.panneauLargeur !== LAYOUT_TELEPHONE_DEBOUT.panneauLargeur)
+        return mesures.panneauLargeur;
+    const libre = (largeur - mesures.margeScale) / scale - LAYOUT.plateauLargeur - mesures.gap * 2;
+    return Math.max(mesures.panneauLargeur, Math.min(LAYOUT.panneauLargeur, Math.floor(libre / 2)));
+}
+
 function estPaysageCompact() {
     const { largeur, hauteur } = obtenirDimensionsViewport();
     return hauteur <= SEUIL_PAYSAGE_COMPACT && largeur > hauteur && largeur <= 900;
@@ -174,15 +188,14 @@ export function adapterInterface() {
     iface.style.alignItems = 'flex-start';
     iface.style.justifyContent = 'center';
     const mesures = mesuresInterface(largeur, hauteur);
-    const largeurTotale = mesures.panneauLargeur * 2 + mesures.gap * 2 + LAYOUT.plateauLargeur;
-    iface.style.setProperty('--panneau-largeur', `${mesures.panneauLargeur}px`);
+    const largeurMin = mesures.panneauLargeur * 2 + mesures.gap * 2 + LAYOUT.plateauLargeur;
     iface.style.setProperty('--panneau-ecart', `${mesures.gap}px`);
     const hauteurTotale = obtenirHauteurInterface();
 
     const scale = calculerEchelleInterface(
         largeur - largeurCote * 2,
         hauteur,
-        largeurTotale,
+        largeurMin,
         hauteurTotale,
         {
             margeScale: mesures.margeScale,
@@ -190,6 +203,9 @@ export function adapterInterface() {
             scaleMax: 2.2,
         }
     );
+    const panneauLargeur = elargirPanneau(mesures, largeur, scale);
+    const largeurTotale = largeurMin + (panneauLargeur - mesures.panneauLargeur) * 2;
+    iface.style.setProperty('--panneau-largeur', `${panneauLargeur}px`);
 
     appliquerEchelleInterface(echelle, iface, largeurTotale, hauteurTotale, scale);
     adapterNotifsJeu();

@@ -54,13 +54,12 @@ export function mettreAJourHudVide() {
     if (biomeActuelMecanique() !== 'vide') return;
     const el = document.querySelector('#indicateur-vide-actif .section-vide-msg');
     if (!el) return;
-    if (store.histoire.mecaniques.videInvisible) {
-        el.textContent = t('SIGNAL PERDU');
-        return;
-    }
-    const restantMs =
-        VIDE_SEUIL_INVISIBILITE_MS() -
-        (performance.now() - store.histoire.mecaniques.videTimestamp);
+    const restantMs = store.histoire.mecaniques.videInvisible
+        ? 0
+        : VIDE_SEUIL_INVISIBILITE_MS() -
+          (performance.now() - store.histoire.mecaniques.videTimestamp);
     const sec = Math.max(0, Math.ceil(restantMs / 1000));
-    el.textContent = sec > 0 ? t('TRACE {0}s', sec) : t('SIGNAL PERDU');
+    const texte = sec > 0 ? t('TRACE {0}s', sec) : t('SIGNAL PERDU');
+    // Appelé à chaque image : n'écrire que ce qui change évite de recalculer la page.
+    if (el.textContent !== texte) el.textContent = texte;
 }

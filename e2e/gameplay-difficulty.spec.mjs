@@ -126,7 +126,7 @@ test('gameplay difficulty — palier ocean monte apres seuil 40% (audit B)', asy
     expect(resultat.vitesseApres).toBeLessThan(resultat.vitesseInit);
 });
 
-test('gameplay difficulty — respiration trame paliers 10-14 (audit B G4)', async ({ page }) => {
+test('gameplay difficulty — respiration trame paliers 9-12 (audit B G4)', async ({ page }) => {
     await preparerPageSansSw(page);
     await page.goto('/?neoTest=1');
     await attendreApplicationPrete(page);
@@ -163,7 +163,7 @@ test('gameplay difficulty — prologue sans mort precoce < 30s (audit B G3)', as
     expect(resultat.framesAvantPremierPicDifficulte).toBeGreaterThanOrEqual(120);
 });
 
-test('gameplay difficulty — respiration miroir paliers 9-10 (audit B G4)', async ({ page }) => {
+test('gameplay difficulty — respiration miroir paliers 8-9 (audit B G4)', async ({ page }) => {
     await preparerPageSansSw(page);
     await page.goto('/?neoTest=1');
     await attendreApplicationPrete(page);
@@ -175,7 +175,7 @@ test('gameplay difficulty — respiration miroir paliers 9-10 (audit B G4)', asy
     });
 
     expect(resultat).not.toBeNull();
-    expect(resultat.paliers).toEqual([9, 9, 10]);
+    expect(resultat.paliers).toEqual([8, 8, 9]);
     const paliers = resultat.paliers.filter((p) => typeof p === 'number');
     for (let i = 1; i < paliers.length; i++) {
         expect(paliers[i] - paliers[i - 1]).toBeLessThanOrEqual(2);

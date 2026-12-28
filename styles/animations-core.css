@@ -186,25 +186,6 @@
     }
 }
 
-@keyframes tramePulse {
-    0%,
-    100% {
-        box-shadow:
-            0 0 15px var(--violet),
-            0 0 40px color-mix(in srgb, var(--violet) 30%, transparent);
-    }
-    33% {
-        box-shadow:
-            0 0 15px var(--rose),
-            0 0 40px var(--rgba-255-0-110-0-3);
-    }
-    66% {
-        box-shadow:
-            0 0 15px var(--cyan-mascotte),
-            0 0 40px var(--rgba-0-245-255-0-3);
-    }
-}
-
 @keyframes continuer-pulse {
     0%,
     100% {
