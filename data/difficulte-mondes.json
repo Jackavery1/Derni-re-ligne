@@ -621,7 +621,7 @@
         },
         "monde_finale": {
             "boss": true,
-            "phasePaliers": [10, 11, 11],
+            "phasePaliers": [9, 10, 11],
             "etoile2": {
                 "type": "sans_topout"
             },
@@ -652,15 +652,15 @@
             "profilVitesse": [
                 {
                     "a": 0,
-                    "palier": 9
+                    "palier": 8
                 },
                 {
                     "a": 0.45,
-                    "palier": 9
+                    "palier": 8
                 },
                 {
                     "a": 0.8,
-                    "palier": 10
+                    "palier": 9
                 }
             ],
             "etoile2": {
@@ -692,7 +692,7 @@
                     "lignes": 10,
                     "defi": {
                         "type": "pile_basse",
-                        "valeur": 26
+                        "valeur": 22
                     }
                 }
             ],
@@ -706,20 +706,12 @@
                     "palier": 10
                 },
                 {
-                    "a": 0.45,
+                    "a": 0.55,
                     "palier": 11
                 },
                 {
-                    "a": 0.6,
+                    "a": 0.85,
                     "palier": 12
-                },
-                {
-                    "a": 0.75,
-                    "palier": 13
-                },
-                {
-                    "a": 0.9,
-                    "palier": 14
                 }
             ],
             "etoile2": {

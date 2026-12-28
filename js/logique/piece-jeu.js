@@ -84,6 +84,12 @@ export function activerReliqueSurPiece(piece) {
     }
 }
 
+/** Appelé à chaque image : ne toucher la page que si la classe est là. */
+function retirerCompteARebours(indic) {
+    if (indic.classList.contains('relique-compte-a-rebours'))
+        indic.classList.remove('relique-compte-a-rebours');
+}
+
 export function mettreAJourIndicateurRelique() {
     const indic = document.getElementById('indicateur-relique');
     const reliqueEnAttente = obtenirReliqueEnAttente();
@@ -101,7 +107,7 @@ export function mettreAJourIndicateurRelique() {
 
     if (prochaineRelique) {
         indic.style.display = 'block';
-        indic.classList.remove('relique-compte-a-rebours');
+        retirerCompteARebours(indic);
         indic.style.color = prochaineRelique.couleur;
         if (iconeEl) iconeEl.textContent = prochaineRelique.icone + ' ';
         if (nomEl) nomEl.textContent = prochaineRelique.nom;
@@ -123,7 +129,7 @@ export function mettreAJourIndicateurRelique() {
     }
 
     indic.style.display = 'none';
-    indic.classList.remove('relique-compte-a-rebours');
+    retirerCompteARebours(indic);
 }
 
 export function reinitialiserLockDelay() {

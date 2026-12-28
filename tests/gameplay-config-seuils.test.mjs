@@ -76,7 +76,7 @@ describe('gameplay config — seuils audit B', () => {
         }
     });
 
-    it('monde_trame monte par paliers de 1 entre 10 et 14 (audit B G4)', () => {
+    it('monde_trame monte par paliers de 1, de 9 à 12 (audit B G4)', () => {
         const { DIFFICULTE_MONDES } = JSON.parse(
             readFileSync(
                 join(dirname(fileURLToPath(import.meta.url)), '../data/difficulte-mondes.json'),
@@ -86,10 +86,6 @@ describe('gameplay config — seuils audit B', () => {
         const profil = [...(DIFFICULTE_MONDES.monde_trame.profilVitesse ?? [])].sort(
             (a, b) => a.a - b.a
         );
-        const paliers1014 = profil.map((p) => p.palier).filter((p) => p >= 10 && p <= 14);
-        expect(paliers1014).toEqual([10, 11, 12, 13, 14]);
-        for (let i = 1; i < paliers1014.length; i++) {
-            expect(paliers1014[i] - paliers1014[i - 1]).toBe(1);
-        }
+        expect(profil.map((p) => p.palier)).toEqual([9, 10, 11, 12]);
     });
 });

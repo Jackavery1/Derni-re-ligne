@@ -33,6 +33,7 @@ vi.mock('../js/etat/biome-fond.js', () => ({
 import { calculerEchelleInterface } from '../js/rendu/layout-calcul.js';
 import {
     obtenirHauteurInterface,
+    elargirPanneau,
     mesuresInterface,
     adapterInterface,
     adapterInterfaceArchi,
@@ -279,5 +280,21 @@ describe('layout-jeu', () => {
         );
 
         expect(scaleAvecEncoche).toBeLessThan(scaleSansEncoche);
+    });
+});
+
+describe('elargirPanneau', () => {
+    const debout = mesuresInterface(320, 568);
+
+    it('donne aux panneaux la place libre d’un téléphone court', () => {
+        const largeur = elargirPanneau(debout, 320, 0.52);
+        expect(largeur).toBeGreaterThan(debout.panneauLargeur);
+        expect((largeur * 2 + debout.gap * 2 + 324) * 0.52).toBeLessThanOrEqual(320);
+    });
+
+    it('ne change rien quand la largeur est déjà utilisée, ni sur ordinateur', () => {
+        expect(elargirPanneau(debout, 390, 0.76)).toBe(debout.panneauLargeur);
+        const bureau = mesuresInterface(1366, 768);
+        expect(elargirPanneau(bureau, 1366, 1)).toBe(bureau.panneauLargeur);
     });
 });

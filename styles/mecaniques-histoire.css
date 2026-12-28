@@ -15,6 +15,13 @@ body.histoire-active [data-biome='miroir'] #canvas-plateau {
         0 0 25px var(--rgba-255-136-0-0-35) !important;
 }
 
+/* Le plateau est retourné : en haut, la jauge cacherait la rangée du fond. */
+body.histoire-active [data-biome='miroir'] .section-musique {
+    top: auto;
+    bottom: 2px;
+    background-color: var(--rgba-4-4-18-0-9);
+}
+
 body.histoire-active [data-biome='vide'] #affichage-score::after {
     content: ' [?]';
     color: var(--rgba-200-160-180-0-22);
@@ -47,7 +54,6 @@ body.histoire-active [data-biome='rouille'] #canvas-plateau {
 
 body.histoire-active [data-biome='trame'] #canvas-plateau {
     border-color: var(--violet) !important;
-    animation: tramePulse 2.5s ease-in-out infinite;
 }
 
 #indicateur-vide-actif {
