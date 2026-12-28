@@ -453,7 +453,7 @@
                 "basse": true
             },
             "mecaniqueSpeciale": "rouille",
-            "secondesAvantRouille": 18
+            "secondesAvantRouille": 28
         },
         "eclipse": {
             "id": "eclipse",
@@ -797,7 +797,7 @@
                 "basse": true
             },
             "mecaniqueSpeciale": "rouille",
-            "secondesAvantRouille": 18
+            "secondesAvantRouille": 28
         },
         "eclipse": {
             "id": "eclipse",

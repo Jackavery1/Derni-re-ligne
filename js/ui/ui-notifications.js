@@ -4,22 +4,19 @@ const DUREE_NOTIF_MS = 2400;
 let minuterieNotif;
 
 /**
- * Affiche une notification temporaire dans #notif-niveau (solo, coop, synchro).
+ * Annonce brève et immédiate (niveau, étape, relique, coop) : elle passe devant les autres.
  * @param {string} texte
- * @param {{ classesAjouter?: string[], classesRetirer?: string[] }} [options]
+ * @param {{ classe?: string, couleur?: string }} [options]
  */
-export function afficherNotificationNiveau(texte, options = {}) {
+export function afficherNotificationNiveau(texte, { classe = '', couleur = '' } = {}) {
     if (typeof document === 'undefined') return;
     const notif = document.getElementById('notif-niveau');
     if (!notif) return;
 
     notif.textContent = texte;
-    if (options.classesRetirer?.length) {
-        for (const cls of options.classesRetirer) notif.classList.remove(cls);
-    }
-    if (options.classesAjouter?.length) {
-        for (const cls of options.classesAjouter) notif.classList.add(cls);
-    }
+    notif.classList.toggle('notif-campagne', classe === 'notif-campagne');
+    if (couleur) notif.style.setProperty('--annonce', couleur);
+    else notif.style?.removeProperty('--annonce');
     notif.classList.remove('visible');
     void notif.offsetWidth;
     notif.classList.add('visible');
@@ -29,8 +26,5 @@ export function afficherNotificationNiveau(texte, options = {}) {
 
 /** Bandeau court avant lancement du monde suivant en campagne. */
 export function afficherNotificationTransitionCampagne(nomMonde) {
-    afficherNotificationNiveau(t('▶ MONDE SUIVANT : {0}', nomMonde), {
-        classesAjouter: ['notif-campagne'],
-        classesRetirer: ['notif-synchro', 'notif-niveau-vert'],
-    });
+    afficherNotificationNiveau(t('▶ MONDE SUIVANT : {0}', nomMonde), { classe: 'notif-campagne' });
 }

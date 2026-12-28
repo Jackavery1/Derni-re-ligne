@@ -1,4 +1,5 @@
 import { hauteurCss, largeurCss } from '../logique/canvas-net.js';
+import { creerLimiteurImages, INTERVALLE_DECOR_MS } from '../logique/cadence-images.js';
 import { store } from '../etat/store-jeu.js';
 import { obtenirCanvas } from '../logique/dom-utils.js';
 import { modeHistoireEnCours } from '../etat/mode-histoire.js';
@@ -7,6 +8,8 @@ import {
     obtenirExpressionBossCombat,
 } from '../histoire/reactions-boss-portrait.js';
 import { dessinerPortraitBossCombat } from './portraits-boss-combat.js';
+
+const _imageAttendue = creerLimiteurImages(INTERVALLE_DECOR_MS);
 
 /** @returns {'calme'|'irrite'|'enrage'|'attaque'|'vaincu'} */
 function _obtenirEtatPortraitBoss() {
@@ -28,7 +31,7 @@ function _obtenirEtatPortraitBoss() {
 
 function _appliquerClassePortraitBoss(etatPortrait) {
     const canvas = document.getElementById('canvas-boss-portrait');
-    if (!canvas) return;
+    if (!canvas || canvas.classList.contains(`etat-${etatPortrait}`)) return;
     canvas.classList.remove(
         'etat-calme',
         'etat-irrite',
@@ -43,7 +46,7 @@ function _appliquerClassePortraitBoss(etatPortrait) {
 export function rendrePortraitBoss(timestamp) {
     if (typeof document === 'undefined') return;
     const canvas = obtenirCanvas('canvas-boss-portrait');
-    if (!canvas || !store.histoire.boss.actif) return;
+    if (!canvas || !store.histoire.boss.actif || !_imageAttendue(timestamp)) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     const w = largeurCss(canvas);

@@ -46,8 +46,14 @@ export function afficherTexteBoss(texte) {
     mettreAJourLabelBossAttaque(texte);
 }
 
+/** Appelé à chaque image : n'écrire que ce qui change évite de recalculer la page. */
+function ecrire(el, texte) {
+    if (el && el.textContent !== texte) el.textContent = texte;
+}
+
 /** @param {HTMLElement | null} trameWrap @param {HTMLElement | null} trameFill */
 function masquerUiAttenteTrame(trameWrap, trameFill) {
+    if (trameWrap?.getAttribute('aria-hidden') === 'true') return;
     if (trameWrap) {
         trameWrap.classList.add('element-masque');
         trameWrap.setAttribute('aria-hidden', 'true');
@@ -58,10 +64,7 @@ function masquerUiAttenteTrame(trameWrap, trameFill) {
 function afficherUiAttenteTrame(el, attaqueEl, trameWrap, trameFill) {
     const secRestantes = obtenirSecondesRestantesAttenteTrame();
     const progression = obtenirProgressionAttenteTrameMs();
-    if (el) {
-        el.textContent =
-            secRestantes > 0 ? t('ATTENTE : {0}s', secRestantes) : t('CONDITION VALIDÉE');
-    }
+    ecrire(el, secRestantes > 0 ? t('ATTENTE : {0}s', secRestantes) : t('CONDITION VALIDÉE'));
     if (trameWrap) {
         trameWrap.classList.remove('element-masque');
         trameWrap.setAttribute('aria-hidden', 'false');
@@ -104,6 +107,6 @@ export function mettreAJourTimerUIBoss() {
 
     if (el && store.histoire.boss.actif) {
         const sec = Math.ceil(store.histoire.boss.timerAttaque / 1000);
-        el.textContent = sec > 0 ? t('PROCHAINE : {0}s', sec) : t('ATTAQUE !');
+        ecrire(el, sec > 0 ? t('PROCHAINE : {0}s', sec) : t('ATTAQUE !'));
     }
 }

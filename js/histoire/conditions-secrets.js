@@ -6,6 +6,7 @@ import { ETAT_HISTOIRE_VIDE } from '../histoire/histoire-donnees-exports.js';
 import { obtenirEtatHistoirePersiste, persisterEtatHistoire } from './histoire-etat.js';
 import { modeHistoireEnCours } from '../etat/mode-histoire.js';
 import { logger } from '../io/logger.js';
+import { afficherNotificationNiveau } from '../ui/ui-notifications.js';
 
 const SEUIL_PLATEAU_TRAME = 0.5;
 export const DUREE_ATTENTE_TRAME_MS = 30000;
@@ -182,11 +183,7 @@ function _afficherNotifDeblocageMonde(mondeId) {
     const msg = MESSAGES[mondeId];
     if (!msg) return;
 
-    const notif = document.createElement('div');
-    notif.className = 'notif-deblocage-monde';
-    notif.textContent = msg;
-    document.body.appendChild(notif);
-    setTimeout(() => notif.remove(), 4200);
+    afficherNotificationNiveau(msg, { couleur: 'var(--jaune)' });
 }
 
 export function obtenirProgressionAttenteTrameMs() {

@@ -16,6 +16,8 @@ export function creerEtatHistoireRuntime() {
             phase: 0,
             timerAttaque: 0,
             timerAttaqueActive: 0,
+            /** Attaque choisie et montrée au joueur avant de tomber. */
+            annonce: null,
             vaincu: false,
             timerVaincu: 0,
             timerDebut: 0,

@@ -12,7 +12,8 @@
 
 body.coop-active #conteneur-principal-coop {
     display: flex;
-    padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+    padding: calc(var(--safe-top) + var(--bande-annonces, 0px)) var(--safe-right) var(--safe-bottom)
+        var(--safe-left);
 }
 
 body.coop-active #conteneur-principal {
@@ -154,13 +155,6 @@ body.coop-active #conteneur-principal {
     font-size: var(--typo-hud-micro);
 }
 
-#notif-niveau.notif-synchro,
-#notif-niveau.notif-niveau-vert {
-    color: var(--vert);
-    border-color: var(--vert);
-    box-shadow: 0 0 16px var(--rgba-0-255-136-0-4);
-}
-
 .go-deco-coop {
     display: flex;
     gap: 12px;
@@ -280,5 +274,5 @@ body.coop-active:is([data-controles='bas'], [data-controles='cotes']) #interface
     }
 }
 body.coop-active:is([data-controles='bas'], [data-controles='cotes']) #conteneur-principal-coop {
-    padding-top: calc(var(--safe-top) + 60px);
+    padding-top: calc(var(--safe-top) + 60px + var(--bande-annonces, 0px));
 }

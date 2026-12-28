@@ -1,7 +1,4 @@
-import { INTERLUDES_CAMPEMENT } from './interludes-campement.js';
-
 export const INTERLUDES = {
-    ...INTERLUDES_CAMPEMENT,
     interlude_gardiens: {
         scene: 'interlude_gardiens',
         lignes: [
@@ -23,7 +20,11 @@ export const INTERLUDES = {
                 personnage: 'narrateur',
                 texte: "Puis tout le monde est parti, et personne n'a pensé à leur dire que leur journée était finie.",
             },
-
+            {
+                personnage: 'robo',
+                texte: 'Alors il travaille depuis tout ce temps ? Sans une seule pause ?',
+                humeur: 'triste',
+            },
             {
                 personnage: 'robo',
                 texte: 'Je vais aller lui parler. Au pire, il me fait fondre.',
@@ -31,6 +32,50 @@ export const INTERLUDES = {
             },
         ],
     },
+
+    interlude_veille: [
+        {
+            personnage: 'narrateur',
+            scene: 'interlude_veille',
+            texte: 'Devant la dernière porte, deux silhouettes attendent.',
+        },
+        {
+            personnage: 'avantgarde',
+            scene: 'interlude_veille',
+            texte: 'Il arrive. Je lui dis quoi ?',
+            humeur: 'calme',
+        },
+        {
+            personnage: 'distorsion',
+            scene: 'interlude_veille',
+            texte: "Rien. Vérifie seulement qu'il est solide.",
+            humeur: 'souffrante',
+        },
+        {
+            personnage: 'avantgarde',
+            scene: 'interlude_veille',
+            texte: "Et s'il ne l'est pas ?",
+            humeur: 'calme',
+        },
+        {
+            personnage: 'distorsion',
+            scene: 'interlude_veille',
+            texte: 'Renvoie-le chez lui. Gentiment. Je ne veux pas en casser un de plus.',
+            humeur: 'souffrante',
+        },
+        {
+            personnage: 'avantgarde',
+            scene: 'interlude_veille',
+            texte: "VERA n'est pas cassée.",
+            humeur: 'calme',
+        },
+        {
+            personnage: 'distorsion',
+            scene: 'interlude_veille',
+            texte: 'Elle ne peut plus partir. Je la tiens trop fort, et je ne sais pas faire moins fort.',
+            humeur: 'souffrante',
+        },
+    ],
 
     interlude_elle: {
         scene: 'interlude_elle',
@@ -41,7 +86,16 @@ export const INTERLUDES = {
                 texte: "Il a demandé au Brasier s'il avait mal. Vous avez entendu ça ?",
                 humeur: 'curieuse',
             },
-
+            {
+                personnage: 'distorsion',
+                texte: 'Personne ne demande jamais.',
+                humeur: 'souffrante',
+            },
+            {
+                personnage: 'distorsion',
+                texte: "C'est un piège. C'est toujours un piège.",
+                humeur: 'menacante',
+            },
             {
                 personnage: 'distorsion',
                 texte: 'Il dit bonjour aux blocs. Quel genre de piège dit bonjour aux blocs ?',

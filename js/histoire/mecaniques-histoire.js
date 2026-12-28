@@ -9,6 +9,7 @@ import { verifierConditionMiroir, verifierConditionC3 } from './conditions-secre
 import { biomeActuelMecanique } from './mecaniques-histoire-queries.js';
 import {
     reinitialiserCellulesRouilleActives,
+    avancerHorlogeRouille,
     tickRouille,
     effondrerRouilleExpiree,
     decalerMatricesRouille,
@@ -31,6 +32,7 @@ export {
     enregistrerTimestampCellules,
     reinitialiserMatricesRouille,
     celluleEstRouillee,
+    celluleSeFissure,
 } from './mecaniques-histoire-rouille.js';
 export {
     obtenirVitesseChuteModifiee,
@@ -92,10 +94,12 @@ export function mettreAJourMecaniquesHistoire(dt, timestamp) {
     if (!mec) return;
 
     switch (mec) {
-        case 'rouille':
-            tickRouille(timestamp);
-            effondrerRouilleExpiree(timestamp);
+        case 'rouille': {
+            const horloge = avancerHorlogeRouille(dt);
+            tickRouille(horloge);
+            effondrerRouilleExpiree(horloge);
             break;
+        }
         case 'eclipse':
             tickEclipse(timestamp);
             break;

@@ -53,15 +53,6 @@
         font-size: var(--typo-ui-mini);
     }
 
-    .objectif-recap-etoiles {
-        gap: clamp(10px, 4vw, 16px);
-        margin: 16px 0;
-    }
-
-    .objectif-recap-etoile {
-        font-size: clamp(1.5rem, 8vw, 2rem);
-    }
-
     #section-objectifs-histoire {
         padding: calc(var(--space-1) + 2px);
         gap: var(--space-1);
@@ -176,5 +167,56 @@
 
     .objectif-principal-texte {
         font-size: clamp(0.78rem, 2.8vw, 0.92rem);
+    }
+}
+
+/* Téléphone couché : étoiles à gauche, musique à droite, CONTINUER toujours visible. */
+@media (max-height: 480px) and (orientation: landscape) {
+    .objectif-recap {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 16px;
+        width: min(92vw, 640px);
+        max-width: none;
+    }
+
+    .objectif-recap > * {
+        grid-column: 1;
+    }
+
+    .objectif-recap > #recap-melodie {
+        grid-area: 1 / 2 / span 5 / 3;
+        align-self: center;
+        margin: 0;
+    }
+
+    .objectif-recap > .objectif-btn-commencer {
+        grid-column: 1 / -1;
+        margin-top: 8px;
+    }
+
+    .objectif-recap > .objectif-etoiles-liste {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .objectif-recap .objectif-etoile-slot {
+        padding: 3px 8px;
+    }
+    .objectif-recap > .objectif-recap-titre,
+    .objectif-recap > .objectif-monde-nom,
+    .objectif-recap > .objectif-recap-chiffres,
+    .objectif-recap > .objectif-etoiles-liste,
+    .objectif-recap > .objectif-recap-journal {
+        margin: 0 0 4px;
+    }
+
+    .objectif-recap .objectif-etoile-slot {
+        min-height: 0;
+        font-size: 13px;
+    }
+
+    .objectif-recap > .objectif-btn-commencer {
+        padding-block: 8px;
     }
 }

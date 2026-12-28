@@ -86,7 +86,9 @@ export function finaliserStatsPartie(score, tempsSecondes) {
 
 export function verifierAchievements() {
     if (!achievementsDonneesChargees()) {
-        void chargerAchievementsDonnees().then(() => verifierAchievements());
+        void chargerAchievementsDonnees().then(() => {
+            if (achievementsDonneesChargees()) verifierAchievements();
+        });
         return;
     }
     let nouveaux = 0;

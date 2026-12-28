@@ -3,6 +3,8 @@ import { logger } from '../io/logger.js';
 
 export const COULEUR_BRAISE = '#cc2200';
 export const COULEUR_GLACE_B = '#aaeeff';
+/** Rangées du bas prises par la glace. */
+export const HAUTEUR_GLACE = 4;
 
 /** @param {(string | number)[][]} plateau */
 export function hauteurEmpilement(plateau) {
@@ -24,17 +26,26 @@ export function melangerTableau(arr) {
     return a;
 }
 
+/** @param {number} nb */
+function _colonnesAuHasard(nb) {
+    return melangerTableau(Array.from({ length: CONFIG.colonnes }, (_, i) => i)).slice(0, nb);
+}
+
+function _sensAuHasard() {
+    return Math.random() < 0.5 ? 1 : -1;
+}
+
 /**
  * @param {(string | number)[][]} plateau
+ * @param {number} [breche] colonne laissée vide
  * @returns {boolean} true si la rangée a été ajoutée
  */
-export function attaqueRangeeBraise(plateau) {
+export function attaqueRangeeBraise(plateau, breche = _colonnesAuHasard(1)[0]) {
     if (hauteurEmpilement(plateau) >= CONFIG.lignes - 2) {
         return false;
     }
-    const gap = Math.floor(Math.random() * CONFIG.colonnes);
     const braise = new Array(CONFIG.colonnes).fill(COULEUR_BRAISE);
-    braise[gap] = 0;
+    braise[breche] = 0;
     plateau.splice(0, 1);
     plateau.push(braise);
     return true;
@@ -45,25 +56,22 @@ export function attaqueRangeeBraise(plateau) {
  * @param {{ colonnesGelees: number[], timerDegelMs: number }} effets
  * @param {number} nb
  * @param {number} dureeMs
+ * @param {number[]} [colonnesChoisies]
  * @returns {number[]}
  */
-export function attaqueColonneGelee(plateau, effets, nb, dureeMs) {
-    const colonnesDispos = Array.from({ length: CONFIG.colonnes }, (_, i) => i);
-    const colonnesChoisies = melangerTableau(colonnesDispos).slice(0, nb);
+export function attaqueColonneGelee(
+    plateau,
+    effets,
+    nb,
+    dureeMs,
+    colonnesChoisies = _colonnesAuHasard(nb)
+) {
     effets.colonnesGelees = colonnesChoisies;
     effets.timerDegelMs = dureeMs;
 
-    const lignesAGeler = [
-        CONFIG.lignes - 4,
-        CONFIG.lignes - 3,
-        CONFIG.lignes - 2,
-        CONFIG.lignes - 1,
-    ];
     for (const col of colonnesChoisies) {
-        for (const lig of lignesAGeler) {
-            if (lig >= 0 && plateau[lig]?.[col] === 0) {
-                plateau[lig][col] = COULEUR_GLACE_B;
-            }
+        for (let lig = CONFIG.lignes - HAUTEUR_GLACE; lig < CONFIG.lignes; lig++) {
+            if (plateau[lig]?.[col] === 0) plateau[lig][col] = COULEUR_GLACE_B;
         }
     }
     return colonnesChoisies;
@@ -85,12 +93,14 @@ export function degelColonnes(plateau, effets) {
     effets.timerDegelMs = 0;
 }
 
-/** @param {(string | number)[][]} plateau @returns {[number, number] | null} */
-export function attaquePermutationColonnes(plateau) {
+/**
+ * @param {(string | number)[][]} plateau
+ * @param {number[]} [paire]
+ * @returns {[number, number] | null}
+ */
+export function attaquePermutationColonnes(plateau, paire = _colonnesAuHasard(2)) {
     if (CONFIG.colonnes < 2) return null;
-    const [colA, colB] = melangerTableau(
-        Array.from({ length: CONFIG.colonnes }, (_, i) => i)
-    ).slice(0, 2);
+    const [colA, colB] = paire;
 
     for (let lig = 0; lig < CONFIG.lignes; lig++) {
         const ligne = plateau[lig];
@@ -105,9 +115,10 @@ export function attaquePermutationColonnes(plateau) {
 /**
  * @param {{ decalageDistorsion: number, timerDistorsion: number }} effets
  * @param {number} dureeMs
+ * @param {number} [sens] -1 vers la gauche, 1 vers la droite
  */
-export function attaqueDistorsionPlateau(effets, dureeMs) {
-    effets.decalageDistorsion = Math.random() < 0.5 ? 1 : -1;
+export function attaqueDistorsionPlateau(effets, dureeMs, sens = _sensAuHasard()) {
+    effets.decalageDistorsion = sens;
     effets.timerDistorsion = dureeMs;
 }
 
@@ -129,19 +140,27 @@ export function choisirAttaqueCombinaison(disponibles, derniereType = null) {
 /**
  * @typedef {object} ContexteAttaqueBoss
  * @property {(string | number)[][]} plateau
- * @property {object} effets
- * @property {object | null} bossActif
- * @property {object | null} [bossEtat]
+ * @property {Record<string, any>} effets
+ * @property {Record<string, any> | null} bossActif
+ * @property {Record<string, any> | null} [bossEtat]
  */
 
+/**
+ * Attaque choisie d'avance : le joueur voit où elle va tomber avant de la subir.
+ * `cible` : brèche, colonnes ou sens, selon le type.
+ * @typedef {{ type: string, dureeMs: number, cible: number[] }} AttaquePreparee
+ */
+
+/** @type {Record<string, (ctx: ContexteAttaqueBoss, dureeMs: number, cible: number[]) => unknown>} */
 export const REGISTRE_ATTAQUES_BOSS = {
-    rangee_braise: (ctx) => attaqueRangeeBraise(ctx.plateau),
-    colonne_gelee: (ctx, dureeMs) =>
+    rangee_braise: (ctx, _dureeMs, cible) => attaqueRangeeBraise(ctx.plateau, cible[0]),
+    colonne_gelee: (ctx, dureeMs, cible) =>
         attaqueColonneGelee(
             ctx.plateau,
-            ctx.effets,
-            ctx.bossActif?.nbColonnesGelees ?? 2,
-            dureeMs || ctx.bossActif?.dureeGelee || 8000
+            /** @type {any} */ (ctx.effets),
+            cible.length,
+            dureeMs || ctx.bossActif?.dureeGelee || 8000,
+            cible
         ),
     inverser_controles: (ctx, dureeMs) => {
         ctx.effets.bossControlesInverses = true;
@@ -151,69 +170,72 @@ export const REGISTRE_ATTAQUES_BOSS = {
         ctx.effets.bossFauxFantome = true;
         ctx.effets.timerFauxFantome = dureeMs || 8000;
     },
-    distorsion_plateau: (ctx, dureeMs) => attaqueDistorsionPlateau(ctx.effets, dureeMs || 6000),
-    permutation_colonnes: (ctx) => attaquePermutationColonnes(ctx.plateau),
+    distorsion_plateau: (ctx, dureeMs, cible) =>
+        attaqueDistorsionPlateau(/** @type {any} */ (ctx.effets), dureeMs || 6000, cible[0]),
+    permutation_colonnes: (ctx, _dureeMs, cible) => attaquePermutationColonnes(ctx.plateau, cible),
 };
 
+/** @type {Record<string, (ctx: ContexteAttaqueBoss) => number[]>} */
+const CIBLES = {
+    rangee_braise: () => _colonnesAuHasard(1),
+    colonne_gelee: (ctx) => _colonnesAuHasard(ctx.bossActif?.nbColonnesGelees ?? 2),
+    distorsion_plateau: () => [_sensAuHasard()],
+    permutation_colonnes: () => _colonnesAuHasard(2),
+};
+
+const POOLS_COMBINAISON = {
+    combinaison: ['rangee_braise', 'colonne_gelee', 'inverser_controles'],
+    combinaison_glace_glitch: ['colonne_gelee', 'inverser_controles', 'permutation_colonnes'],
+};
+
+/** @returns {{ type: string | null | undefined, dureeMs: number }} */
+function _choisirAttaque(boss, phaseIndex, ctx) {
+    const phase = boss.phases?.[phaseIndex];
+    const type = phase?.attaqueType ?? boss.attaqueType;
+    if (type === 'multi_phase') return { type: phase?.type, dureeMs: phase?.dureeMs ?? 0 };
+    const pool = POOLS_COMBINAISON[/** @type {keyof typeof POOLS_COMBINAISON} */ (type)];
+    if (!pool) return { type, dureeMs: phase?.dureeMs ?? 0 };
+    const choix = choisirAttaqueCombinaison(
+        boss.attaquesDisponibles ?? pool,
+        ctx.bossEtat?.derniereAttaqueType ?? null
+    );
+    if (choix && ctx.bossEtat) ctx.bossEtat.derniereAttaqueType = choix;
+    return { type: choix, dureeMs: 8000 };
+}
+
 /**
- * @param {string} type
- * @param {number} dureeMs
+ * @param {any} boss
+ * @param {number} phaseIndex
+ * @param {ContexteAttaqueBoss} ctx
+ * @returns {AttaquePreparee | null}
+ */
+export function preparerAttaqueBoss(boss, phaseIndex, ctx) {
+    const { type, dureeMs } = _choisirAttaque(boss, phaseIndex, ctx);
+    if (!type) return null;
+    return { type, dureeMs, cible: CIBLES[type]?.(ctx) ?? [] };
+}
+
+/**
+ * @param {AttaquePreparee} attaque
  * @param {ContexteAttaqueBoss} ctx
  * @returns {unknown}
  */
-export function appliquerAttaqueBoss(type, dureeMs, ctx) {
-    const handler =
-        REGISTRE_ATTAQUES_BOSS[/** @type {keyof typeof REGISTRE_ATTAQUES_BOSS} */ (type)];
+export function appliquerAttaqueBoss({ type, dureeMs, cible }, ctx) {
+    const handler = REGISTRE_ATTAQUES_BOSS[type];
     if (!handler) {
         logger.warn("[boss] type d'attaque inconnu :", type);
         return null;
     }
-    return handler(ctx, dureeMs);
+    return handler(ctx, dureeMs, cible);
 }
 
 /**
- * @param {object} boss
+ * @param {any} boss
  * @param {number} phaseIndex
  * @param {ContexteAttaqueBoss} ctx
  * @returns {{ type: string, dureeMs: number, resultat: unknown } | null}
  */
 export function executerAttaqueBoss(boss, phaseIndex, ctx) {
-    const phase = boss.phases?.[phaseIndex] ?? null;
-    const typeAttaque = phase?.attaqueType ?? boss.attaqueType;
-    if (!typeAttaque) return null;
-
-    if (typeAttaque === 'multi_phase') {
-        const phaseData = boss.phases?.[phaseIndex];
-        if (!phaseData) return null;
-        return {
-            type: phaseData.type,
-            dureeMs: phaseData.dureeMs,
-            resultat: appliquerAttaqueBoss(phaseData.type, phaseData.dureeMs, ctx),
-        };
-    }
-
-    if (typeAttaque === 'combinaison' || typeAttaque === 'combinaison_glace_glitch') {
-        const disponibles =
-            boss.attaquesDisponibles ??
-            (typeAttaque === 'combinaison_glace_glitch'
-                ? ['colonne_gelee', 'inverser_controles', 'permutation_colonnes']
-                : ['rangee_braise', 'colonne_gelee', 'inverser_controles']);
-        const type = choisirAttaqueCombinaison(
-            disponibles,
-            ctx.bossEtat?.derniereAttaqueType ?? null
-        );
-        if (type && ctx.bossEtat) ctx.bossEtat.derniereAttaqueType = type;
-        return {
-            type,
-            dureeMs: 8000,
-            resultat: appliquerAttaqueBoss(type, 8000, ctx),
-        };
-    }
-
-    const dureeMs = phase?.dureeMs ?? 0;
-    return {
-        type: typeAttaque,
-        dureeMs,
-        resultat: appliquerAttaqueBoss(typeAttaque, dureeMs, ctx),
-    };
+    const attaque = preparerAttaqueBoss(boss, phaseIndex, ctx);
+    return attaque && { ...attaque, resultat: appliquerAttaqueBoss(attaque, ctx) };
 }

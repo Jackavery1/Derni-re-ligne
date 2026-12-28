@@ -1,6 +1,7 @@
 import { t } from '../i18n/langue.js';
 import { TETROMINOS } from '../config/config-jeu.js';
 import { emettre } from '../etat/bus-jeu.js';
+import { afficherNotificationNiveau } from '../ui/ui-notifications.js';
 import { obtenirBouton } from './dom-utils.js';
 import { coop, DEMI_LARGEUR, coop_rafraichirStats } from './coop-etat.js';
 import {
@@ -185,15 +186,5 @@ export function utiliserPasserelle(joueur) {
     const btn = obtenirBouton(`btn-passerelle-${joueur}`);
     if (btn) btn.disabled = true;
 
-    if (typeof document !== 'undefined') {
-        const notif = document.getElementById('notif-niveau');
-        if (notif) {
-            notif.textContent = t('⇒ PASSEUR {0} !', joueur.toUpperCase());
-            notif.classList.remove('notif-synchro');
-            notif.classList.add('notif-niveau-vert');
-            notif.classList.remove('visible');
-            void notif.offsetWidth;
-            notif.classList.add('visible');
-        }
-    }
+    afficherNotificationNiveau(t('⇒ PASSEUR {0} !', joueur.toUpperCase()));
 }

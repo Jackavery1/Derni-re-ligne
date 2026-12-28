@@ -51,6 +51,7 @@ vi.mock('../js/rendu/boucle-jeu.js', () => ({
 
 vi.mock('../js/audio/melodie.js', () => ({
     afficherMelodieGameOver: vi.fn(),
+    afficherMelodieDans: vi.fn(),
 }));
 
 vi.mock('../js/achievements.js', () => ({
@@ -205,14 +206,11 @@ describe('partie-fin', () => {
         expect(sauvegarderRecordBiome).not.toHaveBeenCalled();
     });
 
-    it('victoire histoire affiche le game over puis retarde le narratif', async () => {
+    it('victoire histoire affiche le game over et enchaîne aussitôt sur le bilan', async () => {
         modeHistoireEnCours.mockReturnValue(true);
         terminerPartie(true);
-        expect(afficherEcran).not.toHaveBeenCalled();
-        expect(surFinDeMondeHistoire).not.toHaveBeenCalled();
         vi.advanceTimersByTime(280);
         expect(afficherEcran).toHaveBeenCalledWith('ecran-game-over');
-        vi.advanceTimersByTime(900);
         await vi.waitFor(() => {
             expect(surFinDeMondeHistoire).toHaveBeenCalledWith(12, 4500);
         });

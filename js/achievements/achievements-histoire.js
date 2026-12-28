@@ -70,6 +70,10 @@ export async function chargerAchievementsHistoire() {
                     condition: ACHIEVEMENTS_HISTOIRE_CONDITIONS[id],
                 };
             }
+        })
+        .catch((err) => {
+            _chargeHistoirePromise = null;
+            throw err;
         });
     return _chargeHistoirePromise;
 }

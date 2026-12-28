@@ -1,4 +1,4 @@
-﻿import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+﻿import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { BIOMES } from '../js/config/biomes.js';
 import { store } from '../js/etat/store-jeu.js';
 import { etat, definirBiomeActif } from '../js/etat/store-jeu.js';
@@ -12,6 +12,7 @@ import {
     obtenirVitesseChuteModifiee,
     obtenirLigneEclipse,
     celluleEstRouillee,
+    celluleSeFissure,
     enregistrerTimestampCellules,
     mettreAJourMecaniquesHistoire,
     pieceEstInvisible,
@@ -105,15 +106,12 @@ describe('mecaniques-histoire', () => {
         definirBiomeActif('rouille');
         initialiserMecaniquesHistoire();
 
-        const now = 1000;
-        vi.spyOn(performance, 'now').mockReturnValue(now);
         enregistrerTimestampCellules([{ x: 3, y: 5 }]);
 
-        const seuilMs = (BIOMES.rouille?.secondesAvantRouille ?? 18) * 1000;
-        mettreAJourMecaniquesHistoire(16, now + seuilMs);
+        const seuilMs = (BIOMES.rouille?.secondesAvantRouille ?? 28) * 1000;
+        mettreAJourMecaniquesHistoire(seuilMs, 0);
 
         expect(celluleEstRouillee(3, 5)).toBe(true);
-        vi.restoreAllMocks();
     });
 
     it('le biome vide desactive le fantome de guidage', () => {
@@ -156,18 +154,19 @@ describe('mecaniques-histoire', () => {
         initialiserMecaniquesHistoire();
         etat.plateau[5][3] = '#cd6839';
 
-        const now = 1000;
-        vi.spyOn(performance, 'now').mockReturnValue(now);
         enregistrerTimestampCellules([{ x: 3, y: 5 }]);
 
-        const seuilMs = (BIOMES.rouille?.secondesAvantRouille ?? 18) * 1000;
-        mettreAJourMecaniquesHistoire(16, now + seuilMs);
+        const seuilMs = (BIOMES.rouille?.secondesAvantRouille ?? 28) * 1000;
+        mettreAJourMecaniquesHistoire(seuilMs, 0);
         expect(celluleEstRouillee(3, 5)).toBe(true);
 
-        mettreAJourMecaniquesHistoire(16, now + seuilMs * 2);
+        mettreAJourMecaniquesHistoire(seuilMs - 5000, 0);
+        expect(celluleSeFissure(3, 5)).toBe(true);
+        expect(etat.plateau[5][3]).not.toBe(0);
+
+        mettreAJourMecaniquesHistoire(5000, 0);
         expect(etat.plateau[5][3]).toBe(0);
         expect(celluleEstRouillee(3, 5)).toBe(false);
-        vi.restoreAllMocks();
     });
 
     it('obtenirLibelleModificateurBiomeHud affiche éclipse et surtension', () => {

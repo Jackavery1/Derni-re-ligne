@@ -103,7 +103,7 @@ describe('css viewport mobile', () => {
         const css = readFileSync(join(STYLES_DIR, 'interface-coop.css'), 'utf8');
         expect(css).toMatch(/#conteneur-principal-coop[\s\S]*?width:\s*100dvw/);
         expect(css).toMatch(
-            /body\.coop-active #conteneur-principal-coop[\s\S]*?padding:\s*var\(--safe-top\)/
+            /body\.coop-active #conteneur-principal-coop[\s\S]*?padding:\s*calc\(var\(--safe-top\)/
         );
     });
 

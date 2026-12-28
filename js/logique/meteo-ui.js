@@ -10,17 +10,11 @@ function afficherAlerteMeteo(evenement) {
     const banniere = document.getElementById('banniere-meteo');
     if (!banniere) return;
     effacerTimeoutsMeteo();
-    banniere.style.setProperty('--meteo-couleur', evenement.couleur);
+    banniere.style.setProperty('--annonce', evenement.couleur);
     const iconeEl = document.getElementById('meteo-icone');
     const texteEl = document.getElementById('meteo-texte');
     if (iconeEl) iconeEl.textContent = evenement.icone;
     if (texteEl) texteEl.textContent = evenement.alerte;
-    const barre = document.getElementById('meteo-barre-alerte');
-    if (barre) {
-        barre.style.animation = 'none';
-        void barre.offsetWidth;
-        barre.style.animation = '';
-    }
     banniere.classList.add('visible');
     mettreAJourIndicateurMeteo();
     const biomeId = depsMeteo.obtenirBiomeActif?.() ?? 'classique';

@@ -100,6 +100,47 @@
     color: var(--texte-inverse);
 }
 
+/* Grand message sur le plateau : début d'étape, objectif atteint. */
+.intertitre-jeu {
+    position: absolute;
+    z-index: 4;
+    inset: 24px 2px 2px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 0 16px;
+    pointer-events: none;
+    text-align: center;
+    color: var(--contraste-texte);
+    background: var(--rgba-4-4-18-0-9);
+    animation: intertitre 0.3s ease-out;
+}
+
+.intertitre-jeu.visible {
+    display: flex;
+}
+
+.intertitre-jeu strong {
+    font-family: var(--font-titre);
+    font-size: 30px;
+    line-height: 1.35;
+    color: var(--cyan);
+}
+
+.intertitre-jeu span {
+    font-family: var(--font-ui);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.35;
+    white-space: pre-line;
+}
+
+.intertitre-victoire strong {
+    color: var(--jaune);
+}
+
 #zone-jeu[data-section='montee'] .section-musique {
     --couleur-section: var(--orange);
 }

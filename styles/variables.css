@@ -235,7 +235,7 @@ body {
 body::before {
     content: '';
     position: fixed;
-    inset: 0;
+    inset: -40px 0 0 -40px;
     background:
         linear-gradient(var(--rgba-0-245-255-0-025) 1px, transparent 1px),
         linear-gradient(90deg, var(--rgba-0-245-255-0-025) 1px, transparent 1px);
@@ -243,6 +243,11 @@ body::before {
     pointer-events: none;
     z-index: 0;
     animation: defiGrille 20s linear infinite;
+}
+
+/* Redessiner toute la page à chaque image faisait chauffer le téléphone. */
+body.partie-active::before {
+    animation: none;
 }
 
 /* Lueur globale pulsante */

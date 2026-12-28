@@ -18,8 +18,15 @@
     transition: opacity 0.35s ease;
 }
 
+/* Se ferme d'un appui n'importe où. */
 .objectif-overlay-fermable {
     cursor: pointer;
+}
+
+/* Le bilan d'un monde est un écran à part entière : rien ne se devine dessous. */
+.objectif-overlay-bilan {
+    background: var(--fond);
+    transition: none;
 }
 
 .objectif-overlay-visible {
@@ -130,44 +137,23 @@
     margin: 0 0 var(--space-3);
 }
 
-.objectif-recap-etoiles {
-    display: flex;
-    justify-content: center;
-    gap: var(--space-4);
-    margin: calc(var(--space-4) + 4px) 0;
+.objectif-recap-chiffres {
+    font-family: var(--font-ui);
+    font-size: var(--typo-ui-moyen);
+    margin: 0 0 var(--space-3);
 }
 
-.objectif-recap-etoile {
-    font-size: 2rem;
-    color: var(--rgba-180-0-255-0-2);
-    transition:
-        color 0.25s ease,
-        transform 0.25s ease;
-}
-
-.objectif-recap-etoile.recap-etoile-remplie {
-    color: var(--violet-clair);
-    text-shadow: 0 0 12px var(--rgba-192-68-255-0-9);
-    transform: scale(1.15);
-}
-
-.objectif-recap-etoile.recap-etoile-revelation {
-    animation: etoileRevelation 0.6s ease;
+#recap-melodie {
+    margin: var(--space-3) 0;
 }
 
 .objectif-recap-journal,
+.objectif-regle,
 .objectif-reprise {
     font-family: var(--font-ui);
     font-size: var(--typo-ui-moyen);
     color: var(--cyan);
     margin: var(--space-2) 0;
-}
-
-.objectif-recap-revelation {
-    font-family: var(--font-ui);
-    font-size: var(--typo-ui-moyen);
-    color: var(--violet-clair);
-    margin-top: var(--space-2);
 }
 
 #section-objectifs-histoire {

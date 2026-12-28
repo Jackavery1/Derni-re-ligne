@@ -1,3 +1,4 @@
+import { logger } from '../io/logger.js';
 import { traduireDonnees } from '../i18n/langue.js';
 import { ACHIEVEMENTS_HISTOIRE, chargerAchievementsHistoire } from './achievements-histoire.js';
 import { ACHIEVEMENTS_CONDITIONS } from './achievements-conditions-core.js';
@@ -22,14 +23,18 @@ export async function chargerAchievementsDonnees() {
         })
         .then(traduireDonnees)
         .then(async (meta) => {
-            for (const [id, ach] of Object.entries(meta)) {
-                ACHIEVEMENTS[id] = {
-                    ...ach,
-                    condition: ACHIEVEMENTS_CONDITIONS[id],
-                };
-            }
             await chargerAchievementsHistoire();
-            Object.assign(ACHIEVEMENTS, ACHIEVEMENTS_HISTOIRE);
+            // Tout d'un coup : une liste à moitié remplie faisait échouer le bilan du monde.
+            const socle = Object.entries(meta).map(([id, ach]) => [
+                id,
+                { ...ach, condition: ACHIEVEMENTS_CONDITIONS[id] },
+            ]);
+            Object.assign(ACHIEVEMENTS, Object.fromEntries(socle), ACHIEVEMENTS_HISTOIRE);
+        })
+        .catch((err) => {
+            // Réseau coupé : on réessaiera à la prochaine vérification.
+            _chargePromise = null;
+            logger.warn('Succès indisponibles :', err);
         });
     return _chargePromise;
 }

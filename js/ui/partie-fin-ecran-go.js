@@ -1,5 +1,4 @@
 import { LOCALE, t } from '../i18n/langue.js';
-import { CONFIG } from '../config/config-jeu.js';
 import { etat, obtenirBiomeActif } from '../etat/store-jeu.js';
 import { reagirRoboNouveauRecord, formaterTemps } from './ecrans-ui.js';
 import { obtenirTempsEcoule } from '../logique/temps-partie.js';
@@ -97,8 +96,7 @@ function afficherAvertissementTrameGameOver(continueGratuit) {
     el.classList.add('element-masque');
 }
 
-/** @param {boolean} [victoire] */
-export function afficherActionsFinHistoire(victoire = false) {
+export function afficherActionsFinHistoire() {
     const btnContinue = document.getElementById('btn-continue-boss');
     const btnCarte = document.getElementById('btn-histoire-carte');
     if (!modeHistoireEnCours()) {
@@ -113,11 +111,7 @@ export function afficherActionsFinHistoire(victoire = false) {
                 ({ surFinDeMondeHistoire }) => surFinDeMondeHistoire(etat.lignes, etat.score)
             );
         };
-        if (victoire) {
-            setTimeout(lancerFinMonde, CONFIG.delaiNarratifVictoireHistoireMs);
-        } else {
-            lancerFinMonde();
-        }
+        lancerFinMonde();
         const continueGratuit = peutContinuerBossGratuit();
         btnContinue?.classList.toggle('element-masque', !continueGratuit);
         if (continueGratuit) btnCarte?.classList.add('element-masque');

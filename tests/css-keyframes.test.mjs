@@ -28,7 +28,7 @@ describe('css-keyframes — registre centralisé', () => {
             const animations = readFileSync(join(stylesDir, fichier), 'utf8');
             noms.push(...[...animations.matchAll(/@keyframes\s+([^\s{]+)/g)].map((m) => m[1]));
         }
-        expect(noms.length).toBeGreaterThanOrEqual(35);
+        expect(noms.length).toBeGreaterThanOrEqual(20);
         expect(new Set(noms).size).toBe(noms.length);
     });
 

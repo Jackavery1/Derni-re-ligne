@@ -64,6 +64,10 @@
     text-shadow: 0 0 6px var(--rose);
 }
 
+.boss-attaque-label:empty {
+    visibility: hidden;
+}
+
 .boss-attaque-label.boss-attaque-defile {
     animation: bossDialogueDefile 7s ease-in-out infinite alternate;
 }
@@ -95,46 +99,6 @@
     line-height: 1.4;
     margin-bottom: 4px;
     padding: 0 4px;
-}
-
-.overlay-infobulle-contexte {
-    position: fixed;
-    bottom: -160px;
-    left: max(16px, var(--safe-left));
-    right: auto;
-    inset: auto;
-    z-index: 310;
-    display: flex;
-    align-items: flex-end;
-    justify-content: flex-start;
-    background: transparent;
-    pointer-events: none;
-    transition: bottom 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.overlay-infobulle-contexte:not(.element-masque) {
-    bottom: max(88px, calc(24px + var(--safe-bottom)));
-}
-
-.overlay-infobulle-contenu {
-    max-width: min(88vw, 300px);
-    padding: 0.85rem 1rem;
-    background: var(--rgba-8-8-26-0-96);
-    border: 1px solid var(--cyan);
-    box-shadow: 0 0 18px var(--rgba-0-255-255-0-2);
-    pointer-events: auto;
-}
-
-.infobulle-contexte-titre {
-    font-size: var(--typo-ui-caption);
-    color: var(--cyan);
-    margin-bottom: 0.75rem;
-}
-
-.infobulle-contexte-texte {
-    font-size: var(--typo-ui-moyen);
-    line-height: 1.5;
-    margin-bottom: 1rem;
 }
 
 .liste-controles-rebind {

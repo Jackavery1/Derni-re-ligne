@@ -19,8 +19,7 @@ import { dessinerMotifsAccessibilite, dessinerMotifsPieceCourante } from './rend
 import {
     _invaliderCacheGradientsPlateau,
     obtenirCacheMasqueMeteo,
-    dessinerAmbiancePlateauCache,
-    dessinerVignettePlateauCache,
+    dessinerVoilePlateau,
 } from './rendu-plateau-cache.js';
 import { dessinerBlocsVerrouilles } from './rendu-plateau-blocs.js';
 import {
@@ -41,14 +40,7 @@ function dessinerAmbianceJeu() {
     const w = largeurCss(obtenirCanvasPlateau());
     const h = hauteurCss(obtenirCanvasPlateau());
     const pieceX = etat.pieceActuelle ? etat.pieceActuelle.x * CONFIG.taille : null;
-    dessinerAmbiancePlateauCache(obtenirCtx(), w, h, couleurAmbRgb, pieceX);
-}
-
-function dessinerVignette() {
-    if (obtenirEffetsReduits()) return;
-    const w = largeurCss(obtenirCanvasPlateau());
-    const h = hauteurCss(obtenirCanvasPlateau());
-    dessinerVignettePlateauCache(obtenirCtx(), w, h);
+    dessinerVoilePlateau(obtenirCtx(), w, h, couleurAmbRgb, pieceX);
 }
 
 export function dessinerPlateau() {
@@ -66,7 +58,6 @@ export function dessinerPlateau() {
     dessinerOverlayBraise();
     dessinerSignesVie();
     dessinerAmbianceJeu();
-    dessinerVignette();
 
     if (meteo.masquerPlateau) {
         const w = largeurCss(obtenirCanvasPlateau());

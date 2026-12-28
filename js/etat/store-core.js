@@ -53,6 +53,8 @@ export const store = {
     nbLockResets: 0,
     pieceAuSol: false,
     areRestant: 0,
+    /** Un grand message est posé sur le plateau : les pièces attendent (ms). */
+    gelRestant: 0,
     spawnGraceRestant: 0,
     coyoteRestant: 0,
     /** @type {import('../logique/buffer-input-jeu.js').ActionBufferisee[]} */

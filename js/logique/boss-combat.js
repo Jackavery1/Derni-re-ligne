@@ -18,7 +18,9 @@ import {
     reagirRoboBossDegats,
     reagirRoboBossVaincu,
 } from '../ui/mascotte-robo.js';
-import { degelColonnes, executerAttaqueBoss } from './boss-attaques.js';
+import { appliquerAttaqueBoss, degelColonnes, preparerAttaqueBoss } from './boss-attaques.js';
+import { afficherIntertitre } from '../ui/intertitre-ui.js';
+import { mettreAJourAnnonceAttaque } from '../ui/boss-annonce-ui.js';
 
 /** @type {Record<string, string>} */
 export const SONS_ATTAQUE_BOSS = {
@@ -44,11 +46,10 @@ import {
     notifierTransitionPhaseBoss,
     notifierSeuilsPvBoss,
     notifierQuasiVaincuBoss,
-    dialogueBossActif,
 } from '../histoire/boss-dialogues.js';
 import { DUREE_VICTOIRE_BOSS_MS } from './boss-jeu-constantes.js';
-import { afficherTexteBoss, mettreAJourHPBarBoss } from '../ui/boss-ui-hud.js';
-import { proposerInfobulleAttaqueBoss } from '../ui/infobulles-contexte.js';
+import { mettreAJourHPBarBoss } from '../ui/boss-ui-hud.js';
+import { premiereRencontreAttaque } from '../ui/infobulles-contexte.js';
 
 /** @returns {import('./boss-attaques.js').ContexteAttaqueBoss} */
 function ctxAttaque() {
@@ -92,6 +93,7 @@ export function endommagerBossCombat(nbLignes) {
 export function declencherVictoireBoss() {
     if (store.histoire.boss.vaincu) return;
     store.histoire.boss.vaincu = true;
+    mettreAJourAnnonceAttaque();
     store.histoire.boss.timerVaincu = DUREE_VICTOIRE_BOSS_MS;
     if (store.histoire.boss.timerDebut) {
         enregistrerVictoireBossTimer(store.histoire.boss.timerDebut);
@@ -100,6 +102,12 @@ export function declencherVictoireBoss() {
     const boss = store.histoire.boss.actif;
     const texte = boss?.texteDefaite ?? boss?.texteDefaite_normal ?? t('Défaite...');
     enqueueDialogueBoss(texte);
+    afficherIntertitre({
+        titre: t('GARDIEN VAINCU !'),
+        texte: boss?.nom ?? '',
+        dureeMs: DUREE_VICTOIRE_BOSS_MS + 500,
+        victoire: true,
+    });
     reagirRoboBossVaincu();
 
     for (let i = 0; i < 20; i++) {
@@ -117,76 +125,40 @@ export function declencherVictoireBoss() {
     }, DUREE_VICTOIRE_BOSS_MS);
 }
 
+/** Le joueur voit chaque attaque venir ; la toute première de son genre lui laisse le temps de lire. */
+export const PREAVIS_ATTAQUE_MS = 3500;
+export const PREAVIS_PREMIERE_MS = 6500;
+
+/** Choisit la prochaine attaque un peu avant qu'elle tombe, pour la montrer. */
+export function annoncerAttaqueBoss() {
+    const combat = store.histoire.boss;
+    if (combat.annonce || combat.timerAttaque > PREAVIS_ATTAQUE_MS) return;
+    combat.annonce = preparerAttaqueBoss(combat.actif, combat.phase, ctxAttaque());
+    if (combat.annonce && premiereRencontreAttaque(combat.annonce.type)) {
+        combat.timerAttaque = PREAVIS_PREMIERE_MS;
+    }
+}
+
 export function executerAttaqueBossCombat() {
-    if (!store.histoire.boss.actif || store.histoire.boss.vaincu) return;
-    store.histoire.boss._flashAttaque = true;
+    const combat = store.histoire.boss;
+    if (!combat.actif || combat.vaincu) return;
+    combat._flashAttaque = true;
     vibrerBossAttaque();
     reagirRoboBossAttaque();
     setTimeout(() => {
-        if (store.histoire.boss.actif) store.histoire.boss._flashAttaque = false;
+        if (combat.actif) combat._flashAttaque = false;
     }, 280);
 
-    const boss = store.histoire.boss.actif;
-    const attaque = executerAttaqueBoss(boss, store.histoire.boss.phase, ctxAttaque());
-    if (attaque) afficherEffetAttaqueBoss(attaque.type, attaque.dureeMs, attaque.resultat);
-}
-
-/**
- * @param {string} type
- * @param {number} dureeMs
- * @param {unknown} resultat
- */
-function afficherEffetAttaqueBoss(type, dureeMs, resultat) {
-    proposerInfobulleAttaqueBoss(type);
-    switch (type) {
-        case 'rangee_braise':
-            if (resultat === false) {
-                enqueueDialogueBoss(t('🔥 BRAISE CONTENUE'));
-            } else {
-                enqueueDialogueBoss(t('🔥 RANGÉE DE BRAISE'));
-                jouerSonAttaqueBoss(type);
-            }
-            break;
-        case 'colonne_gelee': {
-            const colonnes = /** @type {number[] | undefined} */ (resultat);
-            if (colonnes?.length) {
-                enqueueDialogueBoss(
-                    t('❄ COLONNES {0} GELÉES', colonnes.map((c) => c + 1).join(', '))
-                );
-                jouerSonAttaqueBoss(type);
-            }
-            break;
-        }
-        case 'inverser_controles':
-            enqueueDialogueBoss(t('⚠ CONTRÔLES INVERSÉS'));
-            jouerSonAttaqueBoss(type);
-            break;
-        case 'faux_fantome':
-            enqueueDialogueBoss(t('⚠ FANTÔME ROSE = PIÈGE'));
-            jouerSonAttaqueBoss(type);
-            break;
-        case 'distorsion_plateau':
-            enqueueDialogueBoss(t('∞ DISTORSION ACTIVE'));
-            jouerSonAttaqueBoss(type);
-            break;
-        case 'permutation_colonnes': {
-            const cols = /** @type {[number, number] | null | undefined} */ (resultat);
-            if (cols) {
-                enqueueDialogueBoss(
-                    t('🌀 PERMUTATION DES COLONNES {0} ↔ {1}', cols[0] + 1, cols[1] + 1)
-                );
-                jouerSonAttaqueBoss(type);
-            }
-            break;
-        }
-        default:
-            break;
-    }
+    const attaque = combat.annonce ?? preparerAttaqueBoss(combat.actif, combat.phase, ctxAttaque());
+    combat.annonce = null;
+    if (!attaque) return;
+    const resultat = appliquerAttaqueBoss(attaque, ctxAttaque());
+    if (resultat === false) enqueueDialogueBoss(t('🔥 BRAISE CONTENUE'));
+    else jouerSonAttaqueBoss(attaque.type);
 }
 
 export function degelColonnesBoss() {
     degelColonnes(etat.plateau, store.histoire.boss.effets);
-    if (!dialogueBossActif()) afficherTexteBoss('');
 }
 
 export function verifierPhaseBoss() {
@@ -215,7 +187,12 @@ export function verifierPhaseBoss() {
                 enqueueDialogueBoss(t('⚠ NOUVELLE PHASE'));
             }
             if (!AudioMoteur.muet) AudioMoteur.son('niveau');
-            setTimeout(executerAttaqueBossCombat, 800);
+            // La nouvelle phase s'annonce comme les autres attaques : personne n'est pris par surprise.
+            store.histoire.boss.annonce = null;
+            store.histoire.boss.timerAttaque = Math.min(
+                store.histoire.boss.timerAttaque,
+                PREAVIS_ATTAQUE_MS
+            );
             if (store.histoire.boss.phase !== phaseAvant) {
                 notifierPhaseBoss(boss.id, store.histoire.boss.phase);
             }

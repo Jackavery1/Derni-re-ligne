@@ -1,256 +1,168 @@
-/* Zone d'ancrage des notifications en partie — hors du canvas */
+/*
+ * Toutes les annonces du jeu (succès, codex, niveau, météo, ROBO, attaques…) sortent au même
+ * endroit : en haut de l'écran, au centre. En partie, une bande leur est réservée au-dessus du
+ * plateau (`adapterNotifsJeu`). Une seule à la fois : la première du HTML passe devant.
+ */
 .zone-notifs-jeu {
-    display: contents;
+    position: fixed;
+    z-index: 9500;
+    top: max(8px, var(--safe-top));
+    left: max(8px, calc(50vw - 260px));
+    width: min(520px, calc(100vw - 16px));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
 }
 
 body.partie-active .zone-notifs-jeu {
-    position: fixed;
-    z-index: 9500;
-    left: var(--notif-rail-left, 0);
-    top: var(--notif-rail-top, 0);
-    width: var(--notif-rail-width, 100%);
-    height: var(--notif-rail-height, auto);
-    pointer-events: none;
-    display: flex;
-    flex-direction: column;
-    gap: calc(var(--space-1) + 2px);
-    overflow-x: hidden;
-    overflow-y: auto;
+    top: var(--notif-rail-top);
+    left: var(--notif-rail-left);
+    width: var(--notif-rail-width);
+    height: var(--notif-rail-height);
+}
+
+.annonce {
+    --annonce: var(--cyan);
+
+    display: none;
     box-sizing: border-box;
-    align-items: stretch;
-    scrollbar-width: none;
-}
-
-body.partie-active .zone-notifs-jeu::-webkit-scrollbar {
-    display: none;
-}
-
-body.partie-active .zone-notifs-jeu > * {
-    position: relative !important;
-    top: auto !important;
-    right: auto !important;
-    bottom: auto !important;
-    left: auto !important;
-    max-width: 100% !important;
-    width: 100%;
-    flex-shrink: 0;
-    box-sizing: border-box;
-}
-
-body.partie-active #notif-niveau {
-    display: none;
-    transform: none;
-    font-size: 12px;
-    padding: calc(var(--space-2) + 2px) calc(var(--space-3) + 2px);
-    text-align: center;
-}
-
-body.partie-active #notif-niveau.visible {
-    display: block;
-    opacity: 1;
-    animation: apparitionNiveauRail 1.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-}
-
-body.partie-active #notif-niveau.notif-campagne.visible {
-    animation: apparitionNiveauRailCampagne 2.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-}
-
-body.partie-active #notif-achievement {
-    display: none;
+    max-width: 100%;
+    max-height: 100%;
+    overflow: hidden;
     align-items: center;
-    gap: calc(var(--space-2) + 2px);
-    padding: var(--space-3) calc(var(--space-3) + 2px);
-    transition: opacity 0.35s ease;
-    opacity: 0;
+    gap: 2px 10px;
+    padding: 5px 14px;
+    border: 1px solid var(--annonce);
+    border-radius: 4px;
+    background: var(--rgba-8-8-26-0-95);
+    color: var(--texte);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    line-height: 1.25;
+    text-align: center;
+    animation: annonce-entree 0.25s ease-out;
 }
 
-body.partie-active #notif-achievement.visible {
+.annonce.visible {
     display: flex;
-    bottom: auto !important;
-    opacity: 1;
 }
 
-body.partie-active .ach-entete {
-    font-size: var(--typo-ui-mini);
-    letter-spacing: 2px;
+.annonce.visible ~ .annonce,
+body:has(.boss-presentation-visible) .zone-notifs-jeu,
+body:has(#ecran-pause.actif) .annonce {
+    display: none;
 }
 
-body.partie-active #ach-nom {
-    font-size: var(--typo-ui-note);
+@media (prefers-reduced-motion: reduce) {
+    .annonce {
+        animation: none;
+    }
+}
+
+.annonce-titre {
+    color: var(--annonce);
+    font-weight: 700;
     letter-spacing: 1px;
 }
 
-body.partie-active #ach-description {
-    font-size: var(--typo-ui-mini);
+.annonce-detail {
+    font-size: 13px;
+    color: var(--texte-dim);
 }
 
-body.partie-active .ach-badge {
-    font-size: 1.6rem;
+.annonce canvas {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    image-rendering: pixelated;
 }
 
-body.partie-active #notif-codex {
+.annonce-colonne {
+    flex-flow: column;
+    justify-content: center;
+}
+
+#notif-niveau {
+    --annonce: var(--vert);
+
+    color: var(--annonce);
+    font-family: var(--police);
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+#notif-niveau.notif-campagne {
+    --annonce: var(--cyan);
+}
+
+#notif-achievement {
+    --annonce: var(--jaune);
+}
+
+#notif-codex {
+    --annonce: var(--violet);
+}
+
+#notif-oracle.oracle-feedback-succes {
+    --annonce: var(--jaune);
+}
+
+#notif-oracle.oracle-feedback-reset {
+    --annonce: var(--rose);
+}
+
+/* L'attaque d'un gardien : ce qui arrive, dans combien de temps, et quoi faire. */
+#annonce-attaque {
+    --annonce: var(--jaune);
+
+    border-width: 2px;
+    color: var(--contraste-texte);
+}
+
+#annonce-attaque.en-cours {
+    --annonce: var(--rose);
+}
+
+#annonce-attaque .annonce-titre {
+    font-size: 15px;
+}
+
+.overlay-infobulle-contexte .bouton {
+    margin-top: 6px;
+    pointer-events: auto;
+}
+
+/* En partie, l'explication se referme seule : pas de bouton à viser pendant qu'une pièce tombe. */
+body.partie-active .overlay-infobulle-contexte .bouton {
     display: none;
-    align-items: center;
-    gap: calc(var(--space-2) + 2px);
-    padding: var(--space-3) calc(var(--space-3) + 2px);
-    transition: opacity 0.35s ease;
-    opacity: 0;
-}
-
-body.partie-active #notif-codex.visible {
-    display: flex;
-    bottom: auto !important;
-    opacity: 1;
-}
-
-body.partie-active .codex-notif-label {
-    font-size: var(--typo-ui-compact);
-}
-
-body.partie-active .codex-notif-chapitre {
-    font-size: var(--typo-ui-mini);
-}
-
-body.partie-active .codex-notif-titre {
-    font-size: var(--typo-ui-caption);
-}
-
-body.partie-active #notif-oracle {
-    display: none;
-    font-size: var(--typo-ui-mini);
-    padding: calc(var(--space-2) + 2px) calc(var(--space-3) + 2px);
-    text-align: center;
-}
-
-body.partie-active #notif-oracle.visible {
-    display: block;
-    animation: feedbackOracleRail 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-}
-
-body.partie-active #banniere-meteo {
-    display: none;
-    flex-direction: row;
-    align-items: center;
-    gap: var(--space-2);
-    padding: calc(var(--space-2) + 2px) var(--space-3);
-    font-size: var(--typo-ui-moyen);
-    text-align: left;
-}
-
-body.partie-active #banniere-meteo.visible {
-    display: flex;
-}
-
-body.partie-active #meteo-texte {
-    font-size: var(--typo-ui-mini);
-    letter-spacing: 2px;
-}
-
-body.partie-active #meteo-icone {
-    font-size: 1.6rem;
-}
-
-body.partie-active #banniere-vivant {
-    display: none;
-    align-items: center;
-    gap: var(--space-2);
-    padding: calc(var(--space-2) + 2px) var(--space-3);
-    font-size: var(--typo-ui-note);
-    animation: apparitionVivantRail 0.35s ease-out;
-}
-
-body.partie-active #banniere-vivant.visible {
-    display: flex;
-}
-
-body.partie-active #vivant-nom {
-    font-size: var(--typo-ui-label);
-}
-
-body.partie-active #vivant-desc {
-    font-size: var(--typo-ui-mini);
-}
-
-body.partie-active #vivant-icone {
-    font-size: 1.4rem;
-}
-
-body.partie-active #vivant-compte-rebours {
-    font-size: var(--typo-ui-moyen);
-}
-
-body.partie-active[data-notif-layout='above'] .zone-notifs-jeu {
-    justify-content: flex-end;
-}
-
-body.partie-active[data-notif-layout='beside-left'] .zone-notifs-jeu,
-body.partie-active[data-notif-layout='beside-right'] .zone-notifs-jeu {
-    justify-content: flex-start;
-}
-
-/* L'annonce d'un gardien passe avant les notifications, qui la recouvraient sur téléphone. */
-body.partie-active:has(.boss-presentation-visible) .zone-notifs-jeu {
-    visibility: hidden;
-}
-
-/* En partie, l'infobulle est une notification du rail comme les autres */
-body.partie-active .overlay-infobulle-contexte {
-    z-index: auto;
-    align-items: stretch;
-    transition: none;
-}
-
-body.partie-active .overlay-infobulle-contenu {
-    max-width: 100%;
-    padding: calc(var(--space-3) + 2px) calc(var(--space-3) + 4px);
-}
-
-body.partie-active .infobulle-contexte-titre {
-    font-size: var(--typo-ui-secondaire);
-}
-
-body.partie-active .infobulle-contexte-texte {
-    font-size: var(--typo-ui-caption);
-    line-height: 1.55;
 }
 
 /* Phrases de ROBO et du Terminal */
-.notif-replique {
-    display: none;
-}
-
-body.partie-active .notif-replique.visible {
+.notif-replique.visible {
     display: block;
-    overflow-wrap: anywhere;
-    hyphens: auto;
-    padding: var(--space-2) calc(var(--space-2) + 4px);
+    border-color: transparent;
     border-radius: 12px;
     background: var(--bulle-robo-fond);
     color: var(--bulle-robo-texte);
-    font-family: var(--font-ui);
     font-size: 15px;
     font-weight: 600;
     line-height: 1.2;
-    animation: apparition-replique 0.25s ease-out;
 }
 
-body.partie-active .notif-replique[data-qui='systeme'].visible {
-    border-radius: 4px;
+.notif-replique[data-qui='systeme'] {
     border: 1px solid var(--terminal-vert);
+    border-radius: 4px;
     background: var(--terminal-fond);
     color: var(--terminal-vert);
 }
 
 /* Un signal capté pendant la partie : VERA, ou quelqu'un d'autre */
-body.partie-active .notif-replique:is([data-qui='vera'], [data-qui='distorsion']).visible {
+.notif-replique:is([data-qui='vera'], [data-qui='distorsion']) {
     border: 1px solid currentcolor;
     background: var(--terminal-fond);
     color: var(--radio-vera);
-}
-
-/* En pause, plus personne ne parle */
-body.partie-active:has(#ecran-pause.actif) .notif-replique.visible {
-    display: none;
 }
 
 .notif-replique-qui {
@@ -260,18 +172,34 @@ body.partie-active:has(#ecran-pause.actif) .notif-replique.visible {
     letter-spacing: 1px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    body.partie-active .notif-replique.visible {
-        animation: none;
+/* Téléphone couché : la colonne est étroite, on garde l'essentiel. */
+@media (max-height: 480px) and (orientation: landscape) {
+    body.partie-active .zone-notifs-jeu {
+        justify-content: flex-start;
+    }
+
+    body.partie-active .annonce {
+        padding: 6px 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    body.partie-active .annonce canvas {
+        display: none;
     }
 }
 
-/* Au-dessus du plateau, la place manque : une notification passe avant les bavardages. */
-@media (orientation: portrait) {
-    body.partie-active
-        .zone-notifs-jeu:has(:is(#notif-codex, #notif-achievement).visible)
-        .notif-replique,
-    body.partie-active .zone-notifs-jeu:has(#notif-niveau.visible) #notif-codex.visible {
-        display: none;
+@media (min-width: 700px) and (min-height: 481px) {
+    .annonce,
+    .notif-replique.visible {
+        font-size: 17px;
+    }
+
+    .annonce-detail {
+        font-size: 15px;
+    }
+
+    #annonce-attaque .annonce-titre {
+        font-size: 18px;
     }
 }

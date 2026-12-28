@@ -57,7 +57,7 @@ Un monde sans gardien se joue en trois étapes enchaînées, sans dialogue entre
 
 L'étape atteinte est gardée dans `etapesAtteintes` et effacée à la victoire ou par « Recommencer ».
 
-Côté récit, une victoire ne déclenche qu'une scène : le post-monde **ou** la halte (`INTERLUDES_PAR_MONDE`), jamais les deux. `tests/histoire-textes.test.mjs` limite le nombre de répliques.
+Côté récit, chaque victoire a sa scène de post-monde ; trois mondes (Rouille, Éclipse, Vide) y ajoutent un interlude (`INTERLUDES_PAR_MONDE`). Les dialogues sont ceux de la 2.6, voulus par Joris : ne pas les allonger. `tests/histoire-textes.test.mjs` limite le nombre de répliques.
 
 ## Mondes secrets
 

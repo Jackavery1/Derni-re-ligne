@@ -13,7 +13,6 @@ export const CONFIG = {
     inputBufferMax: 3,
     marathonInputBufferMax: 4,
     sprintInputBufferMax: 3,
-    delaiNarratifVictoireHistoireMs: 900,
     dasDelai: 167,
     dasDelaiSoft: 0,
     arrInterval: 33,

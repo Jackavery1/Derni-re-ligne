@@ -11,7 +11,7 @@ const MOTS_CLEFS_BRIEFING = {
     brasier: /braise|brûle/i,
     sentinelle: /gel|colonn/i,
     archiviste: /fant[oô]me|invers/i,
-    avantgarde: /permut|gel/i,
+    avantgarde: /échange.*gèle/i,
     distorsion: /braise|glace|glitch|distorsion/i,
 };
 

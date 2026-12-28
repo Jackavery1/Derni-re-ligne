@@ -5,6 +5,7 @@ export {
     arreterSuiviMonde,
     suiviDifficulteActif,
     victoireObjectifDeclenchee,
+    victoireEnCours,
     estMondeZenActif,
     obtenirSuiviDifficulte,
 } from './gestionnaire-difficulte-etat.js';

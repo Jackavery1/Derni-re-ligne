@@ -77,67 +77,70 @@
 </div>
 
 <div id="zone-notifs-jeu" class="zone-notifs-jeu" aria-live="polite">
-    <div id="notif-niveau" role="status" aria-live="polite" aria-atomic="true">NIVEAU 2 !</div>
-
-    <div id="notif-achievement" role="status" aria-live="polite" aria-atomic="true">
-        <div class="ach-badge">
-            <canvas id="ach-notif-icone" width="32" height="32" aria-hidden="true"></canvas>
-        </div>
-        <div class="ach-texte">
-            <div class="ach-entete">SUCCÈS DÉBLOQUÉ</div>
-            <div id="ach-nom"></div>
-            <div id="ach-description"></div>
-        </div>
+    <!-- Une seule annonce à la fois : l'ordre donne la priorité. -->
+    <div id="annonce-attaque" class="annonce annonce-colonne" role="status" aria-atomic="true">
+        <div><span id="attaque-titre" class="annonce-titre"></span></div>
+        <div id="attaque-texte"></div>
     </div>
 
-    <div id="notif-replique" class="notif-replique" aria-live="off">
-        <span id="notif-replique-qui" class="notif-replique-qui"></span>
-        <span id="notif-replique-texte" class="notif-replique-texte"></span>
-    </div>
-
-    <div id="notif-oracle" role="status" aria-live="polite" aria-atomic="true"></div>
-
-    <div id="notif-codex" role="status" aria-live="polite" aria-atomic="true">
-        <div class="codex-notif-icone-wrap">
-            <canvas id="codex-notif-icone" width="48" height="48" aria-hidden="true"></canvas>
-        </div>
-        <div class="codex-notif-texte">
-            <div class="codex-notif-label">CODEX MIS À JOUR</div>
-            <div id="codex-notif-chapitre" class="codex-notif-chapitre"></div>
-            <div id="codex-notif-titre" class="codex-notif-titre"></div>
-        </div>
-    </div>
-
-    <div id="banniere-meteo" role="status" aria-live="polite" aria-atomic="true">
-        <span id="meteo-icone"></span>
-        <span id="meteo-texte"></span>
-        <div id="meteo-barre-alerte"></div>
-    </div>
-
-    <div id="banniere-vivant" role="status" aria-live="polite" aria-atomic="true">
-        <span id="vivant-icone"></span>
-        <div class="vivant-textes">
-            <span id="vivant-nom"></span>
-            <span id="vivant-desc"></span>
-        </div>
-        <div id="vivant-compte-rebours"></div>
-    </div>
+    <div id="notif-niveau" class="annonce" role="status" aria-atomic="true">NIVEAU 2 !</div>
 
     <div
         id="overlay-infobulle-contexte"
-        class="overlay-infobulle-contexte element-masque"
+        class="overlay-infobulle-contexte annonce annonce-colonne element-masque"
         role="dialog"
         aria-modal="false"
         aria-labelledby="infobulle-contexte-titre"
         aria-hidden="true"
     >
-        <div class="overlay-infobulle-contenu">
-            <h3 id="infobulle-contexte-titre" class="infobulle-contexte-titre"></h3>
-            <p id="infobulle-contexte-texte" class="infobulle-contexte-texte"></p>
-            <button class="bouton discret" type="button" id="btn-infobulle-contexte-fermer">
-                COMPRIS
-            </button>
+        <h3 id="infobulle-contexte-titre" class="annonce-titre"></h3>
+        <p id="infobulle-contexte-texte" class="annonce-detail"></p>
+        <button class="bouton discret" type="button" id="btn-infobulle-contexte-fermer">
+            COMPRIS
+        </button>
+    </div>
+
+    <div id="banniere-vivant" class="annonce" role="status" aria-atomic="true">
+        <span id="vivant-icone"></span>
+        <div>
+            <div id="vivant-nom" class="annonce-titre"></div>
+            <div id="vivant-desc" class="annonce-detail"></div>
         </div>
+        <span id="vivant-compte-rebours" class="annonce-titre"></span>
+    </div>
+
+    <div id="banniere-meteo" class="annonce" role="status" aria-atomic="true">
+        <span id="meteo-icone"></span>
+        <span id="meteo-texte" class="annonce-titre"></span>
+    </div>
+
+    <div id="notif-oracle" class="annonce annonce-titre" role="status" aria-atomic="true"></div>
+
+    <div id="notif-achievement" class="annonce" role="status" aria-atomic="true">
+        <canvas id="ach-notif-icone" width="32" height="32" aria-hidden="true"></canvas>
+        <div>
+            <div>
+                <span class="annonce-titre">SUCCÈS</span>
+                <span id="ach-nom"></span>
+            </div>
+            <div id="ach-description" class="annonce-detail"></div>
+        </div>
+    </div>
+
+    <div id="notif-codex" class="annonce" role="status" aria-atomic="true">
+        <canvas id="codex-notif-icone" width="48" height="48" aria-hidden="true"></canvas>
+        <div>
+            <div>
+                <span class="annonce-titre">CODEX</span>
+                <span id="codex-notif-titre"></span>
+            </div>
+            <div id="codex-notif-chapitre" class="annonce-detail"></div>
+        </div>
+    </div>
+
+    <div id="notif-replique" class="annonce notif-replique" aria-live="off">
+        <span id="notif-replique-qui" class="notif-replique-qui"></span>
+        <span id="notif-replique-texte" class="notif-replique-texte"></span>
     </div>
 </div>
 

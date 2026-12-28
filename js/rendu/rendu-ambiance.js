@@ -34,20 +34,18 @@ function dessinerGrille() {
     ctx.save();
     ctx.strokeStyle = BIOMES[obtenirBiomeActif()]?.grilleCoul ?? 'rgba(255,255,255,0.038)';
     ctx.lineWidth = 0.5;
+    ctx.beginPath();
     const colonneMilieu = CONFIG.colonnes / 2;
     for (let c = 0; c <= CONFIG.colonnes; c++) {
         if (Number.isInteger(colonneMilieu) && c === colonneMilieu) continue;
-        ctx.beginPath();
         ctx.moveTo(c * CONFIG.taille, 0);
         ctx.lineTo(c * CONFIG.taille, CONFIG.lignes * CONFIG.taille);
-        ctx.stroke();
     }
     for (let l = 0; l <= CONFIG.lignes; l++) {
-        ctx.beginPath();
         ctx.moveTo(0, l * CONFIG.taille);
         ctx.lineTo(CONFIG.colonnes * CONFIG.taille, l * CONFIG.taille);
-        ctx.stroke();
     }
+    ctx.stroke();
     ctx.restore();
 }
 

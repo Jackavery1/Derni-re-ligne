@@ -20,16 +20,9 @@ import { extraireLignesCutscene } from './histoire-cutscene-moteur.js';
 import { SCENE_DEFAUT_INTERLUDE } from './histoire-narratif-scenes.js';
 import { JOURNAUX_VERA } from '../histoire/histoire-donnees-exports.js';
 export const INTERLUDES_PAR_MONDE = {
-    monde_prologue: 'interlude_terminal',
-    monde_lave: 'interlude_dossiers',
     monde_rouille: 'interlude_gardiens',
-    monde_ocean: 'interlude_chanson',
-    monde_foret: 'interlude_coquillettes',
-    monde_glace: 'interlude_ailleurs',
     monde_eclipse: 'interlude_elle',
-    monde_cyber: 'interlude_tasse',
-    monde_fuochi: 'interlude_canal',
-    monde_cosmos: 'interlude_regle_quatre',
+    monde_vide: 'interlude_veille',
 };
 
 function obtenirEtatHistoire() {

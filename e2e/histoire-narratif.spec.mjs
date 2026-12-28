@@ -87,6 +87,11 @@ test('interlude rouille — gardiens detectes', async ({ page }) => {
     await expect(page.locator('#ecran-histoire-cutscene')).toHaveClass(/actif/, {
         timeout: 10000,
     });
+    // Le mot de fin du monde d'abord, l'interlude ensuite.
+    await passerCutsceneEntiere(page);
+    await expect(page.locator('#ecran-histoire-cutscene')).toHaveClass(/actif/, {
+        timeout: 10000,
+    });
     await expect
         .poll(async () => {
             const t = await page.evaluate(
@@ -109,6 +114,11 @@ test('interlude eclipse — La Distorsion laisse passer', async ({ page }) => {
     await expect(page.locator('#ecran-histoire-cutscene')).toHaveClass(/actif/, {
         timeout: 10000,
     });
+    // Le mot de fin du monde d'abord, l'interlude ensuite.
+    await passerCutsceneEntiere(page);
+    await expect(page.locator('#ecran-histoire-cutscene')).toHaveClass(/actif/, {
+        timeout: 10000,
+    });
     await expect
         .poll(async () => {
             const t = await page.evaluate(
@@ -120,7 +130,7 @@ test('interlude eclipse — La Distorsion laisse passer', async ({ page }) => {
     await assertScenePngCutsceneChargee(page, 'interlude_elle');
 });
 
-test('après le vide : le dossier n° 1, à la veille de la finale', async ({ page }) => {
+test('après le vide : la veille de la finale', async ({ page }) => {
     test.setTimeout(60000);
     const etat = preparerEtatInterludePremiereCompletion('monde_vide');
     await ouvrirCarteHistoire(page, etat);
@@ -131,12 +141,17 @@ test('après le vide : le dossier n° 1, à la veille de la finale', async ({ pa
     await expect(page.locator('#ecran-histoire-cutscene')).toHaveClass(/actif/, {
         timeout: 10000,
     });
+    // Le mot de fin du monde d'abord, l'interlude ensuite.
+    await passerCutsceneEntiere(page);
+    await expect(page.locator('#ecran-histoire-cutscene')).toHaveClass(/actif/, {
+        timeout: 10000,
+    });
     await expect
         .poll(async () => {
             const t = await page.evaluate(
                 () => document.getElementById('ecran-histoire-cutscene')?.textContent ?? ''
             );
-            return /TOUT PREMIER/i.test(t);
+            return /deux\ssilhouettes/i.test(t);
         })
         .toBe(true);
     await assertScenePngCutsceneChargee(page, 'interlude_veille');

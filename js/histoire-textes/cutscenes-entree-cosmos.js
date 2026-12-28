@@ -3,6 +3,10 @@ export const CUTSCENES_ENTREE_COSMOS = {
         scene: 'seuil_brasier',
         lignes: [
             {
+                personnage: 'narrateur',
+                texte: "Des feux d'artifice, au milieu de nulle part. Personne ne sait qui les allume.",
+            },
+            {
                 personnage: 'robo',
                 texte: 'Oh, une rouge ! Une verte ! Une... Pardon. Je reste concentré.',
                 humeur: 'excite',
@@ -17,7 +21,8 @@ export const CUTSCENES_ENTREE_COSMOS = {
                 texte: 'VERA ! Oui, je les vois ! Ils sont magnifiques ! Où es-tu ?',
                 humeur: 'excite',
             },
-
+            { personnage: 'vera', texte: '...tant mieux... regarde-les bien...', humeur: 'glitch' },
+            { personnage: 'systeme', texte: 'SIGNAL PERDU', humeur: 'alerte' },
             {
                 personnage: 'robo',
                 texte: "Elle est vivante. Elle est vivante et elle aime les feux d'artifice !",
@@ -29,6 +34,7 @@ export const CUTSCENES_ENTREE_COSMOS = {
     monde_cosmos: {
         scene: 'observatoire',
         lignes: [
+            { personnage: 'narrateur', texte: 'Le bord du Cosmos. Après, la carte est blanche.' },
             { personnage: 'robo', texte: "Il n'y a plus d'étoiles, par ici.", humeur: 'neutre' },
             { personnage: 'distorsion', texte: 'Si. Elles sont éteintes.', humeur: 'menacante' },
             {
@@ -36,10 +42,11 @@ export const CUTSCENES_ENTREE_COSMOS = {
                 texte: "Je connais cette voix. C'est toi qui chantais, dans l'eau.",
                 humeur: 'alerte',
             },
-
+            { personnage: 'distorsion', texte: "C'est toi qui chantais faux.", humeur: 'curieuse' },
+            { personnage: 'robo', texte: 'On chantait la même chose.', humeur: 'content' },
             {
                 personnage: 'distorsion',
-                texte: "Oui. Personne ne m'avait jamais répondu. Va-t'en, maintenant. Avant que les autres se réveillent.",
+                texte: "...Oui. Ça ne m'était jamais arrivé. Va-t'en, maintenant. Avant que les autres se réveillent.",
                 humeur: 'souffrante',
             },
         ],
@@ -58,7 +65,36 @@ export const CUTSCENES_ENTREE_COSMOS = {
             texte: "Je sais. J'ai très mal obéi.",
             humeur: 'neutre',
         },
-
+        {
+            personnage: 'distorsion',
+            scene: 'vide_errance',
+            texte: "Je ne suis pas toute seule, là-dedans. Il y en a qui voulaient que le Brasier te fasse fondre. Et d'autres qui t'encourageaient.",
+            humeur: 'souffrante',
+        },
+        {
+            personnage: 'robo',
+            scene: 'vide_errance',
+            texte: 'Et toi, tu voulais quoi ?',
+            humeur: 'neutre',
+        },
+        {
+            personnage: 'distorsion',
+            scene: 'vide_errance',
+            texte: 'Moi ? Laquelle ?',
+            humeur: 'curieuse',
+        },
+        {
+            personnage: 'robo',
+            scene: 'vide_errance',
+            texte: 'Celle qui me parle.',
+            humeur: 'neutre',
+        },
+        {
+            personnage: 'distorsion',
+            scene: 'vide_errance',
+            texte: "Celle-là est fatiguée. Elle voudrait bien que ça s'arrête, n'importe comment.",
+            humeur: 'souffrante',
+        },
         {
             personnage: 'robo',
             scene: 'vide_errance',
@@ -110,7 +146,6 @@ export const CUTSCENES_ENTREE_COSMOS = {
             texte: "Et comment elle s'excuse ?",
             humeur: 'alerte',
         },
-
         {
             personnage: 'avantgarde',
             scene: 'seuil_avantgarde',

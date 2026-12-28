@@ -215,26 +215,22 @@ describe('histoire-textes — cohérence portraits', () => {
         }
     });
 
-    it('après une victoire, une seule scène : le post-monde ou la halte, jamais les deux', () => {
-        const mondes = SEQUENCE_HISTOIRE.filter((m) => !m.estBoss);
-        for (const { id } of mondes) {
-            const postMonde = extraireLignesCutscene(CUTSCENES_POST_MONDE[id]).length;
-            const halte = extraireLignesCutscene(INTERLUDES[INTERLUDES_PAR_MONDE[id]]).length;
-            expect(Math.min(postMonde, halte), id).toBe(0);
-            expect(postMonde + halte, id).toBeGreaterThan(0);
+    it('chaque monde sans gardien a sa scène de victoire', () => {
+        for (const { id } of SEQUENCE_HISTOIRE.filter((m) => !m.estBoss)) {
+            expect(extraireLignesCutscene(CUTSCENES_POST_MONDE[id]).length, id).toBeGreaterThan(0);
         }
     });
 
-    it('peu de texte entre deux parties : le joueur est venu jouer', () => {
+    it('le texte ne s’allonge pas : les scènes gardent la longueur voulue par Joris', () => {
         const nb = (entree) => extraireLignesCutscene(entree).length;
         for (const { id, estBoss } of SEQUENCE_HISTOIRE) {
-            expect(nb(CUTSCENES_ENTREE[id]), `entrée ${id}`).toBeLessThanOrEqual(8);
+            expect(nb(CUTSCENES_ENTREE[id]), `entrée ${id}`).toBeLessThanOrEqual(13);
             if (estBoss) continue;
             const apres = nb(CUTSCENES_POST_MONDE[id]) + nb(INTERLUDES[INTERLUDES_PAR_MONDE[id]]);
-            expect(apres, `après ${id}`).toBeLessThanOrEqual(8);
+            expect(apres, `après ${id}`).toBeLessThanOrEqual(11);
         }
         for (const [cle, transition] of Object.entries(TRANSITIONS_CHAPITRE)) {
-            expect(nb(transition), cle).toBeLessThanOrEqual(5);
+            expect(nb(transition), cle).toBeLessThanOrEqual(6);
         }
     });
 

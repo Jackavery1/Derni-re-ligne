@@ -289,6 +289,14 @@ function dessinerPianoRoll() {
     });
 }
 
+/** Le panneau de la mélodie sert à deux écrans : fin de partie et bilan de monde. @param {string} idParent */
+export function afficherMelodieDans(idParent) {
+    const bloc = document.getElementById('bloc-melodie');
+    const parent = document.getElementById(idParent);
+    if (bloc && parent && bloc.parentElement !== parent) parent.append(bloc);
+    afficherMelodieGameOver();
+}
+
 export function afficherMelodieGameOver() {
     if (typeof document === 'undefined') return;
     if (melodie.notes.length === 0) {

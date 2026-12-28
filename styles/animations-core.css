@@ -130,25 +130,6 @@
     }
 }
 
-@keyframes feedbackOracleCoin {
-    0% {
-        bottom: -80px;
-        opacity: 0;
-    }
-    20% {
-        bottom: max(100px, calc(88px + var(--safe-bottom)));
-        opacity: 1;
-    }
-    80% {
-        bottom: max(100px, calc(88px + var(--safe-bottom)));
-        opacity: 1;
-    }
-    100% {
-        bottom: -80px;
-        opacity: 0;
-    }
-}
-
 @keyframes flotterLettre {
     0%,
     100% {
@@ -242,9 +223,16 @@
     }
 }
 
-@keyframes apparition-replique {
+@keyframes intertitre {
     from {
         opacity: 0;
-        transform: translateY(6px);
+        transform: scale(1.06);
+    }
+}
+
+@keyframes annonce-entree {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
     }
 }

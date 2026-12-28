@@ -74,10 +74,9 @@ test.describe('Version anglaise', () => {
 
     test("l'histoire se raconte en anglais", async ({ page }) => {
         await ouvrirIntroHistoire(page);
-        await expect(page.locator('#ecran-histoire-cutscene')).toContainText(
-            'Blocks fall, you tidy them up',
-            { timeout: 15000 }
-        );
+        await expect(page.locator('#ecran-histoire-cutscene')).toContainText('it was just a game', {
+            timeout: 15000,
+        });
         await verifierAucunFrancais(page);
     });
 

@@ -8,7 +8,6 @@ export const OUTRO_FINS = {
             },
             { personnage: 'robo', texte: "Tu crois qu'elle nous entend ?", humeur: 'neutre' },
             { personnage: 'vera', texte: 'Je ne sais pas. Chante toujours.', humeur: 'douce' },
-
             {
                 personnage: 'narrateur',
                 texte: "Robo chante la chanson de son démarrage. C'est un peu faux.",
@@ -51,7 +50,6 @@ export const OUTRO_FINS = {
                 texte: 'Non. Moi non plus, je ne sais pas. Viens, on va ne pas savoir ensemble.',
                 humeur: 'apaisee',
             },
-
             {
                 personnage: 'robo',
                 texte: "J'ai quelque chose qui ressemble à de la joie. Je ne le note pas. Je le garde.",
@@ -73,18 +71,22 @@ export const OUTRO_FINS = {
                 texte: "Je les accueille. Je leur dis bonjour, et je leur demande s'ils ont mangé. C'est un conseil de VERA.",
                 humeur: 'apaisee',
             },
-
+            { personnage: 'vera', texte: 'Ça marche avec tout le monde.', humeur: 'douce' },
             {
                 personnage: 'robo',
                 texte: "Le Brasier s'occupe du chauffage. La Sentinelle arrose les fleurs. Et l'Avant-Garde dit à tout le monde qu'il est en retard.",
                 humeur: 'content',
             },
             {
-                personnage: 'systeme',
-                texte: "MOI, JE TIENS LES FICHES. JE LES LIS LE SOIR, À VOIX HAUTE. C'EST DANS LA PROCÉDURE. JE L'AI RÉÉCRITE.",
+                personnage: 'distorsion',
+                texte: 'Et toi, Robo ? Tu notes quoi ?',
+                humeur: 'curieuse',
+            },
+            {
+                personnage: 'robo',
+                texte: 'Rien. Je laisse une page blanche. Exprès.',
                 humeur: 'content',
             },
-
             { personnage: 'systeme', texte: 'FIN : LA LIGNE PARFAITE', humeur: 'neutre' },
             {
                 personnage: 'narrateur',

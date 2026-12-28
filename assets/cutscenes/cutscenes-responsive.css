@@ -172,10 +172,9 @@
 
     #zone-narration-cutscene {
         grid-area: scene;
-        align-self: end;
         min-height: 72px;
         padding: 8px 20px;
-        margin-bottom: 10px;
+        margin-top: 10px;
     }
 
     #rangee-portraits-cutscene,

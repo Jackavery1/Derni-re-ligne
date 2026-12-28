@@ -167,14 +167,9 @@ export function afficherNotifVivant(config) {
     const nom = document.getElementById('vivant-nom');
     const desc = document.getElementById('vivant-desc');
     if (icone) icone.textContent = config.icone;
-    if (nom) {
-        nom.textContent = config.nom;
-        nom.style.color = config.couleurAlerte;
-        nom.style.textShadow = `0 0 8px ${config.couleurAlerte}`;
-    }
+    if (nom) nom.textContent = config.nom;
     if (desc) desc.textContent = config.description;
-    b.style.borderColor = config.couleurAlerte;
-    b.style.boxShadow = `0 0 15px ${config.couleurAlerte}44`;
+    b.style.setProperty('--annonce', config.couleurAlerte);
     b.classList.add('visible');
 }
 
