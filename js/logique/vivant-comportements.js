@@ -62,7 +62,7 @@ export const COMPORTEMENTS_VIVANT = {
         couleurAlerte: '#ff00ff',
         intervalle: 18500,
         delaiMinimum: 24000,
-        nbBlocs: 3,
+        nbBlocs: 2,
     },
 
     fuochi: {

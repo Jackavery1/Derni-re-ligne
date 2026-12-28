@@ -178,7 +178,7 @@ export const CODEX_DOSSIERS = {
         conditionTexte: "Aller au bout de l'histoire",
         texte: [
             "Motif d'abandon : « je reviens ».",
-            'Il lui manquait trois cases. Elle est revenue, trente et un ans plus tard, avec un robot, un terminal et beaucoup de retard.',
+            'Il lui manquait trois cases. Trente et un ans plus tard, VERA est retombée dessus au fond de la Trame. Elle a mis sept ans à reconnaître sa propre partie.',
             "TERMINAL : MOTIF ANNULÉ. PARTIE TERMINÉE. JE NE PLEURE PAS, C'EST DE LA CONDENSATION.",
             "« C'était elle, la première. Et c'est nous, la dernière ligne. » (Robo)",
         ],

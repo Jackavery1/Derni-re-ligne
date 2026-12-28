@@ -151,6 +151,24 @@ export function mettreAJourParticulesAmbiance(dt) {
     }
 }
 
+function disque(ctx, x, y, rayon) {
+    ctx.beginPath();
+    ctx.arc(x, y, rayon, 0, Math.PI * 2);
+    ctx.fill();
+}
+
+/** Cercle et son halo, tracés une seule fois : le second trait, large et pâle, imite la lueur. */
+function dessinerAnneauLumineux(ctx, p) {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.taille, 0, Math.PI * 2);
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+    ctx.globalAlpha = p.opacite * 0.3;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+}
+
+/** Aucune ombre floue ici : elle coûte cher à chaque image pour une lueur à peine visible. */
 export function dessinerParticulesAmbiance() {
     if (obtenirEffetsReduits() || particulesAmbiance.length === 0) return;
     const ctx = obtenirCtx();
@@ -165,23 +183,10 @@ export function dessinerParticulesAmbiance() {
             case 'bulle_lave':
             case 'bulle_eau':
                 ctx.strokeStyle = p.couleur;
-                ctx.lineWidth = 0.8;
-                ctx.shadowColor = p.couleur;
-                ctx.shadowBlur = 4;
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.taille, 0, Math.PI * 2);
-                ctx.stroke();
+                dessinerAnneauLumineux(ctx, p);
                 ctx.globalAlpha = p.opacite * 0.5;
                 ctx.fillStyle = '#ffffff';
-                ctx.beginPath();
-                ctx.arc(
-                    p.x - p.taille * 0.3,
-                    p.y - p.taille * 0.3,
-                    p.taille * 0.25,
-                    0,
-                    Math.PI * 2
-                );
-                ctx.fill();
+                disque(ctx, p.x - p.taille * 0.3, p.y - p.taille * 0.3, p.taille * 0.25);
                 break;
 
             case 'feuille':
@@ -189,8 +194,6 @@ export function dessinerParticulesAmbiance() {
                 ctx.translate(p.x, p.y);
                 ctx.rotate(p.rotation);
                 ctx.fillStyle = p.couleur;
-                ctx.shadowColor = p.couleur;
-                ctx.shadowBlur = 3;
                 ctx.beginPath();
                 ctx.ellipse(0, 0, p.taille, p.taille * 0.5, 0, 0, Math.PI * 2);
                 ctx.fill();
@@ -198,61 +201,42 @@ export function dessinerParticulesAmbiance() {
                 break;
 
             case 'flocon':
-                ctx.save();
-                ctx.translate(p.x, p.y);
-                ctx.rotate(p.rotation);
                 ctx.strokeStyle = p.couleur;
-                ctx.lineWidth = 0.6;
-                ctx.shadowBlur = 2;
-                ctx.shadowColor = '#ffffff';
-                for (let b = 0; b < 6; b++) {
-                    ctx.save();
-                    ctx.rotate(b * (Math.PI / 3));
-                    ctx.beginPath();
-                    ctx.moveTo(0, 0);
-                    ctx.lineTo(0, -p.taille * 3);
-                    ctx.stroke();
-                    ctx.restore();
+                ctx.lineWidth = 0.9;
+                ctx.beginPath();
+                for (let b = 0; b < 3; b++) {
+                    const angle = p.rotation + (b * Math.PI) / 3;
+                    const dx = Math.sin(angle) * p.taille * 3;
+                    const dy = Math.cos(angle) * p.taille * 3;
+                    ctx.moveTo(p.x - dx, p.y - dy);
+                    ctx.lineTo(p.x + dx, p.y + dy);
                 }
-                ctx.restore();
+                ctx.stroke();
                 break;
 
             case 'grain_sable':
                 ctx.fillStyle = p.couleur;
-                ctx.shadowBlur = 0;
                 ctx.fillRect(p.x, p.y, p.taille * 2, p.taille * 0.5);
                 break;
 
             case 'code_hex':
                 ctx.fillStyle = p.couleur;
-                ctx.shadowColor = p.couleur;
-                ctx.shadowBlur = 4;
                 ctx.font = `${p.taille}px monospace`;
                 ctx.textAlign = 'center';
                 ctx.fillText(p.char, p.x, p.y);
                 break;
 
             case 'braise':
-                ctx.fillStyle = p.couleur;
-                ctx.shadowColor = p.couleur;
-                ctx.shadowBlur = 8;
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.taille, 0, Math.PI * 2);
-                ctx.fill();
-                break;
-
             case 'etoile_cosmos':
                 ctx.fillStyle = p.couleur;
-                ctx.shadowColor = p.couleur;
-                ctx.shadowBlur = p.taille * 3;
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.taille, 0, Math.PI * 2);
-                ctx.fill();
+                ctx.globalAlpha = p.opacite * 0.25;
+                disque(ctx, p.x, p.y, p.taille * 2.2);
+                ctx.globalAlpha = p.opacite;
+                disque(ctx, p.x, p.y, p.taille);
                 break;
         }
     }
 
     ctx.globalAlpha = 1;
-    ctx.shadowBlur = 0;
     ctx.restore();
 }

@@ -47,12 +47,11 @@ export const DIFFICULTE_MONDES = {
     },
     monde_lave: {
         objectifLignes: 28,
-        etapes: [{ lignes: 8 }, { lignes: 10, dossier: true }, { lignes: 10, maree: 10 }],
+        etapes: [{ lignes: 8 }, { lignes: 10, dossier: true }, { lignes: 10, maree: 14 }],
         profilVitesse: [
             { a: 0, palier: 3 },
             { a: 0.35, palier: 4 },
-            { a: 0.5, palier: 5 },
-            { a: 0.65, palier: 6 },
+            { a: 0.65, palier: 5 },
         ],
         etoile2: { type: 'combo', valeur: 3 },
         etoile3: { type: 'tetris', valeur: 1 },
@@ -112,11 +111,11 @@ export const DIFFICULTE_MONDES = {
     },
     monde_glace: {
         objectifLignes: 31,
-        etapes: [{ lignes: 9 }, { lignes: 11, dossier: true }, { lignes: 11, maree: 14 }],
+        etapes: [{ lignes: 9 }, { lignes: 11, dossier: true }, { lignes: 11, maree: 24 }],
         profilVitesse: [
-            { a: 0, palier: 5 },
-            { a: 0.45, palier: 4 },
-            { a: 0.75, palier: 6 },
+            { a: 0, palier: 4 },
+            { a: 0.45, palier: 3 },
+            { a: 0.75, palier: 5 },
         ],
         etoile2: { type: 'sans_topout' },
         etoile3: { type: 'combo', valeur: 5 },
@@ -175,13 +174,13 @@ export const DIFFICULTE_MONDES = {
     },
     monde_cyber: {
         objectifLignes: 32,
-        etapes: [{ lignes: 9 }, { lignes: 12, dossier: true }, { lignes: 11, maree: 14 }],
+        etapes: [{ lignes: 9 }, { lignes: 12, dossier: true }, { lignes: 11, maree: 18 }],
         profilVitesse: [
             { a: 0, palier: 5 },
-            { a: 0.35, palier: 7 },
+            { a: 0.35, palier: 6 },
             { a: 0.55, palier: 5 },
-            { a: 0.75, palier: 7 },
-            { a: 0.92, palier: 6 },
+            { a: 0.75, palier: 6 },
+            { a: 0.92, palier: 7 },
         ],
         etoile2: { type: 'tetris', valeur: 1 },
         etoile3: { type: 'tetris_triple', valeur: 3 },
@@ -213,12 +212,12 @@ export const DIFFICULTE_MONDES = {
     },
     monde_cosmos: {
         objectifLignes: 34,
-        etapes: [{ lignes: 10 }, { lignes: 12, dossier: true }, { lignes: 12, maree: 9 }],
+        etapes: [{ lignes: 10 }, { lignes: 12, dossier: true }, { lignes: 12, maree: 13 }],
         profilVitesse: [
             { a: 0, palier: 9 },
             { a: 0.4, palier: 10 },
             { a: 0.6, palier: 9 },
-            { a: 0.8, palier: 11 },
+            { a: 0.8, palier: 10 },
         ],
         etoile2: { type: 'tetris', valeur: 1 },
         etoile3: { type: 'pieces_max', valeur: 140 },

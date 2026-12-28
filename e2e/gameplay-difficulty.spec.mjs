@@ -57,7 +57,7 @@ test('gameplay difficulty — palier lave monte apres seuil 65% (audit B)', asyn
 
     expect(resultat).not.toBeNull();
     expect(resultat.palierInitial).toBe(3);
-    expect(resultat.palierApres).toBe(6);
+    expect(resultat.palierApres).toBe(5);
     expect(resultat.vitesseApres).toBeLessThan(resultat.vitesseInit);
 });
 

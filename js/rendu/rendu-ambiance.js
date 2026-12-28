@@ -49,50 +49,57 @@ function dessinerGrille() {
     ctx.restore();
 }
 
+const FONDS_ANIMES = {
+    lave: dessinerFondLave,
+    ocean: dessinerFondOcean,
+    foret: dessinerFondForet,
+    glace: dessinerFondGlace,
+    desert: dessinerFondDesert,
+    cyber: dessinerFondCyber,
+    fuochi: dessinerFondFuochi,
+    cosmos: dessinerFondCosmos,
+};
+
+/** Le fond bouge lentement : 12 dessins par seconde suffisent, le jeu recopie l'image entre-temps. */
+const INTERVALLE_FOND_MS = 80;
+/** @type {HTMLCanvasElement | null} */
+let _imageFond = null;
+let _cleFond = '';
+let _instantFond = -Infinity;
+
+function obtenirImageFond(canvas) {
+    const biome = obtenirBiomeActif();
+    const anime = obtenirEffetsReduits() ? null : FONDS_ANIMES[biome];
+    const cle = `${biome}|${canvas.width}x${canvas.height}|${Boolean(anime)}`;
+    const maintenant = performance.now();
+    const perime = anime && maintenant - _instantFond >= INTERVALLE_FOND_MS;
+    if (_imageFond && cle === _cleFond && !perime) return _imageFond;
+
+    _imageFond ??= document.createElement('canvas');
+    if (_imageFond.width !== canvas.width) _imageFond.width = canvas.width;
+    if (_imageFond.height !== canvas.height) _imageFond.height = canvas.height;
+    _cleFond = cle;
+    _instantFond = maintenant;
+
+    const w = largeurCss(canvas);
+    const h = hauteurCss(canvas);
+    const ctx = _imageFond.getContext('2d');
+    ctx.setTransform(canvas.width / w, 0, 0, canvas.height / h, 0, 0);
+    const grad = ctx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0, BIOMES[biome].fondCiel);
+    grad.addColorStop(1, BIOMES[biome].fondSol);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+    anime?.(ctx, w, h, maintenant / 1000);
+    return _imageFond;
+}
+
 export function dessinerFondBiome() {
     const ctx = obtenirCtx();
     const canvas = obtenirCanvasPlateau();
     if (!ctx || !canvas) return;
 
-    const b = BIOMES[obtenirBiomeActif()];
-    const w = largeurCss(canvas);
-    const h = hauteurCss(canvas);
-    const t = performance.now() / 1000;
-
-    const grad = ctx.createLinearGradient(0, 0, 0, h);
-    grad.addColorStop(0, b.fondCiel);
-    grad.addColorStop(1, b.fondSol);
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, w, h);
-
-    if (!obtenirEffetsReduits()) {
-        switch (obtenirBiomeActif()) {
-            case 'lave':
-                dessinerFondLave(ctx, w, h, t);
-                break;
-            case 'ocean':
-                dessinerFondOcean(ctx, w, h, t);
-                break;
-            case 'foret':
-                dessinerFondForet(ctx, w, h, t);
-                break;
-            case 'glace':
-                dessinerFondGlace(ctx, w, h, t);
-                break;
-            case 'desert':
-                dessinerFondDesert(ctx, w, h, t);
-                break;
-            case 'cyber':
-                dessinerFondCyber(ctx, w, h, t);
-                break;
-            case 'fuochi':
-                dessinerFondFuochi(ctx, w, h, t);
-                break;
-            case 'cosmos':
-                dessinerFondCosmos(ctx, w, h, t);
-                break;
-        }
-    }
+    ctx.drawImage(obtenirImageFond(canvas), 0, 0, largeurCss(canvas), hauteurCss(canvas));
 
     dessinerParticulesAmbiance();
     dessinerGrille();
