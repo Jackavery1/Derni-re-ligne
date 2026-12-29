@@ -6,6 +6,7 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 
 | Version    | Date       | En bref                                                                                                  |
 | ---------- | ---------- | -------------------------------------------------------------------------------------------------------- |
+| **2.22.0** | 2026-12-29 | Sauvegarde complète à emporter, Coop fiable, Oracle et Architecte bien affichés, Cyber moins dur         |
 | **2.21.0** | 2026-12-28 | Miroir, Trame et combat final adoucis, petits téléphones mieux servis, moins de calculs à chaque image   |
 | **2.20.0** | 2026-12-28 | Inferno, Arctique, Cyber et Cosmos moins durs, Arctique bien moins gourmand, noms des gardiens lisibles  |
 | **2.19.0** | 2026-12-28 | Dialogues d'origine, annonces en haut, attaques annoncées, fin de niveau claire, téléphone moins chaud   |
@@ -66,6 +67,22 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 | **2.0.0**  | 2026-06-04 | Jeu complet : 7-bag, SRS, hold, FX, Web Audio                                                            |
 
 ---
+
+## [2.22.0] — 2026-12-29
+
+### Corrigé
+
+- Le fichier de sauvegarde ne contenait que les records. Il contient aussi la campagne, le codex, les succès et les scores du Défi du jour. À l'import, la campagne la plus avancée est gardée.
+- Le navigateur reçoit la demande de ne pas effacer la partie quand la place manque (sauf Firefox, qui poserait une question en plein jeu).
+- Coop : toucher JOUER juste après avoir choisi la Coop pouvait lancer une partie en solo.
+- Oracle : sa case sortait du bas de l'écran sur ordinateur et passait sous les boutons sur petit téléphone. Elle ne montre plus que le multiplicateur.
+- Architecte, téléphone couché : le nom du niveau, le score et le bouton REFAIRE étaient coupés.
+- Fiche d'un monde au clavier : le mode choisi ne passe plus sous le bouton JOUER.
+
+### Équilibrage
+
+- Les rangées qui montent au refrain sont espacées d'au moins 35 secondes. Les morceaux rapides (Cyber, Éclipse, Miroir) en envoyaient jusqu'à deux fois plus que les autres.
+- Cyber : la grille monte moins souvent à la dernière étape.
 
 ## [2.21.0] — 2026-12-28
 

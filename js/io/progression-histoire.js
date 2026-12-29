@@ -210,7 +210,18 @@ export function obtenirEtatDeblocage() {
     };
 }
 
+let conservationDemandee = false;
+
+/** Demande au navigateur de ne pas effacer la partie quand la place manque. */
+function demanderConservation() {
+    // Firefox ouvrirait une question en pleine partie.
+    if (conservationDemandee || 'mozInnerScreenX' in globalThis) return;
+    conservationDemandee = true;
+    globalThis.navigator?.storage?.persist?.().catch(() => {});
+}
+
 /** @param {typeof ETAT_HISTOIRE_VIDE} etat */
 export function sauvegarderEtatHistoire(etat) {
     ecrireStockageJson('derniereLigne_histoire', etat);
+    if (etat.mondesCompletes?.length) demanderConservation();
 }

@@ -17,9 +17,12 @@ export const COULEUR_INTERFERENCE = '#5b6488';
 const MULT_PONT = 0.85;
 /** Rangées libres à garder en haut : une interférence ne doit jamais faire perdre à elle seule. */
 const MARGE_HAUT = 6;
+/** Les morceaux rapides enchaînent les refrains : sans ce délai, le Cyber faisait monter deux fois
+ * plus de rangées que ses voisins. */
+const ECART_INTERFERENCES_S = 35;
 
-/** @type {{ suivi: object | null, plan: any, temps: number, cle: string, menace: number, trou: number }} */
-const _s = { suivi: null, plan: null, temps: 0, cle: '', menace: 0, trou: 0 };
+/** @type {{ suivi: object | null, plan: any, temps: number, cle: string, menace: number, trou: number, prochaine: number }} */
+const _s = { suivi: null, plan: null, temps: 0, cle: '', menace: 0, trou: 0, prochaine: 0 };
 
 function _multiplicateur(type) {
     const surtension = modeDifficulte().surtension;
@@ -30,7 +33,7 @@ function _multiplicateur(type) {
 
 /** Rangées annoncées pour le prochain refrain (jamais contre un gardien, ni au prologue en douceur). */
 function _interferencesPrevues(suivi) {
-    if (suivi.boss || suivi.zen) return 0;
+    if (suivi.boss || suivi.zen || _s.temps < _s.prochaine) return 0;
     const nb = modeDifficulte().interferences;
     return suivi.mondeId === 'monde_prologue' ? Math.max(0, nb - 1) : nb;
 }
@@ -63,6 +66,7 @@ function _entrerDansSection(type, suivi) {
     let interferences = 0;
     if (type === 'montee') {
         _s.menace = _interferencesPrevues(suivi);
+        if (_s.menace) _s.prochaine = _s.temps + ECART_INTERFERENCES_S;
         _s.trou = Math.floor(Math.random() * CONFIG.colonnes);
     } else if (type === 'refrain') {
         interferences = monterInterferences(_s.menace, _s.trou);
@@ -93,6 +97,7 @@ export function tickSectionsMusique(deltaTemps) {
         _s.suivi = suivi;
         _s.plan = planSynthese(biome, obtenirConfigMusiqueBiome(biome)?.tempo ?? 120);
         _s.temps = 0;
+        _s.prochaine = 0;
         _s.cle = '';
         _s.menace = 0;
     }

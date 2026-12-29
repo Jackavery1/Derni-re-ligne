@@ -294,6 +294,7 @@ const FICHIERS_A_CACHER = [
     './js/io/progression-export-b10.js',
     './js/io/progression-histoire.js',
     './js/io/progression-records.js',
+    './js/io/progression-sauvegarde.js',
     './js/io/progression-stockage.js',
     './js/io/progression-sync-cloud.js',
     './js/io/progression.js',

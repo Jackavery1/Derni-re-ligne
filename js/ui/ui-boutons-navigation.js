@@ -9,6 +9,7 @@ import {
     desactiverDefiJour,
     mettreAJourToggleDefiJour,
 } from '../logique/mode-defi-jour.js';
+import { basculerPreferenceCoop } from '../logique/coop-preference.js';
 import { afficherTutorielContextuel } from './tutoriel.js';
 import { mettreAJourVisibiliteModesDebloques } from './deblocage-ui.js';
 import { initialiserBoutonsCampagne } from './ui-boutons-campagne.js';
@@ -116,11 +117,13 @@ function _lierSelectionEtModes() {
     });
     lierBouton('toggle-coop', () => {
         vibrerUi();
+        // Tout de suite : toucher JOUER pendant le chargement lançait une partie solo.
+        basculerPreferenceCoop();
+        desactiverDefiJour();
         void (async () => {
             await assurerInputCoop();
-            const { basculerModeCoop } = await import('../logique/coop-jeu.js');
-            basculerModeCoop();
-            desactiverDefiJour();
+            const { appliquerChoixCoop } = await import('../logique/coop-jeu.js');
+            appliquerChoixCoop();
             mettreAJourToggleSprint();
             if (document.getElementById('toggle-coop')?.classList.contains('actif')) {
                 afficherTutorielContextuel('coop');

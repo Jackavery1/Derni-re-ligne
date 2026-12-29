@@ -33,7 +33,13 @@ import {
 } from './coop-logique.js';
 import { emettre } from '../etat/bus-jeu.js';
 
-export { coop, modeCoopActif, basculerModeCoop, utiliserPasserelle } from './coop-logique.js';
+export {
+    coop,
+    modeCoopActif,
+    basculerModeCoop,
+    appliquerChoixCoop,
+    utiliserPasserelle,
+} from './coop-logique.js';
 export {
     coop_deplacerGauche,
     coop_deplacerDroite,

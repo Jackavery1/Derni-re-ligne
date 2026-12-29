@@ -174,7 +174,7 @@ export const DIFFICULTE_MONDES = {
     },
     monde_cyber: {
         objectifLignes: 32,
-        etapes: [{ lignes: 9 }, { lignes: 12, dossier: true }, { lignes: 11, maree: 18 }],
+        etapes: [{ lignes: 9 }, { lignes: 12, dossier: true }, { lignes: 11, maree: 22 }],
         profilVitesse: [
             { a: 0, palier: 5 },
             { a: 0.35, palier: 6 },

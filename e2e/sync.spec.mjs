@@ -131,6 +131,8 @@ test('sync cloud — push envoie les records locaux', async ({ page }) => {
 test('import progression — fusionne un fichier JSON', async ({ page }) => {
     await preparerPageSansSw(page);
     await page.addInitScript(() => {
+        // Le jeu se recharge après l'import : ce réglage de départ ne doit servir qu'une fois.
+        if (localStorage.getItem('derniereLigne_record_classique')) return;
         localStorage.setItem('derniereLigne_record_classique', '1000');
     });
 
@@ -164,6 +166,41 @@ test('import progression — fusionne un fichier JSON', async ({ page }) => {
         )
         .toBe('4200');
     await confirmation;
+});
+
+test('sauvegarde — la campagne exportée se reprend sur un autre appareil', async ({
+    page,
+    browser,
+}) => {
+    await preparerPageSansSw(page, ETAT_HISTOIRE_BOSS_BRASIER);
+    await page.goto('/');
+    await attendreApplicationPrete(page);
+    await page.locator('#btn-options').click();
+    await page.locator('#options-avancees summary').click();
+    const telechargement = page.waitForEvent('download');
+    await page.locator('#btn-export-progression').click();
+    const fichier = await (await telechargement).path();
+
+    const contexte = await browser.newContext({ locale: 'fr-FR', serviceWorkers: 'block' });
+    const autre = await contexte.newPage();
+    await autre.goto(page.url());
+    await attendreApplicationPrete(autre);
+    await autre.locator('#btn-options').click();
+    await autre.locator('#options-avancees summary').click();
+    await autre.waitForFunction(() =>
+        document.getElementById('input-import-progression')?.hasAttribute('data-neo-import-lie')
+    );
+    autre.once('dialog', (dialog) => dialog.accept());
+    const rechargement = autre.waitForEvent('load');
+    await autre.locator('#input-import-progression').setInputFiles(fichier);
+    await rechargement;
+    await attendreApplicationPrete(autre);
+    const mondes = await autre.evaluate(
+        () => JSON.parse(localStorage.getItem('derniereLigne_histoire')).mondesCompletes
+    );
+    expect(mondes).toEqual(ETAT_HISTOIRE_BOSS_BRASIER.mondesCompletes);
+    await expect(autre.locator('#btn-jouer')).toHaveCount(1);
+    await contexte.close();
 });
 
 test('options — toggle haptique persiste', async ({ page }) => {

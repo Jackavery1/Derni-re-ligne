@@ -58,6 +58,11 @@ export {
 /** `coop.actif` = partie coop en cours. */
 export function basculerModeCoop() {
     basculerPreferenceCoop();
+    appliquerChoixCoop();
+}
+
+/** Écarte les modes incompatibles une fois la coop choisie. */
+export function appliquerChoixCoop() {
     if (typeof document === 'undefined') return;
 
     if (modeCoopActif) {
