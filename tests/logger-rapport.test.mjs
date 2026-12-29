@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import {
     formaterRapportErreurs,
     copierRapportErreurs,
+    transmettreRapportErreurs,
     logger,
     sessionId,
 } from '../js/io/logger.js';
@@ -46,5 +47,41 @@ describe('logger rapport erreurs', () => {
         vi.stubGlobal('navigator', {});
 
         expect(await copierRapportErreurs()).toBe(false);
+    });
+
+    describe('transmettreRapportErreurs', () => {
+        const preparer = (tactile, share) => {
+            const writeText = vi.fn().mockResolvedValue(undefined);
+            vi.stubGlobal('window', {
+                location: { href: 'http://127.0.0.1:3000/' },
+                matchMedia: () => ({ matches: tactile }),
+            });
+            vi.stubGlobal('navigator', { share, clipboard: { writeText } });
+            return writeText;
+        };
+
+        it('ouvre le partage sur un écran tactile', async () => {
+            const share = vi.fn().mockResolvedValue(undefined);
+            const writeText = preparer(true, share);
+            expect(await transmettreRapportErreurs()).toBe('partage');
+            expect(share.mock.calls[0][0].text).toContain(sessionId);
+            expect(writeText).not.toHaveBeenCalled();
+        });
+
+        it('copie sur ordinateur', async () => {
+            const share = vi.fn();
+            preparer(false, share);
+            expect(await transmettreRapportErreurs()).toBe('copie');
+            expect(share).not.toHaveBeenCalled();
+        });
+
+        it('copie si le partage échoue, mais respecte une annulation', async () => {
+            preparer(true, vi.fn().mockRejectedValue(new Error('refusé')));
+            expect(await transmettreRapportErreurs()).toBe('copie');
+            const annulation = Object.assign(new Error('fermé'), { name: 'AbortError' });
+            const writeText = preparer(true, vi.fn().mockRejectedValue(annulation));
+            expect(await transmettreRapportErreurs()).toBe('annule');
+            expect(writeText).not.toHaveBeenCalled();
+        });
     });
 });

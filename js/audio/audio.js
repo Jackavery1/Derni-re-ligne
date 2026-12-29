@@ -40,6 +40,8 @@ export function noteVersFreq(demiTon, octave = 0, biomeId) {
     return tonique * Math.pow(2, (demiTon + octave * 12) / 12);
 }
 
+const ATTENUATION_PAUSE = 0.3;
+
 export const AudioMoteur = {
     ctx: null,
     gainMaitre: null,
@@ -58,6 +60,8 @@ export const AudioMoteur = {
     volumeEffets: 1.0,
     volumeMusique: 1.0,
     gainMusiqueNormal: 0.7,
+    /** Correction propre au monde : la synthèse va du simple au triple d'un monde à l'autre. */
+    niveauSynthese: 1,
     _enPauseMusique: false,
 
     init() {
@@ -91,14 +95,16 @@ export const AudioMoteur = {
         }
     },
 
+    volumeMusiqueReel() {
+        if (this.muet) return 0;
+        const pause = this._enPauseMusique ? ATTENUATION_PAUSE : 1;
+        return this.gainMusiqueNormal * this.volumeMusique * this.niveauSynthese * pause;
+    },
+
     appliquerVolumes() {
         if (!this.gainMaitre) return;
         this.gainMaitre.gain.value = this.muet ? 0 : 0.5;
-        if (this.gainMusique && !this._enPauseMusique) {
-            this.gainMusique.gain.value = this.muet
-                ? 0
-                : this.gainMusiqueNormal * this.volumeMusique;
-        }
+        if (this.gainMusique) this.gainMusique.gain.value = this.volumeMusiqueReel();
         if (this.gainEffets) {
             this.gainEffets.gain.value = this.muet ? 0 : this.volumeEffets;
         }

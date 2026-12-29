@@ -34,7 +34,7 @@ function _multiplicateur(type) {
 /** Rangées annoncées pour le prochain refrain (jamais contre un gardien, ni au prologue en douceur). */
 function _interferencesPrevues(suivi) {
     if (suivi.boss || suivi.zen || _s.temps < _s.prochaine) return 0;
-    const nb = modeDifficulte().interferences;
+    const nb = Math.min(modeDifficulte().interferences, suivi.config?.interferencesMax ?? Infinity);
     return suivi.mondeId === 'monde_prologue' ? Math.max(0, nb - 1) : nb;
 }
 

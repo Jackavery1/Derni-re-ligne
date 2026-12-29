@@ -6,6 +6,7 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 
 | Version    | Date       | En bref                                                                                                  |
 | ---------- | ---------- | -------------------------------------------------------------------------------------------------------- |
+| **2.23.0** | 2026-12-29 | Volumes équilibrés, mode dur plus juste sur la Trame et le Cyber, rapport d'erreur à envoyer             |
 | **2.22.0** | 2026-12-29 | Sauvegarde complète à emporter, Coop fiable, Oracle et Architecte bien affichés, Cyber moins dur         |
 | **2.21.0** | 2026-12-28 | Miroir, Trame et combat final adoucis, petits téléphones mieux servis, moins de calculs à chaque image   |
 | **2.20.0** | 2026-12-28 | Inferno, Arctique, Cyber et Cosmos moins durs, Arctique bien moins gourmand, noms des gardiens lisibles  |
@@ -67,6 +68,24 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 | **2.0.0**  | 2026-06-04 | Jeu complet : 7-bag, SRS, hold, FX, Web Audio                                                            |
 
 ---
+
+## [2.23.0] — 2026-12-29
+
+### Son
+
+- Les musiques provisoires ont presque le même volume d'un monde à l'autre : l'écart passe de 11 à 2 décibels. Classique, Cyber et Miroir couvraient le bruit des pièces.
+- Le réglage du volume des effets était appliqué deux fois : à 50 %, on entendait 25 %.
+- En pause, la musique suit le réglage du joueur, même à zéro.
+- La mélodie rejouée en fin de niveau respecte le volume et le son coupé, et s'arrête vraiment à l'appui.
+
+### Équilibrage
+
+- Modes moyen et dur : la vitesse ne dépasse plus le palier 13. La fin de la Trame devenait presque impossible en dur.
+- Cyber : le refrain ne fait plus monter qu'une rangée à la fois.
+
+### Technique
+
+- Sur téléphone et tablette, le rapport d'erreur s'envoie par le menu de partage. Sur ordinateur, il se copie comme avant.
 
 ## [2.22.0] — 2026-12-29
 

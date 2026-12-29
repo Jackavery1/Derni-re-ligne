@@ -96,7 +96,7 @@ export function creerMethodesEffetsBoss() {
             source.buffer = buffer;
             const gain = this.ctx.createGain();
             const t = this.ctx.currentTime;
-            gain.gain.setValueAtTime(0.85 * this.volumeEffets * mult, t);
+            gain.gain.setValueAtTime(0.85 * mult, t);
             source.connect(gain);
             gain.connect(this.gainEffets);
             source.start(t);

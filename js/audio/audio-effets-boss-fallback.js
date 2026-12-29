@@ -6,12 +6,10 @@ import { estEffetBossSample } from './audio-fichiers-effets-boss.js';
  * @param {GainNode} gainEffets
  * @param {string} type
  * @param {number} t
- * @param {number} volume
- * @param {number} mult
+ * @param {number} gain
  */
-export function jouerEffetBossProcedural(ctx, gainEffets, type, t, volume, mult) {
+export function jouerEffetBossProcedural(ctx, gainEffets, type, t, gain) {
     if (!estEffetBossSample(type)) return false;
-    const gain = volume * mult;
 
     switch (type) {
         case 'boss_braise': {

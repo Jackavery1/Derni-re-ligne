@@ -14,6 +14,7 @@ export const MODE_DIFFICULTE_DEFAUT = 'moyen';
  * @property {string} description
  * @property {number} lignes multiplicateur de l'objectif de lignes
  * @property {number} palier décalage du palier de vitesse
+ * @property {number} [palierMax] dernier palier atteignable, pour les mondes déjà rapides
  * @property {number} plancherMs vitesse de chute la plus rapide autorisée
  * @property {number} lockDelayMs temps pour glisser une pièce posée
  * @property {number} pvBoss multiplicateur des points de vie des gardiens
@@ -47,6 +48,7 @@ export const MODES_DIFFICULTE = {
         description: t('Le voyage normal. La musique accélère, les pièces aussi.'),
         lignes: 1.6,
         palier: 2,
+        palierMax: 13,
         plancherMs: 100,
         lockDelayMs: 500,
         pvBoss: 1.4,
@@ -62,6 +64,7 @@ export const MODES_DIFFICULTE = {
         description: t('Le Terminal vous a prévenu. Il préviendra encore.'),
         lignes: 2,
         palier: 4,
+        palierMax: 13,
         plancherMs: 80,
         lockDelayMs: 420,
         pvBoss: 1.8,

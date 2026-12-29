@@ -174,6 +174,8 @@ export const DIFFICULTE_MONDES = {
     },
     monde_cyber: {
         objectifLignes: 32,
+        // Le Cyber a déjà sa marée et son tempo : un refrain n'y fait monter qu'une rangée.
+        interferencesMax: 1,
         etapes: [{ lignes: 9 }, { lignes: 12, dossier: true }, { lignes: 11, maree: 22 }],
         profilVitesse: [
             { a: 0, palier: 5 },

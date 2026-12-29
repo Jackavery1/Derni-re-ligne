@@ -1,9 +1,11 @@
-import { GAMMES } from './audio-donnees.js';
+import { GAMMES, NIVEAUX_SYNTHESE } from './audio-donnees.js';
 import { obtenirConfigMusiqueBiome } from './audio-fallback-biomes.js';
 import { choisirPiste, creerMethodesMusiqueFichier } from './audio-fichiers-musique.js';
 
 /** Piste du titre et de la carte (assets/musique/menu_titre). */
 export const PISTE_MENU = 'menu_titre';
+
+const niveauSynthese = (/** @type {string} */ biomeId) => NIVEAUX_SYNTHESE[biomeId] ?? 1;
 
 function genererSequence(config, biomeId, noteVersFreq) {
     const gamme = GAMMES[config.gamme] ?? GAMMES.dorien;
@@ -215,12 +217,13 @@ export function creerMethodesMusique({ calculerTempoActuel, noteVersFreq, obteni
             this.sequenceActuelle = genererSequence(config, biomeId, noteVersFreq);
             this.seqBasse = genererSequenceBasse(config, biomeId, noteVersFreq);
             this.musiqueActive = true;
+            if (!conserverPosition) this._enPauseMusique = false;
+            const synthese = conserverPosition || !choisirPiste(biomeId, this.mondeMusique);
+            this.niveauSynthese = synthese ? niveauSynthese(biomeId) : 1;
 
             if (this.gainMusique) {
                 this.gainMusique.gain.cancelScheduledValues(this.ctx.currentTime);
-                this.gainMusique.gain.value = this.muet
-                    ? 0
-                    : this.gainMusiqueNormal * this.volumeMusique;
+                this.gainMusique.gain.value = this.volumeMusiqueReel();
             }
 
             const lancerSynthese = () => {
@@ -231,12 +234,15 @@ export function creerMethodesMusique({ calculerTempoActuel, noteVersFreq, obteni
             };
 
             // La synthèse ne joue que si aucun fichier n'existe (ou s'il est illisible).
-            if (conserverPosition || !choisirPiste(biomeId, this.mondeMusique)) {
+            if (synthese) {
                 lancerSynthese();
                 return;
             }
             void this.tenterMusiqueFichier(biomeId).then((/** @type {boolean} */ joue) => {
-                if (!joue && this.musiqueActive && this.biomeMusique === biomeId) lancerSynthese();
+                if (joue || !this.musiqueActive || this.biomeMusique !== biomeId) return;
+                this.niveauSynthese = niveauSynthese(biomeId);
+                this.appliquerVolumes();
+                lancerSynthese();
             });
         },
 
@@ -255,6 +261,7 @@ export function creerMethodesMusique({ calculerTempoActuel, noteVersFreq, obteni
             this.arreterMusique(0);
             this.biomeMusique = PISTE_MENU;
             this.musiqueActive = true;
+            this.niveauSynthese = 1;
             if (this.ctx.state === 'suspended') this.ctx.resume();
             void this.tenterMusiqueFichier(PISTE_MENU);
             return true;
@@ -288,13 +295,7 @@ export function creerMethodesMusique({ calculerTempoActuel, noteVersFreq, obteni
         definirVolumePauseMusique(enPause) {
             if (!this.gainMusique || !this.ctx) return;
             this._enPauseMusique = enPause;
-            if (enPause) {
-                this.gainMusique.gain.value = 0.2;
-            } else {
-                this.gainMusique.gain.value = this.muet
-                    ? 0
-                    : this.gainMusiqueNormal * this.volumeMusique;
-            }
+            this.gainMusique.gain.value = this.volumeMusiqueReel();
         },
 
         transitionMusique(biomeId) {
@@ -337,9 +338,7 @@ export function creerMethodesMusique({ calculerTempoActuel, noteVersFreq, obteni
                 this.gainMusique.gain.linearRampToValueAtTime(0, t + fadeDuree / 1000);
                 setTimeout(() => {
                     if (this.gainMusique) {
-                        this.gainMusique.gain.value = this.muet
-                            ? 0
-                            : this.gainMusiqueNormal * this.volumeMusique;
+                        this.gainMusique.gain.value = this.volumeMusiqueReel();
                     }
                 }, fadeDuree + 50);
             }

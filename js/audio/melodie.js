@@ -27,6 +27,8 @@ export const melodie = {
     timeoutLecture: null,
     timeoutsLecture: [],
     noteActive: -1,
+    /** @type {GainNode | null} */
+    sortie: null,
 };
 
 export function reinitialiserMelodie() {
@@ -155,6 +157,9 @@ export function arreterLectureMelodie() {
     }
     melodie.timeoutsLecture.forEach((id) => clearTimeout(id));
     melodie.timeoutsLecture = [];
+    // Les notes sont déjà programmées : sans cette coupure, elles continuaient après l'arrêt.
+    melodie.sortie?.disconnect();
+    melodie.sortie = null;
     melodie.enLecture = false;
     melodie.noteActive = -1;
     if (typeof document !== 'undefined') {
@@ -182,9 +187,11 @@ export function jouerMelodie() {
         if (btn) btn.textContent = t('♪ EN COURS...');
     }
 
-    const gainMaitre = audioCtx.createGain();
-    gainMaitre.gain.value = 0.4;
-    gainMaitre.connect(audioCtx.destination);
+    // Par la sortie du jeu quand elle existe : la mélodie suit alors le son coupé et le volume.
+    const sortie = audioCtx.createGain();
+    sortie.gain.value = AudioMoteur.gainMaitre ? 0.8 * AudioMoteur.volumeMusique : 0.4;
+    sortie.connect(AudioMoteur.gainMaitre ?? audioCtx.destination);
+    melodie.sortie = sortie;
 
     let delaiCumul = 0.05;
 
@@ -203,7 +210,7 @@ export function jouerMelodie() {
         env.gain.linearRampToValueAtTime(0, t + note.duree);
 
         osc.connect(env);
-        env.connect(gainMaitre);
+        env.connect(sortie);
         osc.start(t);
         osc.stop(t + note.duree + 0.01);
 

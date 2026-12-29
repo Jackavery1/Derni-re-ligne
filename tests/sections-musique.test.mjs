@@ -122,6 +122,15 @@ describe('le niveau suit la musique', () => {
         for (const l of rangees) expect(l.filter((c) => c === 0)).toHaveLength(1);
     });
 
+    it('un monde peut limiter les rangées de son refrain', () => {
+        store.histoire.difficulte.config = {
+            ...store.histoire.difficulte.config,
+            interferencesMax: 1,
+        };
+        avancerJusqua('refrain');
+        expect(etat.plateau.filter((l) => l.includes(COULEUR_INTERFERENCE))).toHaveLength(1);
+    });
+
     it('les lignes effacées pendant la montée bloquent les interférences', () => {
         avancerJusqua('montee');
         expect(contrerInterferences(4)).toBe(MODES_DIFFICULTE.dur.interferences);
