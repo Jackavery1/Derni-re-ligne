@@ -26,6 +26,20 @@ test('toggle coop active le mode coopératif', async ({ page }) => {
     await expect(toggle).toHaveClass(/actif/);
 });
 
+test('la coop est choisie dès l’appui, même si son code charge encore', async ({ page }) => {
+    await preparerPageSansSw(page, ETAT_DEBLOCAGE_META_RAPIDE);
+    await page.goto('/');
+    await attendreApplicationPrete(page);
+    await attendreNotificationsInitiales(page);
+    await page.locator('#btn-jouer').click();
+    await fermerInfobulleContexteSiVisible(page);
+    const label = await page.evaluate(() => {
+        document.getElementById('toggle-coop')?.click();
+        return document.getElementById('coop-toggle-label')?.textContent;
+    });
+    expect(label).toBe('COOP : OUI');
+});
+
 test('partie coop affiche le plateau partagé', async ({ page }) => {
     await demarrerPartieCoop(page);
     await expect(page.locator('#zone-jeu-coop canvas')).toBeVisible();

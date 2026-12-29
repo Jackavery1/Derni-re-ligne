@@ -129,6 +129,20 @@ describe('le niveau suit la musique', () => {
         expect(etat.plateau.flat().every((c) => c === 0)).toBe(true);
     });
 
+    it('laisse souffler entre deux vagues quand le morceau est rapide', () => {
+        definirBiomeActif('cyber');
+        demarrerSuiviMonde('monde_cyber');
+        const vagues = [];
+        ecouter('musique:section', ({ interferences }) => vagues.push(interferences));
+        for (let s = 0; s < 120; s += 0.5) {
+            etat.plateau = creerPlateau();
+            tickSectionsMusique(500);
+        }
+        const refrains = vagues.filter((n) => n > 0).length;
+        expect(refrains).toBeGreaterThan(1);
+        expect(refrains).toBeLessThanOrEqual(3);
+    });
+
     it('épargne un plateau presque plein', () => {
         for (let l = 6; l < 20; l++) etat.plateau[l][0] = '#fff';
         expect(monterInterferences(3, 4)).toBe(0);

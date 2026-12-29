@@ -260,6 +260,8 @@ body.effets-reduits .panneau-detail-progression-fill {
     .panneau-detail-corps:has(#sel-barre-modes:not(.element-masque)) {
         max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 40px);
         padding-bottom: 0;
+        /* Au clavier, le mode choisi ne passe plus sous le bouton JOUER. */
+        scroll-padding-bottom: 72px;
     }
     .panneau-detail-corps:has(#sel-barre-modes:not(.element-masque)) .panneau-detail-icone-wrap {
         display: none;

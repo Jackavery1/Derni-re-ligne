@@ -100,7 +100,6 @@ export function evaluerDecisionOracle(nbLignesEffacees) {
 export function mettreAJourStatsOracleUI() {
     if (typeof document === 'undefined') return;
     const elMult = document.getElementById('oracle-mult');
-    const elDev = document.getElementById('oracle-dev');
     if (elMult) {
         elMult.textContent = `×${oracle.multiplicateur.toFixed(1)}`;
         elMult.classList.remove('oracle-mult-vert', 'oracle-mult-jaune', 'oracle-mult-rose');
@@ -108,7 +107,6 @@ export function mettreAJourStatsOracleUI() {
         else if (oracle.multiplicateur >= 2) elMult.classList.add('oracle-mult-jaune');
         else elMult.classList.add('oracle-mult-vert');
     }
-    if (elDev) elDev.textContent = String(oracle.piecesIgnorees);
 }
 
 export function obtenirScoreAffiche() {

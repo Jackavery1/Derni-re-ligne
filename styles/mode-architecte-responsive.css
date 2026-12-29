@@ -1,7 +1,10 @@
 @media (max-height: 768px) and (max-width: 1024px) and (orientation: landscape) {
     body.archi-active #interface-jeu-archi .panneau-archi {
         width: 112px;
-        max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 16px);
+        /* L'interface est réduite d'un bloc : sans la division, le panneau s'arrêtait à mi-écran. */
+        max-height: calc(
+            (100dvh - var(--safe-top) - var(--safe-bottom) - 16px) / var(--iface-scale, 1)
+        );
         overflow-x: hidden;
         overflow-y: auto;
         overscroll-behavior: contain;
@@ -9,6 +12,7 @@
     }
 
     body.archi-active #interface-jeu-archi .section {
+        flex-shrink: 0;
         padding: 6px 4px;
         gap: 4px;
     }

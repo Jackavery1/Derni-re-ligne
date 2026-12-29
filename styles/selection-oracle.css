@@ -47,9 +47,12 @@
 .oracle-mult-rose {
     color: var(--rose);
 }
-.oracle-dev-val {
-    color: var(--jaune);
-    font-size: var(--typo-ui-secondaire);
+
+/* Très petit téléphone : l'Oracle prend la place du Vivant, sinon il passe sous les boutons. */
+@media (max-height: 600px) and (orientation: portrait) {
+    #section-vivant:has(~ #section-oracle-stats:not(.element-masque)) {
+        display: none;
+    }
 }
 
 .go-stat-oracle {
