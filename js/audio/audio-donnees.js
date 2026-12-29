@@ -23,6 +23,27 @@ export const TONIQUES_BIOMES = {
     narratif_cutscene: 174.61,
 };
 
+/**
+ * Correction du volume de la musique synthétisée, d'après son niveau mesuré : sans elle, le
+ * Classique, le Cyber et le Miroir couvraient le bruit des pièces et des lignes.
+ * @type {Record<string, number>}
+ */
+export const NIVEAUX_SYNTHESE = {
+    classique: 0.45,
+    lave: 0.7,
+    ocean: 0.9,
+    foret: 0.8,
+    glace: 1.2,
+    desert: 0.7,
+    cyber: 0.45,
+    fuochi: 0.65,
+    cosmos: 1.25,
+    rouille: 0.65,
+    eclipse: 1.2,
+    vide: 1.2,
+    miroir: 0.5,
+};
+
 export const MUSIQUE_BIOMES = {
     classique: {
         tempo: 130,

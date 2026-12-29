@@ -406,6 +406,7 @@
         },
         "monde_cyber": {
             "objectifLignes": 32,
+            "interferencesMax": 1,
             "etapes": [
                 {
                     "lignes": 9

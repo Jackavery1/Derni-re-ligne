@@ -1,5 +1,9 @@
 import { t } from '../i18n/langue.js';
-import { brancherContextePartie, copierRapportErreurs } from '../io/logger.js';
+import {
+    brancherContextePartie,
+    partageRapportPossible,
+    transmettreRapportErreurs,
+} from '../io/logger.js';
 import { configurerMeteo } from '../logique/meteo.js';
 import { configurerReliques } from '../logique/reliques.js';
 import { AudioMoteur, configurerAudioMoteur } from '../audio/audio.js';
@@ -95,16 +99,18 @@ export function initialiserSystemesMoteur() {
         window.location.reload();
     });
 
-    document.getElementById('btn-copier-rapport-erreur')?.addEventListener('click', async () => {
-        const btn = document.getElementById('btn-copier-rapport-erreur');
+    const btnRapport = document.getElementById('btn-copier-rapport-erreur');
+    if (btnRapport && partageRapportPossible()) btnRapport.textContent = t('ENVOYER LE RAPPORT');
+    btnRapport?.addEventListener('click', async () => {
         try {
-            const ok = await copierRapportErreurs();
-            if (ok && btn) {
-                btn.textContent = t('COPIÉ !');
-                setTimeout(() => {
-                    btn.textContent = t('COPIER RAPPORT');
-                }, 2000);
-            }
+            if ((await transmettreRapportErreurs()) !== 'copie') return;
+            const libelle = btnRapport.textContent;
+            btnRapport.textContent = t('COPIÉ !');
+            btnRapport.toggleAttribute('disabled', true);
+            setTimeout(() => {
+                btnRapport.textContent = libelle;
+                btnRapport.toggleAttribute('disabled', false);
+            }, 2000);
         } catch {
             /* clipboard refusé ou indisponible */
         }

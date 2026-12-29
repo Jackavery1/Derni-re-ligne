@@ -58,7 +58,8 @@ export function configDifficultePourMonde(mondeId) {
 export function palierSelonMode(palier, zen = false) {
     if (zen) return palier;
     const dernier = Math.max(14, ...Object.keys(PALIERS_VITESSE_MS).map(Number));
-    return Math.min(dernier, palier + modeDifficulte().palier);
+    const mode = modeDifficulte();
+    return Math.min(mode.palierMax ?? dernier, palier + mode.palier);
 }
 
 /** Vitesse prévue par le profil au point atteint ; note les vagues déjà passées. @param {any} d */

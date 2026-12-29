@@ -138,6 +138,29 @@ export async function copierRapportErreurs() {
     return false;
 }
 
+/** Sur un écran tactile, le menu de partage évite de coller le rapport à la main. */
+export function partageRapportPossible() {
+    return (
+        typeof navigator !== 'undefined' &&
+        typeof navigator.share === 'function' &&
+        typeof window !== 'undefined' &&
+        window.matchMedia?.('(pointer: coarse)').matches === true
+    );
+}
+
+/** @returns {Promise<'partage' | 'annule' | 'copie' | 'echec'>} */
+export async function transmettreRapportErreurs() {
+    if (partageRapportPossible()) {
+        try {
+            await navigator.share({ title: 'Dernière Ligne', text: formaterRapportErreurs() });
+            return 'partage';
+        } catch (erreur) {
+            if (/** @type {any} */ (erreur)?.name === 'AbortError') return 'annule';
+        }
+    }
+    return (await copierRapportErreurs()) ? 'copie' : 'echec';
+}
+
 export const logger = {
     debug(...args) {
         if (DEBUG) console.debug('[DerniereLigne]', ...formaterArgs(args));

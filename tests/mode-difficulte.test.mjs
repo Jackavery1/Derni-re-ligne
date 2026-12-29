@@ -18,6 +18,7 @@ import {
     arreterSuiviMonde,
     vitesseHistoireMs,
 } from '../js/logique/gestionnaire-difficulte.js';
+import { palierSelonMode } from '../js/logique/gestionnaire-difficulte-etat.js';
 import { seuilCompletion } from '../js/histoire/histoire-mondes.js';
 import { BOSS } from '../js/histoire/histoire-donnees-exports.js';
 import { demarrerBoss, arreterBoss } from '../js/logique/boss-jeu.js';
@@ -71,6 +72,18 @@ describe('modes de difficulté', () => {
                 );
             }
         }
+    });
+
+    it('un mode plus dur n’est jamais plus lent qu’un mode plus facile, même au plafond', () => {
+        for (let palier = 1; palier <= 12; palier++) {
+            const obtenus = ORDRE_MODES_DIFFICULTE.map((mode) => {
+                definirModeDifficulte(mode);
+                return palierSelonMode(palier);
+            });
+            expect(obtenus).toEqual([...obtenus].sort((a, b) => a - b));
+        }
+        definirModeDifficulte('dur');
+        expect(palierSelonMode(12)).toBe(13);
     });
 
     it('chaque mode allonge les étapes, et le total du monde reste leur somme', () => {

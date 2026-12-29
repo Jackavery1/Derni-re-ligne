@@ -143,20 +143,20 @@ export function creerMethodesEffets({ noteVersFreq, obtenirBiomeActif, obtenirMu
             if (!this.ctx || !this.gainEffets || this.muet) return;
             if (this.ctx.state === 'suspended') this.ctx.resume();
 
-            const { ctx, gainEffets: sortie, volumeEffets } = this;
+            // Le réglage du joueur est déjà appliqué par gainEffets.
+            const { ctx, gainEffets: sortie } = this;
             const t = ctx.currentTime;
             const mult = multEffets();
 
             if (this.jouerEffetBossSample?.(type, mult)) return;
-            if (jouerEffetBossProcedural(ctx, sortie, type, t, volumeEffets, mult)) return;
+            if (jouerEffetBossProcedural(ctx, sortie, type, t, mult)) return;
 
             const biomeId = obtenirBiomeActif();
-            const juice = [ctx, sortie, volumeEffets, mult, t, type, noteVersFreq, biomeId];
+            const juice = [ctx, sortie, mult, t, type, noteVersFreq, biomeId];
             if (jouerSfxJuiceScore(.../** @type {any} */ (juice))) return;
 
             const versFreq = (/** @type {number} */ degre) => noteVersFreq(degre, 0, biomeId);
-            const volume = volumeEffets * mult;
-            if (type === 'tetris') return _jouerQuadruple(ctx, sortie, volume, versFreq);
+            if (type === 'tetris') return _jouerQuadruple(ctx, sortie, mult, versFreq);
 
             const recette = EFFETS[type];
             if (!recette) return;
@@ -164,7 +164,7 @@ export function creerMethodesEffets({ noteVersFreq, obtenirBiomeActif, obtenirMu
             freqs.forEach((freq, i) => {
                 const debut = t + i * (recette.ecart ?? 0);
                 const fin = (recette.ensemble ? t : debut) + recette.fin;
-                _jouerNote(ctx, sortie, recette, freq, debut, fin, recette.volume * volume);
+                _jouerNote(ctx, sortie, recette, freq, debut, fin, recette.volume * mult);
             });
         },
     };
