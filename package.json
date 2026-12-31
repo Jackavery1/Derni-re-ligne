@@ -1,6 +1,6 @@
 {
     "name": "derniere-ligne",
-    "version": "2.23.0",
+    "version": "2.24.0",
     "type": "module",
     "description": "Dernière Ligne — Jeu de blocs narratif, PWA hors-ligne",
     "private": true,
@@ -11,7 +11,7 @@
         "note": "Préférer 127.0.0.1 à localhost (HSTS). Rechargement forcé après MAJ du SW."
     },
     "engines": {
-        "node": ">=18"
+        "node": ">=22"
     },
     "scripts": {
         "captures": "playwright test -c playwright.captures.config.mjs",
@@ -51,6 +51,7 @@
         "sync:sw": "node scripts/generer-precache.mjs",
         "build:precache": "node scripts/generer-precache.mjs --enforce-budget",
         "build": "node scripts/build.mjs",
+        "verify:itch": "node scripts/verifier-itch.mjs",
         "analyze": "node scripts/analyze.mjs",
         "audit:poids": "node scripts/audit-poids.mjs",
         "measure": "node scripts/audit-poids.mjs",
@@ -84,24 +85,24 @@
     "license": "UNLICENSED",
     "devDependencies": {
         "@axe-core/playwright": "^4.11.3",
-        "@eslint/js": "^9.17.0",
+        "@eslint/js": "^10.0.1",
         "@fontsource/crimson-pro": "^5.2.5",
         "@fontsource/orbitron": "^5.2.5",
         "@fontsource/press-start-2p": "^5.2.5",
         "@fontsource/rajdhani": "^5.2.5",
         "@playwright/test": "^1.49.0",
-        "@vitest/coverage-v8": "^4.1.8",
+        "@vitest/coverage-v8": "^5.1.2",
         "esbuild": "^0.28.1",
-        "eslint": "^9.17.0",
-        "globals": "^15.14.0",
+        "eslint": "^10.17.0",
+        "globals": "^17.15.1",
         "husky": "^9.1.7",
-        "lint-staged": "^15.4.3",
+        "lint-staged": "^17.7.1",
         "madge": "^8.0.0",
         "prettier": "^3.4.2",
-        "rolldown": "^1.5.1",
+        "rolldown": "^1.6.0",
         "serve": "^14.2.4",
         "sharp": "^0.35.6",
-        "typescript": "^5.7.3",
-        "vitest": "^4.1.8"
+        "typescript": "^5.9.3",
+        "vitest": "^5.1.2"
     }
 }

@@ -103,9 +103,13 @@ writeFileSync(
 );
 
 cpSync('sw.js', `${dist}/sw.js`);
-const swProd = readFileSync(`${dist}/sw.js`, 'utf8').replace(
-    /const SCENES_CUTSCENE_INSTALL = \[[\s\S]*?\];/,
-    `const SCENES_CUTSCENE_INSTALL = [
+// Un cache par version : sinon les fichiers de toutes les versions passées s'accumulent.
+const versionJeu = JSON.parse(readFileSync('package.json', 'utf8')).version;
+const swProd = readFileSync(`${dist}/sw.js`, 'utf8')
+    .replace(/const VERSION_SHELL = '[^']*'/, `const VERSION_SHELL = 'dl-shell-v${versionJeu}'`)
+    .replace(
+        /const SCENES_CUTSCENE_INSTALL = \[[\s\S]*?\];/,
+        `const SCENES_CUTSCENE_INSTALL = [
     './assets/splash-chargement.png',
     './assets/cutscenes/cutscenes.css',
     './assets/cutscenes/scene_observatoire.png',
@@ -116,7 +120,7 @@ const swProd = readFileSync(`${dist}/sw.js`, 'utf8').replace(
     './assets/cutscenes/scene_interlude_gardiens.png',
     './assets/cutscenes/scene_interlude_elle.png',
 ];`
-);
+    );
 writeFileSync(`${dist}/sw.js`, swProd);
 cpSync('sw-precache.js', `${dist}/sw-precache.js`);
 cpSync('sw-precache-list.js', `${dist}/sw-precache-list.js`);

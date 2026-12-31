@@ -1,8 +1,10 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { BOUCLES_PISTES } from '../js/audio/pistes-disponibles.js';
 import {
     choisirPiste,
     urlsMusiqueFichier,
     chargerBufferMusique,
+    creerMethodesMusiqueFichier,
     viderCacheBuffersMusique,
 } from '../js/audio/audio-fichiers-musique.js';
 
@@ -43,5 +45,43 @@ describe('audio fichiers musique (hybride Suno)', () => {
         expect(buffer).toBeNull();
         const cache = await chargerBufferMusique('narratif_cutscene', ctx);
         expect(cache).toBeNull();
+    });
+
+    it('ne garde que les deux derniers morceaux décodés en mémoire', async () => {
+        const demandes = [];
+        globalThis.fetch = async (url) => {
+            demandes.push(url);
+            return { ok: true, arrayBuffer: async () => url };
+        };
+        const ctx = { decodeAudioData: async (url) => ({ url }) };
+        for (const id of ['a', 'b', 'a', 'c']) await chargerBufferMusique(id, ctx);
+        expect(demandes).toHaveLength(3);
+        await chargerBufferMusique('a', ctx);
+        expect(demandes).toHaveLength(3);
+        await chargerBufferMusique('b', ctx);
+        expect(demandes).toHaveLength(4);
+    });
+
+    it('démarre en boucle même son coupé, et s’arrête en fondu', () => {
+        const noeud = () => ({
+            connect() {},
+            gain: { setValueAtTime() {}, linearRampToValueAtTime() {} },
+        });
+        const source = { ...noeud(), start: vi.fn(), stop: vi.fn() };
+        const ctx = { currentTime: 10, createBufferSource: () => source, createGain: noeud };
+        const audio = {
+            ...creerMethodesMusiqueFichier(),
+            ctx,
+            gainMusique: noeud(),
+            musiqueActive: true,
+            muet: true,
+        };
+        audio.demarrerLectureFichier({}, 'menu_titre');
+        expect(source.start).toHaveBeenCalled();
+        expect(source.loop).toBe(true);
+        expect([source.loopStart, source.loopEnd]).toEqual(BOUCLES_PISTES.menu_titre);
+        audio.arreterLectureFichier(500);
+        expect(source.stop).toHaveBeenCalledWith(10.5);
+        expect(audio.sourceFichierMusique).toBeNull();
     });
 });

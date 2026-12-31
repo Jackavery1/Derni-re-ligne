@@ -17,9 +17,10 @@ import {
     masquerEcranChargement,
 } from './ui/ecran-chargement.js';
 import { prefetchIconesPixel } from './rendu/icones-pixel.js';
+import { cadreAutorise } from './io/cadre-autorise.js';
 import { mettreAJourVisibiliteModesDebloques } from './ui/deblocage-ui.js';
 
-if (window.top !== window.self) {
+if (window.top !== window.self && !cadreAutorise(window.location.hostname)) {
     window.top.location.replace(window.self.location.href);
 }
 

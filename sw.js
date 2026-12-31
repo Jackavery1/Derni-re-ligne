@@ -153,6 +153,10 @@ async function gererFetchShell(evenement) {
     const prefererReseau = estNonVersionne && navigator.onLine;
 
     if (reponseCache && !prefererReseau) return reponseCache;
+    if (estChunkHashe) {
+        const ancienne = await caches.match(evenement.request);
+        if (ancienne) return ancienne;
+    }
 
     try {
         const reponseReseau = await fetch(evenement.request);
@@ -219,15 +223,21 @@ self.addEventListener('install', (evenement) => {
 });
 
 self.addEventListener('activate', (evenement) => {
-    const cachesValides = new Set([VERSION_SHELL, VERSION_MEDIAS]);
     evenement.waitUntil(
         caches
             .keys()
-            .then((cles) =>
-                Promise.all(
-                    cles.filter((cle) => !cachesValides.has(cle)).map((cle) => caches.delete(cle))
-                )
-            )
+            .then((cles) => {
+                // La version d'avant reste en cache : une page encore ouverte peut en avoir besoin.
+                const precedente = cles
+                    .filter((cle) => cle.startsWith('dl-shell-') && cle !== VERSION_SHELL)
+                    .at(-1);
+                const valides = new Set([VERSION_SHELL, VERSION_MEDIAS, precedente]);
+                return Promise.all(
+                    cles
+                        .filter((cle) => cle.startsWith('dl-') && !valides.has(cle))
+                        .map((cle) => caches.delete(cle))
+                );
+            })
             .then(() => self.clients.claim())
     );
 });

@@ -164,7 +164,7 @@ export function genererGalerieAchievements() {
             document.querySelectorAll('.ach-carte').forEach((el) => {
                 const carte = /** @type {HTMLElement} */ (el);
                 const cat = carte.dataset.categorie ?? '';
-                let visible = false;
+                let visible;
                 if (filtre === 'tous') visible = true;
                 else if (filtre === 'histoire') visible = cat.startsWith('histoire');
                 else visible = cat === filtre;

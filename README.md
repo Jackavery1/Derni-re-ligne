@@ -4,9 +4,13 @@
 
 Le jeu s'ouvre dans le navigateur, sur ordinateur ou sur téléphone. Rien à installer.
 
+![ROBO affronte le Brasier](assets/captures/boss-large.jpg)
+
+Il restait une ligne à terminer. Personne ne l'a fait, et le monde s'est cassé. Aidez ROBO, petit robot poli et légèrement dépassé, à réparer 17 mondes qui ont chacun leur musique, leurs pièces et leurs mauvaises habitudes.
+
 Jeu de blocs narratif en Vanilla JS + Canvas 2D. PWA hors-ligne. [Confidentialité](https://jackavery1.github.io/Derni-re-ligne/confidentialite.html).
 
-**Version : 2.23.0** — détails dans [CHANGELOG.md](CHANGELOG.md).
+**Version : 2.24.0** — détails dans [CHANGELOG.md](CHANGELOG.md).
 
 ## Contenu
 
@@ -47,11 +51,11 @@ Utile : `npm run lint` · `npm run format:check` · `npm run typecheck` · `npm 
 
 **Mobile en partie :** le jeu est jouable en portrait et en paysage (letterbox + contrôles tactiles ≥ 48 px) — voir E2E audit C12/C13 et [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Node 18+ (`.nvmrc`).
+Node 22+ (`.nvmrc`).
 
 ## Médias (conversion)
 
-Les fichiers bruts (Suno/Udio, Leonardo.ai) ne sont **jamais** commités. Déposez-les dans `sources-bruts/`, lancez la conversion, les sorties optimisées vont dans `assets/` (servies et commitées).
+Les fichiers bruts (Suno, Leonardo.Ai) ne sont **jamais** commités. Déposez-les dans `sources-bruts/`, lancez la conversion, les sorties optimisées vont dans `assets/` (servies et commitées).
 
 | Commande                | Source                                | Sortie                                  |
 | ----------------------- | ------------------------------------- | --------------------------------------- |
@@ -62,7 +66,7 @@ Les fichiers bruts (Suno/Udio, Leonardo.ai) ne sont **jamais** commités. Dépos
 
 **Prérequis audio :** [ffmpeg](https://ffmpeg.org/) (`winget install --id Gyan.FFmpeg -e`). Format cible : constante `FORMAT_CIBLE` dans `scripts/convertir-musique.mjs` (`opus` ou `mp3`).
 
-**Noms des pistes :** le nom du fichier est l'identifiant du biome (`lave`, `ocean`…), du monde (`monde_boss_1`… prioritaire sur le biome), `narratif_cutscene` pour les scènes ou `menu_titre` pour le titre et la carte. Sans fichier, le jeu joue sa version synthétisée et ne fait aucune requête.
+**Noms des pistes :** le nom du fichier est l'identifiant du biome (`lave`, `ocean`…), du monde (`monde_boss_1`… prioritaire sur le biome), `narratif_cutscene` pour les scènes ou `menu_titre` pour le titre et la carte. Les tirets sont acceptés (`menu-titre`). La conversion coupe le fondu de fin et raccorde le morceau à son début pour qu'il tourne sans trou. Sans fichier, le jeu joue sa version synthétisée et ne fait aucune requête.
 
 **Images :** `sharp` (devDependency). Budgets : `npm run audit:poids`.
 
@@ -118,4 +122,4 @@ Release : `npm run release:publish`.
 
 ## Licence
 
-Tous droits réservés — [LICENSE](LICENSE). Sécurité : [SECURITY.md](SECURITY.md).
+Tous droits réservés — [LICENSE](LICENSE). Polices, musiques et images : [crédits](https://jackavery1.github.io/Derni-re-ligne/credits.html). Sécurité : [SECURITY.md](SECURITY.md).

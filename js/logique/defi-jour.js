@@ -43,9 +43,9 @@ export function lireScoreDefiJour(dateIso) {
 export function enregistrerScoreDefiJour(dateIso, score) {
     const raw = lireStockage(CLE_DEFI_JOUR, '{}');
     /** @type {Record<string, number>} */
-    let parsed = {};
+    let parsed;
     try {
-        parsed = JSON.parse(raw);
+        parsed = JSON.parse(raw) || {};
     } catch {
         parsed = {};
     }

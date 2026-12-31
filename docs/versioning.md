@@ -16,35 +16,11 @@ Vérification : `npm run verify:versions`
 
 ## Release
 
-```bash
-# 1. Rédiger la section [X.Y.Z] dans CHANGELOG.md
-npm run release:publish  # bump + verify + test + build + commit + tag + push
+1. Rédiger la section `[X.Y.Z]` dans CHANGELOG.md et passer par une pull request.
+2. Après la fusion, `deploy.yml` met le jeu en ligne.
+3. Poser le tag `vX.Y.Z` sur le commit de fusion : `release.yml` crée la release GitHub avec les notes du CHANGELOG et une archive jouable, prête pour itch.io (limites vérifiées par `npm run verify:itch`).
 
-# Ou étape par étape (PowerShell — pas de &&) :
-npm run release
-npm run verify:versions
-npm test
-npm run build
-git add -A
-git commit -m "feat(release): vX.Y.Z …"
-git tag vX.Y.Z
-git push origin main --tags
-```
-
-Le workflow `release.yml` crée une GitHub Release sur chaque tag `v*`. Le déploiement Pages suit le push sur `main` (`deploy.yml`).
-
-## Tags Git
-
-Tags semver publiés : `v2.5.0` … `v2.5.10` (sauf lacunes ci-dessous).
-
-**Versions sans tag** (commits sur `main`, CHANGELOG présent) :
-
-| Version   | Raison                                       |
-| --------- | -------------------------------------------- |
-| **2.5.3** | Release intermédiaire non taguée (juin 2026) |
-| **2.5.4** | Idem                                         |
-
-Ne pas créer de tags rétroactifs sans identifier le commit exact ; l’historique reste traçable via CHANGELOG et `git log`.
+Les versions 2.5.3, 2.5.4 et 2.6.0 à 2.23.0 n'ont pas de tag : leur historique est dans le CHANGELOG et les pull requests.
 
 ## Commits
 

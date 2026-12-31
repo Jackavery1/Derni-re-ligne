@@ -75,7 +75,7 @@ function initialiserNavigationOngletsOptions() {
         const index = ids.indexOf(actif ?? '');
         if (index < 0) return;
 
-        let suivant = index;
+        let suivant;
         if (e.key === 'ArrowRight') suivant = (index + 1) % ids.length;
         else if (e.key === 'ArrowLeft') suivant = (index - 1 + ids.length) % ids.length;
         else if (e.key === 'Home') suivant = 0;

@@ -196,7 +196,7 @@ export function surFinDeMondeHistoire(lignes, score, options = {}) {
     // Un monde repris à l'étape 3 a bien demandé toutes ses lignes, sur plusieurs parties.
     if (estComplete && !monde.estBoss) lignes = Math.max(lignes, seuil);
 
-    let journalDebloque = null;
+    let journalDebloque;
     let premiereCompletionCeMonde = false;
 
     if (estComplete) {

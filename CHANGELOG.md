@@ -6,6 +6,7 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 
 | Version    | Date       | En bref                                                                                                  |
 | ---------- | ---------- | -------------------------------------------------------------------------------------------------------- |
+| **2.24.0** | 2026-12-31 | Premières vraies musiques : écran titre, scènes de l'histoire et Classique ; crédits complets            |
 | **2.23.0** | 2026-12-29 | Volumes équilibrés, mode dur plus juste sur la Trame et le Cyber, rapport d'erreur à envoyer             |
 | **2.22.0** | 2026-12-29 | Sauvegarde complète à emporter, Coop fiable, Oracle et Architecte bien affichés, Cyber moins dur         |
 | **2.21.0** | 2026-12-28 | Miroir, Trame et combat final adoucis, petits téléphones mieux servis, moins de calculs à chaque image   |
@@ -68,6 +69,28 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 | **2.0.0**  | 2026-06-04 | Jeu complet : 7-bag, SRS, hold, FX, Web Audio                                                            |
 
 ---
+
+## [2.24.0] — 2026-12-31
+
+### Son
+
+- Les trois premières musiques de Joris : écran titre et carte, scènes de l'histoire, monde Classique. Elles tournent en boucle sans trou.
+- Le premier refrain d'une vraie musique n'arrive jamais avant 20 secondes, pour laisser le temps de s'installer.
+- La musique se tait quand le téléphone est verrouillé ou qu'on change d'application.
+- Une partie lancée avec le son coupé restait muette quand on remettait le son.
+- Deux morceaux au plus restent en mémoire, pour ne pas saturer les téléphones.
+
+### Crédits et confidentialité
+
+- La page de crédits dit d'où viennent les musiques, les décors, les bruitages et les textes.
+- La page de confidentialité parle du rapport d'erreur, qui ne part que si le joueur le partage.
+
+### Technique
+
+- Le jeu peut s'afficher dans une page itch.io. Il se croyait piraté et refusait de démarrer.
+- Chaque version a son propre cache : les fichiers des anciennes versions ne s'accumulent plus chez les joueurs.
+- Outils de développement et actions GitHub à jour, Node 22.
+- Chaque tag de version crée une release avec une archive prête pour itch.io.
 
 ## [2.23.0] — 2026-12-29
 

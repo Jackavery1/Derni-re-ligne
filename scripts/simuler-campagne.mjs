@@ -50,8 +50,8 @@ async function jouerDansLaPage({ mondeId, parties, reflexion, erreurs }) {
     Date.now = () => horloge;
     performance.now = () => chrono;
 
-    let mort = false;
-    let mission = null;
+    let mort;
+    let mission;
     configurerActionsJeu({
         // La fin victorieuse arrive en différé : elle tomberait dans la partie suivante.
         terminerPartie: (gagnee) => {

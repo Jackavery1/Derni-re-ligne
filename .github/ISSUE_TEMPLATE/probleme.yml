@@ -1,0 +1,30 @@
+name: Signaler un problème dans le jeu
+description: Quelque chose ne marche pas comme prévu
+labels: [bug]
+body:
+    - type: markdown
+      attributes:
+          value: Cette page est publique. N'écrivez rien de personnel.
+    - type: textarea
+      id: probleme
+      attributes:
+          label: Que s'est-il passé ?
+          description: Dites aussi ce que vous attendiez.
+      validations:
+          required: true
+    - type: input
+      id: ou
+      attributes:
+          label: Où dans le jeu ?
+          placeholder: Monde Cyber, mode dur, troisième étape
+    - type: input
+      id: appareil
+      attributes:
+          label: Appareil et navigateur
+          placeholder: iPhone 14, Safari
+    - type: textarea
+      id: rapport
+      attributes:
+          label: Rapport d'erreur
+          description: Si un bandeau rouge est apparu, collez ici le rapport qu'il propose.
+          render: json

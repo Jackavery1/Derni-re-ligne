@@ -154,7 +154,7 @@ export function proposerInfobulleModeJeu(modeId) {
     const contenu = INFOBULLES_MODES_JEU[modeId];
     if (!contenu) return;
 
-    let vu = {};
+    let vu;
     try {
         vu = JSON.parse(lireStockage(CLE_MODES_JEU, '{}')) || {};
     } catch {
@@ -186,7 +186,7 @@ export function proposerInfobulleOracleCoopExclusif() {
 
 /** Vrai la première fois que le joueur rencontre ce type d'attaque. @param {string} typeAttaque */
 export function premiereRencontreAttaque(typeAttaque) {
-    let vu = {};
+    let vu;
     try {
         vu = JSON.parse(lireStockage(CLE_ATTAQUES_BOSS, '{}')) || {};
     } catch {
