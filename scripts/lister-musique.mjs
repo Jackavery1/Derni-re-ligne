@@ -16,6 +16,14 @@ export function listerPistes(dossier = DOSSIER) {
 export function ecrireListePistes() {
     const pistes = listerPistes();
     const liste = pistes.length ? `[\n${pistes.map((p) => `    '${p}',\n`).join('')}]` : '[]';
+    const fichierBoucles = `${DOSSIER}/boucles.json`;
+    const boucles = existsSync(fichierBoucles)
+        ? JSON.parse(readFileSync(fichierBoucles, 'utf8'))
+        : {};
+    const lignesBoucles = pistes
+        .filter((p) => boucles[p])
+        .map((p) => `    ${p}: [${boucles[p].join(', ')}],\n`)
+        .join('');
     const contenu = `/**
  * Pistes musicales présentes dans assets/musique/.
  * FICHIER GÉNÉRÉ par \`npm run musique:liste\` (et par \`npm run media:musique\`).
@@ -24,6 +32,9 @@ export function ecrireListePistes() {
 
 /** @type {readonly string[]} */
 export const PISTES_DISPONIBLES = ${liste};
+
+/** Début et fin de la partie répétée, en secondes. @type {Record<string, number[]>} */
+export const BOUCLES_PISTES = {${lignesBoucles ? `\n${lignesBoucles}` : ''}};
 `;
     const actuel = existsSync(SORTIE) ? readFileSync(SORTIE, 'utf8').replace(/\r\n/g, '\n') : '';
     if (actuel !== contenu) writeFileSync(SORTIE, contenu);

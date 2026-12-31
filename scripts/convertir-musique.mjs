@@ -1,5 +1,15 @@
 import { ecrireListePistes } from './lister-musique.mjs';
-import { mkdirSync, readdirSync, statSync, existsSync } from 'fs';
+import { creerBoucle } from './boucler-piste.mjs';
+import {
+    mkdirSync,
+    readdirSync,
+    readFileSync,
+    statSync,
+    existsSync,
+    writeFileSync,
+    rmSync,
+} from 'fs';
+import { tmpdir } from 'os';
 import { join, basename, extname } from 'path';
 import {
     exigerFfmpeg,
@@ -33,6 +43,32 @@ const SORTIES_PAR_FORMAT = {
     mp3: [{ ext: '.mp3', args: ['-c:a', 'libmp3lame', '-q:a', '2'] }],
 };
 
+const FICHIER_BOUCLES = join(OUT_DIR, 'boucles.json');
+
+/** Volume égalisé, puis fin raccordée au début. @returns {string} fichier brut à encoder */
+function preparerBoucle(ffmpeg, cheminSource, piste) {
+    const brut = join(tmpdir(), `derniere-ligne-${piste}.f32`);
+    // -vn : les exports Suno contiennent aussi une pochette.
+    // prettier-ignore
+    executerFfmpeg(ffmpeg, ['-v', 'error', '-y', '-i', cheminSource, '-vn', FILTRE_AUDIO, LOUDNORM,
+        '-ar', SAMPLE_RATE, '-ac', CANAUX, '-f', 'f32le', brut]);
+    const octets = readFileSync(brut);
+    const pcm = new Float32Array(octets.buffer, octets.byteOffset, octets.length / 4);
+    const boucle = creerBoucle(pcm, Number(SAMPLE_RATE), Number(CANAUX));
+    writeFileSync(brut, Buffer.from(boucle.pcm.buffer));
+
+    const boucles = existsSync(FICHIER_BOUCLES)
+        ? JSON.parse(readFileSync(FICHIER_BOUCLES, 'utf8'))
+        : {};
+    boucles[piste] = [boucle.debut, Number(boucle.fin.toFixed(3))];
+    const triees = Object.fromEntries(Object.entries(boucles).sort());
+    writeFileSync(FICHIER_BOUCLES, `${JSON.stringify(triees, null, 4)}\n`);
+    console.log(
+        `    boucle : reprise a ${boucle.debut}s, fin a ${boucle.fin.toFixed(2)}s (accord du rythme ${boucle.score.toFixed(2)})`
+    );
+    return brut;
+}
+
 function listerSources() {
     if (!existsSync(SOURCE_DIR)) return [];
     return readdirSync(SOURCE_DIR)
@@ -56,7 +92,9 @@ function doitReconvertir(cheminSource, cheminsSortie) {
 
 function convertirPiste(ffmpeg, fichierSource) {
     const cheminSource = join(SOURCE_DIR, fichierSource);
-    const nomBase = basename(fichierSource, extname(fichierSource));
+    const nomBase = basename(fichierSource, extname(fichierSource))
+        .toLowerCase()
+        .replaceAll('-', '_');
 
     if (!validerNomPiste(nomBase)) return { ignoree: true };
 
@@ -78,18 +116,22 @@ function convertirPiste(ffmpeg, fichierSource) {
     /** @type {{ ext: string, octets: number }[]} */
     const produits = [];
 
+    const brut = preparerBoucle(ffmpeg, cheminSource, nomBase);
+
     for (const { ext, args } of modeles) {
         const cheminSortie = join(OUT_DIR, `${nomBase}${ext}`);
         executerFfmpeg(ffmpeg, [
+            '-v',
+            'error',
             '-y',
-            '-i',
-            cheminSource,
-            FILTRE_AUDIO,
-            LOUDNORM,
+            '-f',
+            'f32le',
             '-ar',
             SAMPLE_RATE,
             '-ac',
             CANAUX,
+            '-i',
+            brut,
             ...args,
             cheminSortie,
         ]);
@@ -103,6 +145,7 @@ function convertirPiste(ffmpeg, fichierSource) {
         );
     }
 
+    rmSync(brut, { force: true });
     return { ignoree: false, skip: false, produits };
 }
 

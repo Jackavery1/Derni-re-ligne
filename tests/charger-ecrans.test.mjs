@@ -81,7 +81,7 @@ describe('charger-ecrans', () => {
         });
 
         const nomUnique = `ecran-test-cache-${Date.now()}`;
-        await assurerFragmentEcran(nomUnique);
+        await Promise.all([assurerFragmentEcran(nomUnique), assurerFragmentEcran(nomUnique)]);
         await assurerFragmentEcran(nomUnique);
 
         expect(appels).toBe(1);

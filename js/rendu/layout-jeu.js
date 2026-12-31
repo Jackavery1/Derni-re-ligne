@@ -149,7 +149,7 @@ export function adapterNotifsJeu() {
     const bloc = document.getElementById(`interface-echelle${suffixe}`);
     if (!canvas || !bloc) return;
     const ins = lireInsetsSafeArea();
-    let left = 8;
+    let left;
     let top = ins.top + 4;
     let width = largeur - 16;
     let height;

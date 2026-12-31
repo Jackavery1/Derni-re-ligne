@@ -93,7 +93,7 @@ export async function avancerFluxPostVictoire(page, max = 80) {
             await avancerCutsceneUneLigne(page, 12000);
             continue;
         }
-        let stable = false;
+        let stable;
         try {
             await expect
                 .poll(

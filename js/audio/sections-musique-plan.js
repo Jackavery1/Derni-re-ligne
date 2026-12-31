@@ -97,6 +97,8 @@ export function sectionAuTemps(plan, secondes) {
 }
 
 const REFRAIN_MIN_S = 8;
+/** Un morceau peut être fort dès le début : le joueur, lui, a besoin de s'installer. */
+const PREMIER_REFRAIN_S = 20;
 /** Au-delà, le jeu ralentit même si le morceau reste fort : une accélération doit laisser souffler. */
 const REFRAIN_MAX_S = 34;
 const MONTEE_S = 7;
@@ -178,7 +180,8 @@ export function planDepuisEnergie(energie) {
     const seuilHaut = bas + (haut - bas) * 0.72;
     const seuilBas = bas + (haut - bas) * 0.25;
     const refrains = _plages(lisse, (v) => v >= seuilHaut, REFRAIN_MIN_S)
-        .filter(([debut]) => debut >= MONTEE_S)
+        .map(([debut, fin]) => [Math.max(debut, PREMIER_REFRAIN_S), fin])
+        .filter(([debut, fin]) => fin - debut >= REFRAIN_MIN_S)
         .map(([debut, fin]) => [debut, Math.min(fin, debut + REFRAIN_MAX_S)]);
     if (!refrains.length) return complet(_planRegulier(duree));
 
@@ -202,4 +205,18 @@ export function planDepuisEnergie(energie) {
 /** @param {AudioBuffer} buffer */
 export function analyserMorceau(buffer) {
     return planDepuisEnergie(energieParSeconde(buffer.getChannelData(0), buffer.sampleRate));
+}
+
+/**
+ * Fait tourner le plan sur la partie répétée du morceau, et non sur le fichier entier.
+ * @param {ReturnType<typeof planDepuisEnergie>} plan
+ * @param {number[] | undefined} boucle début et fin en secondes
+ */
+export function calerPlanSurBoucle(plan, boucle) {
+    if (!boucle) return plan;
+    const [debutBoucle, duree] = boucle;
+    const sections = plan.sections.filter((s) => s.debut < duree).map((s) => ({ ...s }));
+    const derniere = sections.at(-1);
+    if (derniere) derniere.fin = duree;
+    return { sections, debutBoucle, duree };
 }

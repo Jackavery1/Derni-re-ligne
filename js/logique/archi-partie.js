@@ -1,4 +1,4 @@
-import { t } from '../i18n/langue.js';
+import { LOCALE, t } from '../i18n/langue.js';
 import { AudioMoteur } from '../audio/audio.js';
 import { creerPlateau, lierCouleursTetrominos } from './piece-jeu.js';
 import { particules, definirBiomeActif, ECRANS } from '../etat/store-jeu.js';
@@ -7,6 +7,7 @@ import { planifierBoucle, suspendreBoucleSolo } from './boucle-controle.js';
 import {
     cacherEcrans,
     afficherEcran,
+    afficherEcranAsync,
     retournerAuMenuTitre,
     appliquerThemeBiome,
 } from '../ui/ecrans-ui.js';
@@ -262,20 +263,24 @@ export function archi_basculerPause() {
     if (!archi.estEnCours) return;
     archi.estEnPause = !archi.estEnPause;
 
-    if (archi.estEnPause) {
-        afficherEcran(ECRANS.PAUSE);
-        const elS = document.getElementById('pause-score');
-        if (elS) elS.textContent = String(archi.scorePartie);
-        const elL = document.getElementById('pause-lignes');
-        if (elL) elL.textContent = `${Math.round(archi.precisionActuelle * 100)}%`;
-        const elN = document.getElementById('pause-niveau');
-        if (elN) elN.textContent = archi.niveauActuel?.nom ?? '';
-        const labelLignes = document.querySelector('#ecran-pause [data-label="lignes"]');
-        if (labelLignes) labelLignes.textContent = t('PRÉCISION');
-        const labelNiveau = document.querySelector('#ecran-pause [data-label="niveau"]');
-        if (labelNiveau) labelNiveau.textContent = t('PUZZLE');
-    } else {
-        cacherEcrans();
+    if (archi.estEnPause) void _afficherPauseArchi();
+    else cacherEcrans();
+}
+
+/** L'écran de pause se remplit d'abord avec la partie solo : on écrit nos valeurs après lui. */
+async function _afficherPauseArchi() {
+    await afficherEcranAsync(ECRANS.PAUSE);
+    if (!archi.estEnPause) return;
+    const textes = {
+        '#pause-score': archi.scorePartie.toLocaleString(LOCALE),
+        '#pause-lignes': `${Math.round(archi.precisionActuelle * 100)}%`,
+        '#pause-niveau': archi.niveauActuel?.nom ?? '',
+        '#ecran-pause [data-label="lignes"]': t('PRÉCISION'),
+        '#ecran-pause [data-label="niveau"]': t('PUZZLE'),
+    };
+    for (const [selecteur, texte] of Object.entries(textes)) {
+        const el = document.querySelector(selecteur);
+        if (el) el.textContent = texte;
     }
 }
 

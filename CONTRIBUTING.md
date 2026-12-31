@@ -1,10 +1,10 @@
 # Contribuer
 
-Ce dépôt est **privé et non open source**. Le code source n'est pas ouvert aux contributions externes pour le moment.
+Le code est visible, mais le projet **n'est pas open source** et n'accepte pas de contribution de code pour le moment. Les signalements de problèmes sont les bienvenus dans les [issues](https://github.com/Jackavery1/Derni-re-ligne/issues).
 
 ## Licence
 
-Le Logiciel est protégé par copyright (voir [LICENSE](LICENSE)). **Projet privé, non open source** : pas de contribution externe, pas de redistribution du code sans autorisation écrite. Jouer à la version officielle reste autorisé à titre personnel.
+Le Logiciel est protégé par copyright (voir [LICENSE](LICENSE)). **Projet non open source** : pas de contribution externe, pas de redistribution du code sans autorisation écrite. Jouer à la version officielle reste autorisé à titre personnel.
 
 ## Développement interne
 
@@ -24,7 +24,7 @@ npm run test:e2e:responsive
 npm run test:e2e
 ```
 
-Node 18+ (`.nvmrc`). Logs verbeux : `?debug=1`. Formatage : `.prettierrc` (Prettier via `npm run format` / `format:check`).
+Node 22+ (`.nvmrc`). Logs verbeux : `?debug=1`. Formatage : `.prettierrc` (Prettier via `npm run format` / `format:check`).
 
 ### Tests E2E sur le bundle prod
 
@@ -156,7 +156,7 @@ git push
 - `npm run analyze` — top 15 taille bundle + régénère `docs/modules-index.md` (hotspots uniquement)
 - `npm run measure` (alias `audit:poids`) — budgets JS/CSS/polices + rapport `rapport-poids.json`
 - `npm run check:circular` — dépendances circulaires depuis `js/main.js`
-- **Budget bundle** : plafond **588 Ko** JS minifié precache (`scripts/verifier-bundle.mjs`, CI `quality.yml`). Cible confort **560 Ko**. Vérifier après chaque ajout JS : `npm run build && node scripts/verifier-bundle.mjs`. Les `import()` dynamiques **déplacent** du code en chunks async mais **n'allègent pas** le total precache sous esbuild — privilégier la suppression de code ou l'évitement de dépendances lourdes. Marge typique ~3 Ko : éviter les splits async sans gain net mesuré. Voir `docs/optimisation-poids.md`.
+- **Budget bundle** : plafond **600 Ko** JS minifié precache (`scripts/verifier-bundle.mjs`, CI `quality.yml`). Cible confort **560 Ko**. Vérifier après chaque ajout JS : `npm run build && node scripts/verifier-bundle.mjs`. Les `import()` dynamiques **déplacent** du code en chunks async mais **n'allègent pas** le total precache sous esbuild — privilégier la suppression de code ou l'évitement de dépendances lourdes. Marge typique ~3 Ko : éviter les splits async sans gain net mesuré. Voir `docs/optimisation-poids.md`.
 
 ### Textes narratifs (`js/histoire-textes/`)
 

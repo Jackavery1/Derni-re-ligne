@@ -23,6 +23,8 @@ const DELAI_BASE_MS = 300;
 
 /** @type {Set<string>} */
 const fragmentsCharges = new Set();
+/** @type {Map<string, Promise<void>>} */
+const chargementsFragments = new Map();
 
 /**
  * @param {string} url
@@ -77,7 +79,13 @@ async function chargerUnFragment(nom) {
  */
 export async function assurerFragmentEcran(nom) {
     if (fragmentsCharges.has(nom)) return;
-    await chargerUnFragment(nom);
+    // Deux demandes en même temps ne doivent pas ajouter l'écran deux fois dans la page.
+    let chargement = chargementsFragments.get(nom);
+    if (!chargement) {
+        chargement = chargerUnFragment(nom).finally(() => chargementsFragments.delete(nom));
+        chargementsFragments.set(nom, chargement);
+    }
+    await chargement;
 }
 
 /**

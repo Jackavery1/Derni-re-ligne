@@ -11,12 +11,21 @@ jobs:
     release:
         runs-on: ubuntu-latest
         steps:
-            - uses: actions/checkout@v4
-            - name: Extraire version du tag
-              id: version
-              run: echo "tag=${GITHUB_REF#refs/tags/}" >> "$GITHUB_OUTPUT"
-            - name: Créer la GitHub Release
-              uses: softprops/action-gh-release@v2
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v6
               with:
-                  generate_release_notes: true
-                  name: Dernière Ligne ${{ steps.version.outputs.tag }}
+                  node-version-file: '.nvmrc'
+            - run: npm ci
+            - run: npm run build
+            - run: node scripts/generer-precache.mjs --prod
+            - run: npm run verify:itch
+            - name: Archive jouable et notes de version
+              run: |
+                  (cd dist && zip -qr "../derniere-ligne-itch-${GITHUB_REF_NAME}.zip" .)
+                  node scripts/notes-version.mjs "${GITHUB_REF_NAME}" > notes.md
+            - name: Créer la release
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  gh release create "$GITHUB_REF_NAME" "derniere-ligne-itch-${GITHUB_REF_NAME}.zip" \
+                    --title "Dernière Ligne ${GITHUB_REF_NAME}" --notes-file notes.md --verify-tag

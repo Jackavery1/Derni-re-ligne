@@ -283,6 +283,7 @@ const FICHIERS_A_CACHER = [
     './js/histoire-textes.fallback.stub.js',
     './js/histoire-textes.js',
     './js/i18n/langue.js',
+    './js/io/cadre-autorise.js',
     './js/io/charger-histoire-textes.js',
     './js/io/difficulte-mondes-chargement.js',
     './js/io/leaderboard-cloud.js',

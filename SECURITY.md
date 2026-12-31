@@ -2,10 +2,10 @@
 
 ## Versions supportées
 
-| Version | Supportée |
-| ------- | --------- |
-| 2.15.x  | Oui       |
-| < 2.11  | Non       |
+| Version                   | Supportée |
+| ------------------------- | --------- |
+| Dernière version en ligne | Oui       |
+| Versions précédentes      | Non       |
 
 ## Signaler une vulnérabilité
 
