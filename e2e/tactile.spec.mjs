@@ -172,8 +172,12 @@ for (const { nom, viewport, cotes } of APPAREILS) {
             await toucher(page, `#btn-archi-chute${cotes ? '-p' : ''}`);
             await toucher(page, `#btn-archi-valider${cotes ? '-p' : ''}`);
             await expect(page.locator('#archi-pieces-used')).toHaveText('1');
+            // Trois touchers en 200 ms : le navigateur y voit un seul geste et avale le clic.
+            await page.waitForTimeout(400);
             await toucher(page, '#btn-pause-archi');
             await expect(page.locator('.ecran.actif')).toHaveCount(1);
+            await expect(page.locator('#pause-niveau')).toHaveText('LE CARRÉ');
+            await expect(page.locator('#pause-score')).toHaveText('300');
         });
     });
 }

@@ -87,6 +87,7 @@ Historique des versions de Dernière Ligne. Format [semver](https://semver.org/)
 
 ### Technique
 
+- La pause de l'Architecte affiche le score, la précision et le nom du puzzle, et non ceux d'une partie normale.
 - Le jeu peut s'afficher dans une page itch.io. Il se croyait piraté et refusait de démarrer.
 - Chaque version a son propre cache : les fichiers des anciennes versions ne s'accumulent plus chez les joueurs.
 - Outils de développement et actions GitHub à jour, Node 22.
