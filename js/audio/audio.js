@@ -42,6 +42,15 @@ export function noteVersFreq(demiTon, octave = 0, biomeId) {
 
 const ATTENUATION_PAUSE = 0.3;
 
+/** Téléphone verrouillé ou autre application : la musique se tait, puis reprend où elle en était. */
+function suspendreEnArrierePlan(ctx) {
+    if (typeof document === 'undefined') return;
+    document.addEventListener?.('visibilitychange', () => {
+        if (document.hidden) void ctx.suspend?.();
+        else void ctx.resume?.();
+    });
+}
+
 export const AudioMoteur = {
     ctx: null,
     gainMaitre: null,
@@ -74,6 +83,7 @@ export const AudioMoteur = {
             this.ctx = creerContexteAudio();
             if (!this.ctx) return;
 
+            suspendreEnArrierePlan(this.ctx);
             this.gainMaitre = this.ctx.createGain();
             this.gainMaitre.gain.value = 0.5;
             this.gainMaitre.connect(this.ctx.destination);
@@ -128,6 +138,11 @@ export const AudioMoteur = {
         this.gainMaitre.gain.cancelScheduledValues(t);
         this.gainMaitre.gain.setValueAtTime(this.gainMaitre.gain.value, t);
         this.gainMaitre.gain.linearRampToValueAtTime(this.muet ? 0 : 0.5, t + 0.1);
+        // Un niveau lancé son coupé a mis musique et effets à zéro : il faut les rendre.
+        if (!this.muet) {
+            if (this.gainMusique) this.gainMusique.gain.value = this.volumeMusiqueReel();
+            if (this.gainEffets) this.gainEffets.gain.value = this.volumeEffets;
+        }
         onMuteChangeFn();
         if (!this.muet) this.son('deplacement');
     },

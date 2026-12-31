@@ -1,10 +1,21 @@
 /** Lecture fichier assets/musique/{biomeId}.{ogg,m4a} avec fallback procédural. */
 
-import { analyserMorceau } from './sections-musique-plan.js';
-import { PISTES_DISPONIBLES } from './pistes-disponibles.js';
+import { analyserMorceau, calerPlanSurBoucle } from './sections-musique-plan.js';
+import { BOUCLES_PISTES, PISTES_DISPONIBLES } from './pistes-disponibles.js';
 
 /** @type {Map<string, AudioBuffer | null>} */
 const cacheBuffers = new Map();
+
+/** Un morceau décodé pèse environ 60 Mo : en garder un par monde ferait fermer le jeu sur téléphone. */
+const MORCEAUX_EN_MEMOIRE = 2;
+
+/** @param {string} id @param {AudioBuffer} buffer */
+function garderEnMemoire(id, buffer) {
+    cacheBuffers.delete(id);
+    cacheBuffers.set(id, buffer);
+    const decodes = [...cacheBuffers].filter(([, b]) => b);
+    for (const [ancien] of decodes.slice(0, -MORCEAUX_EN_MEMOIRE)) cacheBuffers.delete(ancien);
+}
 
 /** @type {Map<string, Promise<AudioBuffer | null>>} */
 const chargementsEnCours = new Map();
@@ -44,7 +55,9 @@ export function choisirPiste(biomeId, mondeId = null, estDisponible = pisteDispo
  * @returns {Promise<AudioBuffer | null>}
  */
 export async function chargerBufferMusique(biomeId, ctx) {
-    if (cacheBuffers.has(biomeId)) return cacheBuffers.get(biomeId) ?? null;
+    const connu = cacheBuffers.get(biomeId);
+    if (connu) garderEnMemoire(biomeId, connu);
+    if (cacheBuffers.has(biomeId)) return connu ?? null;
     if (chargementsEnCours.has(biomeId)) return chargementsEnCours.get(biomeId);
 
     const promesse = (async () => {
@@ -54,7 +67,7 @@ export async function chargerBufferMusique(biomeId, ctx) {
                 if (!reponse.ok) continue;
                 const brut = await reponse.arrayBuffer();
                 const buffer = await ctx.decodeAudioData(brut);
-                cacheBuffers.set(biomeId, buffer);
+                garderEnMemoire(biomeId, buffer);
                 return buffer;
             } catch {
                 /* essayer le format suivant */
@@ -75,12 +88,12 @@ export async function chargerBufferMusique(biomeId, ctx) {
 /** @type {WeakMap<AudioBuffer, ReturnType<typeof analyserMorceau>>} */
 const plansMorceaux = new WeakMap();
 
-/** @param {AudioBuffer} buffer */
-function obtenirPlanMorceau(buffer) {
+/** @param {AudioBuffer} buffer @param {number[] | undefined} boucle */
+function obtenirPlanMorceau(buffer, boucle) {
     if (typeof buffer?.getChannelData !== 'function') return null;
     let plan = plansMorceaux.get(buffer);
     if (!plan) {
-        plan = analyserMorceau(buffer);
+        plan = calerPlanSurBoucle(analyserMorceau(buffer), boucle);
         plansMorceaux.set(buffer, plan);
     }
     return plan;
@@ -101,14 +114,25 @@ export function creerMethodesMusiqueFichier() {
         /** @type {string | null} Monde de campagne en cours, pour les pistes qui lui sont propres. */
         mondeMusique: null,
 
-        arreterLectureFichier() {
-            if (!this.sourceFichierMusique) return;
+        /** @type {GainNode | null} */
+        gainFichierMusique: null,
+
+        /** @param {number} [fonduMs] */
+        arreterLectureFichier(fonduMs = 0) {
+            const source = this.sourceFichierMusique;
+            if (!source) return;
+            const t = this.ctx?.currentTime ?? 0;
             try {
-                this.sourceFichierMusique.stop();
+                if (fonduMs > 0 && this.gainFichierMusique) {
+                    this.gainFichierMusique.gain.setValueAtTime(1, t);
+                    this.gainFichierMusique.gain.linearRampToValueAtTime(0, t + fonduMs / 1000);
+                    source.stop(t + fonduMs / 1000);
+                } else source.stop();
             } catch {
                 /* déjà arrêté */
             }
             this.sourceFichierMusique = null;
+            this.gainFichierMusique = null;
             this.planMorceau = null;
         },
 
@@ -120,19 +144,27 @@ export function creerMethodesMusiqueFichier() {
         },
 
         /**
+         * Son coupé : le morceau démarre quand même, en silence, pour être là quand le son revient.
          * @param {AudioBuffer} buffer
+         * @param {string} [piste]
          */
-        demarrerLectureFichier(buffer) {
-            if (!this.ctx || !this.gainMusique || this.muet) return;
+        demarrerLectureFichier(buffer, piste = '') {
+            if (!this.ctx || !this.gainMusique) return;
             this.arreterLectureFichier();
+            const boucle = BOUCLES_PISTES[piste];
             const source = this.ctx.createBufferSource();
             source.buffer = buffer;
             source.loop = true;
-            source.connect(this.gainMusique);
+            if (boucle) [source.loopStart, source.loopEnd] = boucle;
+            // Un volume par morceau : le fondu de l'ancien ne touche pas au nouveau.
+            const gain = this.ctx.createGain();
+            source.connect(gain);
+            gain.connect(this.gainMusique);
             source.start(0);
             this.sourceFichierMusique = source;
+            this.gainFichierMusique = gain;
             this.debutMorceau = this.ctx.currentTime;
-            this.planMorceau = obtenirPlanMorceau(buffer);
+            this.planMorceau = obtenirPlanMorceau(buffer, boucle);
         },
 
         /**
@@ -147,7 +179,7 @@ export function creerMethodesMusiqueFichier() {
             if (!buffer || this.biomeMusique !== biomeId || !this.musiqueActive) return false;
             clearInterval(this.intervalMusique);
             this.intervalMusique = null;
-            this.demarrerLectureFichier(buffer);
+            this.demarrerLectureFichier(buffer, piste);
             return true;
         },
     };

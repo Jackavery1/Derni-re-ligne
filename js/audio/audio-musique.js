@@ -321,7 +321,7 @@ export function creerMethodesMusique({ calculerTempoActuel, noteVersFreq, obteni
             this.musiqueActive = false;
             clearInterval(this.intervalMusique);
             this.intervalMusique = null;
-            this.arreterLectureFichier();
+            this.arreterLectureFichier(fadeDuree);
 
             if (!this.gainMusique || !this.ctx) {
                 if (!options.conserverBiome) {

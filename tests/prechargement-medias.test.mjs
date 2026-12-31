@@ -29,11 +29,15 @@ describe('prechargement-medias', () => {
         vi.stubGlobal('fetch', fetchSpy);
 
         demarrerPrechargementCarte();
-        await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalled(), { timeout: 3000 });
+        const lireUrls = () => fetchSpy.mock.calls.map(([url]) => String(url));
+        // Les images partent après la musique du monde, quand elle existe.
+        await vi.waitFor(
+            () => expect(lireUrls().some((u) => u.includes('assets/cutscenes/'))).toBe(true),
+            { timeout: 3000 }
+        );
         annulerPrechargementMedias();
 
-        const urls = fetchSpy.mock.calls.map(([url]) => String(url));
-        expect(urls.some((u) => u.includes('assets/cutscenes/'))).toBe(true);
+        const urls = lireUrls();
         // Aucune piste livrée : aucune requête vouée à l'échec.
         expect(urls.some((u) => u.includes('assets/musique/'))).toBe(PISTES_DISPONIBLES.length > 0);
     });

@@ -5,4 +5,15 @@
  */
 
 /** @type {readonly string[]} */
-export const PISTES_DISPONIBLES = [];
+export const PISTES_DISPONIBLES = [
+    'classique',
+    'menu_titre',
+    'narratif_cutscene',
+];
+
+/** Début et fin de la partie répétée, en secondes. @type {Record<string, number[]>} */
+export const BOUCLES_PISTES = {
+    classique: [4, 141.36],
+    menu_titre: [4, 161.76],
+    narratif_cutscene: [4, 125.04],
+};
